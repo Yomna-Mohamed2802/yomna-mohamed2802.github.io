@@ -769,7 +769,7 @@ details.ans .tr{border:0!important;padding:0!important}
       <tr><td><b>Average</b> (uniform successful search)</td><td>≈ (n+1)/2</td><td>Θ(n)</td><td class="ar">في المتوسط بنقارن نص الـ array</td></tr>
     </table></div>
     <div class="dg" data-dg="linsearch"></div>
-    <details class="ans"><summary>Book problem: trace sequential search on [4, 9, 2, 7, 5] for key 7</summary><pre class="cli">step  index  element  compare   result
+    <details class="ans"><summary>Problem: trace sequential search on [4, 9, 2, 7, 5] for key 7</summary><pre class="cli">step  index  element  compare   result
  1      0       4     4 ≠ 7    continue
  2      1       9     9 ≠ 7    continue
  3      2       2     2 ≠ 7    continue
@@ -795,7 +795,7 @@ gcd(60, 24) → gcd(24, 12) → gcd(12, 0) = 12</pre>
   </div>
 
   <div class="block">
-    <h3>1.10 Book problem: maximum-finding</h3>
+    <h3>1.10 Problem: maximum-finding</h3>
 <pre class="cli">Input : an array A of n numbers (n ≥ 1)
 Output: the largest element max(A)
 A = [12, 5, 27, 8, 19]  →  27
@@ -884,7 +884,7 @@ for i = 1 to n
     </ul>
     <div class="dg" data-dg="bounds"></div>
     <div class="note"><b>زيادة من الكتاب:</b> فيه كمان little-o: ‏f = o(g) لو f/g ← 0 (f أصغر بكتير، زي n = o(n²)). وlittle-omega: ‏f = ω(g) لو f/g ← ∞ (f أكبر بكتير). ومثال على f = O(g) ومش Θ(g): ‏f = n وg = n².</div>
-    <h4>Rules for simplifying (book)</h4>
+    <h4>Rules for simplifying</h4>
     <ul>
       <li>Drop constant factors: Θ(7n) = Θ(n).<span class="tr">نشيل المعامل الثابت.</span></li>
       <li>Keep the dominant term: Θ(n² + n + 1) = Θ(n²).<span class="tr">نسيب الحد الأكبر بس.</span></li>
@@ -979,7 +979,7 @@ total = (n−1) + (n−2) + … + 1 + 0 = n(n−1)/2 = Θ(n²)</pre><span class=
   </div>
 
   <div class="block">
-    <h3>2.10 Best, worst and average case (book)</h3>
+    <h3>2.10 Best, worst and average case</h3>
     <div class="tw"><table>
       <tr><th>Case</th><th>Meaning</th><th>Why useful</th><th class="ar">بالعربي</th></tr>
       <tr><td><b>Best</b></td><td>Minimum cost among inputs of size n</td><td>Shows favorable behavior</td><td class="ar">أقل وقت ممكن</td></tr>
@@ -1073,7 +1073,7 @@ log_a m = log_b m / log_b a</pre>
       <li>Choose constants that make the inequality hold.<span class="tr">اختاري الثابت اللي يخلي المتباينة صح.</span></li>
       <li>Verify the base case.<span class="tr">اتأكدي من الـ base case.</span></li>
     </ol>
-    <details class="ans"><summary>Book problem: solve T(n) = 2T(n/2) + n by substitution</summary><pre class="cli">Phase 1 (find the guess by expanding):
+    <details class="ans"><summary>Problem: solve T(n) = 2T(n/2) + n by substitution</summary><pre class="cli">Phase 1 (find the guess by expanding):
 T(n) = 2(2T(n/4) + n/2) + n = 4T(n/4) + 2n
      = 4(2T(n/8) + n/4) + 2n = 8T(n/8) + 3n
 after k steps: T(n) = 2^k T(n/2^k) + k·n
@@ -1117,7 +1117,7 @@ Base: T(1) = 1 but c·1·log 1 = 0, so start the induction at n₀ = 2
   </div>
 
   <div class="block">
-    <h3>3.7 Worked recurrence set (book)</h3>
+    <h3>3.7 Worked recurrence set</h3>
     <div class="tw"><table>
       <tr><th>Recurrence</th><th>Answer</th><th>Reason</th><th class="ar">بالعربي</th></tr>
       <tr><td>T(n) = T(n/2) + 1</td><td>Θ(log n)</td><td>One subproblem, halving</td><td class="ar">مسألة واحدة وبنقسم على 2 (binary search)</td></tr>
@@ -1481,7 +1481,7 @@ PARTITION(A, p, r)                 // Lomuto: pivot = last element
   </div>
 
   <div class="block">
-    <h3>6.2 Partition trace (lecture)</h3>
+    <h3>6.2 Partition trace</h3>
     <details class="ans" open><summary>PARTITION on [2, 8, 7, 1, 3, 5, 6, 4], pivot x = 4</summary><pre class="cli">start i = −1
 j=0: 2 ≤ 4 → i=0, swap A0,A0      [2 8 7 1 3 5 6 4]
 j=1: 8 &gt; 4                         [2 8 7 1 3 5 6 4]
@@ -3127,7 +3127,7 @@ pivot index = 3</pre>
   </div>
 
   <div class="block">
-    <h3>Book problems (extra practice)</h3>
+    <h3>Extra practice</h3>
     <h4>1. Analyze three nested loops with bounds n, i and j</h4>
 <pre class="cli">for i = 1 to n
     for j = 1 to i
@@ -3146,28 +3146,6 @@ n/2^k = 1 → k = log₂ n → T(n) = c log₂ n + T(1) = Θ(log n)
 random pivot          → usually balanced: expected Θ(n log n)
 pivot always extreme  → T(n) = T(n−1) + Θ(n) = Θ(n²)   (e.g. sorted input, last element as pivot)</pre><span class="tr">الـ pivot الكويس بيقسم في النص، والوحش (أصغر أو أكبر عنصر) بيخلي جزء فاضي.</span></details>
   </div>
-  <div class="block">
-    <h3>Section copy 2: the f(n) values written in the clean section notes</h3>
-    <p>A second, cleaner copy of the same sections uses a slightly different counting rule (it also counts the return and the if-test as steps). The Big-O never changes.<span class="tr">فيه نسخة تانية أنضف من نفس السكاشن، بتعدّ الـ return والـ if كخطوات، فالأرقام بتفرق شوية. الـ Big-O واحد في الحالتين. اكتبي في الامتحان بطريقة الدكتور.</span></p>
-    <div class="tw"><table>
-      <tr><th>Problem</th><th>f(n) in copy 2</th><th>Big-O</th></tr>
-      <tr><td>Sum(a, b)</td><td>3</td><td>O(1)</td></tr>
-      <tr><td>ArraySum</td><td>4n + 4</td><td>O(n)</td></tr>
-      <tr><td>Print 2D array</td><td>3n² + 4n + 2</td><td>O(n²)</td></tr>
-      <tr><td>while (i &lt; n) i *= 2</td><td>2 + 2 log₂ n</td><td>O(log n)</td></tr>
-      <tr><td>Find maximum</td><td>3n</td><td>O(n)</td></tr>
-      <tr><td>Count even numbers</td><td>5n + 3</td><td>O(n)</td></tr>
-      <tr><td>Check if sorted</td><td>3n − 1</td><td>O(n)</td></tr>
-      <tr><td>Reverse an array</td><td>3n + 3</td><td>O(n)</td></tr>
-      <tr><td>Multiplication table</td><td>2n² + 2n + 1</td><td>O(n²)</td></tr>
-      <tr><td>Common elements</td><td>3mn + 2n + 1</td><td>O(mn)</td></tr>
-      <tr><td>Linear search</td><td>3n + 2</td><td>O(n)</td></tr>
-      <tr><td>Triangular nested loop</td><td>n(n+1)/2</td><td>O(n²)</td></tr>
-      <tr><td>Two loops one after the other</td><td>4n + 2</td><td>O(n)</td></tr>
-      <tr><td>Loop + doubling while</td><td>2n + 2 log₂ n + 2</td><td>O(n)</td></tr>
-    </table></div>
-  </div>
-
   <div class="block">
     <h3>Recursion tree recipe (summary sheet)</h3>
     <ol>
@@ -3298,7 +3276,7 @@ pivot always extreme  → T(n) = T(n−1) + Θ(n) = Θ(n²)   (e.g. sorted input
   </div>
 
 <div class="block">
-<h3>Book chapters 5–10: extra practice</h3>
+<h3>Chapters 5–10: extra practice</h3>
 <p>Exam-style questions from the second half of the textbook. Try first, then open the answer.<span class="tr">أسئلة على النص التاني من الكتاب؛ حاولي الأول وبعدين افتحي الإجابة.</span></p>
 <div class="qb"><p>Question 1 — Greedy choice<br>Activities: (1,4), (3,5), (0,6), (5,7), (3,9), (5,9), (6,10), (8,11), (8,12), (2,14), (12,16). Find the maximum compatible set by earliest finish.</p><details class="ans"><summary>Show answer</summary><p>(1,4), (5,7), (8,11), (12,16) → 4 activities. At each step pick the compatible activity with the smallest finish time.</p></details></div>
 <div class="qb"><p>Question 2 — Fractional knapsack<br>Capacity 6, items A(4,40), B(7,42), C(5,25), D(3,12). What is the optimum?</p><details class="ans"><summary>Show answer</summary><p>Ratios: 10, 6, 5, 4. Take A (weight 4, value 40), then 2/7 of B (value 12). Total = 52.</p></details></div>
@@ -3850,7 +3828,7 @@ approx:     vertex cover ≤ 2·OPT; metric TSP 2-approx (MST) / 1.5 (Christofid
    [5,"T(n) = 3T(n/4) + n lg n: n^(log₄ 3) ≈",["n^0.79","n^1.26","n","n²"],0,"log₄ 3 ≈ 0.79."],
    [5,"T(n) = 3T(n/4) + n lg n →",["Θ(n lg n) case 3","Θ(n^0.79) case 1","Θ(n^0.79 lg n)","cannot apply"],0,"f أكبر."],
    [5,"T(n) = 2T(n/2) + n lg n by the basic master method:",["Θ(n lg n)","Θ(n²)","cannot be applied (lg n is not polynomially larger)","Θ(n)"],2,"الفرق log مش أُس."],
-   [5,"Extended master (book) for T(n) = 2T(n/2) + n lg n gives…",["Θ(n lg² n)","Θ(n lg n)","Θ(n²)","Θ(n)"],0,"log^(k+1)."],
+   [5,"Extended master for T(n) = 2T(n/2) + n lg n gives…",["Θ(n lg² n)","Θ(n lg n)","Θ(n²)","Θ(n)"],0,"log^(k+1)."],
    [5,"First step of the master method strategy is…",["extract a, b and f(n)","draw the tree","guess","expand"],0,"طلّعي a وb وf."],
    [5,"'Polynomially larger' means larger by a factor of…",["n^ε for some ε > 0","log n","a constant","1"],0,"أُس."],
    [5,"T(n) = 4T(n/2) + n² →",["Θ(n² lg n)","Θ(n²)","Θ(n³)","Θ(n)"],0,"متساويين."],
