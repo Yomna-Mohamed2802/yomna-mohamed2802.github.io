@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ملخص أم سميحة لتجنب الفضيحة</title>
-<meta name="site-version" content="2026-11-05-r33">
+<meta name="site-version" content="2026-12-11-r34">
 <script>
 (function(){
   /* auto-update: if the server has a newer version than this cached copy, reload once */
   try{
-    var cur='2026-11-05-r33';
+    var cur='2026-12-11-r34';
     fetch(location.pathname+'?nocache='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():'';}).then(function(t){
       var m=t.match(/name="site-version" content="([^"]+)"/);
       if(m&&m[1]!==cur&&!sessionStorage.getItem('reloaded-'+m[1])){sessionStorage.setItem('reloaded-'+m[1],'1');location.reload();}
@@ -29,7 +29,7 @@ img{max-width:100%}
 /* Layout: soft blush page, rounded cards; each chapter has its own pastel (rose, lilac, peach, mint) */
 :root{
   --bg:#fff6f9; --panel:#ffffff; --fg:#3a2433; --muted:#86697b; --line:#f3d9e5;
-  --c1:#e0568f; --c2:#9b6ad6; --c3:#ea7a5f; --c4:#3fa58a; --lab:#c457b4;
+  --c1:#e0568f; --c2:#9b6ad6; --c3:#ea7a5f; --c4:#3fa58a; --lab:#c457b4; --c7:#2d7dd2;
   --good:#3fa58a; --bad:#d9455f; --note:#fff0f6; --noteline:#f6b8d2; --code:#fbeef4;
   --hero1:#ffd6e7; --hero2:#e9dcff; --shadow:0 6px 22px rgba(224,86,143,.10);
   --f-display:"Plus Jakarta Sans","Tajawal",system-ui,sans-serif;
@@ -39,12 +39,12 @@ img{max-width:100%}
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --bg:#1e1520; --panel:#2a1d2c; --fg:#f6e7f0; --muted:#c3a6b8; --line:#47304a;
-  --c1:#ff86b6; --c2:#c4a0ff; --c3:#ffa489; --c4:#6fd3b4; --lab:#e98ad9;
+  --c1:#ff86b6; --c2:#c4a0ff; --c3:#ffa489; --c4:#6fd3b4; --lab:#e98ad9; --c7:#6fb0ff;
   --good:#6fd3b4; --bad:#ff7a90; --note:#33202f; --noteline:#7a3f62; --code:#35253a;
   --hero1:#4a2140; --hero2:#2f2550; --shadow:0 6px 22px rgba(0,0,0,.35); color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#1e1520; --panel:#2a1d2c; --fg:#f6e7f0; --muted:#c3a6b8; --line:#47304a;
-  --c1:#ff86b6; --c2:#c4a0ff; --c3:#ffa489; --c4:#6fd3b4; --lab:#e98ad9;
+  --c1:#ff86b6; --c2:#c4a0ff; --c3:#ffa489; --c4:#6fd3b4; --lab:#e98ad9; --c7:#6fb0ff;
   --good:#6fd3b4; --bad:#ff7a90; --note:#33202f; --noteline:#7a3f62; --code:#35253a;
   --hero1:#4a2140; --hero2:#2f2550; --shadow:0 6px 22px rgba(0,0,0,.35); color-scheme:dark}
 *{box-sizing:border-box}
@@ -440,7 +440,7 @@ th{background:var(--code)!important}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--lab:#39c5cf;--c5:#db61a2;--c6:#d29922}}
 :root[data-theme="dark"]{--lab:#39c5cf;--c5:#db61a2;--c6:#d29922}
 header.top{position:relative}
-header.top::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:4px;background:linear-gradient(90deg,var(--c1) 0 16.6%,var(--c2) 16.6% 33.3%,var(--c3) 33.3% 50%,var(--c4) 50% 66.6%,var(--c5) 66.6% 83.3%,var(--c6) 83.3%)}
+header.top::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:4px;background:linear-gradient(90deg,var(--c1) 0 14.2%,var(--c2) 14.2% 28.4%,var(--c3) 28.4% 42.6%,var(--c4) 42.6% 56.8%,var(--c5) 56.8% 71%,var(--c6) 71% 85.2%,var(--c7) 85.2%)}
 nav.tabs button i{display:inline-block!important;width:8px!important;height:8px!important;background:var(--k)!important}
 nav.tabs button[aria-selected="true"]{color:var(--k)!important;border-bottom-color:var(--k)!important}
 .chap-head{background:color-mix(in srgb,var(--k) 7%,var(--bg))!important;border:1px solid color-mix(in srgb,var(--k) 22%,var(--line))!important;border-top:4px solid var(--k)!important;border-radius:8px!important;padding:18px 20px!important}
@@ -536,7 +536,7 @@ th{background:color-mix(in srgb,var(--k) 9%,var(--code))!important}
 .view code{overflow-wrap:anywhere}
 /*/THEME*/
 /*ART*/
-.art.doodle{filter:none!important;mix-blend-mode:normal!important;transform:translateY(-50%)!important;height:112px;width:150px;max-width:150px}
+.art.doodle{filter:none!important;mix-blend-mode:normal!important;transform:translateY(-50%)!important;height:112px;width:160px;max-width:160px}
 .art .s{fill:none;stroke:var(--k,var(--c1));stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .art .f{fill:color-mix(in srgb,var(--k,var(--c1)) 30%,transparent);stroke:var(--k,var(--c1));stroke-width:2.2;stroke-linejoin:round}
 .art .d{fill:var(--k,var(--c1))}
@@ -550,6 +550,7 @@ th{background:color-mix(in srgb,var(--k) 9%,var(--code))!important}
 .card .art.doodle{position:absolute;right:12px;bottom:12px;top:auto;transform:none!important;height:84px;width:112px}
 /*/ART*/
 .qb{border-top:1px solid var(--line);padding:.55rem 0}.qb>p{margin:.15rem 0;font-weight:500}.qb details.ans{margin:.3rem 0 .2rem}
+@media (min-width:1000px){nav.tabs button{padding:.85rem .55rem!important;font-size:.84rem!important}}
 </style>
 
 <header class="top"><div class="wrap">
@@ -572,14 +573,17 @@ th{background:color-mix(in srgb,var(--k) 9%,var(--code))!important}
 </div></header>
 
 <nav class="tabs" aria-label="Sections"><div class="wrap" role="tablist">
-  <button role="tab" data-v="ch1" style="--k:var(--c1)"><i></i>Ch1 Fundamentals</button>
+  <button role="tab" data-v="ch1" style="--k:var(--c1)"><i></i>Ch1 Basics</button>
   <button role="tab" data-v="ch2" style="--k:var(--c2)"><i></i>Ch2 OSI</button>
-  <button role="tab" data-v="ch3" style="--k:var(--c3)"><i></i>Ch3 TCP/IP &amp; Subnetting</button>
+  <button role="tab" data-v="ch3" style="--k:var(--c3)"><i></i>Ch3 Subnetting</button>
   <button role="tab" data-v="ch4" style="--k:var(--c4)"><i></i>Ch4 Switching</button>
-  <button role="tab" data-v="lab" style="--k:var(--lab)"><i></i>Subnetting Lab</button>
-  <button role="tab" data-v="bank" style="--k:var(--c4)"><i></i>Question Bank</button>
+  <button role="tab" data-v="ch5" style="--k:var(--c5)"><i></i>Ch5 Routing</button>
+  <button role="tab" data-v="ch6" style="--k:var(--c6)"><i></i>Ch6 IPv6</button>
+  <button role="tab" data-v="ch7" style="--k:var(--c7)"><i></i>Ch7 Wireless</button>
+  <button role="tab" data-v="lab" style="--k:var(--lab)"><i></i>Subnet Lab</button>
+  <button role="tab" data-v="bank" style="--k:var(--c4)"><i></i>Bank</button>
   <button role="tab" data-v="quiz" style="--k:var(--c5)"><i></i>Quiz</button>
-  <button role="tab" data-v="review" style="--k:var(--c6)"><i></i>Night Before</button>
+  <button role="tab" data-v="review" style="--k:var(--c6)"><i></i>Review</button>
 </div></nav>
 
 <main class="wrap layout">
@@ -1135,7 +1139,7 @@ th{background:color-mix(in srgb,var(--k) 9%,var(--code))!important}
       <tr><th>Usable hosts</th><td>126</td><td>62</td><td>30</td><td>14</td><td>6</td><td>2</td></tr>
     </table></div>
     <span class="tr">الجدول دا مفتاح المسائل كلها. اكتبيه في ورقة الامتحان أول ما تستلميها.</span>
-    <div class="note"><b>طريقة الحل المعتمدة</b> (طريقة النوتة بالأنواع التلاتة والأمثلة محلولة) موجودة في تاب <b>Subnetting Lab</b>.</div>
+    <div class="note"><b>طريقة الحل المعتمدة</b> (طريقة النوتة بالأنواع التلاتة والأمثلة محلولة) موجودة في تاب <b>Subnet Lab</b>.</div>
     <div class="dg" data-dg="bits"></div>
     <div class="watchrow hard"><span class="wl">★ الجزء دا صعب؟ اتفرجي على الشرح بالعربي وبعدين ارجعي اقري تاني</span><div class="wbtns"><a class="watch" href="https://www.youtube.com/watch?v=LCTZ1kJvC70" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span>الـ Subnetting خطوة بخطوة (جزء 1)<small>21:35</small></span></a><a class="watch" href="https://www.youtube.com/watch?v=ClXJcwg_JCk" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span>أمثلة Subnetting على Class C و B (جزء 2)<small>20:21</small></span></a></div></div>
   </div>
@@ -1187,7 +1191,7 @@ th{background:color-mix(in srgb,var(--k) 9%,var(--code))!important}
 
 <!-- ================= CH4 ================= -->
 <section class="view" id="v-ch4" style="--k:var(--c4)" hidden>
-  <div class="chap-head"><svg class="doodle art" viewBox="0 0 160 120" role="img" aria-label="a switch connecting four computers"><rect class="f" x="10" y="4" width="24" height="17" rx="2"/><path class="s" d="M22 21v5M16 27h12"/><rect class="f" x="48" y="4" width="24" height="17" rx="2"/><path class="s" d="M60 21v5M54 27h12"/><rect class="f" x="88" y="4" width="24" height="17" rx="2"/><path class="s" d="M100 21v5M94 27h12"/><rect class="f" x="126" y="4" width="24" height="17" rx="2"/><path class="s" d="M138 21v5M132 27h12"/><path class="s" d="M22 31v34M60 31v34M100 31v34M138 31v34"/><rect class="f" x="8" y="64" width="144" height="30" rx="6"/><rect class="d" x="16" y="74" width="10" height="10" rx="2"/><rect class="d" x="33" y="74" width="10" height="10" rx="2"/><rect class="d" x="50" y="74" width="10" height="10" rx="2"/><rect class="d" x="67" y="74" width="10" height="10" rx="2"/><rect class="d" x="84" y="74" width="10" height="10" rx="2"/><rect class="d" x="101" y="74" width="10" height="10" rx="2"/><rect class="d" x="118" y="74" width="10" height="10" rx="2"/><rect class="d" x="135" y="74" width="10" height="10" rx="2"/><text class="t" x="80" y="112" text-anchor="middle">SWITCH</text></svg><small>Chapter 4 · pages 50–63</small><h2>Switching</h2><p>MAC address learning, switching loops, STP, Cisco IOS modes and basic configuration, intro to VLANs.</p><span class="tr">السويتش بيتعلم إزاي، مشكلة اللوب، STP، أوامر سيسكو، ومقدمة الـ VLAN.</span></div>
+  <div class="chap-head"><svg class="doodle art" viewBox="0 0 160 120" role="img" aria-label="a switch connecting four computers"><rect class="f" x="10" y="4" width="24" height="17" rx="2"/><path class="s" d="M22 21v5M16 27h12"/><rect class="f" x="48" y="4" width="24" height="17" rx="2"/><path class="s" d="M60 21v5M54 27h12"/><rect class="f" x="88" y="4" width="24" height="17" rx="2"/><path class="s" d="M100 21v5M94 27h12"/><rect class="f" x="126" y="4" width="24" height="17" rx="2"/><path class="s" d="M138 21v5M132 27h12"/><path class="s" d="M22 31v34M60 31v34M100 31v34M138 31v34"/><rect class="f" x="8" y="64" width="144" height="30" rx="6"/><rect class="d" x="16" y="74" width="10" height="10" rx="2"/><rect class="d" x="33" y="74" width="10" height="10" rx="2"/><rect class="d" x="50" y="74" width="10" height="10" rx="2"/><rect class="d" x="67" y="74" width="10" height="10" rx="2"/><rect class="d" x="84" y="74" width="10" height="10" rx="2"/><rect class="d" x="101" y="74" width="10" height="10" rx="2"/><rect class="d" x="118" y="74" width="10" height="10" rx="2"/><rect class="d" x="135" y="74" width="10" height="10" rx="2"/><text class="t" x="80" y="112" text-anchor="middle">SWITCH</text></svg><small>Chapter 4 · pages 50–67</small><h2>Switching</h2><p>MAC address learning, switching loops, STP, Cisco IOS modes and basic configuration, VLANs, access and trunk links.</p><span class="tr">السويتش بيتعلم إزاي، مشكلة اللوب، STP، أوامر سيسكو، والـ VLAN والـ Access و Trunk.</span></div>
 
   <div class="mm" data-map></div>
 
@@ -1357,14 +1361,174 @@ Switch# <b>copy running-config startup-config</b></pre>
   </div>
 
   <div class="block">
-    <h3>4.5 VLANs (intro, page 63)</h3>
+    <h3>4.5 VLANs: why and what (pages 63–64)</h3>
     <ul>
       <li>Shared LANs group users by <b>location</b> (physical), not by how they use the network (logical).<span class="tr">الشبكات العادية بتجمع الناس حسب مكانهم مش حسب شغلهم.</span></li>
-      <li>Shared LANs have little security (everyone sees all traffic) and moves/changes are expensive.<span class="tr">أمانها ضعيف لأن الكل شايف الترافيك، وأي تغيير مكلف.</span></li>
-      <li>A <b>VLAN</b> puts physically separate users in the <b>same broadcast domain</b>.<span class="tr">الـ VLAN بتحط ناس في أماكن مختلفة في نفس الـ broadcast domain.</span></li>
-      <li>Improves <b>performance, security, flexibility</b>; lowers cost since <b>no extra cabling</b> is needed.<span class="tr">بتحسّن الأداء والأمان والمرونة، وأرخص لأنها مش محتاجة كابلات زيادة.</span></li>
+      <li>Shared LANs have little security because <b>all traffic can be seen by all end stations</b>, and moves/changes are expensive.<span class="tr">أمانها ضعيف لأن الكل شايف الترافيك، وأي تغيير أو نقل جهاز مكلف.</span></li>
+      <li>A <b>VLAN</b> (Virtual LAN) organizes physically separate users into the <b>same broadcast domain</b>.<span class="tr">الـ VLAN بتنظّم ناس في أماكن مختلفة داخل نفس الـ broadcast domain.</span></li>
+      <li>VLANs are <b>logical broadcast domains</b> that can span multiple physical LAN segments; groups are by function (Accounting, Engineering, Finance), not by floor.<span class="tr">هي broadcast domains منطقية ممكن تمتد على أكتر من شبكة فيزيائية، والتقسيم بالوظيفة مش بالدور.</span></li>
+      <li>Benefits: <b>performance, security, flexibility</b>, and <b>lower cost</b> for moves/changes because <b>no extra cabling</b> is required.<span class="tr">المميزات: أداء وأمان ومرونة أعلى، وتكلفة أقل لأن مفيش كابلات زيادة.</span></li>
     </ul>
-    <div class="watchrow"><span class="wl">شرح بالفيديو بالعربي</span><div class="wbtns"><a class="watch" href="https://www.youtube.com/watch?v=yX_1Yit53Lc" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span>شرح الـ VLANs<small>12:02</small></span></a></div></div>
+    <div class="tw"><table>
+      <tr><th>VLAN characteristic</th><th>Meaning</th><th class="ar">بالعربي</th></tr>
+      <tr><td>Broadcast domains</td><td>Can span multiple LAN segments</td><td class="ar">ممكن تمتد على أكتر من جزء فيزيائي</td></tr>
+      <tr><td>Segmentation</td><td>Improves segmentation, flexibility and security</td><td class="ar">تقسيم أحسن ومرونة وأمان</td></tr>
+      <tr><td>Not location-bound</td><td>Users are grouped logically, not physically</td><td class="ar">التقسيم مش مربوط بمكان المستخدم</td></tr>
+      <tr><td>Isolated broadcasts</td><td>Only ports in the same VLAN share broadcasts</td><td class="ar">البث بيتشارك بس بين نفس الـ VLAN</td></tr>
+      <tr><td>One or many switches</td><td>A VLAN can exist on one or several switches</td><td class="ar">الـ VLAN ممكن تكون على سويتش واحد أو أكتر</td></tr>
+    </table></div>
+    <h4>VLAN operation</h4>
+    <ul>
+      <li>Each VLAN on a switch behaves as if it were a <b>separate physical bridge</b>.<span class="tr">كل VLAN على السويتش بتتعامل كأنها سويتش لوحدها.</span></li>
+      <li>The switch forwards <b>unicast, multicast and broadcast</b> only to ports assigned to the <b>same VLAN</b> the frame came from.<span class="tr">السويتش بيبعت اليونيكاست والمالتي كاست والبث بس للبورتات اللي في نفس الـ VLAN.</span></li>
+      <li>This drastically reduces network traffic.<span class="tr">ده بيقلل الترافيك بشكل كبير.</span></li>
+      <li>To span multiple switches, VLANs need a <b>trunk</b> (or a physical link per VLAN); each trunk can carry traffic for multiple VLANs. Modern trunks use <b>IEEE 802.1Q</b> tagging.<span class="tr">عشان الـ VLAN تعدي لسويتش تاني محتاجة Trunk أو وصلة لكل VLAN، والـ Trunk بيشيل أكتر من VLAN بـ 802.1Q.</span></li>
+    </ul>
+    <div class="watchrow"><span class="wl">شرح بالفيديو بالعربي</span><div class="wbtns"><a class="watch" href="https://www.youtube.com/watch?v=yX_1Yit53Lc" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span>شرح الـ VLANs<small>12:02</small></span></a><a class="watch" href="https://www.youtube.com/watch?v=QyQrUol9DHI" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span>VLAN من الصفر + Trunk و 802.1Q وعملي Cisco<small>16:05</small></span></a></div></div>
+  </div>
+
+  <div class="block">
+    <h3>4.6 VLAN assignment (page 65)</h3>
+    <ul>
+      <li><b>Static assignment:</b> the administrator configures the port's VLAN manually. It is the <b>most common and most secure</b> method.<span class="tr">التخصيص الثابت: الأدمن بيحدد VLAN البورت بإيده، وهو الأكثر شيوعًا وأمانًا.</span></li>
+      <li><b>Dynamic assignment:</b> the switch uses a <b>VMPS</b> (VLAN Membership Policy Server) database that maps <b>MAC addresses</b> to VLANs.<span class="tr">التخصيص الديناميكي: السويتش بيسأل سيرفر VMPS بيترجم الـ MAC address لـ VLAN.</span></li>
+      <li>A port can belong to only <b>one VLAN at a time</b>; VLANs can also be assigned by MAC address.<span class="tr">البورت بيكون في VLAN واحدة بس في نفس الوقت، وممكن التخصيص بالـ MAC.</span></li>
+      <li>Dynamic assignment gives flexibility but increases <b>switching overhead</b> (processing requirements).<span class="tr">مرن أكتر بس بيحمّل السويتش شغل زيادة.</span></li>
+      <li>Book update: VMPS is largely deprecated; <b>802.1X authentication with a RADIUS server</b> is the modern standard for dynamic VLAN assignment.<span class="tr">الكتاب بيوضح إن VMPS قديم، والبديل الحديث 802.1X مع RADIUS.</span></li>
+    </ul>
+    <div class="tw"><table>
+      <tr><th></th><th>Static VLAN</th><th>Dynamic VLAN</th></tr>
+      <tr><td>Who decides?</td><td>The administrator, per port</td><td>VMPS / RADIUS based on MAC or user identity</td></tr>
+      <tr><td>Security</td><td>High (most secure)</td><td>Flexible, but needs a server and more processing</td></tr>
+      <tr><td>Use today</td><td>Most common</td><td>802.1X + RADIUS is the modern method</td></tr>
+    </table></div>
+    <h4>Book example: two PCs, then two VLANs</h4>
+    <ol>
+      <li>Connect two computers to a switch and ping: both communicate.<span class="tr">وصّلي جهازين على السويتش واعملي Ping: الاتنين هيوصلوا لبعض.</span></li>
+      <li>Create two VLANs and assign each port to a separate VLAN.<span class="tr">اعملي VLANين وكل بورت في VLAN مختلفة.</span></li>
+      <li>Test again: the ping now <b>fails</b>, because each port is isolated in its own broadcast domain.<span class="tr">جرّبي الـ Ping تاني: هيفشل، لأن كل بورت بقى في broadcast domain لوحده.</span></li>
+    </ol>
+<pre class="cli">Switch&gt; <b>enable</b>
+Switch# <b>configure terminal</b>
+! Create VLANs
+Switch(config)# <b>vlan 2</b>
+Switch(config-vlan)# <b>name red</b>
+Switch(config-vlan)# <b>exit</b>
+Switch(config)# <b>vlan 3</b>
+Switch(config-vlan)# <b>name blue</b>
+Switch(config-vlan)# <b>exit</b>
+! Assign port 1 to VLAN 2
+Switch(config)# <b>interface fastEthernet 0/1</b>
+Switch(config-if)# <b>switchport mode access</b>
+Switch(config-if)# <b>switchport access vlan 2</b>
+Switch(config-if)# <b>exit</b>
+! Assign port 5 to VLAN 3
+Switch(config)# <b>interface fastEthernet 0/5</b>
+Switch(config-if)# <b>switchport mode access</b>
+Switch(config-if)# <b>switchport access vlan 3</b>
+Switch(config-if)# <b>exit</b>
+! Verify and save
+Switch(config)# <b>end</b>
+Switch# <b>show vlan</b>
+Switch# <b>write memory</b></pre>
+    <div class="note"><b>في Packet Tracer:</b> الأمر <code>show vlan brief</code> هو الأوضح لعرض الـ VLANs والبورتات. ولو البورت لسه على VLAN 1، هتلاقيه ظاهر تحت VLAN 1 لحد ما تنقليه.</div>
+    <div class="watchrow hard"><span class="wl">شرح بالفيديو بالعربي</span><div class="wbtns"><a class="watch" href="https://www.youtube.com/watch?v=yX_1Yit53Lc" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span>شرح تفصيلي للـ VLAN بجرافيك<small>12:02</small></span></a></div></div>
+  </div>
+
+  <div class="block">
+    <h3>4.7 Access links vs trunk links (pages 66–67)</h3>
+    <ul>
+      <li><b>Access link:</b> part of <b>one VLAN</b> only; it is the <b>native VLAN</b> of the port. Any device attached to it is <b>unaware of VLANs</b>.<span class="tr">وصلة Access بتاعة VLAN واحدة بس، والجهاز المتوصل بيها مش عارف حاجة عن الـ VLAN.</span></li>
+      <li>The switch <b>removes VLAN information</b> from the frame before sending it to an access-link device.<span class="tr">السويتش بيشيل معلومات الـ VLAN من الفريم قبل ما يبعته للجهاز.</span></li>
+      <li><b>Trunk link:</b> carries traffic for <b>multiple VLANs</b>; it is a 100/1000 Mbps point-to-point link between two switches, or between a switch and a router.<span class="tr">وصلة Trunk بتنقل أكتر من VLAN، وبتكون بين سويتشين أو سويتش وراوتر.</span></li>
+      <li><b>802.1Q</b> adds a tag to identify the VLAN; the <b>native VLAN</b> is sent untagged.<span class="tr">802.1Q بتحط tag بيحدد الـ VLAN، أما الـ native VLAN بتتبعت من غير tag.</span></li>
+    </ul>
+    <div class="tw"><table>
+      <tr><th></th><th>Access link</th><th>Trunk link</th></tr>
+      <tr><td>VLANs carried</td><td>One VLAN</td><td>Multiple VLANs</td></tr>
+      <tr><td>Typical use</td><td>PC, printer, AP, server port</td><td>Switch-to-switch or switch-to-router</td></tr>
+      <tr><td>Tagging</td><td>No tag; switch removes VLAN info</td><td>802.1Q tag; native VLAN untagged</td></tr>
+      <tr><td>End device awareness</td><td>Device does not know about VLANs</td><td>Both switches must agree on the trunk</td></tr>
+    </table></div>
+<pre class="cli">! Access link (book command)
+Switch(config)# <b>interface fastEthernet 0/1</b>
+Switch(config-if)# <b>switchport mode access</b>
+Switch(config-if)# <b>switchport access vlan 10</b>
+Switch(config-if)# <b>exit</b>
+
+! Trunk link (book command)
+Switch(config)# <b>interface gigabitEthernet 0/1</b>
+Switch(config-if)# <b>switchport trunk encapsulation dot1q</b>
+Switch(config-if)# <b>switchport mode trunk</b>
+Switch(config-if)# <b>switchport trunk native vlan 99</b>
+Switch(config-if)# <b>switchport trunk allowed vlan 10,20,30</b>
+Switch(config-if)# <b>exit</b>
+
+! Verify
+Switch# <b>show interfaces trunk</b>
+Switch# <b>show vlan brief</b></pre>
+    <div class="note"><b>ترتيب مهم:</b> لازم الـ VLAN تكون موجودة قبل ما تنقلي بورت ليها. ولو عملتي Trunk، لازم الطرفين (السويتشين) يكونوا Trunk، وإلا الـ VLANs مش هتعدي. الـ native VLAN لازم تطابق على الطرفين (الكتاب بيستخدم 99).</div>
+    <div class="watchrow"><span class="wl">شرح بالفيديو بالعربي</span><div class="wbtns"><a class="watch" href="https://www.youtube.com/watch?v=OhHxc6QCwYw" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span>VLAN: Access و Trunk بمثال عملي<small>7:43</small></span></a></div></div>
+  </div>
+
+  <div class="block">
+    <h3>4.8 Packet Tracer lab: VLANs and trunk (pages 63–67)</h3>
+    <p>Build this topology, then prove that same-VLAN PCs ping and different-VLAN PCs do not.<span class="tr">اعملي التوبولوجي دا، وأثبتي إن الأجهزة اللي في نفس الـ VLAN بتوصل لبعض، واللي في VLAN مختلفة مش بتوصل.</span></p>
+<pre class="cli">PC1 ---- Fa0/1 [ SW1 ] Gi0/1 ===== TRUNK ===== Gi0/1 [ SW2 ] Fa0/1 ---- PC3
+PC2 ---- Fa0/2                                      Fa0/2 ---- PC4
+
+VLAN 10 = RED (PC1, PC3)      VLAN 20 = BLUE (PC2, PC4)</pre>
+    <div class="tw"><table>
+      <tr><th>Device</th><th>Port</th><th>VLAN</th><th>IP address</th><th>Gateway</th></tr>
+      <tr><td>PC1</td><td>SW1 Fa0/1</td><td>10 (RED)</td><td>192.168.10.11 /24</td><td>192.168.10.1</td></tr>
+      <tr><td>PC2</td><td>SW1 Fa0/2</td><td>20 (BLUE)</td><td>192.168.20.11 /24</td><td>192.168.20.1</td></tr>
+      <tr><td>PC3</td><td>SW2 Fa0/1</td><td>10 (RED)</td><td>192.168.10.12 /24</td><td>192.168.10.1</td></tr>
+      <tr><td>PC4</td><td>SW2 Fa0/2</td><td>20 (BLUE)</td><td>192.168.20.12 /24</td><td>192.168.20.1</td></tr>
+    </table></div>
+    <h4>Step 1 — create the VLANs on both switches</h4>
+<pre class="cli">SW1(config)# <b>vlan 10</b>
+SW1(config-vlan)# <b>name RED</b>
+SW1(config-vlan)# <b>vlan 20</b>
+SW1(config-vlan)# <b>name BLUE</b>
+SW1(config-vlan)# <b>exit</b>
+! Same commands on SW2</pre>
+    <h4>Step 2 — access ports</h4>
+<pre class="cli">SW1(config)# <b>interface range fa0/1-2</b>
+SW1(config-if-range)# <b>switchport mode access</b>
+SW1(config-if-range)# <b>exit</b>
+SW1(config)# <b>interface fa0/1</b>
+SW1(config-if)# <b>switchport access vlan 10</b>
+SW1(config)# <b>interface fa0/2</b>
+SW1(config-if)# <b>switchport access vlan 20</b>
+! Repeat on SW2: Fa0/1 -> VLAN 10, Fa0/2 -> VLAN 20</pre>
+    <h4>Step 3 — trunk between the switches</h4>
+<pre class="cli">SW1(config)# <b>interface gigabitEthernet 0/1</b>
+SW1(config-if)# <b>switchport mode trunk</b>
+SW1(config-if)# <b>switchport trunk native vlan 99</b>
+SW1(config-if)# <b>switchport trunk allowed vlan 10,20</b>
+SW1(config-if)# <b>no shutdown</b>
+! Same on SW2 (the other end of the trunk)</pre>
+    <h4>Step 4 — IP addresses on the PCs</h4>
+    <p>Use the Desktop → IP Configuration window on each PC and type the address, mask and gateway from the table.<span class="tr">من سطح مكتب كل PC افتحي IP Configuration واكتبي العنوان والـ mask والـ gateway من الجدول.</span></p>
+    <h4>Step 5 — verify</h4>
+<pre class="cli">SW1# <b>show vlan brief</b>
+SW1# <b>show interfaces trunk</b>
+SW2# <b>show vlan brief</b></pre>
+    <div class="tw"><table>
+      <tr><th>Test</th><th>Expected result</th><th class="ar">النتيجة</th></tr>
+      <tr><td>PC1 → PC3 (both VLAN 10)</td><td>Ping succeeds across the trunk</td><td class="ar">نفس الـ VLAN: البينج ينجح</td></tr>
+      <tr><td>PC2 → PC4 (both VLAN 20)</td><td>Ping succeeds across the trunk</td><td class="ar">نفس الـ VLAN: البينج ينجح</td></tr>
+      <tr><td>PC1 → PC2 (VLAN 10 → 20)</td><td>Ping fails (different broadcast domains)</td><td class="ar">مختلفين: البينج يفشل</td></tr>
+      <tr><td>PC1 → PC4 (VLAN 10 → 20)</td><td>Ping fails</td><td class="ar">مختلفين: البينج يفشل</td></tr>
+    </table></div>
+    <div class="note"><b>ليه الـ Ping بيفشل بين VLAN مختلفة؟</b> لأن كل VLAN broadcast domain منفصل، والتواصل بينهم محتاج Layer 3 (Router أو L3 switch) يعمل Inter-VLAN routing. الكتاب بيطلب في اللاب إنك تشوفي الفشل ده بنفسك، مش تحليه.</div>
+    <h4>Troubleshooting</h4>
+    <ul>
+      <li>Trunk not up? Check <code>switchport mode trunk</code> on <b>both</b> ends and that the native VLAN matches.<span class="tr">لو الـ Trunk مش شغال، اتأكدي إنه متظبط على الطرفين والـ native VLAN متطابقة.</span></li>
+      <li>VLAN missing? Create it before assigning the port.<span class="tr">لو الـ VLAN مش موجودة، اعمليها الأول قبل تخصيص البورت.</span></li>
+      <li>Wrong cable? Use a <b>crossover</b> cable between switches (PT usually auto-detects, but choose the right type).<span class="tr">بين سويتشين استخدمي كابل crossover (PT غالبًا بيكتشف لوحده).</span></li>
+      <li>PC cannot ping its neighbour? Check the mask and that both PCs are in the same subnet.<span class="tr">لو الـ PC مش بيوصل لجاره، راجعي الـ mask وإنهم في نفس الشبكة.</span></li>
+    </ul>
   </div>
 
   <div class="block essay">
@@ -1373,8 +1537,760 @@ Switch# <b>copy running-config startup-config</b></pre>
     <details><summary>What problems do switching loops cause, and how does STP solve them?</summary><p>No TTL → broadcast storms, MAC instability, duplicate frames. STP (802.1D) uses BPDUs, elects the root (lowest Bridge ID), picks root and designated ports, blocks the rest, re-enables backups on failure.<span class="tr">التلات مشاكل + خطوات STP.</span></p></details>
     <details><summary>Compare startup-config and running-config.</summary><p>NVRAM vs RAM, saved vs current; save with copy running-config startup-config.<span class="tr">جدول المقارنة + أمر الحفظ.</span></p></details>
     <details><summary>Write the commands to secure console, privileged and VTY access.</summary><p>Copy the password block above.<span class="tr">بلوك الأوامر اللي فوق.</span></p></details>
+    <details><summary>Define a VLAN and explain its benefits.</summary><p>A VLAN organizes physically separate users into the same broadcast domain; it improves performance, security and flexibility, and reduces the cost of moves/changes because no extra cabling is needed.<span class="tr">تعريف + المزايا الأربعة.</span></p></details>
+    <details><summary>Compare static and dynamic VLAN assignment.</summary><p>Static: the administrator configures the port; most common and secure. Dynamic: VMPS maps MAC addresses to VLANs (flexible but more overhead); 802.1X + RADIUS is the modern replacement.<span class="tr">مين بيحدد، الأمان، والبديل الحديث.</span></p></details>
+    <details><summary>Compare access links and trunk links.</summary><p>Access: one VLAN, end device unaware, switch removes VLAN information. Trunk: multiple VLANs, 100/1000 Mbps point-to-point between switches or switch-router, uses 802.1Q tags, native VLAN untagged.<span class="tr">واحدة ضد متعددة + الـ tagging.</span></p></details>
+    <details><summary>In the Packet Tracer lab, why do two PCs in different VLANs fail to ping even though they are on the same switch?</summary><p>Each VLAN is a separate broadcast domain; Layer 2 switching does not route between VLANs. Inter-VLAN routing needs a router or an L3 switch.<span class="tr">لأن كل VLAN شبكة منفصلة، ومحتاجة Layer 3 للترويج.</span></p></details>
   </div>
 </section>
+
+<!-- ================= CH5 ================= -->
+<section class="view" id="v-ch5" style="--k:var(--c5)" hidden>
+  <div class="chap-head"><svg class="doodle art" viewBox="0 0 160 120" role="img" aria-label="three routers connected in a line"><circle class="f" cx="20" cy="48" r="13"/><text class="t" x="20" y="52" text-anchor="middle">R1</text><circle class="f" cx="80" cy="48" r="13"/><text class="t" x="80" y="52" text-anchor="middle">R2</text><circle class="f" cx="140" cy="48" r="13"/><text class="t" x="140" y="52" text-anchor="middle">R3</text><path class="s" d="M33 48h34M93 48h34"/><path class="s" d="M20 61v16M80 61v16M140 61v16"/><text class="t s2" x="60" y="30" text-anchor="middle">20.0.0.0</text><text class="t s2" x="120" y="30" text-anchor="middle">30.0.0.0</text><text class="t s2" x="20" y="90" text-anchor="middle">10.0.0.0</text><text class="t s2" x="140" y="90" text-anchor="middle">40.0.0.0</text></svg><small>Chapter 5 · pages 68–73</small><h2>Routing</h2><p>Routed vs routing protocols, static, default and dynamic routing, RIP, OSPF, IGP/EGP, classful vs classless.</p><span class="tr">التوجيه: الفرق بين بروتوكولات نقل البيانات وبروتوكولات تبادل الطرق، والطرق الثابتة والافتراضية والديناميكية، وبروتوكولات التوجيه الداخلية والخارجية.</span></div>
+
+  <div class="mm" data-map></div>
+
+  <div class="block">
+    <h3>5.1 What routing is (page 68)</h3>
+    <ul>
+      <li><b>Routing:</b> the process of transferring data from one local area network to another. It is done by <b>Layer 3 devices</b> (routers or Layer 3 switches) that make forwarding decisions based on <b>IP addresses</b>.<span class="tr">التوجيه = نقل الداتا من شبكة LAN لشبكة LAN تانية، وبيعملها أجهزة Layer 3 (راوتر أو L3 switch) بناءً على عناوين الـ IP.</span></li>
+      <li><b>Routed protocols:</b> carry <b>user data</b> (the actual payload) from one router to another across networks. Examples: <b>IP (IPv4, IPv6)</b>, IPX (legacy).<span class="tr">الـ Routed protocols هي اللي شايلة داتا المستخدم نفسها، زي IPv4 و IPv6.</span></li>
+      <li><b>Routing protocols:</b> used by routers to <b>exchange routing information</b> with each other. They do <b>not</b> carry user data. Examples: <b>RIP, OSPF, EIGRP, IS-IS, BGP</b>.<span class="tr">الـ Routing protocols بتتبادل معلومات الطرق بين الراوترات، ومش شايلة داتا المستخدم.</span></li>
+    </ul>
+    <div class="tw"><table>
+      <tr><th></th><th>Routed protocol</th><th>Routing protocol</th></tr>
+      <tr><td>Job</td><td>Carry the user's data (payload)</td><td>Exchange information about networks</td></tr>
+      <tr><td>Examples</td><td>IP, IPv6, IPX</td><td>RIP, OSPF, EIGRP, IS-IS, BGP</td></tr>
+      <tr><td>Carries user data?</td><td>Yes</td><td>No</td></tr>
+      <tr><td>Analogy</td><td>The car and the goods</td><td>The map and the traffic reports</td></tr>
+    </table></div>
+    <div class="note"><b>سؤال متكرر:</b> "IP is a routed protocol, OSPF is a routing protocol". الـ IP هو اللي شايل الداتا، والـ OSPF وظيفته إنه يعلّم الراوترات الطرق بس.</div>
+  </div>
+
+  <div class="block">
+    <h3>5.2 Static routing (pages 68–69)</h3>
+    <ul>
+      <li>The network administrator <b>manually configures</b> information about remote networks; the routes are fixed and do not change unless the administrator edits them.<span class="tr">في الـ Static routing الأدمن بيكتب الطرق بإيده، وبتفضل ثابتة لحد ما يعدّلها.</span></li>
+      <li>No communication between routers: routes are entered by hand.<span class="tr">مفيش تواصل بين الراوترات، كل راوتر بياخد طرقه بإيده.</span></li>
+      <li>Used to <b>reduce overhead</b> (no routing-protocol traffic) and for <b>security</b> (no route advertisements).<span class="tr">بتقلل الترافيك (مفيش بروتوكول شغال) وبتدي أمان (مفيش إعلانات طرق).</span></li>
+      <li>Does <b>not scale</b> well in large networks because of the administrative burden.<span class="tr">مش مناسبة للشبكات الكبيرة لأن شغل الأدمن هيزيد جدًا.</span></li>
+    </ul>
+<pre class="cli">       20.0.0.0                        30.0.0.0
+R1 ------------------ R2 ------------------ R3
+ |                                          |
+10.0.0.0                                  40.0.0.0
+(PC1: 10.0.0.10)                          (PC2: 40.0.0.10)</pre>
+    <div class="tw"><table>
+      <tr><th>Device</th><th>Interface</th><th>IP address</th><th>Connects to</th></tr>
+      <tr><td>R1</td><td>G0/0</td><td>10.0.0.1 /8</td><td>LAN 10 + PC1</td></tr>
+      <tr><td>R1</td><td>G0/1</td><td>20.0.0.1 /8</td><td>R2</td></tr>
+      <tr><td>R2</td><td>G0/0</td><td>20.0.0.2 /8</td><td>R1</td></tr>
+      <tr><td>R2</td><td>G0/1</td><td>30.0.0.1 /8</td><td>R3</td></tr>
+      <tr><td>R3</td><td>G0/0</td><td>30.0.0.2 /8</td><td>R2</td></tr>
+      <tr><td>R3</td><td>G0/1</td><td>40.0.0.1 /8</td><td>LAN 40 + PC2</td></tr>
+    </table></div>
+<pre class="cli">R2# <b>config t</b>
+R2(config)# <b>ip route 10.0.0.0 255.0.0.0 20.0.0.1</b>
+R2(config)# <b>ip route 40.0.0.0 255.0.0.0 30.0.0.2</b>
+
+R1# <b>config t</b>
+R1(config)# <b>ip route 30.0.0.0 255.0.0.0 20.0.0.2</b>
+R1(config)# <b>ip route 40.0.0.0 255.0.0.0 20.0.0.2</b>
+
+R3# <b>config t</b>
+R3(config)# <b>ip route 10.0.0.0 255.0.0.0 30.0.0.1</b>
+R3(config)# <b>ip route 20.0.0.0 255.0.0.0 30.0.0.1</b></pre>
+    <ul>
+      <li>The command is <code>ip route network mask next-hop</code>. R1 sends anything for 30 or 40 to R2 (20.0.0.2), because R2 is the only way out.<span class="tr">الأمر: ip route network mask next-hop. الراوتر R1 بيبعت شبكات 30 و40 للراوتر R2 لأنه الطريق الوحيد.</span></li>
+      <li>R2 must know both directions: 10 through R1, and 40 through R3.<span class="tr">R2 لازم يعرف الاتجاهين: شبكة 10 عن طريق R1، وشبكة 40 عن طريق R3.</span></li>
+      <li>Verify with <code>show ip route</code> (static routes appear with the letter <b>S</b>) and test with <code>ping</code> from PC1 to PC2.<span class="tr">راجعي بـ show ip route (الـ static بيظهر بحرف S) وجرّبي ping من PC1 لـ PC2.</span></li>
+    </ul>
+    <div class="tw"><table>
+      <tr><th>Pros</th><th>Cons</th></tr>
+      <tr><td>No protocol overhead, more secure, simple for small networks</td><td>Manual work, no automatic recovery, does not scale</td></tr>
+    </table></div>
+  </div>
+
+  <div class="block">
+    <h3>5.3 Default routing (pages 69–70)</h3>
+    <ul>
+      <li>A <b>default route</b> is used when the router does not have a specific route for a destination: send it to the default next hop. It is written <b>0.0.0.0 0.0.0.0</b> (all destinations).<span class="tr">الـ default route بتستخدميها لما مفيش طريق محدد للشبكة، فبتبعت الداتا للـ next-hop الافتراضي. بتتكتب 0.0.0.0 0.0.0.0.</span></li>
+      <li>Default routing can only be used on <b>stub networks</b>: networks with <b>only one exit path</b> out.<span class="tr">الـ default routing بتستخدم بس في الـ stub networks اللي ليها طريق خروج واحد.</span></li>
+      <li>In the book's topology, <b>R1 and R3 are stub routers</b>; R2 is not a stub because it has two exits (to R1 and to R3).<span class="tr">في توبولوجي الكتاب، R1 و R3 هما الـ stub، أما R2 عنده طريقين خروج فمش stub.</span></li>
+    </ul>
+<pre class="cli">R2# <b>config t</b>
+R2(config)# <b>ip route 10.0.0.0 255.0.0.0 20.0.0.1</b>
+R2(config)# <b>ip route 40.0.0.0 255.0.0.0 30.0.0.2</b>
+
+R1# <b>config t</b>
+R1(config)# <b>ip route 0.0.0.0 0.0.0.0 20.0.0.2</b>
+
+R3# <b>config t</b>
+R3(config)# <b>ip route 0.0.0.0 0.0.0.0 30.0.0.1</b></pre>
+    <ul>
+      <li>R1 replaces its two static routes with one default route; R3 does the same. R2 keeps <b>specific</b> routes because it is not a stub.<span class="tr">R1 و R3 بيستبدلوا الطرق المحددة بـ default route واحدة، لكن R2 لازم يفضل عنده طرق محددة لأنه مش stub.</span></li>
+      <li>In <code>show ip route</code>, the default static route appears as <b>S*</b>.<span class="tr">الـ default static بيظهر في جدول التوجيه كـ S*.</span></li>
+      <li>Advantages: one line instead of many; perfect for a branch with one ISP. Danger: on a non-stub router it can create loops or send traffic the wrong way.<span class="tr">الميزة: سطر واحد بدل طرق كتير، ومثالية لفرع عنده ISP واحد. الخطر: على راوتر مش stub ممكن تعمل لوب أو تودّي الترافيك غلط.</span></li>
+    </ul>
+  </div>
+
+  <div class="block">
+    <h3>5.4 Dynamic routing (pages 70–73)</h3>
+    <ul>
+      <li>In dynamic routing, information is <b>learned from other routers</b>, and routing protocols adjust routes automatically when the network changes.<span class="tr">في الـ Dynamic، الراوترات بتتعلم الطرق من بعض، والبروتوكول بيعدّل الجدول أوتوماتيك لو الشبكة اتغيرت.</span></li>
+      <li>Routers exchange information automatically using routing protocols.<span class="tr">الراوترات بتتبادل المعلومات أوتوماتيك بالبروتوكول.</span></li>
+      <li>Routes are recalculated when the topology changes (for example, a link failure).<span class="tr">الطرق بتتحسب تاني لو التوبولوجي اتغيرت، زي قطع وصلة.</span></li>
+      <li>Highly scalable, but needs more <b>CPU, memory and bandwidth</b> than static routing.<span class="tr">بتتحمل شبكات كبيرة، بس بتاكل CPU وذاكرة وباندويدث أكتر.</span></li>
+    </ul>
+<pre class="cli">Router(config)# <b>router ospf 1</b>
+Router(config-router)# <b>network 10.0.0.0 0.0.0.255 area 0</b></pre>
+    <h4>Classes of routing protocols</h4>
+    <div class="tw"><table>
+      <tr><th>Class</th><th>Key point</th><th>Protocols</th></tr>
+      <tr><td>Distance vector</td><td>Hop count, periodic updates, slow convergence</td><td>RIPv1, RIPv2, IGRP</td></tr>
+      <tr><td>Link state</td><td>Full topology map, fast convergence, scalable</td><td>OSPF, IS-IS</td></tr>
+      <tr><td>Hybrid</td><td>Best of both, composite metric, very fast</td><td>EIGRP</td></tr>
+      <tr><td>Exterior gateway</td><td>Routes between autonomous systems (Internet)</td><td>BGP</td></tr>
+    </table></div>
+    <ul>
+      <li><b>RIP</b> (Routing Information Protocol): distance-vector, uses <b>hop count</b> as its metric.<span class="tr">RIP: distance-vector، بيقيس بعدد القفزات.</span></li>
+      <li><b>OSPF</b> (Open Shortest Path First): link-state, finds the shortest path using the <b>Dijkstra</b> algorithm.<span class="tr">OSPF: link-state، بيستخدم خوارزمية Dijkstra لأقصر طريق.</span></li>
+      <li><b>EIGRP</b> (Enhanced Interior Gateway Routing Protocol): hybrid, combines distance-vector and link-state features.<span class="tr">EIGRP: hybrid، بيجمع بين الاتنين.</span></li>
+      <li><b>BGP</b> (Border Gateway Protocol): path-vector, used for routing between different autonomous systems on the Internet.<span class="tr">BGP: path-vector، بيشتغل بين الـ AS المختلفة على الإنترنت.</span></li>
+      <li><b>IS-IS</b> (Intermediate System to Intermediate System): link-state, used mainly in large networks such as ISPs.<span class="tr">IS-IS: link-state، بيستخدم في شبكات الـ ISP الكبيرة.</span></li>
+    </ul>
+    <h4>IGP vs EGP and autonomous systems</h4>
+    <ul>
+      <li>An <b>autonomous system (AS)</b> is a collection of networks under a common administrative domain.<span class="tr">الـ AS = مجموعة شبكات تحت إدارة واحدة.</span></li>
+      <li><b>IGPs</b> (RIP, IGRP, EIGRP, OSPF) operate <b>inside</b> an autonomous system.<span class="tr">الـ IGP بتشتغل جوه الـ AS.</span></li>
+      <li><b>EGPs</b> (BGP) connect <b>different</b> autonomous systems.<span class="tr">الـ EGP بتوصل الـ AS المختلفة ببعض.</span></li>
+      <li><b>Classful</b> protocols (RIPv1, IGRP) do not send subnet masks and do not support VLSM or CIDR; they are obsolete.<span class="tr">الـ classful مش بتبعت subnet mask ومش بتدعم VLSM/CIDR، وبقت قديمة.</span></li>
+      <li><b>Classless</b> protocols (RIPv2, OSPF, EIGRP, IS-IS, BGP) include subnet masks in updates and fully support VLSM and CIDR; they are the standard in all modern networks.<span class="tr">الـ classless بتبعت الـ mask وبتدعم VLSM/CIDR، وهي المعيار الحديث.</span></li>
+    </ul>
+    <div class="tw"><table>
+      <tr><th></th><th>Classful</th><th>Classless</th></tr>
+      <tr><td>Subnet mask in updates</td><td>No</td><td>Yes</td></tr>
+      <tr><td>VLSM / CIDR</td><td>Not supported</td><td>Fully supported</td></tr>
+      <tr><td>Examples</td><td>RIPv1, IGRP</td><td>RIPv2, OSPF, EIGRP, IS-IS, BGP</td></tr>
+      <tr><td>Status</td><td>Obsolete</td><td>Modern standard</td></tr>
+    </table></div>
+    <h4>RIP configuration (page 72)</h4>
+<pre class="cli">R2# <b>config t</b>
+R2(config)# <b>router rip</b>
+R2(config-router)# <b>network 192.168.20.0</b>
+R2(config-router)# <b>network 192.168.30.0</b>
+
+! RIP version 2 (classless, sends the mask)
+R2(config-router)# <b>version 2</b>
+R2(config-router)# <b>no auto-summary</b></pre>
+    <ul>
+      <li>R1 advertises 192.168.10.0 and 192.168.20.0; R3 advertises 192.168.30.0 and 192.168.40.0 (book commands).<span class="tr">R1 بيعلن 192.168.10.0 و192.168.20.0، وR3 بيعلن 192.168.30.0 و192.168.40.0.</span></li>
+      <li><code>version 2</code> is required for classless RIP; <code>no auto-summary</code> is best practice in Packet Tracer to avoid summarising subnets at class boundaries.<span class="tr">version 2 مهمة عشان الـ classless، و no auto-summary أفضل في PT عشان ميجمعش الشبكات غلط.</span></li>
+      <li>Verify with <code>show ip route</code>: RIP routes appear with the letter <b>R</b>.<span class="tr">الـ RIP routes بتظهر بحرف R.</span></li>
+    </ul>
+    <h4>OSPF (pages 72–73)</h4>
+    <ul>
+      <li>OSPF is an <b>open standard</b> routing protocol and uses the <b>Dijkstra</b> algorithm.<span class="tr">OSPF معيار مفتوح وبيستخدم Dijkstra.</span></li>
+      <li>Features: minimises routing update traffic, allows scalability, has <b>unlimited hop count</b>, supports VLSM/CIDR, and allows multi-vendor deployment.<span class="tr">بيقلل تحديثات التوجيه، بيتحمل التوسع، مفيش حد للقفزات، بيدعم VLSM/CIDR، وبيشتغل مع أجهزة من شركات مختلفة.</span></li>
+      <li>Each router connects to the backbone called <b>area 0</b> (the backbone area).<span class="tr">كل راوتر بيتوصل بالـ backbone اللي اسمها area 0.</span></li>
+      <li><b>ABR</b> (Area Border Router): connects other areas to the backbone inside an AS; one interface must be in area 0.<span class="tr">الـ ABR بيربط المناطق التانية بالـ backbone، ولازم يكون له interface في area 0.</span></li>
+      <li><b>ASBR</b> (Autonomous System Boundary Router): connects the AS to another AS.<span class="tr">الـ ASBR بيربط الـ AS بمنطقة إدارية تانية.</span></li>
+    </ul>
+    <div class="tw"><table>
+      <tr><th>Protocol</th><th>Type</th><th>Metric / idea</th><th>Where</th></tr>
+      <tr><td>RIP</td><td>Distance vector</td><td>Hop count (max 15)</td><td>Small networks</td></tr>
+      <tr><td>OSPF</td><td>Link state</td><td>Cost (Dijkstra), areas</td><td>Enterprise, scalable</td></tr>
+      <tr><td>EIGRP</td><td>Hybrid</td><td>Composite metric</td><td>Cisco networks</td></tr>
+      <tr><td>BGP</td><td>Path vector (EGP)</td><td>Path attributes</td><td>Between ASes / Internet</td></tr>
+    </table></div>
+    <div class="watchrow"><span class="wl">شرح بالفيديو بالعربي</span><div class="wbtns"><a class="watch" href="https://www.youtube.com/watch?v=pl_8vmWV9pw" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span>أبسط شرح للـ Routing: Static و Dynamic<small>10:39</small></span></a><a class="watch" href="https://www.youtube.com/watch?v=Nqm7JbM0i9k" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span>Static Routing خطوة بخطوة<small>17:07</small></span></a><a class="watch" href="https://www.youtube.com/watch?v=MXxamF0KXyU" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span>Default Route في 10 دقايق<small>10:30</small></span></a></div></div>
+    <div class="watchrow hard"><span class="wl">شرح بالفيديو بالعربي</span><div class="wbtns"><a class="watch" href="https://www.youtube.com/watch?v=Vf8nSvcCyZQ" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span>RIP خطوة بخطوة بأمثلة<small>20:52</small></span></a><a class="watch" href="https://www.youtube.com/watch?v=7n5ZrDwqNcU" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span>OSPF بالتفصيل<small>19:23</small></span></a></div></div>
+  </div>
+
+  <div class="block">
+    <h3>5.5 Packet Tracer lab: static → default → RIP → OSPF (pages 68–73)</h3>
+    <p>Build the book's three-router topology once, then run the four parts on it. Each part starts from the same physical network and only changes the routing configuration.<span class="tr">اعملي توبولوجي التلات راوترات مرة واحدة، ونفّذي عليه الأربع أجزاء. كل جزء بيبدأ من نفس الشبكة وبيغيّر إعدادات التوجيه بس.</span></p>
+<pre class="cli">Part A/B (book addressing)                    Part C/D (RIP/OSPF addressing)
+                                              192.168.10.0/24
+ PC1 --- R1 --- R2 --- R3 --- PC2              R1 --- R2 --- R3
+      10/8   20/8   30/8   40/8                192.168.20/24  192.168.30/24
+                                                LAN 40 = 192.168.40.0/24</pre>
+    <div class="tw"><table>
+      <tr><th>Part</th><th>R1</th><th>R2</th><th>R3</th><th>PC addresses</th></tr>
+      <tr><td>A/B</td><td>10.0.0.1/8 · 20.0.0.1/8</td><td>20.0.0.2/8 · 30.0.0.1/8</td><td>30.0.0.2/8 · 40.0.0.1/8</td><td>PC1 10.0.0.10/8 gw .1 · PC2 40.0.0.10/8 gw .1</td></tr>
+      <tr><td>C/D</td><td>192.168.10.1/24 · 192.168.20.1/24</td><td>192.168.20.2/24 · 192.168.30.1/24</td><td>192.168.30.2/24 · 192.168.40.1/24</td><td>PC1 192.168.10.10/24 gw .1 · PC2 192.168.40.10/24 gw .1</td></tr>
+    </table></div>
+    <h4>Part A — static routes (book commands)</h4>
+<pre class="cli">R1(config)# <b>ip route 30.0.0.0 255.0.0.0 20.0.0.2</b>
+R1(config)# <b>ip route 40.0.0.0 255.0.0.0 20.0.0.2</b>
+R2(config)# <b>ip route 10.0.0.0 255.0.0.0 20.0.0.1</b>
+R2(config)# <b>ip route 40.0.0.0 255.0.0.0 30.0.0.2</b>
+R3(config)# <b>ip route 10.0.0.0 255.0.0.0 30.0.0.1</b>
+R3(config)# <b>ip route 20.0.0.0 255.0.0.0 30.0.0.1</b></pre>
+    <h4>Part B — default routes on the stub routers</h4>
+<pre class="cli">R1(config)# <b>no ip route 30.0.0.0 255.0.0.0 20.0.0.2</b>
+R1(config)# <b>no ip route 40.0.0.0 255.0.0.0 20.0.0.2</b>
+R1(config)# <b>ip route 0.0.0.0 0.0.0.0 20.0.0.2</b>
+
+R3(config)# <b>no ip route 10.0.0.0 255.0.0.0 30.0.0.1</b>
+R3(config)# <b>no ip route 20.0.0.0 255.0.0.0 30.0.0.1</b>
+R3(config)# <b>ip route 0.0.0.0 0.0.0.0 30.0.0.1</b>
+! R2 keeps its two specific static routes</pre>
+    <h4>Part C — RIP v2 (second addressing plan)</h4>
+<pre class="cli">R1(config)# <b>router rip</b>
+R1(config-router)# <b>version 2</b>
+R1(config-router)# <b>no auto-summary</b>
+R1(config-router)# <b>network 192.168.10.0</b>
+R1(config-router)# <b>network 192.168.20.0</b>
+
+R2(config)# <b>router rip</b>
+R2(config-router)# <b>version 2</b>
+R2(config-router)# <b>no auto-summary</b>
+R2(config-router)# <b>network 192.168.20.0</b>
+R2(config-router)# <b>network 192.168.30.0</b>
+
+R3(config)# <b>router rip</b>
+R3(config-router)# <b>version 2</b>
+R3(config-router)# <b>no auto-summary</b>
+R3(config-router)# <b>network 192.168.30.0</b>
+R3(config-router)# <b>network 192.168.40.0</b></pre>
+    <h4>Part D — OSPF area 0 (same addressing plan)</h4>
+<pre class="cli">R1(config)# <b>no router rip</b>
+R1(config)# <b>router ospf 1</b>
+R1(config-router)# <b>network 192.168.10.0 0.0.0.255 area 0</b>
+R1(config-router)# <b>network 192.168.20.0 0.0.0.255 area 0</b>
+
+R2(config)# <b>no router rip</b>
+R2(config)# <b>router ospf 1</b>
+R2(config-router)# <b>network 192.168.20.0 0.0.0.255 area 0</b>
+R2(config-router)# <b>network 192.168.30.0 0.0.0.255 area 0</b>
+
+R3(config)# <b>no router rip</b>
+R3(config)# <b>router ospf 1</b>
+R3(config-router)# <b>network 192.168.30.0 0.0.0.255 area 0</b>
+R3(config-router)# <b>network 192.168.40.0 0.0.0.255 area 0</b></pre>
+    <h4>Verify every part</h4>
+<pre class="cli">R1# <b>show ip route</b>
+R1# <b>show ip protocols</b>
+R1# <b>ping 192.168.40.10</b>
+PC1&gt; <b>ping 192.168.40.10</b>
+PC1&gt; <b>tracert 192.168.40.10</b></pre>
+    <div class="tw"><table>
+      <tr><th>In show ip route</th><th>Means</th><th class="ar">يعني إيه</th></tr>
+      <tr><td><b>C</b></td><td>Connected network on a local interface</td><td class="ar">شبكة متوصلة مباشرة</td></tr>
+      <tr><td><b>S</b></td><td>Static route</td><td class="ar">طريق ثابت</td></tr>
+      <tr><td><b>S*</b></td><td>Default static route</td><td class="ar">الطريق الافتراضي</td></tr>
+      <tr><td><b>R</b></td><td>Learned by RIP</td><td class="ar">اتعلم من RIP</td></tr>
+      <tr><td><b>O</b></td><td>Learned by OSPF</td><td class="ar">اتعلم من OSPF</td></tr>
+    </table></div>
+    <div class="note"><b>ترتيب اللاب:</b> اعملي Static الأول وجرّبي ping، بعدين Default وجرّبي تاني، وبعدين امسحي الـ static كله قبل RIP/OSPF. لو نسيتي <code>no auto-summary</code> في RIP، ممكن تلاقي شبكات /24 متجمعة غلط. ولو OSPF مش شغال، راجعي الـ wildcard mask إنها <code>0.0.0.255</code> للـ /24.</div>
+    <h4>Troubleshooting</h4>
+    <ul>
+      <li>Interface down? Check <code>no shutdown</code> and the cable.<span class="tr">لو الواجهة مقفولة، اعملي no shutdown واتأكدي من الكابل.</span></li>
+      <li>Wrong next hop? The next hop must be reachable on a directly connected network.<span class="tr">الـ next-hop لازم يكون في شبكة متوصلة مباشرة.</span></li>
+      <li>Ping fails after routing is correct? Check the PC's default gateway.<span class="tr">لو التوجيه صح والبينج فاشل، راجعي الـ default gateway على الـ PC.</span></li>
+      <li>Old routes still there? Remove them with <code>no ip route ...</code> before testing the new protocol.<span class="tr">امسحي الطرق القديمة قبل ما تجربي البروتوكول الجديد.</span></li>
+    </ul>
+    <div class="watchrow"><span class="wl">شرح بالفيديو بالعربي</span><div class="wbtns"><a class="watch" href="https://www.youtube.com/watch?v=qgIqlbV8nwg" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span>Static Routing عملي على Packet Tracer<small>12:31</small></span></a><a class="watch" href="https://www.youtube.com/watch?v=ej_i7zqf2cM" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span>Packet Tracer: Static و Default Routes<small>29:18</small></span></a></div></div>
+  </div>
+
+  <div class="block essay">
+    <h3>Expected essay questions</h3>
+    <details><summary>Differentiate between routed protocols and routing protocols.</summary><p>Routed protocols (IP, IPv6) carry user data; routing protocols (RIP, OSPF, EIGRP, IS-IS, BGP) exchange information about networks and do not carry user data.<span class="tr">شايل الداتا ضد بيتبادل معلومات الطرق.</span></p></details>
+    <details><summary>Compare static and dynamic routing.</summary><p>Static: manual, no router communication, low overhead, secure, does not scale. Dynamic: learned automatically, recalculates on change, scalable, but uses CPU, memory and bandwidth.<span class="tr">جدول المقارنة في 5.2 و5.4.</span></p></details>
+    <details><summary>What is a default route, and when can it be used?</summary><p>0.0.0.0 0.0.0.0: send unknown destinations to a default next hop. It is used on stub networks with only one exit; R1 and R3 in the book are stubs, R2 is not.<span class="tr">تعريف + شرط الـ stub + مثال الكتاب.</span></p></details>
+    <details><summary>Compare distance-vector, link-state, hybrid and exterior gateway protocols, with examples.</summary><p>Distance vector: RIP/IGRP, hop count. Link state: OSPF/IS-IS, full topology. Hybrid: EIGRP. EGP: BGP between autonomous systems.<span class="tr">الجدول الرباعي + مثال لكل نوع.</span></p></details>
+    <details><summary>Differentiate between IGP and EGP, and define an autonomous system.</summary><p>An AS is networks under one administrative domain; IGPs (RIP, OSPF, EIGRP) run inside an AS; EGPs (BGP) connect different ASes.<span class="tr">تعريف AS + مين جوه ومين بره.</span></p></details>
+    <details><summary>Compare classful and classless routing protocols.</summary><p>Classful (RIPv1, IGRP) does not send masks and does not support VLSM/CIDR; classless (RIPv2, OSPF, EIGRP, IS-IS, BGP) sends masks and supports both.<span class="tr">الـ mask هو الفرق الأساسي.</span></p></details>
+    <details><summary>Write the commands to configure R1, R2 and R3 with static routes for the book topology.</summary><p>R1: two routes via 20.0.0.2. R2: 10 via 20.0.0.1 and 40 via 30.0.0.2. R3: 10 and 20 via 30.0.0.1.<span class="tr">نفس بلوك الأوامر في 5.2.</span></p></details>
+    <details><summary>In Packet Tracer, PC1 cannot ping PC2 after static routing. List four things to check.</summary><p>Interface no shutdown, next-hop reachability, PC default gateway, and that the route exists in show ip route.<span class="tr">أربع نقط من الـ troubleshooting.</span></p></details>
+  </div>
+</section>
+
+<!-- ================= CH6 ================= -->
+<section class="view" id="v-ch6" style="--k:var(--c6)" hidden>
+  <div class="chap-head"><svg class="doodle art" viewBox="0 0 160 120" role="img" aria-label="IPv6 address with 128 bits"><text class="t big" x="80" y="26" text-anchor="middle">IPv6</text><text class="t s2" x="80" y="42" text-anchor="middle">128 bits · 8 hextets</text><rect class="f" x="14" y="56" width="132" height="26" rx="6"/><text class="t" x="80" y="73" text-anchor="middle">2001:db8::1/64</text><path class="s" d="M30 92v14M80 92v14M130 92v14"/><text class="t s2" x="30" y="114" text-anchor="middle">prefix</text><text class="t s2" x="80" y="114" text-anchor="middle">subnet</text><text class="t s2" x="130" y="114" text-anchor="middle">interface</text></svg><small>Chapter 6 · pages 74–82</small><h2>IPv6 Addressing</h2><p>Why IPv6, address representation and compression, GUA/LLA/ULA, static configuration, SLAAC and DHCPv6.</p><span class="tr">IPv6: ليه محتاجينه، كتابة العنوان واختصاره، وأنواع العناوين، والإعداد الثابت، و SLAAC و DHCPv6.</span></div>
+
+  <div class="mm" data-map></div>
+
+  <div class="block">
+    <h3>6.1 Why IPv6? (page 74)</h3>
+    <ul>
+      <li><b>IPv4 is running out of addresses.</b> IPv6 is the successor to IPv4 and has a much larger <b>128-bit</b> address space.<span class="tr">عناوين IPv4 بتخلص، و IPv6 هو البديل وبيمتلك مساحة عناوين 128-bit.</span></li>
+      <li>The development of IPv6 also included <b>fixes for IPv4 limitations</b> and other enhancements.<span class="tr">تطوير IPv6 شمل حل مشاكل IPv4 وتحسينات تانية.</span></li>
+      <li>With an increasing Internet population, a limited IPv4 space, issues with <b>NAT</b> and the <b>IoT</b>, the time has come to begin the transition to IPv6.<span class="tr">زيادة عدد مستخدمي الإنترنت، ومحدودية IPv4، ومشاكل NAT، وإنترنت الأشياء، كلها أسباب للانتقال لـ IPv6.</span></li>
+      <li>IPv4 exhaustion happened region by region between 2011 and 2015 (with later projections for some regions). Both IPv4 and IPv6 will <b>coexist</b> for years.<span class="tr">نفاد IPv4 حصل منطقة بمنطقة بين 2011 و2015، والاتنين هيفضلوا موجودين مع بعض سنين.</span></li>
+    </ul>
+    <h4>Three migration techniques</h4>
+    <div class="tw"><table>
+      <tr><th>Technique</th><th>What it does</th><th class="ar">بالعربي</th></tr>
+      <tr><td><b>Dual stack</b></td><td>Devices run both IPv4 and IPv6 protocol stacks at the same time</td><td class="ar">الجهاز بيشغّل الاتنين مع بعض</td></tr>
+      <tr><td><b>Tunneling</b></td><td>Carries an IPv6 packet over an IPv4 network by encapsulating it inside an IPv4 packet</td><td class="ar">IPv6 جوّه IPv4 عشان تعدي شبكة قديمة</td></tr>
+      <tr><td><b>Translation</b></td><td>NAT64 lets IPv6-only devices talk to IPv4-only devices, similar to NAT</td><td class="ar">ترجمة بين IPv6 و IPv4 زي NAT</td></tr>
+    </table></div>
+    <div class="note"><b>الفرق باختصار:</b> Dual stack = الاتنين شغالين، Tunneling = تغليف، Translation = ترجمة. دي أشهر نقطة بتيجي في الامتحان من أول صفحة.</div>
+  </div>
+
+  <div class="block">
+    <h3>6.2 IPv6 address representation (pages 74–76)</h3>
+    <ul>
+      <li>IPv6 addresses are <b>128 bits</b> long and written in <b>hexadecimal</b>; they are not case-sensitive.<span class="tr">عنوان IPv6 طوله 128 بت ومكتوب بالهيكس، والحروف الكبيرة والصغيرة زي بعض.</span></li>
+      <li>The preferred format is <b>x:x:x:x:x:x:x:x</b>, each x is four hexadecimal values (16 bits).<span class="tr">الشكل المفضل 8 مجموعات، كل مجموعة 4 أرقام هيكس.</span></li>
+      <li>A <b>hextet</b> is a segment of 16 bits (four hexadecimal values).<span class="tr">الـ hextet = 16 بت = 4 أرقام هيكس.</span></li>
+      <li>Preferred examples: <code>2001:0db8:0000:1111:0000:0000:0000:0200</code> and <code>2001:0db8:0000:00a3:abcd:0000:0000:1234</code>.<span class="tr">أمثلة بالشكل الكامل.</span></li>
+    </ul>
+    <h4>Rule 1 — omit leading zeros</h4>
+    <ul>
+      <li>Remove <b>leading</b> zeros only, not trailing zeros.<span class="tr">نشيل الأصفار اللي في الأول بس، مش اللي في الآخر.</span></li>
+      <li><code>0ab</code> → <code>ab</code> · <code>09f0</code> → <code>9f0</code> · <code>0db8</code> → <code>db8</code> · <code>0000</code> → <code>0</code>.<span class="tr">أمثلة على حذف الأصفار البادئة.</span></li>
+    </ul>
+    <h4>Rule 2 — double colon (::)</h4>
+    <ul>
+      <li><code>::</code> replaces <b>one contiguous string</b> of one or more all-zero hextets.<span class="tr">الـ :: بتعوّض سلسلة متصلة من مجموعات كلها أصفار.</span></li>
+      <li><code>2001:0db8:cafe:1:0:0:0:1</code> → <code>2001:db8:cafe:1::1</code>.<span class="tr">مثال: 3 مجموعات صفرية اتحولت لـ ::.</span></li>
+      <li><b>Only once</b> per address, otherwise the address becomes ambiguous.<span class="tr">الـ :: مرة واحدة بس في العنوان، وإلا يبقى غامض.</span></li>
+    </ul>
+    <div class="tw"><table>
+      <tr><th>Type</th><th>Format</th></tr>
+      <tr><td>Preferred</td><td><code>2001:0db8:0000:1111:0000:0000:0000:0200</code></td></tr>
+      <tr><td>No leading zeros</td><td><code>2001:db8:0:1111:0:0:0:200</code></td></tr>
+      <tr><td>Compressed</td><td><code>2001:db8:0:1111::200</code></td></tr>
+    </table></div>
+    <p><b>Prefix length</b> uses slash notation and shows the network portion; it ranges from <b>0 to 128</b>. The recommended prefix for LANs and most networks is <b>/64</b> (64 bits network + 64 bits interface ID), because SLAAC uses 64 bits for the Interface ID.<span class="tr">طول البريفكس من 0 لـ 128، والأفضل /64 للشبكات لأن SLAAC بتستخدم 64 بت للـ Interface ID.</span></p>
+    <h4>Try it: compress or expand any IPv6 address</h4>
+    <p>Type an address with an optional prefix (for example <span dir="ltr">2001:0db8:0000:1111:0000:0000:0000:0200/64</span>) and compare.<span class="tr">اكتبي عنوان IPv6 مع البريفكس اختياري، وشوفي الشكل الكامل والمختصر والنوع.</span></p>
+    <form class="calc" id="v6Form">
+      <input id="v6In" value="2001:0db8:0000:1111:0000:0000:0000:0200/64" aria-label="IPv6 address with optional prefix" autocomplete="off" spellcheck="false">
+      <button class="btn" type="submit">Compress / Expand</button>
+    </form>
+    <div class="calc-out" id="v6Out"></div>
+    <div class="watchrow hard"><span class="wl">شرح بالفيديو بالعربي</span><div class="wbtns"><a class="watch" href="https://www.youtube.com/watch?v=CVlCPwgWxqA" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span>IPv6 بالمصري: الاختصار و SLAAC وعملي Cisco<small>10:28</small></span></a><a class="watch" href="https://www.youtube.com/watch?v=_0lZ60h1hao" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span>IPv6 للمبتدئين من الصفر<small>15:33</small></span></a></div></div>
+  </div>
+
+  <div class="block">
+    <h3>6.3 IPv6 address types (pages 76–78)</h3>
+    <ul>
+      <li><b>Unicast:</b> uniquely identifies an interface on an IPv6-enabled device.<span class="tr">اليونيكاست بيعرّف واجهة واحدة بشكل فريد.</span></li>
+      <li><b>Multicast:</b> sends a single IPv6 packet to multiple destinations.<span class="tr">المالتي كاست بيبعت باكت واحد لأكتر من وجهة.</span></li>
+      <li><b>Anycast:</b> a unicast address assigned to multiple devices; a packet is routed to the <b>nearest</b> device having that address.<span class="tr">الأنيكاست عنوان يونيكاست على أكتر من جهاز، والباكيت بيروح لأقرب جهاز.</span></li>
+      <li>IPv6 has <b>no broadcast</b>; instead there is an <b>all-nodes multicast</b> address that gives the same result.<span class="tr">مفيش broadcast في IPv6، بدالها all-nodes multicast.</span></li>
+    </ul>
+    <div class="tw"><table>
+      <tr><th>Type</th><th>Range / example</th><th>Purpose</th><th class="ar">بالعربي</th></tr>
+      <tr><td><b>GUA</b> (Global Unicast)</td><td>2000::/3</td><td>Globally unique and Internet-routable (like a public IPv4)</td><td class="ar">عنوان عام قابل للتوجيه على الإنترنت</td></tr>
+      <tr><td><b>LLA</b> (Link-Local)</td><td>fe80::/10</td><td>Same-link communication; not routable; required on every interface</td><td class="ar">محلي على الوصلة بس، ومطلوب لكل واجهة</td></tr>
+      <tr><td><b>ULA</b> (Unique Local)</td><td>fc00::/7 – fdff::/7</td><td>Private addressing inside a site (similar idea to RFC 1918)</td><td class="ar">عناوين خاصة داخل الموقع</td></tr>
+      <tr><td><b>Loopback</b></td><td>::1/128</td><td>The device itself</td><td class="ar">الجهاز نفسه</td></tr>
+      <tr><td><b>Unspecified</b></td><td>::/128</td><td>No address yet (used by DAD)</td><td class="ar">مفيش عنوان لسه</td></tr>
+      <tr><td><b>Multicast</b></td><td>ff00::/8</td><td>One-to-many delivery; all-nodes = ff02::1</td><td class="ar">واحد لكتير</td></tr>
+    </table></div>
+    <h4>GUA structure</h4>
+    <ul>
+      <li>Currently only GUAs with the first three bits <b>001</b> (<b>2000::/3</b>) are assigned; the first hextet ranges from <b>2000</b> to <b>3fff</b>.<span class="tr">العناوين العامة بتبدأ 2000 لـ 3fff (2000::/3).</span></li>
+      <li><b>Global Routing Prefix:</b> the network portion assigned by the provider (ISP) to the customer; it varies by ISP policy.<span class="tr">الـ Global Routing Prefix هو جزء الشبكة اللي الـ ISP بيديه للعميل.</span></li>
+      <li><b>Subnet ID:</b> the field between the global routing prefix and the interface ID; the organization uses it to identify subnets inside its site.<span class="tr">الـ Subnet ID بيتحدد بيه الشبكات الفرعية جوه الموقع.</span></li>
+      <li><b>Interface ID:</b> equivalent to the host portion in IPv4; a /64 subnet gives a 64-bit interface ID.<span class="tr">الـ Interface ID هو الجزء الخاص بالجهاز، و /64 بتدي 64 بت ليه.</span></li>
+    </ul>
+<pre class="cli">2001:0db8:0000:0000:a111:b222:c333:abcd
+|------ Global Prefix ------| Subnet | ------- Interface ID ------- |</pre>
+    <h4>Link-local address (LLA)</h4>
+    <ul>
+      <li>Enables a device to communicate with other IPv6 devices on the <b>same link only</b>.<span class="tr">بتخلي الجهاز يتكلم مع أجهزة نفس الوصلة بس.</span></li>
+      <li>Packets with a source or destination LLA <b>cannot be routed</b>.<span class="tr">الباكيتات اللي فيها LLA مش بتتوجه لشبكة تانية.</span></li>
+      <li>Every IPv6-enabled interface <b>must</b> have an LLA; if not configured manually, the device creates one automatically.<span class="tr">كل واجهة لازم يكون ليها LLA، ولو مش متظبطة بإيدك بتتعمل أوتوماتيك.</span></li>
+      <li>Routers use the LLA of neighbor routers to send routing updates; hosts use the LLA of the local router as the <b>default gateway</b>.<span class="tr">الراوترات بتستخدم LLA بتاعة جيرانها في تحديثات التوجيه، والأجهزة بتستخدم LLA بتاعة الراوتر كـ default gateway.</span></li>
+    </ul>
+    <div class="note"><b>فرق مهم:</b> GUA = عنوان عام للإنترنت، LLA = عنوان محلي للوصلة، ULA = عنوان خاص بالموقع. العنوان الواحد ممكن يكون له GUA و LLA في نفس الوقت.</div>
+  </div>
+
+  <div class="block">
+    <h3>6.4 Static GUA and LLA configuration (pages 79–80)</h3>
+    <ul>
+      <li>Most IPv6 commands are like IPv4 commands, with <b>ipv6</b> instead of <b>ip</b>.<span class="tr">معظم أوامر IPv6 زي IPv4، بس بنستبدل ip بـ ipv6.</span></li>
+      <li>Configure a GUA on an interface with <code>ipv6 address ipv6-address/prefix-length</code>.<span class="tr">عشان تحطي GUA على واجهة استخدمي الأمر دا.</span></li>
+      <li>Configure an LLA manually with <code>ipv6 address fe80::1 link-local</code>.<span class="tr">عشان تحطي LLA بإيدك استخدمي الأمر دا.</span></li>
+      <li>Enable routing on the router with <code>ipv6 unicast-routing</code>; otherwise it will not forward IPv6 packets.<span class="tr">لازم تفعّلي ipv6 unicast-routing عشان الراوتر يوجّه IPv6.</span></li>
+    </ul>
+<pre class="cli">R1(config)# <b>ipv6 unicast-routing</b>
+R1(config)# <b>interface gigabitEthernet 0/0/0</b>
+R1(config-if)# <b>ipv6 address 2001:db8:acad:1::1/64</b>
+R1(config-if)# <b>ipv6 address fe80::1:1 link-local</b>
+R1(config-if)# <b>no shutdown</b>
+R1(config-if)# <b>exit</b>
+
+R1# <b>show ipv6 interface brief</b>
+R1# <b>show ipv6 route</b></pre>
+    <h4>Static configuration on a Windows host</h4>
+    <ul>
+      <li>Manually configuring IPv6 on a host is similar to IPv4.<span class="tr">إعداد IPv6 على ويندوز شبه IPv4.</span></li>
+      <li>You can use the router interface's <b>GUA or LLA</b> as the default gateway; best practice is to use the <b>LLA</b>.<span class="tr">ممكن تستخدمي GUA أو LLA بتاعة الراوتر كـ gateway، والأفضل LLA.</span></li>
+      <li>Example: IPv6 address <code>2001:db8:acad:1::10</code>, prefix length <b>64</b>, default gateway <code>2001:db8:acad:1::1</code>.<span class="tr">مثال: عنوان الجهاز والبريفكس والجيت واي.</span></li>
+      <li>The same LLA can be configured on each link as long as it is unique on that link; common practice is a different LLA per router interface.<span class="tr">نفس الـ LLA ممكن تتكرر على وصلات مختلفة بشرط تكون فريدة على نفس الوصلة، والأفضل تختلف لكل واجهة.</span></li>
+    </ul>
+  </div>
+
+  <div class="block">
+    <h3>6.5 Dynamic addressing: SLAAC and DHCPv6 (pages 81–82)</h3>
+    <ul>
+      <li>Devices obtain GUA addresses dynamically through <b>ICMPv6</b> messages.<span class="tr">الأجهزة بتحصل على GUA ديناميكيًا عن طريق رسايل ICMPv6.</span></li>
+      <li><b>Router Solicitation (RS):</b> sent by hosts to discover IPv6 routers.<span class="tr">الـ RS من الجهاز للراوتر: فين الراوتر؟</span></li>
+      <li><b>Router Advertisement (RA):</b> sent by routers to tell hosts how to obtain a GUA and to provide the <b>network prefix and length, default gateway, DNS addresses and domain name</b>.<span class="tr">الـ RA من الراوتر للجهاز: البريفكس والجيت واي والـ DNS.</span></li>
+      <li>The RA can offer three methods: <b>SLAAC</b>, <b>SLAAC with stateless DHCPv6</b>, and <b>stateful DHCPv6</b> (no SLAAC).<span class="tr">الـ RA ممكن تعرض 3 طرق: SLAAC، أو SLAAC مع DHCPv6 stateless، أو DHCPv6 stateful.</span></li>
+    </ul>
+    <h4>Method 1 — SLAAC (stateless)</h4>
+    <ul>
+      <li><b>Step 1:</b> the router sends an RA with the prefix, e.g. <code>2001:db8:acad:1::/64</code>.<span class="tr">الخطوة 1: الراوتر يبعت RA فيه البريفكس.</span></li>
+      <li><b>Step 2:</b> the host creates its own Interface ID, using <b>EUI-64</b> (from the MAC address) or a <b>random</b> value (privacy extension, the modern default).<span class="tr">الخطوة 2: الجهاز يعمل Interface ID بنفسه بـ EUI-64 أو عشوائي.</span></li>
+      <li><b>Step 3:</b> host combines prefix + Interface ID → full address.<span class="tr">الخطوة 3: يجمع البريفكس مع الـ Interface ID.</span></li>
+      <li><b>Step 4:</b> <b>Duplicate Address Detection (DAD)</b>: the host asks "is anyone using this address?"; if silent, the address is good.<span class="tr">الخطوة 4: يتأكد مفيش جهاز تاني بيستخدم العنوان (DAD).</span></li>
+      <li>Pros: no server needed, plug-and-play. Cons: no central record, harder to control and track.<span class="tr">الميزة: مفيش سيرفر وبتشتغل لوحدها. العيب: مفيش سجل مركزي وصعب التحكم.</span></li>
+    </ul>
+    <h4>Method 2 — DHCPv6 (stateful)</h4>
+    <ul>
+      <li><b>Step 1:</b> host sends a <b>Solicit</b> message ("I need an IPv6 address").<span class="tr">الجهاز يبعت Solicit.</span></li>
+      <li><b>Step 2:</b> the DHCPv6 server responds with <b>Advertise</b> ("I can help").<span class="tr">السيرفر يرد بـ Advertise.</span></li>
+      <li><b>Step 3:</b> host sends <b>Request</b> ("give me an address").<span class="tr">الجهاز يطلب العنوان بـ Request.</span></li>
+      <li><b>Step 4:</b> server sends <b>Reply</b> with the address and lease time; the host configures it.<span class="tr">السيرفر يرد بـ Reply فيه العنوان ومدة الـ lease.</span></li>
+      <li>Pros: central control and logging, can also assign DNS and domain. Cons: requires a server and more configuration.<span class="tr">الميزة: تحكم وتسجيل مركزي. العيب: محتاج سيرفر وإعدادات أكتر.</span></li>
+    </ul>
+    <div class="tw"><table>
+      <tr><th></th><th>SLAAC</th><th>DHCPv6 (stateful)</th></tr>
+      <tr><td>Who assigns the address?</td><td>The device itself, with the router's prefix</td><td>A central DHCPv6 server</td></tr>
+      <tr><td>Analogy</td><td>Self-service buffet</td><td>Waiter bringing your order</td></tr>
+      <tr><td>Server tracks addresses?</td><td>No (stateless)</td><td>Yes (stateful)</td></tr>
+      <tr><td>Best for</td><td>Simple, plug-and-play networks</td><td>Networks needing control and logging</td></tr>
+    </table></div>
+    <div class="watchrow"><span class="wl">شرح بالفيديو بالعربي</span><div class="wbtns"><a class="watch" href="https://www.youtube.com/watch?v=Umcy-LzRZRc" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span>SLAAC شرح<small>17:14</small></span></a><a class="watch" href="https://www.youtube.com/watch?v=roH2MRE36mg" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span>DHCPv6: SLAAC و Stateless و Stateful<small>46:29</small></span></a></div></div>
+  </div>
+
+  <div class="block">
+    <h3>6.6 Packet Tracer lab: IPv6 static, SLAAC and DHCPv6 (pages 74–82)</h3>
+    <p>Build two routers and two LANs, then configure IPv6 manually, with static routes, then test SLAAC and DHCPv6 on the PCs.<span class="tr">اعملي راوترين وشبكتين، وظبطي IPv6 بإيدك مع static routes، وبعدين جرّبي SLAAC و DHCPv6 على الأجهزة.</span></p>
+<pre class="cli">PC1 ---- R1 ============== R2 ---- PC2
+      LAN1          link          LAN2
+2001:db8:acad:1::/64  2001:db8:acad:12::/64  2001:db8:acad:2::/64</pre>
+    <div class="tw"><table>
+      <tr><th>Device</th><th>Interface</th><th>IPv6 address</th><th>LLA</th></tr>
+      <tr><td>R1</td><td>G0/0 (LAN1)</td><td>2001:db8:acad:1::1/64</td><td>fe80::1</td></tr>
+      <tr><td>R1</td><td>G0/1 (to R2)</td><td>2001:db8:acad:12::1/64</td><td>fe80::1</td></tr>
+      <tr><td>R2</td><td>G0/0 (to R1)</td><td>2001:db8:acad:12::2/64</td><td>fe80::2</td></tr>
+      <tr><td>R2</td><td>G0/1 (LAN2)</td><td>2001:db8:acad:2::1/64</td><td>fe80::2</td></tr>
+      <tr><td>PC1</td><td>NIC</td><td>2001:db8:acad:1::10/64</td><td>auto</td></tr>
+      <tr><td>PC2</td><td>NIC</td><td>2001:db8:acad:2::10/64</td><td>auto</td></tr>
+    </table></div>
+    <h4>Step 1 — enable IPv6 routing and address the interfaces</h4>
+<pre class="cli">R1(config)# <b>ipv6 unicast-routing</b>
+R1(config)# <b>interface g0/0</b>
+R1(config-if)# <b>ipv6 address 2001:db8:acad:1::1/64</b>
+R1(config-if)# <b>ipv6 address fe80::1 link-local</b>
+R1(config-if)# <b>no shutdown</b>
+R1(config)# <b>interface g0/1</b>
+R1(config-if)# <b>ipv6 address 2001:db8:acad:12::1/64</b>
+R1(config-if)# <b>ipv6 address fe80::1 link-local</b>
+R1(config-if)# <b>no shutdown</b>
+
+R2(config)# <b>ipv6 unicast-routing</b>
+R2(config)# <b>interface g0/0</b>
+R2(config-if)# <b>ipv6 address 2001:db8:acad:12::2/64</b>
+R2(config-if)# <b>ipv6 address fe80::2 link-local</b>
+R2(config-if)# <b>no shutdown</b>
+R2(config)# <b>interface g0/1</b>
+R2(config-if)# <b>ipv6 address 2001:db8:acad:2::1/64</b>
+R2(config-if)# <b>ipv6 address fe80::2 link-local</b>
+R2(config-if)# <b>no shutdown</b></pre>
+    <h4>Step 2 — static routes between the two LANs</h4>
+<pre class="cli">R1(config)# <b>ipv6 route 2001:db8:acad:2::/64 2001:db8:acad:12::2</b>
+R2(config)# <b>ipv6 route 2001:db8:acad:1::/64 2001:db8:acad:12::1</b>
+
+R1# <b>show ipv6 route</b>
+R1# <b>show ipv6 interface brief</b>
+R1# <b>show ipv6 neighbors</b></pre>
+    <h4>Step 3 — static IPv6 on the PCs</h4>
+    <p>Desktop → IP Configuration → IPv6: type the address /64 and use the router's <b>LLA</b> as the default gateway (or the GUA).<span class="tr">من IP Configuration اختاري IPv6 واكتبي العنوان /64، والجيت واي يكون LLA بتاعة الراوتر (أو GUA).</span></p>
+<pre class="cli">PC1&gt; <b>ping 2001:db8:acad:2::10</b>
+PC1&gt; <b>tracert 2001:db8:acad:2::10</b></pre>
+    <h4>Step 4 — test SLAAC</h4>
+    <ol>
+      <li>On the PC, set IPv6 to <b>Automatic / SLAAC</b> (the label changes with the Packet Tracer version).<span class="tr">على الـ PC اختاري Automatic / SLAAC.</span></li>
+      <li>The PC should build its Interface ID from the RA prefix and get a GUA in <code>2001:db8:acad:1::/64</code>.<span class="tr">الجهاز هيبني عنوانه من البريفكس اللي في الـ RA.</span></li>
+      <li>Check with <code>ipconfig /all</code> on the PC and <code>show ipv6 neighbors</code> on R1.<span class="tr">اتأكدي من العنوان على الـ PC ومن جدول الجيران على الراوتر.</span></li>
+    </ol>
+    <h4>Step 5 — test stateful DHCPv6</h4>
+<pre class="cli">R1(config)# <b>ipv6 dhcp pool LAN1</b>
+R1(config-dhcpv6)# <b>address prefix 2001:db8:acad:1::/64</b>
+R1(config-dhcpv6)# <b>dns-server 2001:db8:acad:1::100</b>
+R1(config-dhcpv6)# <b>exit</b>
+R1(config)# <b>interface g0/0</b>
+R1(config-if)# <b>ipv6 dhcp server LAN1</b>
+R1(config-if)# <b>ipv6 nd managed-config-flag</b>
+
+R1# <b>show ipv6 dhcp pool</b>
+R1# <b>show ipv6 interface g0/0</b></pre>
+    <p>On the PC choose <b>DHCPv6</b>, release/renew, then check that the address came from the pool and the default gateway is the router.<span class="tr">على الـ PC اختاري DHCPv6 واعملي Release/Renew، وتأكدي إن العنوان من الـ pool والجيت واي هو الراوتر.</span></p>
+    <div class="tw"><table>
+      <tr><th>Check</th><th>Expected</th><th class="ar">المتوقع</th></tr>
+      <tr><td><code>show ipv6 interface brief</code></td><td>Each interface has a GUA and an LLA, status up/up</td><td class="ar">كل واجهة ليها GUA و LLA وحالتها up</td></tr>
+      <tr><td><code>show ipv6 route</code></td><td>C for connected, S for static</td><td class="ar">C للمتوصل و S للثابت</td></tr>
+      <tr><td>PC1 → PC2 ping</td><td>Success after static routes</td><td class="ar">البينج ينجح بعد الطرق الثابتة</td></tr>
+      <tr><td>PC with SLAAC</td><td>GUA from the RA prefix, LLA auto-generated</td><td class="ar">عنوان من البريفكس و LLA أوتوماتيك</td></tr>
+      <tr><td>PC with DHCPv6</td><td>GUA from the pool, gateway = router LLA/GUA</td><td class="ar">عنوان من الـ pool والجيت واي الراوتر</td></tr>
+    </table></div>
+    <div class="note"><b>أخطاء شائعة:</b> نسيان <code>ipv6 unicast-routing</code> (الراوتر مش هيوجّه)، أو نسيان <code>no shutdown</code>، أو كتابة بريفكس غلط (مثل /48 على LAN محتاجة /64)، أو استخدام <code>::</code> مرتين في العنوان. في PT كمان تأكدي إن كارت الشبكة على الـ PC يدعم IPv6 ومفعّل.</div>
+    <h4>Troubleshooting</h4>
+    <ul>
+      <li>No GUA? Check the interface address and prefix length.<span class="tr">مفيش GUA؟ راجعي عنوان الواجهة والبريفكس.</span></li>
+      <li>LLA missing? It is usually automatic; configure it manually if needed.<span class="tr">الـ LLA غالبًا أوتوماتيك، لكن ممكن تظبطيها بإيدك.</span></li>
+      <li>No route? Add an IPv6 static route or check the dynamic protocol.<span class="tr">مفيش طريق؟ ضيفي static route أو راجعي البروتوكول.</span></li>
+      <li>SLAAC not working? The RA must carry a /64 prefix and the PC must accept RAs.<span class="tr">SLAAC مش شغالة؟ لازم الـ RA يكون فيها /64 والجهاز يقبلها.</span></li>
+    </ul>
+    <div class="watchrow"><span class="wl">شرح بالفيديو بالعربي</span><div class="wbtns"><a class="watch" href="https://www.youtube.com/watch?v=CVlCPwgWxqA" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span>IPv6 عملي على Cisco + SLAAC<small>10:28</small></span></a></div></div>
+  </div>
+
+  <div class="block essay">
+    <h3>Expected essay questions</h3>
+    <details><summary>Why is IPv6 needed? Mention the three migration techniques.</summary><p>IPv4 exhaustion, larger 128-bit space, fixes for IPv4 limitations, NAT/IoT issues. Migration: dual stack, tunneling, translation (NAT64).<span class="tr">الأسباب + التلات تقنيات.</span></p></details>
+    <details><summary>Explain the two rules for compressing an IPv6 address with examples.</summary><p>Rule 1: omit leading zeros only. Rule 2: replace one contiguous string of zero hextets with :: only once. Example: 2001:0db8:0000:1111:0000:0000:0000:0200 → 2001:db8:0:1111::200.<span class="tr">القاعدتين + المثال.</span></p></details>
+    <details><summary>Compare unicast, multicast and anycast. What replaces broadcast?</summary><p>Unicast = one interface; multicast = one packet to multiple destinations; anycast = same address on multiple devices, routed to the nearest. IPv6 has no broadcast; the all-nodes multicast address replaces it.<span class="tr">التلات أنواع + all-nodes multicast.</span></p></details>
+    <details><summary>Describe the GUA structure and the recommended prefix length.</summary><p>Global routing prefix (from ISP) + subnet ID + interface ID; /64 is recommended because SLAAC uses 64 bits for the interface ID.<span class="tr">الأجزاء التلاتة + سبب /64.</span></p></details>
+    <details><summary>Compare GUA, LLA and ULA.</summary><p>GUA: 2000::/3, globally routable. LLA: fe80::/10, same link only, required on every interface, used as default gateway. ULA: fc00::/7, private inside a site, not globally routed.<span class="tr">الجدول في 6.3.</span></p></details>
+    <details><summary>Explain SLAAC step by step and compare it with stateful DHCPv6.</summary><p>SLAAC: RA with prefix → host creates interface ID (EUI-64/random) → combine → DAD. DHCPv6: Solicit → Advertise → Request → Reply with lease; a server tracks addresses.<span class="tr">خطوات SLAAC + رسايل DHCPv6 + المقارنة.</span></p></details>
+    <details><summary>Write the commands to configure a GUA and an LLA on R1 G0/0, and enable IPv6 routing.</summary><p><code>ipv6 unicast-routing</code>, <code>interface g0/0</code>, <code>ipv6 address 2001:db8:acad:1::1/64</code>, <code>ipv6 address fe80::1 link-local</code>, <code>no shutdown</code>.<span class="tr">نفس بلوك أوامر 6.4.</span></p></details>
+    <details><summary>In the Packet Tracer lab, PC1 has a GUA but cannot ping PC2. What do you check?</summary><p>Interface status, IPv6 routing enabled, static route on both routers, PC gateway, and that both addresses are in the correct /64.<span class="tr">خمس نقط من الـ troubleshooting.</span></p></details>
+  </div>
+</section>
+
+<script>
+(function(){
+  const f=document.getElementById('v6Form'); if(!f) return;
+  const inp=document.getElementById('v6In'), out=document.getElementById('v6Out');
+  const hex=g=>g.toString(16);
+  function parse(str){
+    str=str.trim().toLowerCase();
+    let addr=str, plen=null;
+    const s=str.indexOf('/');
+    if(s>=0){addr=str.slice(0,s); plen=str.slice(s+1);}
+    if(plen!==null && (!/^\d{1,3}$/.test(plen) || +plen>128)) return {err:'البريفكس لازم يكون رقم من 0 لـ 128.'};
+    if((addr.match(/::/g)||[]).length>1) return {err:'ممنوع استخدام :: أكتر من مرة في العنوان.'};
+    let groups;
+    if(addr.includes('::')){
+      const parts=addr.split('::');
+      const left=parts[0]?parts[0].split(':'):[];
+      const right=parts[1]?parts[1].split(':'):[];
+      if(left.length+right.length>=8) return {err:'عدد المجموعات كبير؛ :: لازم تعوّض مجموعة أو أكتر.'};
+      groups=[...left,...Array(8-left.length-right.length).fill('0'),...right];
+    }else{
+      groups=addr.split(':');
+      if(groups.length!==8) return {err:'العنوان لازم يكون 8 مجموعات (أو استخدمي :: للاختصار).'};
+    }
+    if(groups.some(g=>!/^[0-9a-f]{1,4}$/.test(g))) return {err:'كل مجموعة لازم تكون من 1 لـ 4 أرقام هيكس (0-9, a-f).'};
+    return {groups:groups.map(g=>parseInt(g,16)), plen:plen===null?null:+plen};
+  }
+  function compress(a){
+    const parts=a.map(hex);
+    let bs=-1,bl=0;
+    for(let i=0;i<8;){
+      if(a[i]===0){let j=i;while(j<8&&a[j]===0)j++;if(j-i>bl){bl=j-i;bs=i;}i=j;}
+      else i++;
+    }
+    if(bl>=2) return parts.slice(0,bs).join(':')+'::'+parts.slice(bs+bl).join(':');
+    return parts.join(':');
+  }
+  function type(a){
+    if(a.every(x=>x===0)) return 'Unspecified (::/128)';
+    if(a.slice(0,7).every(x=>x===0)&&a[7]===1) return 'Loopback (::1/128)';
+    if((a[0]&0xffc0)===0xfe80) return 'Link-local (fe80::/10)';
+    if((a[0]&0xfe00)===0xfc00) return 'Unique local (fc00::/7)';
+    if((a[0]&0xff00)===0xff00) return 'Multicast (ff00::/8)';
+    if((a[0]&0xe000)===0x2000) return 'Global unicast (2000::/3)';
+    return 'Other / reserved';
+  }
+  f.addEventListener('submit',e=>{
+    e.preventDefault();
+    const r=parse(inp.value);
+    if(r.err){out.innerHTML='<p class="note">'+r.err+'</p>';return;}
+    const a=r.groups, full=a.map(x=>x.toString(16).padStart(4,'0')).join(':');
+    const comp=compress(a), tp=type(a);
+    const p=r.plen;
+    const id=a.slice(4).map(x=>x.toString(16).padStart(4,'0')).join(':');
+    out.innerHTML='<p><b>Expanded:</b> <code dir="ltr">'+full+'</code></p>'+
+      '<p><b>Compressed:</b> <code dir="ltr">'+comp+(p===null?'':'/'+p)+'</code></p>'+
+      '<p><b>Type:</b> '+tp+' · <b>Prefix:</b> '+(p===null?'not given':'/'+p)+' · <b>Hextets:</b> 8 · <b>Interface ID (last 64 bits):</b> <code dir="ltr">'+id+'</code></p>'+
+      '<p class="tr">الشكل الكامل 8 مجموعات، والمختصر بيشيل الأصفار البادئة ويستخدم :: مرة واحدة. النوع بيتحدد من أول hextet.</p>';
+  });
+})();
+</script>
+
+<!-- ================= CH7 ================= -->
+<section class="view" id="v-ch7" style="--k:var(--c7)" hidden>
+  <div class="chap-head"><svg class="doodle art" viewBox="0 0 160 120" role="img" aria-label="access point with wireless waves and a laptop"><rect class="f" x="24" y="52" width="30" height="34" rx="4"/><path class="s" d="M39 52V34"/><path class="s" d="M54 46q14-12 0-24"/><path class="s" d="M62 50q22-18 0-36"/><path class="s" d="M70 54q30-24 0-48"/><rect class="f" x="98" y="64" width="44" height="26" rx="3"/><path class="s" d="M108 90h24"/><text class="t s2" x="120" y="110" text-anchor="middle">Wi-Fi</text><text class="t s2" x="39" y="104" text-anchor="middle">AP</text></svg><small>Chapter 7 · pages 83–88</small><h2>Fundamental Wireless Technologies</h2><p>RF principles, wireless architectures, physical infrastructure, client association, WLAN security and configuration.</p><span class="tr">الواي فاي: خصائص الـ RF، وأنواع الـ architecture، والـ AP والـ PoE، وخطوات الاتصال، والأمان من WEP لـ WPA3.</span></div>
+
+  <div class="mm" data-map></div>
+
+  <div class="block">
+    <h3>7.1 Wireless principles (pages 83–84)</h3>
+    <ul>
+      <li>Wireless communication transmits data through space using <b>electromagnetic waves</b>.<span class="tr">الاتصال اللاسلكي بينقل الداتا في الهوا بموجات كهرومغناطيسية.</span></li>
+      <li><b>RF spectrum:</b> WLANs use bands inside the electromagnetic spectrum, most commonly <b>2.4 GHz</b> and <b>5 GHz</b>, plus the newer <b>6 GHz</b> band in Wi-Fi 6E / Wi-Fi 7.<span class="tr">الواي فاي بيشتغل على 2.4 و5 جيجا، والـ 6 جيجا في Wi-Fi 6E و7.</span></li>
+      <li><b>Frequency:</b> number of wave cycles per second, in Hertz (Hz). Higher frequencies carry more data over shorter distances; lower frequencies travel farther and penetrate obstacles better.<span class="tr">التردد = عدد الموجات في الثانية. الأعلى بينقل داتا أكتر لمسافة أقصر، والأقل بيوصل أبعد ويعدّي من العوائق أحسن.</span></li>
+      <li><b>Amplitude:</b> the height of the wave, representing signal power and strength.<span class="tr">الـ Amplitude = ارتفاع الموجة، وبيمثل قوة الإشارة.</span></li>
+      <li><b>Wavelength:</b> the physical distance between consecutive corresponding points of a wave.<span class="tr">الـ Wavelength = المسافة بين نقطتين متتاليتين في الموجة.</span></li>
+      <li><b>Modulation and bandwidth:</b> digital data is modulated onto carrier waves by changing amplitude, frequency or phase; bandwidth is the width of the frequency channel used and directly affects the maximum potential throughput.<span class="tr">الداتا بتركب على الموجة بتغيير الارتفاع أو التردد أو الطور، وعرض القناة بيحدد أقصى سرعة.</span></li>
+    </ul>
+    <h4>RF behavior and propagation</h4>
+    <div class="tw"><table>
+      <tr><th>Behavior</th><th>What happens</th><th>Example</th><th class="ar">بالعربي</th></tr>
+      <tr><td><b>Reflection</b></td><td>The wave bounces off a smooth surface</td><td>Walls, metal panels</td><td class="ar">ترتد من سطح ناعم زي الحيطة أو المعدن</td></tr>
+      <tr><td><b>Refraction</b></td><td>The wave bends passing through media of different densities</td><td>Glass, moisture</td><td class="ar">تنكسر لما تعدي من وسط مختلف الكثافة</td></tr>
+      <tr><td><b>Diffraction</b></td><td>The wave bends around sharp edges or obstacles</td><td>Corner of a wall</td><td class="ar">تلتف حول الحواف والعوائق</td></tr>
+      <tr><td><b>Scattering</b></td><td>The wave disperses in many directions</td><td>Rough surfaces, small objects</td><td class="ar">تتفرق على أسطح خشنة أو أجسام صغيرة</td></tr>
+      <tr><td><b>Absorption</b></td><td>Materials absorb RF energy and weaken the signal</td><td>Concrete, water, thick foliage</td><td class="ar">المواد بتمتص الطاقة وتضعّف الإشارة</td></tr>
+    </table></div>
+    <div class="note"><b>حفظ سريع:</b> Reflect = ترتد · Refract = تنكسر · Diffract = تلتف · Scatter = تتفرق · Absorb = تُمتص. الكتاب بيجيب التعريف ومعه مثال، فاحفظي المثال كمان.</div>
+  </div>
+
+  <div class="block">
+    <h3>7.2 Wireless architectures (pages 84–85)</h3>
+    <ul>
+      <li><b>Autonomous (standalone / "fat") AP:</b> each AP operates independently; configuration, security and firmware are managed <b>individually</b> on each AP. Best for small offices, home networks or simple deployments.<span class="tr">الـ Fat AP كل واحد شغال لوحده، وكل إعداد وأمان وفيرموير بيتظبط على كل AP لوحده. مناسب للمكاتب الصغيرة والبيت.</span></li>
+      <li><b>Centralized (controller-based / "fit") architecture:</b> APs are lightweight "fit" devices that handle radio transmission, while a centralized <b>WLC</b> (Wireless LAN Controller) manages intelligence, configuration, roaming and security policies. Enables seamless roaming and simplifies mass provisioning.<span class="tr">الـ Fit AP بيبعت الراديو بس، والـ WLC المركزي بيدير الإعداد والأمان والتنقل. ده بيدي roaming سلس وإدارة جماعية سهلة.</span></li>
+      <li><b>Cloud-managed architecture:</b> management and control planes are hosted in the cloud (e.g. <b>Cisco Meraki, Aruba Central</b>); provides <b>Zero-Touch Provisioning (ZTP)</b>, centralized analytics and global visibility from a web dashboard, and reduces on-premise hardware.<span class="tr">الإدارة في الكلاود زي Meraki وAruba Central: تجهيز أوتوماتيك ZTP وتحليلات ولوحة تحكم من أي مكان، ومعدات أقل في المكان.</span></li>
+      <li><b>Distributed / mesh architecture:</b> APs interconnect <b>wirelessly</b> to form a dynamic backhaul mesh. Ideal for outdoor spaces, temporary setups, or places where cabling every AP is impractical.<span class="tr">الـ Mesh: الـ APs بتتوصل ببعض لاسلكيًا وتعمل backhaul. مناسبة للأماكن المفتوحة والمؤقتة والصعب تكبيلها.</span></li>
+    </ul>
+    <div class="tw"><table>
+      <tr><th>Architecture</th><th>Who manages it?</th><th>Best for</th><th class="ar">بالعربي</th></tr>
+      <tr><td>Autonomous / fat</td><td>Each AP separately</td><td>Home, small office</td><td class="ar">كل AP لوحده</td></tr>
+      <tr><td>Centralized / fit</td><td>One WLC</td><td>Enterprise, seamless roaming</td><td class="ar">WLC مركزي</td></tr>
+      <tr><td>Cloud-managed</td><td>Cloud dashboard (Meraki, Aruba)</td><td>Multi-site, ZTP, analytics</td><td class="ar">إدارة من الكلاود</td></tr>
+      <tr><td>Mesh</td><td>APs manage a wireless backhaul</td><td>Outdoor, temporary, no cabling</td><td class="ar">شبكة لاسلكية بين الـ APs</td></tr>
+    </table></div>
+  </div>
+
+  <div class="block">
+    <h3>7.3 Physical infrastructure and WLAN connections (pages 86–87)</h3>
+    <ul>
+      <li><b>Access Points (APs):</b> the bridge connecting wireless client devices to the wired network.<span class="tr">الـ AP هو الكوبري بين الأجهزة اللاسلكية والشبكة السلكية.</span></li>
+      <li><b>Antennas:</b> focus or disperse RF energy. <b>Omni-directional</b> antennas radiate 360° horizontally (ideal for open offices); <b>directional</b> antennas focus the signal in a specific beam (ideal for long-range point-to-point links or hallways).<span class="tr">الأمتنة: Omni بتوزع 360 درجة للمكاتب المفتوحة، وDirectional بتركز الإشارة في اتجاه واحد للوصلات الطويلة والممرات.</span></li>
+      <li><b>Power over Ethernet (PoE):</b> delivers both electrical power and data over a single standard Ethernet cable (IEEE <b>802.3af/at/bt</b>), simplifying AP placement.<span class="tr">الـ PoE بيوصل الكهرباء والداتا في كابل إيثرنت واحد (802.3af/at/bt)، فمش محتاجة كهرباء جنب الـ AP.</span></li>
+      <li><b>Wired integration:</b> APs connect into standard enterprise switches; VLANs and trunk ports separate <b>guest, corporate and voice</b> traffic; wireless clients get IP addresses from <b>DHCP</b> through default gateways.<span class="tr">الـ APs بتتوصل بسويتشات المؤسسة، والـ VLANs والـ trunk بيفصلوا ترافيك الضيوف والشركة والصوت، والأجهزة بتاخد IP من DHCP.</span></li>
+    </ul>
+    <h4>The client association process (3 phases)</h4>
+    <ol>
+      <li><b>Scanning:</b> the client listens for <b>beacons</b> (passive scanning) or transmits <b>probe requests</b> (active scanning) to discover available SSIDs.<span class="tr">المسح: الجهاز بيسمع الـ beacons (مسح سلبي) أو يبعت probe requests (مسح نشط) عشان يلاقي الشبكات.</span></li>
+      <li><b>Authentication:</b> the client and AP verify identity (open system or shared key authentication).<span class="tr">المصادقة: الجهاز والـ AP بيتأكدوا من الهوية (open أو shared key).</span></li>
+      <li><b>Association:</b> the client establishes a formal data-link association with the AP, granting access to network resources.<span class="tr">الارتباط: الجهاز بيعمل association رسمي مع الـ AP وياخد وصول للشبكة.</span></li>
+    </ol>
+<pre class="cli">WLAN physical connection:        Client association:
+AP ---- PoE switch ---- wired LAN     scan  ->  authenticate  ->  associate
+      (data + power)                 (SSID)     (identity)        (data link)</pre>
+    <div class="note"><b>الفرق بين Omnidirectional و Directional:</b> الأولى 360° وتغطي مكان مفتوح، والتانية beam مركز في اتجاه واحد لمسافة أطول. لو السؤال قال "ممر طويل" أو "point-to-point" يبقى Directional.</div>
+  </div>
+
+  <div class="block">
+    <h3>7.4 WLAN security and configuration (pages 87–88)</h3>
+    <ul>
+      <li>Radio waves cross physical boundaries, so security is paramount in wireless design.<span class="tr">الموجات بتعدي الحيطة، فالأمان في الواي فاي أهم.</span></li>
+      <li><b>WEP</b> (Wired Equivalent Privacy): highly insecure and easily cracked due to weak initialization vectors (IVs). Deprecated.<span class="tr">WEP ضعيف جدًا وسهل يتكسر بسبب الـ IV، وممنوع.</span></li>
+      <li><b>WPA</b> (Wi-Fi Protected Access): introduced <b>TKIP</b> as a temporary fix for WEP flaws. Deprecated.<span class="tr">WPA جاب TKIP كحل مؤقت لمشاكل WEP، وبقى قديم.</span></li>
+      <li><b>WPA2:</b> uses <b>AES</b> encryption and <b>CCMP</b> for robust security; long considered the enterprise standard, though vulnerable to some offline dictionary attacks on PSK.<span class="tr">WPA2 بيستخدم AES و CCMP وأمانه قوي، وكان المعيار للمؤسسات، بس فيه هجمات dictionary على الـ PSK.</span></li>
+      <li><b>WPA3:</b> the modern standard, introducing <b>SAE</b> (Simultaneous Authentication of Equals) for stronger protection against offline password guessing and individualized data encryption in open networks.<span class="tr">WPA3 هو الحديث، وجاب SAE لحماية أقوى من تخمين الباسورد، وتشفير فردي لكل جهاز في الشبكات المفتوحة.</span></li>
+    </ul>
+    <h4>Authentication methods</h4>
+    <div class="tw"><table>
+      <tr><th></th><th>Personal (PSK)</th><th>Enterprise (802.1X)</th></tr>
+      <tr><td>Credential</td><td>One pre-shared passphrase</td><td>Individual user credentials or certificates</td></tr>
+      <tr><td>Server</td><td>None</td><td>Central server (RADIUS / Active Directory)</td></tr>
+      <tr><td>Protocols</td><td>WPA/WPA2/WPA3 Personal</td><td>EAP-TLS, PEAP</td></tr>
+      <tr><td>Best for</td><td>Home, small business</td><td>Enterprise, many users</td></tr>
+    </table></div>
+    <h4>Best practices for WLAN configuration</h4>
+    <ul>
+      <li><b>SSID management:</b> limit the broadcast of unnecessary SSIDs to reduce clutter and the targeted attack surface.<span class="tr">قللي بث الـ SSIDs غير الضرورية عشان تقللي الفوضى وسطح الهجوم.</span></li>
+      <li><b>Channel planning:</b> in 2.4 GHz use non-overlapping channels <b>1, 6 and 11</b> to minimise co-channel interference; use wider channels carefully in 5 GHz and 6 GHz.<span class="tr">في 2.4 جيجا استخدمي 1 و6 و11 عشان تقللي التداخل، ووسّعي القنوات بحرص في 5 و6 جيجا.</span></li>
+      <li><b>Isolation:</b> implement client isolation on guest networks so devices cannot talk to each other directly.<span class="tr">اعملي client isolation في شبكة الضيوف عشان الأجهزة متكلمش بعض.</span></li>
+      <li><b>Rogue AP detection:</b> monitor the airspace for unauthorized APs plugged into the wired network or malicious <b>evil twin</b> APs.<span class="tr">راقبي الـ APs غير المصرح بها والـ evil twin اللي بتقلد شبكتك.</span></li>
+    </ul>
+    <h4>Check channel overlap (2.4 GHz)</h4>
+    <p>Pick a channel and see which channels overlap with it.<span class="tr">اختاري قناة وشوفي القنوات اللي بتتداخل معاها.</span></p>
+    <div class="seg" id="chSeg" role="group" aria-label="2.4 GHz channel"><button type="button" data-ch="1">1</button><button type="button" data-ch="2">2</button><button type="button" data-ch="3">3</button><button type="button" data-ch="4">4</button><button type="button" data-ch="5">5</button><button type="button" data-ch="6">6</button><button type="button" data-ch="7">7</button><button type="button" data-ch="8">8</button><button type="button" data-ch="9">9</button><button type="button" data-ch="10">10</button><button type="button" data-ch="11">11</button></div>
+    <div class="calc-out" id="chOut"></div>
+    <div class="watchrow hard"><span class="wl">شرح بالفيديو بالعربي</span><div class="wbtns"><a class="watch" href="https://www.youtube.com/watch?v=L3Keks1sa6o" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span>الشبكات اللاسلكية وفرق 2.4 و5 GHz<small>10:16</small></span></a><a class="watch" href="https://www.youtube.com/watch?v=zFWW1N9i4mg" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span>WEP وWPA وWPA2 وWPA3<small>4:21</small></span></a><a class="watch" href="https://www.youtube.com/watch?v=SC2f5dmyvVU" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span>WPA2-Personal وWPA3 وSAE<small>37:45</small></span></a></div></div>
+  </div>
+
+  <div class="block">
+    <h3>7.5 Packet Tracer lab: wireless LAN and WLC (pages 83–88)</h3>
+    <p>Part A is a home/SOHO lab that works on every Packet Tracer version. Part B is the enterprise WLC lab from the book's architecture section.<span class="tr">الجزء A لاب بيت/مكتب صغير بيشتغل على أي نسخة Packet Tracer. الجزء B لاب المؤسسة بالـ WLC من جزء الـ architecture.</span></p>
+    <h4>Part A — SOHO wireless (WPA2-Personal)</h4>
+<pre class="cli">Laptop ) ) ) ) Wi-Fi ) ) ) ) [ Wireless Router ] ---- PC (wired)
+                             192.168.0.1 / DHCP
+SSID: Yomna-WLAN     Channel: 6 (2.4 GHz)     Security: WPA2-Personal / AES</pre>
+    <ol>
+      <li>Add a <b>Wireless Router</b> (WRT300N), a <b>Laptop-PT</b> and a <b>PC-PT</b>; connect the PC to a LAN port with a straight-through cable.<span class="tr">ضيفي راوتر لاسلكي ولابتوب وPC، ووصلي الـ PC ببورت LAN بكابل straight-through.</span></li>
+      <li>Open the router's <b>GUI → Setup → Network Setup</b>: router IP <code>192.168.0.1</code>, DHCP enabled, start address 100, max users 50.<span class="tr">من GUI اضبطي IP الراوتر و DHCP.</span></li>
+      <li><b>Wireless → Basic Wireless Settings</b>: Network Name (SSID) = <code>Yomna-WLAN</code>, channel = <b>6</b> (2.4 GHz), SSID Broadcast = Enabled, then Save Settings.<span class="tr">اضبطي اسم الشبكة والقناة 6 وبث الـ SSID.</span></li>
+      <li><b>Wireless → Wireless Security</b>: Security Mode = <b>WPA2 Personal</b>, Encryption = <b>AES</b>, Passphrase = <code>Yomna12345</code>, Save Settings.<span class="tr">اختاري WPA2 Personal و AES واكتبي باسورد قوي.</span></li>
+      <li>On the laptop: <b>Config → Wireless0</b>, type the SSID and the WPA2 passphrase (or use the PC Wireless tab → Connect). It should associate and get a <code>192.168.0.x</code> address by DHCP.<span class="tr">على اللابتوب اكتبي اسم الشبكة والباسورد، وهيتوصل وياخد IP من DHCP.</span></li>
+      <li>Test: from the laptop ping the wired PC; then change the passphrase on the router and watch the laptop fail to reconnect until you update it.<span class="tr">اعملي ping للـ PC، وبعدين غيّري الباسورد على الراوتر وشوفي اللابتوب مش هيتوصل لحد ما تحدثيه.</span></li>
+    </ol>
+    <div class="tw"><table>
+      <tr><th>Check</th><th>Expected</th><th class="ar">المتوقع</th></tr>
+      <tr><td>Laptop wireless status</td><td>Associated with Yomna-WLAN</td><td class="ar">متصل بالشبكة</td></tr>
+      <tr><td>Laptop IP</td><td>192.168.0.100–192.168.0.150 (DHCP)</td><td class="ar">عنوان من الراوتر</td></tr>
+      <tr><td>Laptop → wired PC ping</td><td>Success</td><td class="ar">البينج ينجح</td></tr>
+      <tr><td>Wrong passphrase</td><td>No association</td><td class="ar">مش هيتوصل</td></tr>
+      <tr><td>Hide SSID</td><td>SSID disappears from the scan; manual join still works</td><td class="ar">الشبكة تختفي من القائمة، لكن ممكن تدخليها يدوي</td></tr>
+    </table></div>
+    <h4>Part B — enterprise WLC (fit AP architecture)</h4>
+<pre class="cli">[ Router / DHCP ] ---- [ Switch ] ---- [ WLC-PT ]
+                            |
+                     [ LAP-PT ]   [ LAP-PT ]
+                         ) )           ) )
+                    Laptop 1        Laptop 2</pre>
+    <ol>
+      <li>Add a router (DHCP for <code>192.168.10.0/24</code>), a switch, a <b>WLC-PT</b> and two <b>LAP-PT</b> access points; connect the WLC and both LAPs to the switch.<span class="tr">ضيفي راوتر DHCP وسويتش وWLC واتنين LAP ووصليهم.</span></li>
+      <li>Give the WLC a management IP in the same VLAN (for example <code>192.168.10.5/24</code>, gateway <code>192.168.10.1</code>) from its Setup/Controller page.<span class="tr">ادّي الـ WLC IP إدارة في نفس الـ VLAN.</span></li>
+      <li>On the WLC: <b>WLANs → Create New</b>, Profile Name/SSID = <code>CORP-WIFI</code>, Status Enabled, Security = <b>WPA2 Policy + PSK</b>, then apply/save.<span class="tr">اعملي WLAN جديدة باسم CORP-WIFI وأمان WPA2 PSK.</span></li>
+      <li>The LAPs get IP addresses by DHCP and should join the WLC; the WLC's Wireless tab should list them. If a LAP does not appear, check that the LAP and WLC are in the same VLAN/subnet and that DHCP is working.<span class="tr">الـ LAPs بتاخد IP من DHCP وبعدين تنضم للـ WLC. لو مش ظاهرة، اتأكدي إنهم في نفس الشبكة والـ DHCP شغال.</span></li>
+      <li>Connect the laptops to <code>CORP-WIFI</code> with the PSK and verify they get addresses and can ping each other (or are isolated if client isolation is on).<span class="tr">وصلي اللابتوبات بالشبكة بالباسورد، وتأكدي إنهم خدوا IP.</span></li>
+    </ol>
+    <div class="note"><b>ملاحظة عن Packet Tracer:</b> واجهة الـ WLC تختلف شوية بين نسخ PT. لو الـ LAP مش ظاهر، جرّبي تضيفي سيرفر DHCP وتظبطي الـ WLC والـ LAPs على نفس الـ VLAN، أو استخدمي الـ Activity الجاهزة <b>13.2.7 Configure a Basic WLAN on the WLC</b> (نفس الفكرة الموجودة في فيديو الشرح تحت).</div>
+    <h4>PoE and VLAN checklist (applies to both parts)</h4>
+    <ul>
+      <li>Use a <b>PoE-capable switch</b> (for example a 3560-24PS) to power the AP over Ethernet; no separate power adapter is needed.<span class="tr">استخدمي سويتش بيدعم PoE عشان الـ AP ياخد كهرباء من الكابل.</span></li>
+      <li>Put the AP on a dedicated <b>VLAN</b> (management) and use a <b>trunk</b> to carry guest + corporate VLANs.<span class="tr">حطي الـ AP على VLAN للإدارة واستخدمي trunk للضيوف والشركة.</span></li>
+      <li>Keep DHCP and the default gateway reachable from the wireless VLAN.<span class="tr">خلي الـ DHCP والجيت واي متاحين من شبكة الواي فاي.</span></li>
+    </ul>
+    <div class="watchrow"><span class="wl">شرح بالفيديو بالعربي</span><div class="wbtns"><a class="watch" href="https://www.youtube.com/watch?v=b4ErAk1TB2Q" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span>Wireless LAN و APs و WLC<small>36:57</small></span></a><a class="watch" href="https://www.youtube.com/watch?v=PHO1BMIH6Uc" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span>Packet Tracer: Basic WLAN on the WLC<small>47:53</small></span></a></div></div>
+  </div>
+
+  <div class="block essay">
+    <h3>Expected essay questions</h3>
+    <details><summary>Explain frequency, amplitude and wavelength, and how frequency affects range and data rate.</summary><p>Frequency = cycles per second (Hz); amplitude = wave height/signal strength; wavelength = distance between corresponding points. Higher frequency: more data, shorter range; lower frequency: farther and better penetration.<span class="tr">التعريفات + تأثير التردد.</span></p></details>
+    <details><summary>List and define the five RF propagation behaviors with examples.</summary><p>Reflection (walls/metal), refraction (glass/moisture), diffraction (edges), scattering (rough surfaces), absorption (concrete/water/foliage).<span class="tr">الخمسة + مثال لكل واحد.</span></p></details>
+    <details><summary>Compare autonomous, centralized, cloud-managed and mesh architectures.</summary><p>Autonomous: each AP alone. Centralized: fit APs + WLC. Cloud: Meraki/Aruba Central, ZTP. Mesh: wireless backhaul for outdoor/temporary sites.<span class="tr">جدول 7.2.</span></p></details>
+    <details><summary>Describe the client association process.</summary><p>Scanning (passive beacons or active probes), authentication (open/shared key), association (data-link association).<span class="tr">التلات مراحل بالترتيب.</span></p></details>
+    <details><summary>Compare WEP, WPA, WPA2 and WPA3.</summary><p>WEP: weak IVs, broken. WPA: TKIP temporary fix. WPA2: AES/CCMP, vulnerable to offline PSK dictionary attacks. WPA3: SAE, stronger against guessing, individualized encryption.<span class="tr">الترتيب + نقطة ضعف كل واحد.</span></p></details>
+    <details><summary>Compare WPA Personal (PSK) and WPA Enterprise (802.1X).</summary><p>Personal: one pre-shared passphrase, no server, home/small business. Enterprise: individual credentials/certificates, RADIUS/AD, EAP-TLS or PEAP, for enterprises.<span class="tr">الجدول في 7.4.</span></p></details>
+    <details><summary>List four WLAN best practices.</summary><p>Limit unnecessary SSIDs, use channels 1/6/11 in 2.4 GHz, enable client isolation on guest networks, and monitor for rogue/evil-twin APs.<span class="tr">أربع نقط من آخر 7.4.</span></p></details>
+    <details><summary>In Packet Tracer, the laptop cannot join the wireless network. What do you check?</summary><p>SSID name, WPA2 passphrase/encryption, channel, DHCP on the router, and that the laptop's wireless adapter is enabled.<span class="tr">خمس نقط من الـ troubleshooting.</span></p></details>
+  </div>
+</section>
+
+<script>
+(function(){
+  const seg=document.getElementById('chSeg'); if(!seg) return;
+  const out=document.getElementById('chOut');
+  const show=c=>{
+    const ov=[1,2,3,4,5,6,7,8,9,10,11].filter(x=>x!==c && Math.abs(x-c)<5);
+    const good=[1,6,11].includes(c);
+    out.innerHTML='<p><b>Channel '+c+':</b> '+(good?'✓ من القنوات غير المتداخلة (1 و6 و11).':'⚠ بتتداخل جزئيًا مع قنوات تانية.')+
+      '<span class="tr">'+(good?'قناة كويسة: بتقلل التداخل مع جيرانك.':'الأفضل تختاري 1 أو 6 أو 11 بدالها.')+'</span></p>'+
+      '<p><b>Overlapping:</b> <span dir="ltr">'+(ov.length?ov.join(', '):'none')+'</span> · <b>Non-overlapping set:</b> 1, 6, 11</p>';
+    seg.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.ch===c));
+  };
+  seg.addEventListener('click',e=>{const b=e.target.closest('button'); if(b) show(+b.dataset.ch);});
+  show(1);
+})();
+</script>
 
 <!-- ================= LAB ================= -->
 <section class="view" id="v-lab" style="--k:var(--lab)" hidden>
@@ -2775,6 +3691,105 @@ Switch# <b>copy running-config startup-config</b></pre>
 <div class="qb"><p>Q87. The subnet mask of /28 is 255.255.255.240.</p><details class="ans"><summary>Show answer</summary><p>True.</p></details></div>
 <div class="qb"><p>Q88. VLSM allows different subnet sizes.</p><details class="ans"><summary>Show answer</summary><p>True.</p></details></div>
   </div>
+
+  <div class="block">
+    <h3>CHAPTER 5: ROUTING</h3>
+    <p class="muted">Book review bank · pages 68–73 · answers hidden under each question.<span class="tr">بنك مراجعة من الكتاب (مش بنك رسمي) · الأسئلة من صفحة 68 لـ 73.</span></p>
+    <h4>Section A — Complete the sentences</h4>
+    <div class="qb"><p>1. ______ is the process of transferring data from one local area network to another.</p><details class="ans"><summary>Show answer</summary><p>Routing.</p></details></div>
+    <div class="qb"><p>2. Routing is performed by Layer ______ devices such as routers and L3 switches.</p><details class="ans"><summary>Show answer</summary><p>3 (Network layer).</p></details></div>
+    <div class="qb"><p>3. ______ protocols carry user data, for example IP and IPv6.</p><details class="ans"><summary>Show answer</summary><p>Routed.</p></details></div>
+    <div class="qb"><p>4. ______ protocols are used by routers to exchange routing information.</p><details class="ans"><summary>Show answer</summary><p>Routing.</p></details></div>
+    <div class="qb"><p>5. In ______ routing the administrator configures routes manually.</p><details class="ans"><summary>Show answer</summary><p>static.</p></details></div>
+    <div class="qb"><p>6. The default static route is written as ______.</p><details class="ans"><summary>Show answer</summary><p>0.0.0.0 0.0.0.0.</p></details></div>
+    <div class="qb"><p>7. A default route can be used only on a ______ network, which has one exit path.</p><details class="ans"><summary>Show answer</summary><p>stub.</p></details></div>
+    <div class="qb"><p>8. RIP uses ______ as its metric.</p><details class="ans"><summary>Show answer</summary><p>hop count.</p></details></div>
+    <div class="qb"><p>9. OSPF uses the ______ algorithm to find the shortest path.</p><details class="ans"><summary>Show answer</summary><p>Dijkstra.</p></details></div>
+    <div class="qb"><p>10. OSPF's backbone area is area ______.</p><details class="ans"><summary>Show answer</summary><p>0.</p></details></div>
+    <div class="qb"><p>11. An ______ connects other OSPF areas to the backbone.</p><details class="ans"><summary>Show answer</summary><p>ABR (Area Border Router).</p></details></div>
+    <div class="qb"><p>12. An ______ connects one autonomous system to another.</p><details class="ans"><summary>Show answer</summary><p>ASBR (Autonomous System Boundary Router).</p></details></div>
+    <div class="qb"><p>13. An ______ is a collection of networks under a common administrative domain.</p><details class="ans"><summary>Show answer</summary><p>autonomous system (AS).</p></details></div>
+    <div class="qb"><p>14. ______ protocols do not send subnet masks and do not support VLSM.</p><details class="ans"><summary>Show answer</summary><p>Classful.</p></details></div>
+    <div class="qb"><p>15. In <code>show ip route</code>, a static route is marked with the letter ______.</p><details class="ans"><summary>Show answer</summary><p>S.</p></details></div>
+    <h4>Section B — Multiple choice</h4>
+    <div class="qb"><p>16. Which one is a routing protocol?<br>A) IPv4 B) IPv6 C) OSPF D) Ethernet</p><details class="ans"><summary>Show answer</summary><p>C. OSPF exchanges routing information; IP is a routed protocol.</p></details></div>
+    <div class="qb"><p>17. Which protocol is classless?<br>A) RIPv1 B) IGRP C) RIPv2 D) None of them</p><details class="ans"><summary>Show answer</summary><p>C. RIPv2 sends the subnet mask.</p></details></div>
+    <div class="qb"><p>18. EIGRP is best described as:<br>A) Distance vector B) Link state C) Hybrid D) Exterior gateway</p><details class="ans"><summary>Show answer</summary><p>C. Hybrid.</p></details></div>
+    <div class="qb"><p>19. BGP is used to route between:<br>A) VLANs B) Autonomous systems C) Switch ports D) Access points</p><details class="ans"><summary>Show answer</summary><p>B. BGP is an EGP.</p></details></div>
+    <div class="qb"><p>20. Which command creates a static route?<br>A) <code>ip route network mask next-hop</code> B) <code>route static</code> C) <code>ip static-route</code> D) <code>router static</code></p><details class="ans"><summary>Show answer</summary><p>A.</p></details></div>
+    <h4>Section C — Essay</h4>
+    <div class="qb"><p>21. Differentiate between routed protocols and routing protocols with examples.</p><details class="ans"><summary>Show answer</summary><p>Routed protocols (IP, IPv6) carry user data between routers. Routing protocols (RIP, OSPF, EIGRP, IS-IS, BGP) exchange information about networks and do not carry user data.</p></details></div>
+    <div class="qb"><p>22. Compare static, default and dynamic routing.</p><details class="ans"><summary>Show answer</summary><p>Static: manual routes, no overhead, does not scale. Default: 0.0.0.0 0.0.0.0 on a stub network with one exit. Dynamic: routes learned and recalculated automatically, scalable but uses CPU, memory and bandwidth.</p></details></div>
+    <div class="qb"><p>23. Explain the classes of routing protocols with one example each.</p><details class="ans"><summary>Show answer</summary><p>Distance vector (RIP, hop count), link state (OSPF, Dijkstra), hybrid (EIGRP), exterior gateway (BGP, between ASes).</p></details></div>
+    <div class="qb"><p>24. Write the static-route commands for R1, R2 and R3 in the book topology.</p><details class="ans"><summary>Show answer</summary><p>R1: 30 and 40 via 20.0.0.2. R2: 10 via 20.0.0.1 and 40 via 30.0.0.2. R3: 10 and 20 via 30.0.0.1.</p></details></div>
+    <div class="qb"><p>25. Why is R2 not a stub router in the book's default-routing example?</p><details class="ans"><summary>Show answer</summary><p>Because it has two exit paths (toward R1 and toward R3), while R1 and R3 each have only one exit.</p></details></div>
+  </div>
+
+  <div class="block">
+    <h3>CHAPTER 6: IPv6 ADDRESSING</h3>
+    <p class="muted">Book review bank · pages 74–82 · answers hidden under each question.<span class="tr">بنك مراجعة من الكتاب (مش بنك رسمي) · الأسئلة من صفحة 74 لـ 82.</span></p>
+    <h4>Section A — Complete the sentences</h4>
+    <div class="qb"><p>1. IPv6 uses a ______-bit address space.</p><details class="ans"><summary>Show answer</summary><p>128.</p></details></div>
+    <div class="qb"><p>2. IPv6 addresses are written in ______.</p><details class="ans"><summary>Show answer</summary><p>hexadecimal.</p></details></div>
+    <div class="qb"><p>3. A ______ is a 16-bit segment of an IPv6 address.</p><details class="ans"><summary>Show answer</summary><p>hextet.</p></details></div>
+    <div class="qb"><p>4. The preferred IPv6 format has ______ groups.</p><details class="ans"><summary>Show answer</summary><p>8.</p></details></div>
+    <div class="qb"><p>5. The ______ can appear only once in an address.</p><details class="ans"><summary>Show answer</summary><p>double colon (::).</p></details></div>
+    <div class="qb"><p>6. Global unicast addresses are in the range ______.</p><details class="ans"><summary>Show answer</summary><p>2000::/3.</p></details></div>
+    <div class="qb"><p>7. Link-local addresses are in the range ______.</p><details class="ans"><summary>Show answer</summary><p>fe80::/10.</p></details></div>
+    <div class="qb"><p>8. Unique local addresses are in the range ______.</p><details class="ans"><summary>Show answer</summary><p>fc00::/7.</p></details></div>
+    <div class="qb"><p>9. The loopback address in IPv6 is ______.</p><details class="ans"><summary>Show answer</summary><p>::1/128.</p></details></div>
+    <div class="qb"><p>10. IPv6 has no broadcast; the ______ multicast address replaces it.</p><details class="ans"><summary>Show answer</summary><p>all-nodes (ff02::1).</p></details></div>
+    <div class="qb"><p>11. A ______ address is assigned to several devices and routed to the nearest one.</p><details class="ans"><summary>Show answer</summary><p>anycast.</p></details></div>
+    <div class="qb"><p>12. The recommended prefix length for LANs is ______.</p><details class="ans"><summary>Show answer</summary><p>/64.</p></details></div>
+    <div class="qb"><p>13. ______ lets a device create its own address from an RA prefix.</p><details class="ans"><summary>Show answer</summary><p>SLAAC.</p></details></div>
+    <div class="qb"><p>14. The DHCPv6 message order is Solicit, ______, Request, Reply.</p><details class="ans"><summary>Show answer</summary><p>Advertise.</p></details></div>
+    <div class="qb"><p>15. The command that enables IPv6 routing on a Cisco router is ______.</p><details class="ans"><summary>Show answer</summary><p>ipv6 unicast-routing.</p></details></div>
+    <h4>Section B — Multiple choice</h4>
+    <div class="qb"><p>16. Which transition technique encapsulates IPv6 inside IPv4?<br>A) Dual stack B) Tunneling C) Translation D) NAT</p><details class="ans"><summary>Show answer</summary><p>B.</p></details></div>
+    <div class="qb"><p>17. Which message does a host send to discover routers?<br>A) RA B) RS C) NA D) DAD</p><details class="ans"><summary>Show answer</summary><p>B. Router Solicitation.</p></details></div>
+    <div class="qb"><p>18. Which is provided by a Router Advertisement?<br>A) The switch port B) The prefix, gateway and DNS C) The VLAN ID D) The MAC table</p><details class="ans"><summary>Show answer</summary><p>B.</p></details></div>
+    <div class="qb"><p>19. <code>2001:0db8:0000:1111:0000:0000:0000:0200</code> compresses to:<br>A) <code>2001:db8:0:1111::200</code> B) <code>2001:db8::1111:200</code> C) <code>2001:db8:0:1111:0:0:200</code> D) <code>2001:0db8::200</code></p><details class="ans"><summary>Show answer</summary><p>A.</p></details></div>
+    <div class="qb"><p>20. Which type does IPv6 NOT have?<br>A) Unicast B) Multicast C) Anycast D) Broadcast</p><details class="ans"><summary>Show answer</summary><p>D.</p></details></div>
+    <h4>Section C — Essay</h4>
+    <div class="qb"><p>21. Explain the two rules for IPv6 address compression with examples.</p><details class="ans"><summary>Show answer</summary><p>Rule 1: omit leading zeros only. Rule 2: replace one contiguous string of zero hextets with :: once. Example: 2001:0db8:0000:1111:0000:0000:0000:0200 → 2001:db8:0:1111::200.</p></details></div>
+    <div class="qb"><p>22. Compare GUA, LLA and ULA.</p><details class="ans"><summary>Show answer</summary><p>GUA 2000::/3 globally routable; LLA fe80::/10 same link only and required on every interface; ULA fc00::/7 private inside a site.</p></details></div>
+    <div class="qb"><p>23. Describe the GUA structure and the role of the ISP.</p><details class="ans"><summary>Show answer</summary><p>Global routing prefix (assigned by the ISP) + subnet ID (chosen by the organization) + interface ID (host portion).</p></details></div>
+    <div class="qb"><p>24. Explain SLAAC and stateful DHCPv6 step by step.</p><details class="ans"><summary>Show answer</summary><p>SLAAC: RA prefix → interface ID (EUI-64/random) → combine → DAD. DHCPv6: Solicit → Advertise → Request → Reply with lease; the server tracks addresses.</p></details></div>
+    <div class="qb"><p>25. Write the commands to configure a GUA and LLA on an interface and enable IPv6 routing.</p><details class="ans"><summary>Show answer</summary><p>ipv6 unicast-routing; interface g0/0; ipv6 address 2001:db8:acad:1::1/64; ipv6 address fe80::1 link-local; no shutdown.</p></details></div>
+  </div>
+
+  <div class="block">
+    <h3>CHAPTER 7: FUNDAMENTAL WIRELESS TECHNOLOGIES</h3>
+    <p class="muted">Book review bank · pages 83–88 · answers hidden under each question.<span class="tr">بنك مراجعة من الكتاب (مش بنك رسمي) · الأسئلة من صفحة 83 لـ 88.</span></p>
+    <h4>Section A — Complete the sentences</h4>
+    <div class="qb"><p>1. Wireless networks most commonly use the ______ GHz and ______ GHz bands.</p><details class="ans"><summary>Show answer</summary><p>2.4 and 5 (plus 6 GHz in Wi-Fi 6E/7).</p></details></div>
+    <div class="qb"><p>2. ______ is the number of wave cycles per second, measured in Hertz.</p><details class="ans"><summary>Show answer</summary><p>Frequency.</p></details></div>
+    <div class="qb"><p>3. ______ is the height of the wave and represents signal power.</p><details class="ans"><summary>Show answer</summary><p>Amplitude.</p></details></div>
+    <div class="qb"><p>4. A wave bouncing off a metal panel is ______.</p><details class="ans"><summary>Show answer</summary><p>reflection.</p></details></div>
+    <div class="qb"><p>5. Concrete and water weakening a signal is ______.</p><details class="ans"><summary>Show answer</summary><p>absorption.</p></details></div>
+    <div class="qb"><p>6. An autonomous AP is also called a ______ AP.</p><details class="ans"><summary>Show answer</summary><p>fat.</p></details></div>
+    <div class="qb"><p>7. In a centralized architecture, the ______ manages the fit APs.</p><details class="ans"><summary>Show answer</summary><p>WLC (Wireless LAN Controller).</p></details></div>
+    <div class="qb"><p>8. Cisco Meraki and Aruba Central are examples of ______-managed WLANs.</p><details class="ans"><summary>Show answer</summary><p>cloud.</p></details></div>
+    <div class="qb"><p>9. ______ delivers power and data over one Ethernet cable.</p><details class="ans"><summary>Show answer</summary><p>PoE (Power over Ethernet).</p></details></div>
+    <div class="qb"><p>10. An ______ antenna radiates 360° horizontally.</p><details class="ans"><summary>Show answer</summary><p>omnidirectional.</p></details></div>
+    <div class="qb"><p>11. The three association phases are scanning, authentication and ______.</p><details class="ans"><summary>Show answer</summary><p>association.</p></details></div>
+    <div class="qb"><p>12. WPA2 uses ______ encryption with CCMP.</p><details class="ans"><summary>Show answer</summary><p>AES.</p></details></div>
+    <div class="qb"><p>13. WPA3 introduced ______ for stronger protection against password guessing.</p><details class="ans"><summary>Show answer</summary><p>SAE.</p></details></div>
+    <div class="qb"><p>14. The non-overlapping 2.4 GHz channels are ______.</p><details class="ans"><summary>Show answer</summary><p>1, 6 and 11.</p></details></div>
+    <div class="qb"><p>15. An unauthorized AP that copies your SSID is a ______ AP / evil twin.</p><details class="ans"><summary>Show answer</summary><p>rogue.</p></details></div>
+    <h4>Section B — Multiple choice</h4>
+    <div class="qb"><p>16. Higher frequencies generally:<br>A) Travel farther B) Carry more data over shorter distances C) Penetrate walls better D) Use less bandwidth</p><details class="ans"><summary>Show answer</summary><p>B.</p></details></div>
+    <div class="qb"><p>17. In a fit AP architecture the intelligence is in the:<br>A) AP B) WLC C) Switch D) Router</p><details class="ans"><summary>Show answer</summary><p>B.</p></details></div>
+    <div class="qb"><p>18. Which architecture is ideal for outdoor or temporary sites?<br>A) Fat AP B) Mesh C) Standalone D) WEP</p><details class="ans"><summary>Show answer</summary><p>B.</p></details></div>
+    <div class="qb"><p>19. Which encryption does WPA2 use?<br>A) TKIP only B) AES/CCMP C) WEP IVs D) SAE</p><details class="ans"><summary>Show answer</summary><p>B.</p></details></div>
+    <div class="qb"><p>20. The correct association order is:<br>A) Authenticate, scan, associate B) Scan, authenticate, associate C) Associate, scan, authenticate D) Scan, associate, authenticate</p><details class="ans"><summary>Show answer</summary><p>B.</p></details></div>
+    <h4>Section C — Essay</h4>
+    <div class="qb"><p>21. Explain frequency, amplitude and wavelength and how frequency affects range and data rate.</p><details class="ans"><summary>Show answer</summary><p>Frequency = cycles per second; amplitude = wave height/signal strength; wavelength = distance between corresponding points. Higher frequency = more data, shorter range; lower frequency = farther and better penetration.</p></details></div>
+    <div class="qb"><p>22. List the five RF propagation behaviors with examples.</p><details class="ans"><summary>Show answer</summary><p>Reflection (walls/metal), refraction (glass/moisture), diffraction (edges), scattering (rough surfaces), absorption (concrete/water/foliage).</p></details></div>
+    <div class="qb"><p>23. Compare autonomous, centralized, cloud-managed and mesh architectures.</p><details class="ans"><summary>Show answer</summary><p>Autonomous: each AP alone. Centralized: fit APs + WLC. Cloud: Meraki/Aruba Central with ZTP. Mesh: wireless backhaul for outdoor/temporary sites.</p></details></div>
+    <div class="qb"><p>24. Compare WEP, WPA, WPA2 and WPA3.</p><details class="ans"><summary>Show answer</summary><p>WEP weak IVs; WPA TKIP temporary fix; WPA2 AES/CCMP but PSK dictionary attacks; WPA3 SAE and individualized encryption.</p></details></div>
+    <div class="qb"><p>25. List four WLAN best practices.</p><details class="ans"><summary>Show answer</summary><p>Limit unnecessary SSIDs; use channels 1/6/11 in 2.4 GHz; enable client isolation on guest networks; monitor for rogue/evil-twin APs.</p></details></div>
+  </div>
 </section>
 
 <section class="view" id="v-quiz" style="--k:var(--c5)" hidden>
@@ -2789,6 +3804,9 @@ Switch# <b>copy running-config startup-config</b></pre>
         <button data-f="2" aria-pressed="false">Ch2</button>
         <button data-f="3" aria-pressed="false">Ch3</button>
         <button data-f="4" aria-pressed="false">Ch4</button>
+        <button data-f="5" aria-pressed="false">Ch5</button>
+        <button data-f="6" aria-pressed="false">Ch6</button>
+        <button data-f="7" aria-pressed="false">Ch7</button>
       </div>
       <p class="score" id="qScore">Score: 0 / 0</p>
       <button class="btn ghost" id="qReset" type="button">Reset answers</button>
@@ -2809,6 +3827,9 @@ Switch# <b>copy running-config startup-config</b></pre>
         <button data-f="2" aria-pressed="false">Ch2</button>
         <button data-f="3" aria-pressed="false">Ch3</button>
         <button data-f="4" aria-pressed="false">Ch4</button>
+        <button data-f="5" aria-pressed="false">Ch5</button>
+        <button data-f="6" aria-pressed="false">Ch6</button>
+        <button data-f="7" aria-pressed="false">Ch7</button>
       </div>
       <div class="dg-ctl"><label>Type <select id="eType"></select></label><span class="muted">Showing <b id="eShown"></b></span><button class="btn ghost" type="button" id="eOpen">Open all answers</button><button class="btn ghost" type="button" id="eClose">Close all</button></div>
       <div id="eList"></div>
@@ -2894,6 +3915,49 @@ Switch# <b>copy running-config startup-config</b></pre>
         <li><code>copy running-config startup-config</code> (RAM → NVRAM)<span class="tr">حفظ الإعدادات.</span></li>
         <li>SVI: <code>interface vlan 1</code>, <code>ip address</code>, <code>no shutdown</code><span class="tr">IP للسويتش عشان ندخل عليه عن بعد.</span></li>
         <li>SSH secure (recommended), Telnet plaintext.<span class="tr">SSH آمن، Telnet مكشوف.</span></li>
+      </ul>
+    </div>
+    <div class="block"><h3>VLAN &amp; trunk</h3>
+      <ul>
+        <li>VLAN = logical broadcast domain; groups by function, not location.<span class="tr">الـ VLAN شبكة بث منطقية، التقسيم بالوظيفة مش بالمكان.</span></li>
+        <li>Benefits: performance, security, flexibility, lower cost (no extra cabling).<span class="tr">أداء وأمان ومرونة وتكلفة أقل.</span></li>
+        <li>Access = one VLAN, device unaware; Trunk = many VLANs, 802.1Q tags, native VLAN untagged.<span class="tr">Access لواحدة، Trunk لكذا VLAN.</span></li>
+        <li>Static assignment most secure; dynamic = VMPS → now 802.1X + RADIUS.<span class="tr">الثابت أأمن، والحديث 802.1X مع RADIUS.</span></li>
+        <li><code>vlan 10</code> · <code>name RED</code> · <code>switchport access vlan 10</code> · <code>switchport mode trunk</code> · <code>show vlan brief</code><span class="tr">أوامر الـ VLAN والـ Trunk.</span></li>
+        <li>Ping fails between different VLANs; inter-VLAN needs Layer 3.<span class="tr">مختلفين VLAN = البينج يفشل لحد ما نعمل Inter-VLAN routing.</span></li>
+      </ul>
+    </div>
+    <div class="block"><h3>Routing</h3>
+      <ul>
+        <li>Routed (IP, IPv6) carry data · Routing (RIP, OSPF, EIGRP, BGP) exchange routes.<span class="tr">الـ routed شايل الداتا، والـ routing بيتبادل الطرق.</span></li>
+        <li>Static: <code>ip route network mask next-hop</code>, appears as S.<span class="tr">الطريق الثابت بيتكتب بإيدك.</span></li>
+        <li>Default <code>0.0.0.0 0.0.0.0</code> = S* · only on a stub network.<span class="tr">الافتراضي للـ stub بس.</span></li>
+        <li>RIP: distance vector, hop count · OSPF: link state, Dijkstra, area 0 · EIGRP: hybrid · BGP: between ASes.<span class="tr">نوع كل بروتوكول ومقياسه.</span></li>
+        <li>ABR connects areas to area 0 · ASBR connects the AS to another AS.<span class="tr">ABR جوه، ASBR بره.</span></li>
+        <li>Classful: RIPv1/IGRP (no mask) · Classless: RIPv2/OSPF/EIGRP/BGP (mask + VLSM).<span class="tr">الـ classful قديم، والـ classless بيدعم VLSM.</span></li>
+        <li><code>show ip route</code>: C connected · S static · S* default · R RIP · O OSPF.<span class="tr">حروف جدول التوجيه.</span></li>
+      </ul>
+    </div>
+    <div class="block"><h3>IPv6</h3>
+      <ul>
+        <li>128 bits · 8 hextets · hex · no broadcast.<span class="tr">128 بت و8 مجموعات ومفيش broadcast.</span></li>
+        <li>Compress: drop leading zeros, then <code>::</code> once only.<span class="tr">الأصفار البادئة ثم :: مرة واحدة.</span></li>
+        <li>GUA 2000::/3 · LLA fe80::/10 · ULA fc00::/7 · loopback ::1/128 · multicast ff00::/8.<span class="tr">نطاقات العناوين.</span></li>
+        <li>/64 recommended because SLAAC uses 64 bits for the interface ID.<span class="tr">/64 عشان SLAAC.</span></li>
+        <li>SLAAC: RA → interface ID (EUI-64/random) → DAD.<span class="tr">خطوات SLAAC.</span></li>
+        <li>DHCPv6: Solicit → Advertise → Request → Reply.<span class="tr">رسايل DHCPv6.</span></li>
+        <li><code>ipv6 unicast-routing</code> · <code>ipv6 address …/64</code> · <code>ipv6 address fe80::1 link-local</code><span class="tr">أوامر الإعداد.</span></li>
+      </ul>
+    </div>
+    <div class="block"><h3>Wireless</h3>
+      <ul>
+        <li>Bands 2.4 / 5 / 6 GHz; higher frequency = more data, shorter range.<span class="tr">الترددات: الأعلى داتا أكتر ومدى أقل.</span></li>
+        <li>RF: reflection, refraction, diffraction, scattering, absorption.<span class="tr">الخمس سلوكيات.</span></li>
+        <li>Fat AP = each alone · Fit AP + WLC = centralized · Cloud = Meraki/Aruba · Mesh = wireless backhaul.<span class="tr">الأربع architectures.</span></li>
+        <li>PoE 802.3af/at/bt = power + data on one cable.<span class="tr">كهرباء وداتا في كابل.</span></li>
+        <li>Association: scan → authenticate → associate.<span class="tr">ترتيب الاتصال.</span></li>
+        <li>WEP broken · WPA TKIP · WPA2 AES/CCMP · WPA3 SAE.<span class="tr">تطور الأمان.</span></li>
+        <li>2.4 GHz non-overlapping: 1, 6, 11.<span class="tr">القنوات غير المتداخلة.</span></li>
       </ul>
     </div>
   </div>
@@ -3252,7 +4316,67 @@ Switch# <b>copy running-config startup-config</b></pre>
    [4,'running-config is lost when…',['The device is powered off','You type show','You enter config mode','A user logs in'],0,'لأنه في الـ RAM.'],
    [4,'To manage a switch remotely, you set an IP address on the…',['Console port','SVI (interface vlan 1)','AUX port','NVRAM'],1,'SVI.'],
    [4,'After assigning an IP to the SVI, which command turns it on?',['enable','no shutdown','login','copy run start'],1,'no shutdown.'],
-   [4,'A VLAN puts physically separate users in the same…',['Collision domain','Broadcast domain','Building','Cable'],1,'Broadcast domain.']
+   [4,'A VLAN puts physically separate users in the same…',['Collision domain','Broadcast domain','Building','Cable'],1,'Broadcast domain.'],
+   [4,'An access link carries…',['All VLANs','One VLAN','Only voice traffic','Only multicast'],1,'Access = VLAN واحدة بس.'],
+   [4,'A trunk link carries…',['One VLAN','Two VLANs only','Multiple VLANs','No VLANs'],2,'الـ Trunk بيشيل أكتر من VLAN.'],
+   [4,'Which VLAN assignment method is the most common and most secure?',['Dynamic VMPS','Static','Random','DHCP'],1,'التخصيص الثابت بإيد الأدمن هو الأكثر شيوعًا وأمانًا.'],
+   [4,'VMPS maps which address to a VLAN?',['IP address','MAC address','Port number','DNS name'],1,'VMPS بيربط الـ MAC بالـ VLAN.'],
+   [4,'The modern replacement for VMPS in dynamic VLAN assignment is…',['802.1X with RADIUS','STP','NAT','RIP'],0,'802.1X + RADIUS هو المعيار الحديث.'],
+   [4,'Before a frame is sent to an access-link device, the switch…',['Adds an 802.1Q tag','Removes VLAN information','Encrypts the frame','Changes the IP'],1,'السويتش بيشيل معلومات الـ VLAN قبل الإرسال.'],
+   [4,'Which command assigns a port to VLAN 10?',['switchport mode trunk','switchport access vlan 10','vlan 10 access','ip vlan 10'],1,'switchport access vlan 10.'],
+   [4,'On an 802.1Q trunk, which VLAN is normally sent untagged?',['VLAN 1 only','The native VLAN','The management VLAN','All VLANs'],1,'الـ native VLAN بتتبعت من غير tag.'],
+   [4,'Which command shows the VLANs and their ports on a switch?',['show ip route','show vlan brief','show mac-address-table','show running-config'],1,'show vlan brief.'],
+   [5,'Routing is performed by Layer 3 devices based on…',['MAC addresses','IP addresses','Port numbers','SSIDs'],1,'الراوتر بياخد قراره من الـ IP.'],
+   [5,'Which protocol carries user data?',['OSPF','RIP','IP','BGP'],2,'IP هو routed protocol شايل الداتا.'],
+   [5,'Which is a routing protocol?',['IPv4','IPv6','OSPF','Ethernet'],2,'OSPF بيتبادل معلومات الطرق.'],
+   [5,'A static route…',['Changes automatically','Is configured manually','Is learned from neighbors','Uses hop count'],1,'الـ static بيتكتب بإيد الأدمن.'],
+   [5,'The default route is written as…',['255.255.255.255 0.0.0.0','0.0.0.0 0.0.0.0','127.0.0.1 255.0.0.0','0.0.0.0 255.255.255.0'],1,'0.0.0.0 0.0.0.0 = أي وجهة.'],
+   [5,'A default route can be used on a…',['Stub network','Mesh network','Broadcast domain','VLAN trunk'],0,'الـ stub عندها طريق خروج واحد.'],
+   [5,'When the topology changes, dynamic routing…',['Stops working','Recalculates routes','Needs manual edits','Deletes the interface'],1,'البروتوكول بيعدّل الطرق أوتوماتيك.'],
+   [5,'RIP uses which metric?',['Bandwidth','Hop count','Delay','Cost'],1,'RIP = hop count.'],
+   [5,'OSPF finds the shortest path using…',['Bellman-Ford','Dijkstra','Flooding only','Round robin'],1,'OSPF بيستخدم Dijkstra.'],
+   [5,'EIGRP is classified as a…',['Distance-vector protocol','Link-state protocol','Hybrid protocol','Exterior gateway'],2,'EIGRP = hybrid.'],
+   [5,'BGP is used to route between…',['VLANs','Autonomous systems','Switch ports','Wireless clients'],1,'BGP = EGP بين الـ ASes.'],
+   [5,'Which protocol does NOT send subnet masks and does not support VLSM?',['OSPF','RIPv2','RIPv1','EIGRP'],2,'RIPv1 = classful.'],
+   [5,'OSPF area 0 is called the…',['Stub area','Backbone area','External area','Native area'],1,'Area 0 = backbone.'],
+   [5,'A router that connects other OSPF areas to the backbone is an…',['ASBR','ABR','ISP','LAP'],1,'ABR = Area Border Router.'],
+   [5,'A router that connects one autonomous system to another is an…',['ABR','ASBR','Root bridge','WLC'],1,'ASBR = Autonomous System Boundary Router.'],
+   [5,'In show ip route, a static route appears as…',['C','S','R','O'],1,'S = static.'],
+   [5,'Which command creates a static route?',['ip route network mask next-hop','route static network','ip static-route','router static'],0,'ip route.'],
+   [6,'An IPv6 address is…',['32 bits','64 bits','128 bits','256 bits'],2,'IPv6 = 128 بت.'],
+   [6,'IPv6 addresses are written in…',['Decimal','Binary','Hexadecimal','Octal'],2,'هيكس، 8 مجموعات.'],
+   [6,'A hextet is…',['8 bits','16 bits','32 bits','64 bits'],1,'الـ hextet = 16 بت = 4 أرقام هيكس.'],
+   [6,'Rule 1 for compressing IPv6 says: omit…',['Trailing zeros','Leading zeros','All zeros','The prefix'],1,'الأصفار البادئة بس.'],
+   [6,'How many times can :: appear in one IPv6 address?',['Once','Twice','Three times','Unlimited'],0,'مرة واحدة بس.'],
+   [6,'2001:0db8:0000:1111:0000:0000:0000:0200 compresses to…',['2001:db8:0:1111::200','2001:db8::1111:200','2001:db8:0:1111:0:0:200','2001:0db8::200'],0,'نشيل الأصفار البادئة ونستخدم :: مرة واحدة.'],
+   [6,'Which type does IPv6 NOT have?',['Unicast','Multicast','Anycast','Broadcast'],3,'مفيش broadcast في IPv6.'],
+   [6,'Global unicast addresses (GUAs) are in the range…',['fc00::/7','fe80::/10','2000::/3','ff00::/8'],2,'GUA = 2000::/3.'],
+   [6,'Link-local addresses (LLAs) are in the range…',['2000::/3','fe80::/10','fc00::/7','::1/128'],1,'LLA = fe80::/10.'],
+   [6,'Unique local addresses (ULAs) are in the range…',['fc00::/7 to fdff::/7','2000::/3','fe80::/10','ff00::/8'],0,'ULA = fc00::/7.'],
+   [6,'Why is /64 recommended for LANs?',['It is shorter to type','SLAAC uses 64 bits for the interface ID','It disables multicast','It avoids DHCP'],1,'SLAAC محتاجة 64 بت للـ Interface ID.'],
+   [6,'The GUA structure is…',['Subnet ID + MAC + port','Global routing prefix + subnet ID + interface ID','Network + host + gateway','Prefix + VLAN + MAC'],1,'التلات أجزاء.'],
+   [6,'Which message does a host send to discover IPv6 routers?',['RA','RS','DAD','NA'],1,'RS من الجهاز للراوتر.'],
+   [6,'Which of these is provided by a Router Advertisement (RA)?',['The MAC address','The network prefix and default gateway','The VLAN ID','The switch port'],1,'الـ RA فيها البريفكس والجيت واي والـ DNS.'],
+   [6,'In SLAAC, the interface ID can be created using…',['EUI-64 or a random value','The DNS server','The default route','The VLAN number'],0,'EUI-64 أو عشوائي.'],
+   [6,'The DHCPv6 stateful message order is…',['Solicit, Advertise, Request, Reply','Request, Reply, Solicit, Advertise','Advertise, Solicit, Reply, Request','Reply, Request, Advertise, Solicit'],0,'Solicit → Advertise → Request → Reply.'],
+   [6,'NAT64 is an example of which transition technique?',['Dual stack','Tunneling','Translation','Encryption'],2,'NAT64 = translation.'],
+   [6,'Which command enables IPv6 routing on a Cisco router?',['ip routing','ipv6 routing','ipv6 unicast-routing','ipv6 enable'],2,'ipv6 unicast-routing.'],
+   [7,'Which bands are commonly used by WLANs?',['900 MHz and 1.8 GHz','2.4 GHz and 5 GHz','3.5 GHz and 10 GHz','Only 60 GHz'],1,'2.4 و5 جيجا، و6 جيجا في 6E/7.'],
+   [7,'Higher frequencies generally…',['Travel farther','Carry more data over shorter distances','Penetrate walls better','Use less bandwidth'],1,'الأعلى داتا أكتر ومدى أقصر.'],
+   [7,'Amplitude represents…',['Frequency','Signal power and strength','Wavelength','Channel width'],1,'الارتفاع = قوة الإشارة.'],
+   [7,'A wave bouncing off a metal panel is…',['Reflection','Refraction','Diffraction','Absorption'],0,'Reflection = ارتداد.'],
+   [7,'Concrete and water weakening a signal is…',['Scattering','Absorption','Reflection','Diffraction'],1,'Absorption = امتصاص.'],
+   [7,'Channel bandwidth directly affects…',['The SSID name','The maximum potential throughput','The encryption type','The MAC table'],1,'عرض القناة بيحدد أقصى سرعة.'],
+   [7,'In a fat AP architecture, each AP is…',['Managed by a WLC','Configured individually','A mesh node only','A DHCP server'],1,'كل AP بيتظبط لوحده.'],
+   [7,'In a fit AP architecture, the intelligence is in the…',['AP','WLC','Switch','Router'],1,'الـ WLC هو اللي بيدير.'],
+   [7,'Cisco Meraki and Aruba Central are examples of…',['Mesh APs','Cloud-managed WLAN','WEP','PoE'],1,'إدارة من الكلاود.'],
+   [7,'A mesh architecture is ideal for…',['Indoor offices with cabling','Outdoor or temporary sites','Only data centers','Only VLAN trunks'],1,'Mesh = outdoor/مؤقت.'],
+   [7,'PoE delivers…',['Power only','Data only','Power and data over one Ethernet cable','Wireless power'],2,'كهرباء وداتا في كابل واحد.'],
+   [7,'The correct order of client association is…',['Authenticate, scan, associate','Scan, authenticate, associate','Associate, scan, authenticate','Scan, associate, authenticate'],1,'Scan → Authenticate → Associate.'],
+   [7,'WPA2 uses…',['TKIP only','AES and CCMP','WEP IVs','SAE'],1,'WPA2 = AES/CCMP.'],
+   [7,'WPA3 introduced…',['TKIP','SAE','WEP','CCMP only'],1,'WPA3 = SAE.'],
+   [7,'Which channels are non-overlapping in 2.4 GHz?',['1, 6, 11','1, 2, 3','2, 7, 12','5, 10, 13'],0,'1 و6 و11.'],
+   [7,'An unauthorized AP that copies your network name is a…',['Rogue AP / evil twin','Root bridge','Stub router','Native VLAN'],0,'Rogue AP / evil twin.']
   ];
   const list=document.getElementById('qList'), score=document.getElementById('qScore');
   let filter='all', done={};
@@ -3748,7 +4872,11 @@ Switch# <b>copy running-config startup-config</b></pre>
     [1,'Chapter 1: topologies and network types',[['Bus','One backbone cable with terminators at both ends'],['Star','All devices connect to one central switch'],['Ring','Closed loop; data in one direction, no collisions'],['Full mesh','Every device linked to every other device'],['PAN','About 10 m; Bluetooth, NFC, USB'],['MAN','5–50 km; connects LANs across a city'],['SAN','High-speed network from servers to storage'],['NOS','Operating system on servers that manages network resources']]],
     [2,'Chapter 2: OSI layers and protocols',[['Layer 7 Application','Protocols apps use: HTTP, DNS, SMTP'],['Layer 6 Presentation','Translation, encryption, compression'],['Layer 5 Session','Establish, maintain, terminate sessions'],['Layer 4 Transport','Segments and port numbers'],['Layer 3 Network','Packets, IP addressing, routing'],['Layer 2 Data Link','Frames and MAC addresses'],['Layer 1 Physical','Raw bits, voltage, cables'],['ARP','Maps an IP address to a MAC address']]],
     [3,'Chapter 3: prefix to subnet mask',[['/26','255.255.255.192'],['/27','255.255.255.224'],['/28','255.255.255.240'],['/29','255.255.255.248'],['/30','255.255.255.252'],['/20','255.255.240.0'],['/12','255.240.0.0'],['/23','255.255.254.0']]],
-    [4,'Chapter 4: switching terms (from the chapter 4 test)',[['Root Bridge','Switch with the lowest Bridge ID in the network'],['Console Port','Physical management port used for initial configuration'],['Running-config','Active configuration file stored in RAM'],['Startup-config','Saved configuration file stored in NVRAM'],['Telnet','Insecure remote CLI protocol that sends plaintext'],['BPDU','Message exchanged to select the root switch'],['Context-sensitive help','Feature accessed with ? to find commands and syntax'],['Privileged EXEC mode','Mode with a # prompt that gives full access']]]
+    [4,'Chapter 4: switching terms (from the chapter 4 test)',[['Root Bridge','Switch with the lowest Bridge ID in the network'],['Console Port','Physical management port used for initial configuration'],['Running-config','Active configuration file stored in RAM'],['Startup-config','Saved configuration file stored in NVRAM'],['Telnet','Insecure remote CLI protocol that sends plaintext'],['BPDU','Message exchanged to select the root switch'],['Context-sensitive help','Feature accessed with ? to find commands and syntax'],['Privileged EXEC mode','Mode with a # prompt that gives full access']]],
+    [4,'Chapter 4: VLAN and trunk terms',[['Access link','Carries one VLAN; the end device is unaware of VLANs'],['Trunk link','Carries multiple VLANs between switches or switch and router'],['802.1Q','Standard that adds a VLAN tag to the frame'],['Native VLAN','The one VLAN sent untagged on an 802.1Q trunk'],['Static VLAN','The administrator assigns each port to a VLAN manually'],['VMPS','Server that maps MAC addresses to VLANs (dynamic assignment)'],['SVI','Switch virtual interface that gives the switch an IP for management'],['Broadcast domain','All ports that receive the same broadcast; each VLAN is one']]],
+    [5,'Chapter 5: routing terms',[['Static route','A route configured manually by the administrator'],['Default route','0.0.0.0 0.0.0.0; used when no specific route exists'],['RIP','Distance-vector protocol that uses hop count'],['OSPF','Link-state protocol that uses Dijkstra and areas'],['EIGRP','Hybrid Cisco protocol with a composite metric'],['BGP','Path-vector EGP that routes between autonomous systems'],['Autonomous system','A group of networks under one administrative domain'],['ABR','Router that connects OSPF areas to the backbone (area 0)']]],
+    [6,'Chapter 6: IPv6 terms',[['GUA','2000::/3; globally unique and Internet-routable'],['LLA','fe80::/10; valid only on the same link'],['ULA','fc00::/7; private addressing inside a site'],['Multicast','One packet delivered to multiple destinations'],['Anycast','Same address on several devices; routed to the nearest'],['Loopback','::1/128; the device itself'],['Router Solicitation','Host message asking for IPv6 routers'],['Router Advertisement','Router message with the prefix, gateway and DNS']]],
+    [7,'Chapter 7: wireless terms',[['Fat AP','Autonomous AP configured and managed individually'],['Fit AP','Lightweight AP controlled by a WLC'],['WLC','Wireless LAN Controller that centralizes management'],['PoE','Power and data over one Ethernet cable (802.3af/at/bt)'],['Omnidirectional','Antenna that radiates 360° horizontally'],['Directional','Antenna that focuses the signal in one beam'],['WPA2','AES + CCMP encryption; the long-time enterprise standard'],['WPA3','Uses SAE for stronger protection against password guessing']]]
   ];
   const mBox=document.getElementById('mList');
   const L='ABCDEFGH';
@@ -3940,7 +5068,94 @@ Switch# <b>copy running-config startup-config</b></pre>
     'RJ-45 للجهاز و DB-9 للكمبيوتر + PuTTY.'],
    [4,'Explain','What are VLANs and what problems do they solve?',
     'Shared LANs group users by location, have little security (everyone sees all traffic) and moves/changes are expensive. A VLAN puts physically separate users in the same broadcast domain, improving performance, security and flexibility, and lowering cost because no extra cabling is needed.',
-    'المشكلة + التعريف + المميزات.']
+    'المشكلة + التعريف + المميزات.'],
+   [4,'Compare','Compare static and dynamic VLAN assignment, and mention the modern replacement for VMPS.',
+    '<b>Static:</b> the administrator configures the port VLAN manually; most common and most secure. <b>Dynamic:</b> the switch uses a VMPS database that maps MAC addresses to VLANs; flexible but adds switching overhead. VMPS is largely deprecated; <b>802.1X with a RADIUS server</b> is the modern standard.',
+    'مين بيحدد + الأمان + 802.1X/RADIUS.'],
+   [4,'Compare','Compare access links and trunk links.',
+    '<b>Access:</b> belongs to one VLAN, the end device is unaware of VLANs, and the switch removes VLAN information before sending. <b>Trunk:</b> carries multiple VLANs over a 100/1000 Mbps point-to-point link between two switches or a switch and a router; uses 802.1Q tags and sends the native VLAN untagged.',
+    'واحدة ضد متعددة + الـ 802.1Q.'],
+   [4,'Configuration','Write the commands to create VLAN 10 named RED, put Fa0/1 in it, and verify.',
+    '<code>vlan 10</code> · <code>name RED</code> · <code>exit</code> · <code>interface fa0/1</code> · <code>switchport mode access</code> · <code>switchport access vlan 10</code> · <code>end</code> · <code>show vlan brief</code>.',
+    'نفس بلوك أوامر 4.6.'],
+   [4,'Scenario','In the Packet Tracer VLAN lab, two PCs in different VLANs cannot ping each other. Is this a fault? Explain.',
+    'No, it is expected: each VLAN is a separate broadcast domain and Layer 2 switching does not route between VLANs. Communication needs Layer 3 (a router or an L3 switch) for inter-VLAN routing; the lab asks you to observe the failure, not fix it.',
+    'مش عطل: كل VLAN شبكة منفصلة ومحتاجة Layer 3.'],
+   [5,'Compare','Differentiate between routed protocols and routing protocols with examples.',
+    '<b>Routed protocols</b> carry user data from one router to another: IP (IPv4, IPv6), IPX. <b>Routing protocols</b> let routers exchange information about networks and do not carry user data: RIP, OSPF, EIGRP, IS-IS, BGP.',
+    'شايل الداتا ضد بيتبادل معلومات الطرق.'],
+   [5,'Compare','Compare static routing and dynamic routing.',
+    '<b>Static:</b> configured manually, no communication between routers, lower overhead, more secure, but does not scale. <b>Dynamic:</b> routes are learned from other routers, recalculated automatically when the topology changes, scalable, but uses CPU, memory and bandwidth.',
+    'الجدول في 5.2 و5.4.'],
+   [5,'Explain','What is a default route, when can it be used, and how does it appear in the routing table?',
+    'It is <code>0.0.0.0 0.0.0.0</code>: any destination without a specific route is sent to the default next hop. It can be used only on a <b>stub network</b> with one exit path. In <code>show ip route</code> it appears as <b>S*</b>. In the book R1 and R3 are stubs, R2 is not.',
+    'التعريف + شرط الـ stub + S*.'],
+   [5,'Compare','Compare distance-vector, link-state, hybrid and exterior gateway protocols, with examples.',
+    '<b>Distance vector:</b> RIP, IGRP; hop count, periodic updates. <b>Link state:</b> OSPF, IS-IS; full topology, Dijkstra, fast convergence. <b>Hybrid:</b> EIGRP. <b>EGP:</b> BGP, between autonomous systems.',
+    'الجدول الرباعي + مثال لكل نوع.'],
+   [5,'Compare','Differentiate between IGP and EGP, and define an autonomous system.',
+    'An <b>AS</b> is a collection of networks under a common administrative domain. <b>IGPs</b> (RIP, IGRP, EIGRP, OSPF) operate inside one AS. <b>EGPs</b> (BGP) connect different autonomous systems.',
+    'تعريف AS + مين جوه ومين بره.'],
+   [5,'Compare','Compare classful and classless routing protocols.',
+    '<b>Classful</b> (RIPv1, IGRP) does not send subnet masks and does not support VLSM or CIDR; obsolete. <b>Classless</b> (RIPv2, OSPF, EIGRP, IS-IS, BGP) includes the mask in updates and fully supports VLSM and CIDR.',
+    'الـ mask هو الفرق الأساسي.'],
+   [5,'Explain','Explain OSPF features, area 0, the ABR and the ASBR.',
+    'OSPF is an open standard link-state protocol using Dijkstra; it minimises update traffic, scales well, has no hop-count limit, supports VLSM/CIDR and multi-vendor networks. All areas connect to the backbone <b>area 0</b>. An <b>ABR</b> connects other areas to the backbone (one interface in area 0); an <b>ASBR</b> connects the AS to another AS.',
+    'الخصائص + area 0 + ABR/ASBR.'],
+   [5,'Configuration','Write the commands to configure R1, R2 and R3 with static routes for the book topology (10/8, 20/8, 30/8, 40/8).',
+    '<b>R1:</b> <code>ip route 30.0.0.0 255.0.0.0 20.0.0.2</code> and <code>ip route 40.0.0.0 255.0.0.0 20.0.0.2</code>. <b>R2:</b> <code>ip route 10.0.0.0 255.0.0.0 20.0.0.1</code> and <code>ip route 40.0.0.0 255.0.0.0 30.0.0.2</code>. <b>R3:</b> <code>ip route 10.0.0.0 255.0.0.0 30.0.0.1</code> and <code>ip route 20.0.0.0 255.0.0.0 30.0.0.1</code>.',
+    'نفس بلوك 5.2.'],
+   [5,'Scenario','In Packet Tracer, PC1 cannot ping PC2 after static routing. List four things to check.',
+    '1) Interfaces are up (<code>no shutdown</code>). 2) The next hop is reachable on a directly connected network. 3) The PC default gateway is correct. 4) The route actually exists in <code>show ip route</code> (look for S).',
+    'أربع نقط من الـ troubleshooting.'],
+   [6,'Explain','Why is IPv6 needed? Mention the three migration techniques.',
+    'IPv4 address exhaustion, a much larger 128-bit space, fixes for IPv4 limitations, and NAT/IoT issues. Migration: <b>dual stack</b> (both stacks), <b>tunneling</b> (IPv6 inside IPv4), <b>translation</b> (NAT64).',
+    'الأسباب + التلات تقنيات.'],
+   [6,'Explain','Explain the two rules for compressing an IPv6 address, with an example.',
+    '<b>Rule 1:</b> omit leading zeros only (<code>0db8</code> → <code>db8</code>). <b>Rule 2:</b> replace one contiguous string of all-zero hextets with <code>::</code>, only once. Example: <code>2001:0db8:0000:1111:0000:0000:0000:0200</code> → <code>2001:db8:0:1111::200</code>.',
+    'القاعدتين + المثال.'],
+   [6,'Compare','Compare unicast, multicast and anycast. What replaces broadcast?',
+    '<b>Unicast:</b> one interface. <b>Multicast:</b> one packet to multiple destinations. <b>Anycast:</b> a unicast address assigned to several devices, routed to the nearest. IPv6 has no broadcast; the <b>all-nodes multicast</b> address gives the same result.',
+    'التلات أنواع + all-nodes multicast.'],
+   [6,'Explain','Describe the GUA structure and why /64 is the recommended prefix.',
+    '<b>Global routing prefix</b> (assigned by the ISP) + <b>subnet ID</b> (used inside the site) + <b>interface ID</b>. A /64 gives 64 bits for the interface ID, which SLAAC requires.',
+    'التلات أجزاء + سبب /64.'],
+   [6,'Compare','Compare GUA, LLA and ULA.',
+    '<b>GUA:</b> 2000::/3, globally unique and routable. <b>LLA:</b> fe80::/10, same link only, not routable, required on every interface, used as the default gateway. <b>ULA:</b> fc00::/7, private inside a site, not globally routed.',
+    'الجدول في 6.3.'],
+   [6,'Explain','Explain SLAAC step by step and compare it with stateful DHCPv6.',
+    '<b>SLAAC:</b> RA with prefix → host creates the interface ID (EUI-64 or random) → combine prefix + ID → DAD. <b>DHCPv6:</b> Solicit → Advertise → Request → Reply with lease; a central server tracks addresses.',
+    'خطوات SLAAC + رسايل DHCPv6.'],
+   [6,'Configuration','Write the commands to configure a GUA and an LLA on R1 G0/0 and enable IPv6 routing.',
+    '<code>ipv6 unicast-routing</code> · <code>interface g0/0</code> · <code>ipv6 address 2001:db8:acad:1::1/64</code> · <code>ipv6 address fe80::1 link-local</code> · <code>no shutdown</code>.',
+    'نفس بلوك 6.4.'],
+   [6,'Scenario','In the Packet Tracer IPv6 lab, PC1 has a GUA but cannot ping PC2. What do you check?',
+    'Interface status, <code>ipv6 unicast-routing</code> enabled, the static route on both routers, the PC default gateway (router LLA or GUA), and that both addresses are inside the correct /64.',
+    'خمس نقط من الـ troubleshooting.'],
+   [7,'Explain','Explain frequency, amplitude and wavelength, and how frequency affects range and data rate.',
+    '<b>Frequency:</b> cycles per second (Hz). <b>Amplitude:</b> wave height, representing signal power. <b>Wavelength:</b> the physical distance between corresponding points. Higher frequency carries more data over shorter distances; lower frequency travels farther and penetrates obstacles better.',
+    'التعريفات + تأثير التردد.'],
+   [7,'List','List and define the five RF propagation behaviors with examples.',
+    '<b>Reflection</b> (walls, metal), <b>refraction</b> (glass, moisture), <b>diffraction</b> (sharp edges), <b>scattering</b> (rough surfaces, small objects), <b>absorption</b> (concrete, water, thick foliage).',
+    'الخمسة + مثال لكل واحد.'],
+   [7,'Compare','Compare autonomous, centralized, cloud-managed and mesh wireless architectures.',
+    '<b>Autonomous/fat:</b> each AP configured individually; home/small office. <b>Centralized/fit:</b> fit APs + one WLC; enterprise roaming. <b>Cloud-managed:</b> Meraki/Aruba Central, ZTP and analytics. <b>Mesh:</b> wireless backhaul for outdoor or temporary sites.',
+    'جدول 7.2.'],
+   [7,'Explain','Describe the client association process.',
+    '1) <b>Scanning:</b> passive (beacons) or active (probe requests) to discover SSIDs. 2) <b>Authentication:</b> open system or shared key. 3) <b>Association:</b> the client establishes a data-link association with the AP and gains network access.',
+    'التلات مراحل بالترتيب.'],
+   [7,'Compare','Compare WEP, WPA, WPA2 and WPA3.',
+    '<b>WEP:</b> weak IVs, easily cracked. <b>WPA:</b> TKIP temporary fix. <b>WPA2:</b> AES + CCMP, strong but PSK is vulnerable to offline dictionary attacks. <b>WPA3:</b> SAE, stronger against password guessing, individualized encryption.',
+    'الترتيب + نقطة ضعف كل واحد.'],
+   [7,'Compare','Compare WPA Personal (PSK) and WPA Enterprise (802.1X).',
+    '<b>Personal:</b> one pre-shared passphrase, no server, home/small business. <b>Enterprise:</b> individual credentials or certificates, a RADIUS/AD server, EAP-TLS or PEAP, for many users.',
+    'الجدول في 7.4.'],
+   [7,'List','List four WLAN best practices.',
+    '1) Limit unnecessary SSIDs. 2) Use non-overlapping channels 1, 6 and 11 in 2.4 GHz. 3) Enable client isolation on guest networks. 4) Monitor for rogue APs and evil twins.',
+    'أربع نقط من آخر 7.4.'],
+   [7,'Scenario','In Packet Tracer, the laptop cannot join the wireless network. What do you check?',
+    'The SSID name, the WPA2 passphrase and encryption (AES), the channel, DHCP on the router, and that the laptop wireless adapter is enabled. For a WLC lab also check that the LAP and WLC are in the same VLAN and that DHCP works.',
+    'خمس نقط من الـ troubleshooting.']
   ];
   const eList=document.getElementById('eList'),types=[...new Set(ES.map(e=>e[1]))];
   document.getElementById('eCount').textContent=ES.length;
