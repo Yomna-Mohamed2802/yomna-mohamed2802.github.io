@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ملخص أم سميحة لتجنب الفضيحة</title>
-<meta name="site-version" content="2026-12-11-r35">
+<meta name="site-version" content="2026-12-11-r36">
 <script>
 (function(){
   /* auto-update: if the server has a newer version than this cached copy, reload once */
   try{
-    var cur='2026-12-11-r35';
+    var cur='2026-12-11-r36';
     fetch(location.pathname+'?nocache='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():'';}).then(function(t){
       var m=t.match(/name="site-version" content="([^"]+)"/);
       if(m&&m[1]!==cur&&!sessionStorage.getItem('reloaded-'+m[1])){sessionStorage.setItem('reloaded-'+m[1],'1');location.reload();}
@@ -31,6 +31,7 @@ img{max-width:100%}
   --bg:#fff6f9; --panel:#ffffff; --fg:#3a2433; --muted:#86697b; --line:#f3d9e5;
   --c1:#e0568f; --c2:#9b6ad6; --c3:#ea7a5f; --c4:#3fa58a; --lab:#c457b4; --c7:#2d7dd2;
   --good:#3fa58a; --bad:#d9455f; --note:#fff0f6; --noteline:#f6b8d2; --code:#fbeef4;
+  --task:#fff7d6; --taskline:#e8c44a; --taskink:#6b5200; --taskbadge:#f6c945;
   --hero1:#ffd6e7; --hero2:#e9dcff; --shadow:0 6px 22px rgba(224,86,143,.10);
   --f-display:"Plus Jakarta Sans","Tajawal",system-ui,sans-serif;
   --f-body:"Plus Jakarta Sans","Tajawal",system-ui,sans-serif;
@@ -41,11 +42,13 @@ img{max-width:100%}
   --bg:#1e1520; --panel:#2a1d2c; --fg:#f6e7f0; --muted:#c3a6b8; --line:#47304a;
   --c1:#ff86b6; --c2:#c4a0ff; --c3:#ffa489; --c4:#6fd3b4; --lab:#e98ad9; --c7:#6fb0ff;
   --good:#6fd3b4; --bad:#ff7a90; --note:#33202f; --noteline:#7a3f62; --code:#35253a;
+  --task:#3b3218; --taskline:#8f7a2a; --taskink:#ffe08a; --taskbadge:#f2c94c;
   --hero1:#4a2140; --hero2:#2f2550; --shadow:0 6px 22px rgba(0,0,0,.35); color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#1e1520; --panel:#2a1d2c; --fg:#f6e7f0; --muted:#c3a6b8; --line:#47304a;
   --c1:#ff86b6; --c2:#c4a0ff; --c3:#ffa489; --c4:#6fd3b4; --lab:#e98ad9; --c7:#6fb0ff;
   --good:#6fd3b4; --bad:#ff7a90; --note:#33202f; --noteline:#7a3f62; --code:#35253a;
+  --task:#3b3218; --taskline:#8f7a2a; --taskink:#ffe08a; --taskbadge:#f2c94c;
   --hero1:#4a2140; --hero2:#2f2550; --shadow:0 6px 22px rgba(0,0,0,.35); color-scheme:dark}
 *{box-sizing:border-box}
 body{background:var(--bg);color:var(--fg);font:16px/1.6 var(--f-body)}
@@ -82,17 +85,19 @@ h4{font:600 1rem var(--f-display);margin:1rem 0 .3rem}
 .deep ul,.deep ol{padding-right:1.1rem;padding-left:0;margin:.25rem 0}
 .deep li{margin:.3rem 0}
 .deep code{direction:ltr;display:inline-block;font-family:var(--f-mono);font-size:.88em}
-.lab-end{border-right:4px solid var(--k,var(--c1));background:linear-gradient(180deg,var(--note),var(--panel) 60%);direction:rtl;text-align:right}
+.lab-end{border:1px solid var(--taskline);border-right:4px solid var(--taskbadge);background:var(--task);direction:rtl;text-align:right;box-shadow:0 3px 14px rgba(214,177,38,.14)}
+.lab-end h3{color:var(--taskink)}
+.lab-end h3::before{content:"TASK";display:inline-block;background:var(--taskbadge);color:#3a2c00;font:700 .68rem/1 var(--f-display);letter-spacing:.06em;padding:.24rem .48rem;border-radius:4px;margin-inline-end:.5rem;vertical-align:.12rem}
 .lab-end pre.cli,.lab-end .tw{direction:ltr;text-align:left}
 .lab-end ol,.lab-end ul{padding-right:1.4rem;padding-left:0}
-.lab-end .goal{font-size:.95rem;color:var(--muted);margin:.2rem 0 .6rem}
-.lab-end .goal b{color:var(--fg)}
-.lab-end details.sol{border:1px solid var(--line);border-radius:6px;margin:.7rem 0;background:var(--panel)}
-.lab-end details.sol summary{cursor:pointer;font-weight:700;padding:.5rem .75rem;color:var(--k,var(--c1));font-family:var(--f-display)}
-.lab-end details.sol[open] summary{border-bottom:1px dashed var(--line)}
+.lab-end .goal{font-size:.95rem;color:var(--fg);margin:.2rem 0 .6rem}
+.lab-end .goal b{color:var(--taskink)}
+.lab-end details.sol{border:1px solid var(--taskline);border-radius:6px;margin:.7rem 0;background:var(--panel)}
+.lab-end details.sol summary{cursor:pointer;font-weight:700;padding:.5rem .75rem;color:var(--taskink);font-family:var(--f-display)}
+.lab-end details.sol[open] summary{border-bottom:1px dashed var(--taskline)}
 .lab-end details.sol .solbody{padding:.45rem .85rem .75rem}
 .lab-end details.sol .solbody>ol,.lab-end details.sol .solbody>ul{margin:.3rem 0 .5rem}
-.lab-end .check{font-size:.92rem;background:var(--code);border:1px solid var(--line);border-radius:6px;padding:.45rem .7rem;margin:.5rem 0}
+.lab-end .check{font-size:.92rem;background:var(--panel);border:1px solid var(--taskline);border-radius:6px;padding:.45rem .7rem;margin:.5rem 0}
 .tw{overflow-x:auto;margin:.5rem 0}
 table{border-collapse:collapse;width:100%;font-size:.92rem;font-variant-numeric:tabular-nums}
 th,td{border:1px solid var(--line);padding:.4rem .55rem;text-align:left;vertical-align:top}
