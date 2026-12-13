@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ملخص أم سميحة لتجنب الفضيحة</title>
-<meta name="site-version" content="2026-12-11-r38">
+<meta name="site-version" content="2026-12-11-r41">
 <script>
 (function(){
   /* auto-update: if the server has a newer version than this cached copy, reload once */
   try{
-    var cur='2026-12-11-r38';
+    var cur='2026-12-11-r41';
     fetch(location.pathname+'?nocache='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():'';}).then(function(t){
       var m=t.match(/name="site-version" content="([^"]+)"/);
       if(m&&m[1]!==cur&&!sessionStorage.getItem('reloaded-'+m[1])){sessionStorage.setItem('reloaded-'+m[1],'1');location.reload();}
@@ -552,10 +552,21 @@ th{background:color-mix(in srgb,var(--k) 9%,var(--code))!important}
 /*THEME*/
 /* Chapter ramp: one family, shades of blue, one clear step per chapter */
 :root{--bg:#f9fafb;--panel:#ffffff;--fg:#1d232a;--muted:#5c6570;--line:#dce0e5;--code:#f3f5f7;--accent:#0e5aa7;--c1:#1d75af;--c2:#1d64aa;--c3:#1e55a4;--c4:#1e479f;--c5:#1f3a99;--c6:#1f2e94;--c7:#1f238e;--c8:#0f6b7a;--lab:#0f6b7a;--good:#3f7f55;--bad:#b5483f;--note:#f2f5f7;--noteline:#ced6de;--hero1:#f9fafb;--hero2:#f9fafb;--shadow:none;color-scheme:light}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111418;--panel:#1a1e23;--fg:#ebedf0;--muted:#a5adb6;--line:#363d45;--code:#1a1e23;--accent:#a8d4f5;--c1:#9dd3e7;--c2:#9ac7e5;--c3:#97bae3;--c4:#94ade1;--c5:#919fdf;--c6:#8e92dc;--c7:#918bda;--c8:#7fd8e6;--lab:#7fd8e6;--good:#7cc49a;--bad:#e9877c;--note:#1e2329;--noteline:#3d4751;--hero1:#111418;--hero2:#111418;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#111418;--panel:#1a1e23;--fg:#ebedf0;--muted:#a5adb6;--line:#363d45;--code:#1a1e23;--accent:#a8d4f5;--c1:#9dd3e7;--c2:#9ac7e5;--c3:#97bae3;--c4:#94ade1;--c5:#919fdf;--c6:#8e92dc;--c7:#918bda;--c8:#7fd8e6;--lab:#7fd8e6;--good:#7cc49a;--bad:#e9877c;--note:#1e2329;--noteline:#3d4751;--hero1:#111418;--hero2:#111418;color-scheme:dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111418;--panel:#1a1e23;--fg:#ebedf0;--muted:#a5adb6;--line:#363d45;--code:#1a1e23;--accent:#a9cdf5;--c1:#3fcff3;--c2:#4fbbf1;--c3:#5eabf0;--c4:#6ca0ef;--c5:#7a99ee;--c6:#8896ee;--c7:#9696ee;--c8:#6fe0ef;--lab:#6fe0ef;--good:#7cc49a;--bad:#e9877c;--note:#1e2329;--noteline:#3d4751;--hero1:#111418;--hero2:#111418;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#111418;--panel:#1a1e23;--fg:#ebedf0;--muted:#a5adb6;--line:#363d45;--code:#1a1e23;--accent:#a9cdf5;--c1:#3fcff3;--c2:#4fbbf1;--c3:#5eabf0;--c4:#6ca0ef;--c5:#7a99ee;--c6:#8896ee;--c7:#9696ee;--c8:#6fe0ef;--lab:#6fe0ef;--good:#7cc49a;--bad:#e9877c;--note:#1e2329;--noteline:#3d4751;--hero1:#111418;--hero2:#111418;color-scheme:dark}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn:not(.ghost),:root:not([data-theme="light"]) .watch,:root:not([data-theme="light"]) .vid .play,:root:not([data-theme="light"]) .mm-root{color:#17121c!important}}
 :root[data-theme="dark"] .btn:not(.ghost),:root[data-theme="dark"] .watch,:root[data-theme="dark"] .vid .play,:root[data-theme="dark"] .mm-root{color:#17121c!important}
+/* Dark mode needs a stronger chapter tint, otherwise all seven headers read as the same grey-blue */
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .chap-head{background:linear-gradient(120deg,color-mix(in srgb,var(--k) 45%,var(--panel)),color-mix(in srgb,var(--k) 14%,var(--panel)))!important;border:1px solid color-mix(in srgb,var(--k) 60%,transparent)!important}
+:root:not([data-theme="light"]) .block>h3{color:var(--k)}
+:root:not([data-theme="light"]) .chap-head p{color:#e3e9f1}
+:root:not([data-theme="light"]) .chap-head .tr{color:#e2e8f0!important}
+:root:not([data-theme="light"]) .chap-head small{color:#eaf0f7!important}}
+:root[data-theme="dark"] .chap-head{background:linear-gradient(120deg,color-mix(in srgb,var(--k) 45%,var(--panel)),color-mix(in srgb,var(--k) 14%,var(--panel)))!important;border:1px solid color-mix(in srgb,var(--k) 60%,transparent)!important}
+:root[data-theme="dark"] .block>h3{color:var(--k)}
+:root[data-theme="dark"] .chap-head p{color:#e3e9f1}
+:root[data-theme="dark"] .chap-head .tr{color:#e2e8f0!important}
+:root[data-theme="dark"] .chap-head small{color:#eaf0f7!important}
 .mm{background:#161c22!important;border-color:#2a323c!important}
 .mmg{background:radial-gradient(ellipse at 50% 45%,#232d39 0%,#14191f 70%)!important}
 .ios-term{background:#161c22!important;color:#ebedf0!important}
