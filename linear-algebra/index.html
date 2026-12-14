@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Linear Algebra</title>
-<meta name="site-version" content="la-2026-11-05-r4">
+<meta name="site-version" content="la-2026-12-14-r5">
 <script>
 (function(){
   /* auto-update: if the server has a newer version than this cached copy, reload once */
   try{
-    var cur='la-2026-11-05-r4';
+    var cur='la-2026-12-14-r5';
     fetch(location.pathname+'?nocache='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():'';}).then(function(t){
       var m=t.match(/name="site-version" content="([^"]+)"/);
       if(m&&m[1]!==cur&&!sessionStorage.getItem('reloaded-'+m[1])){sessionStorage.setItem('reloaded-'+m[1],'1');location.reload();}
@@ -440,7 +440,7 @@ th{background:var(--code)!important}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--lab:#39c5cf;--c5:#db61a2;--c6:#d29922}}
 :root[data-theme="dark"]{--lab:#39c5cf;--c5:#db61a2;--c6:#d29922}
 header.top{position:relative}
-header.top::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:4px;background:linear-gradient(90deg,var(--c1),var(--c2),var(--c3),var(--c4),var(--c5),var(--c6),var(--c7))}
+header.top::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:4px;background:linear-gradient(90deg,var(--c1),var(--c2),var(--c3),var(--c4),var(--c5),var(--c6),var(--c7),var(--c8),var(--c9),var(--c10))}
 nav.tabs button i{display:inline-block!important;width:8px!important;height:8px!important;background:var(--k)!important}
 nav.tabs button[aria-selected="true"]{color:var(--k)!important;border-bottom-color:var(--k)!important}
 .chap-head{background:color-mix(in srgb,var(--k) 7%,var(--bg))!important;border:1px solid color-mix(in srgb,var(--k) 22%,var(--line))!important;border-top:4px solid var(--k)!important;border-radius:8px!important;padding:18px 20px!important}
@@ -590,9 +590,9 @@ details.ans .tr{border:0!important;padding:0!important}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .doodle{filter:invert(1);mix-blend-mode:screen}}
 @media (max-width:640px){.chap-head:has(.doodle){padding-right:96px!important}.doodle{height:76px;max-width:84px;right:10px}}
 /*THEME*/
-:root{--bg:#f9fafb;--panel:#ffffff;--fg:#1d232a;--muted:#5c6570;--line:#dce0e5;--code:#f3f5f7;--accent:#0e5aa7;--c1:#1d75af;--c2:#1d64aa;--c3:#1e55a4;--c4:#1e479f;--c5:#1f3a99;--c6:#1f2e94;--lab:#0f6b7a;--c7:#0f6b7a;--c8:#0f6b7a;--good:#3f7f55;--bad:#b5483f;--note:#f2f5f7;--noteline:#ced6de;--hero1:#f9fafb;--hero2:#f9fafb;--task:#fff7d6;--taskline:#e8c44a;--taskink:#6b5200;--taskbadge:#f6c945;--shadow:none;color-scheme:light}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141118;--panel:#1e1a23;--fg:#edebf0;--muted:#ada5b6;--line:#3d3645;--code:#1e1a23;--accent:#a9cdf5;--c1:#3fcff3;--c2:#4fbbf1;--c3:#5eabf0;--c4:#6ca0ef;--c5:#7a99ee;--c6:#8896ee;--lab:#6fe0ef;--c7:#6fe0ef;--c8:#6fe0ef;--task:#3b3218;--taskline:#8f7a2a;--taskink:#ffe08a;--taskbadge:#f2c94c;--good:#7cc49a;--bad:#e9877c;--note:#231e29;--noteline:#473d51;--hero1:#141118;--hero2:#141118;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#141118;--panel:#1e1a23;--fg:#edebf0;--muted:#ada5b6;--line:#3d3645;--code:#1e1a23;--accent:#a9cdf5;--c1:#3fcff3;--c2:#4fbbf1;--c3:#5eabf0;--c4:#6ca0ef;--c5:#7a99ee;--c6:#8896ee;--lab:#6fe0ef;--c7:#6fe0ef;--c8:#6fe0ef;--task:#3b3218;--taskline:#8f7a2a;--taskink:#ffe08a;--taskbadge:#f2c94c;--good:#7cc49a;--bad:#e9877c;--note:#231e29;--noteline:#473d51;--hero1:#141118;--hero2:#141118;color-scheme:dark}
+:root{--bg:#f9fafb;--panel:#ffffff;--fg:#1d232a;--muted:#5c6570;--line:#dce0e5;--code:#f3f5f7;--accent:#0e5aa7;--c1:#1d75af;--c2:#1b6aa9;--c3:#1a60a3;--c4:#18569d;--c5:#174c97;--c6:#164391;--c7:#153a8b;--c8:#143285;--c9:#132a7f;--c10:#122279;--lab:#0f6b7a;--good:#3f7f55;--bad:#b5483f;--note:#f2f5f7;--noteline:#ced6de;--hero1:#f9fafb;--hero2:#f9fafb;--task:#fff7d6;--taskline:#e8c44a;--taskink:#6b5200;--taskbadge:#f6c945;--shadow:none;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141118;--panel:#1e1a23;--fg:#edebf0;--muted:#ada5b6;--line:#3d3645;--code:#1e1a23;--accent:#a9cdf5;--c1:#3fcff3;--c2:#4bbdf2;--c3:#57abf1;--c4:#6399f0;--c5:#6f87ef;--c6:#7b75ee;--c7:#8763ed;--c8:#9351ec;--c9:#9f3feb;--c10:#ab2dea;--lab:#6fe0ef;--task:#3b3218;--taskline:#8f7a2a;--taskink:#ffe08a;--taskbadge:#f2c94c;--good:#7cc49a;--bad:#e9877c;--note:#231e29;--noteline:#473d51;--hero1:#141118;--hero2:#141118;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#141118;--panel:#1e1a23;--fg:#edebf0;--muted:#ada5b6;--line:#3d3645;--code:#1e1a23;--accent:#a9cdf5;--c1:#3fcff3;--c2:#4bbdf2;--c3:#57abf1;--c4:#6399f0;--c5:#6f87ef;--c6:#7b75ee;--c7:#8763ed;--c8:#9351ec;--c9:#9f3feb;--c10:#ab2dea;--lab:#6fe0ef;--task:#3b3218;--taskline:#8f7a2a;--taskink:#ffe08a;--taskbadge:#f2c94c;--good:#7cc49a;--bad:#e9877c;--note:#231e29;--noteline:#473d51;--hero1:#141118;--hero2:#141118;color-scheme:dark}
 .mm{background:#1c1622!important;border-color:#322a3c!important}
 .mmg{background:radial-gradient(ellipse at 50% 45%,#2d2339 0%,#19141f 70%)!important}
 .ios-term{background:#1c1622!important;color:#edebf0!important}
@@ -679,12 +679,12 @@ details.ans .tr{border:0!important;padding:0!important}
   <button role="tab" data-v="ch3" style="--k:var(--c3)"><i></i>Gaussian Elimination</button>
   <button role="tab" data-v="ch4" style="--k:var(--c4)"><i></i>Inverse</button>
   <button role="tab" data-v="ch5" style="--k:var(--c5)"><i></i>Determinants</button>
-  <button role="tab" data-v="ch6" style="--k:var(--c8)"><i></i>Vector Spaces</button>
-  <button role="tab" data-v="ch7" style="--k:var(--c1)"><i></i>Basis &amp; Dimension</button>
-  <button role="tab" data-v="ch8" style="--k:var(--c2)"><i></i>Linear Transformations</button>
-  <button role="tab" data-v="ch9" style="--k:var(--c3)"><i></i>Eigenvalues</button>
-  <button role="tab" data-v="ch10" style="--k:var(--c4)"><i></i>Inner Product</button>
-  <button role="tab" data-v="lab" style="--k:var(--c7)"><i></i>Problem Lab</button>
+  <button role="tab" data-v="ch6" style="--k:var(--c6)"><i></i>Vector Spaces</button>
+  <button role="tab" data-v="ch7" style="--k:var(--c7)"><i></i>Basis &amp; Dimension</button>
+  <button role="tab" data-v="ch8" style="--k:var(--c8)"><i></i>Linear Transformations</button>
+  <button role="tab" data-v="ch9" style="--k:var(--c9)"><i></i>Eigenvalues</button>
+  <button role="tab" data-v="ch10" style="--k:var(--c10)"><i></i>Inner Product</button>
+  <button role="tab" data-v="lab" style="--k:var(--lab)"><i></i>Problem Lab</button>
   <button role="tab" data-v="quiz" style="--k:var(--c5)"><i></i>Quiz</button>
   <button role="tab" data-v="review" style="--k:var(--c6)"><i></i>Night Before</button>
 </div></nav>
@@ -826,6 +826,17 @@ Aᵀ + Bᵀ = | 2  2 | + | 0  3 | = | 2  5 |
     </ul>
   </div>
 
+    <details class="deep"><summary>شرح أعمق: إزاي تفكري في ضرب المصفوفات من غير حفظ؟</summary><div class="dbody">
+      <p>تخيلي المصفوفة كأنها «آلة» بتاخد متجه وتطلّع متجه تاني. لو عندك A و B، الضرب AB معناه: طبّقي B الأول، وبعدين طبّقي A على الناتج. عشان كده <code>ABx = A(Bx)</code>، وده اللي بيفسّر ليه الضرب مش تبديلي: ترتيب الآلتين بيفرق، زي ما لبس الشراب قبل الحذاء مش زي العكس.</p>
+      <ul>
+        <li><b>شرط الضرب:</b> لازم «اللي جوّه يتقابل»: أعمدة A = صفوف B. الحجم الناتج هو صفوف A × أعمدة B. لو الشرط مش متحقق، اكتبي «not defined» من غير أي حساب.</li>
+        <li><b>العنصر (i, j):</b> صف i من A «في» عمود j من B. الصف بيمثل معاملات، والعمود بيمثل مدخلات، فحاصل ضربهم بيجمع Contribution كل مدخل في الناتج j.</li>
+        <li><b>ليست تربيع عناصر:</b> A² = A·A. مثال [1 2; 3 4]² = [7 10; 15 22] مش [1 4; 9 16].</li>
+        <li><b>I زي الواحد:</b> AI = IA = A، لأن الـ identity بتسيب أي متجه زي ما هو. وأي مصفوفة مربعة بتبدأ وتنتهي بـ I في الضرب.</li>
+      </ul>
+      <p><b>خطة الامتحان:</b> اكتبي حجم A وحجم B قبل أي سطر، وتحتي كل عنصر في الناتج اكتبي الحدود اللي جمعتيها. لو الحجم غلط، كل اللي بعده يبقى غلط حتى لو الحساب صح.</p>
+    </div></details>
+
   <div class="block essay">
     <h3>Expected essay questions</h3>
     <details><summary>Define a matrix, its size and the entry aᵢⱼ. When are two matrices equal?</summary><p>An m × n matrix is a rectangular array of real numbers with m rows and n columns; aᵢⱼ is the entry in row i, column j. A = B iff same size and aᵢⱼ = bᵢⱼ for all i, j.<span class="tr">التعريف + شرط التساوي.</span></p></details>
@@ -833,6 +844,30 @@ Aᵀ + Bᵀ = | 2  2 | + | 0  3 | = | 2  5 |
     <details><summary>Define the transpose and state its properties.</summary><p>Aᵀ has the rows of A as columns. (Aᵀ)ᵀ = A, (A+B)ᵀ = Aᵀ+Bᵀ, (cA)ᵀ = cAᵀ, (AB)ᵀ = BᵀAᵀ.<span class="tr">التعريف + الأربع خواص.</span></p></details>
     <details><summary>Define identity, upper/lower triangular, symmetric and skew-symmetric matrices with examples.</summary><p>From the table in 1.4.<span class="tr">الجدول.</span></p></details>
   </div>
+  <div class="block lab-end">
+    <h3>تاسك آخر الشابتر: اضربي مصفوفتين واثبتي إن الترتيب بيفرق</h3>
+    <p class="goal"><b>الهدف:</b> تتقني شرط الضرب والحجم، وتشوفي بعينك إن AB ≠ BA. (الفصل الأول: المصفوفات)</p>
+<pre class="cli">A = | 2  3  5 |        B = | 3  4 |
+    | 1  0  4 |            |-1  2 |
+                           | 0  3 |</pre>
+    <ol>
+      <li>اكتبي حجم A وحجم B، وقولي إذا كان AB موجود وليه.</li>
+      <li>احسبي AB.</li>
+      <li>احسبي BA (لو موجودة)، وقارني الحجم والناتج.</li>
+    </ol>
+    <div class="check"><b>قبل ما تفتحي الحل:</b> الحجم الناتج لازم يكون 2×2 في AB، و3×3 في BA.</div>
+    <details class="ans"><summary>الحل خطوة بخطوة (افتحيه بعد ما تحاولي)</summary><div class="solbody">
+      <p>A هي 2×3 وB هي 3×2، فأعمدة A (3) = صفوف B (3) ⇒ AB موجودة وحجمها 2×2. وبالعكس، أعمدة B (2) = صفوف A (2) ⇒ BA موجودة كمان وحجمها 3×3.</p>
+<pre class="cli">AB = | 2·3+3·(−1)+5·0   2·4+3·2+5·3 | = |  3  29 |
+     | 1·3+0·(−1)+4·0   1·4+0·2+4·3 |   |  3  16 |
+
+BA = | 3·2+4·1        3·3+4·0        3·5+4·4 |   | 10   9  31 |
+     | −1·2+2·1      −1·3+2·0      −1·5+2·4 | = |  0  −3   3 |
+     | 0·2+3·1        0·3+3·0        0·5+3·4 |   |  3   0  12 |</pre>
+      <span class="tr">AB حجمها 2×2 وBA حجمها 3×3، فمستحيل يكونوا متساويين. ده أبسط دليل إن ضرب المصفوفات مش تبديلي، ومش مجرد «النتيجة مختلفة» — أحيانًا الحجم نفسه مختلف.</span>
+    </div></details>
+  </div>
+
 </section>
 
 <!-- ================= CH2 SYSTEMS + EROs ================= -->
@@ -899,15 +934,28 @@ x + y = 2,  2x + 2y = 4   → infinitely many (x = 2 − t, y = t)   same line</
       <li>Each leading 1 is to the <b>right</b> of the leading 1 in the row above (staircase).<span class="tr">كل leading 1 على يمين اللي فوقه (شكل سلّم).</span></li>
     </ol>
     <p><b>RREF</b> = REF + every column that contains a leading 1 has <b>zeros everywhere else</b> (above and below).<span class="tr">الـ RREF = REF + عمود كل leading 1 باقي عناصره أصفار، فوق وتحت.</span></p>
-<pre class="cli">REF:   | 1  3 -2 | 5 |        RREF:  | 1  0  0 | 4 |
-       | 0  1  4 | 2 |               | 0  1  0 | 2 |
-       | 0  0  1 | 3 |               | 0  0  1 | 3 |
+<pre class="cli">REF:   | 1  3  0 | 10 |       RREF:  | 1  0  0 | 4 |
+       | 0  1  0 |  2 |               | 0  1  0 | 2 |
+       | 0  0  1 |  3 |               | 0  0  1 | 3 |
+(the RREF on the right is the same matrix after R₁ − 3R₂)
 NOT REF: | 0  1 | ... |   zero row above?  | 0 0 |  must be at the bottom
          | 2  1 |      leading entry 2 ≠ 1</pre>
     <ul>
       <li>Every row and every column of a REF matrix has at most one leading 1; a square matrix in REF is <b>upper triangular</b>; a square matrix in RREF is either <b>Iₙ</b> or has a <b>row of zeros</b>.<span class="tr">مصفوفة مربعة REF = upper triangular. ولو RREF يا تبقى I يا فيها صف أصفار.</span></li>
     </ul>
   </div>
+
+    <details class="deep"><summary>شرح أعمق: ليه عمليات الصفوف مش بتغيّر الحل؟</summary><div class="dbody">
+      <p>كل عملية من العمليات التلاتة ليها «عملية عكسية» بترجّعك لنفس المعادلات:</p>
+      <ul>
+        <li><b>تبديل صفين:</b> عكسه تبديل نفس الصفين تاني.</li>
+        <li><b>ضرب صف في c ≠ 0:</b> عكسه القسمة على c. عشان كده الضرب في صفر ممنوع: مش ليه عكس، وبيضيّع المعادلة.</li>
+        <li><b>إضافة مضاعف صف لصف:</b> عكسها طرح نفس المضاعف. الصف اللي بتغيّريه هو اللي على الشمال بس، والصف المصدر بيفضل زي ما هو.</li>
+      </ul>
+      <p>بما إن كل خطوة قابلة للعكس، أي حل للنظام القديم حل للجديد والعكس. الحل نفسه مش بيتغيّر؛ اللي بيتغيّر هو <b>شكل</b> المصفوفة لحد ما نوصل لـ REF ونقدر نقرأ الحل.</p>
+      <p><b>مثال يوضّح الفكرة:</b> النظام x + 3y = 10، y = 2. الـ RREF [[1 0 | 4], [0 1 | 2]] معناها x = 4 و y = 2 مباشرة، لأن كل عمود متغير بقى ليه leading 1 وباقي عناصره أصفار. أي عمليات صفوف عملناها قبل كده كانت مجرد «إعادة ترتيب» للمعلومة.</p>
+      <p><b>فخ شائع:</b> الطالب بيعمل العملية على الجانب الشمال بس وينسى عمود الثوابت. تخيلي إن عمود الثوابت هو «نتيجة المعادلة»؛ لو غيّرتي الطرف الشمال لازم تغيّري المقابل في النتيجة بنفس العملية.</p>
+    </div></details>
 
   <div class="block essay">
     <h3>Expected essay questions</h3>
@@ -916,6 +964,29 @@ NOT REF: | 0  1 | ... |   zero row above?  | 0 0 |  must be at the bottom
     <details><summary>List the three elementary row operations.</summary><p>Rᵢ ↔ Rⱼ; cRᵢ → Rᵢ (c ≠ 0); Rᵢ + cRⱼ → Rᵢ.<span class="tr">التلاتة.</span></p></details>
     <details><summary>State the conditions of REF and RREF and give an example of each.</summary><p>Zero rows at bottom; leading 1; staircase; RREF adds zeros above and below each leading 1.<span class="tr">الشروط.</span></p></details>
   </div>
+  <div class="block lab-end">
+    <h3>تاسك آخر الشابتر: نظام متجانس وحلوله اللانهائية</h3>
+    <p class="goal"><b>الهدف:</b> تحلّي نظام بـ REF وتفرّقي بين الحل الوحيد والحلول اللانهائية. (الفصل الثاني: الأنظمة وعمليات الصفوف)</p>
+<pre class="cli">x + 2y − z = 0
+2x + y + z = 0</pre>
+    <ol>
+      <li>اكتبي المصفوفة الممتدة واختزليها لـ RREF.</li>
+      <li>حددي المتغيرات الأساسية والمتغير الحر.</li>
+      <li>اكتبي الحل العام، وقولي عدد الحلول.</li>
+    </ol>
+    <details class="ans"><summary>الحل خطوة بخطوة (افتحيه بعد ما تحاولي)</summary><div class="solbody">
+<pre class="cli">| 1  2 -1 | 0 |   R₂ − 2R₁ → R₂   | 1  2 -1 | 0 |   −⅓R₂ → R₂   | 1  2 -1 | 0 |
+| 2  1  1 | 0 |                   | 0 -3  3 | 0 |              | 0  1 -1 | 0 |
+R₁ − 2R₂ → R₁   | 1  0  1 | 0 |
+                | 0  1 -1 | 0 |
+
+y − z = 0  ⇒  y = z
+x + z = 0  ⇒  x = −z
+z = t (free)  ⇒  (x, y, z) = (−t, t, t),  t ∈ ℝ</pre>
+      <span class="tr">عمود z مالوش pivot، فهو المتغير الحر. عند t = 0 بنطلع الحل التافه (0,0,0)، وأي t تانية بتدّي حل غير تافه. النظام متجانس فدايمًا consistent، ووجود متغير حر معناه حلول لا نهائية.</span>
+    </div></details>
+  </div>
+
 </section>
 
 <!-- ================= CH3 GAUSSIAN ELIMINATION ================= -->
@@ -1008,6 +1079,19 @@ solution: (5 − 2t, t, 2), t any real number → infinitely many</pre><span cla
 z = t free → y = t, x = 0  → (0, t, t)</pre><span class="tr">معادلتين وتلات متغيرات، فلازم متغير حر. الحل (0، t، t)، ولما t = 0 بيطلع الحل التافه.</span></details>
   </div>
 
+    <details class="deep"><summary>شرح أعمق: خطة Gauss اللي تمشي على أي نظام</summary><div class="dbody">
+      <p>Gaussian elimination مش «حفظ خطوات»؛ هي خطة واحدة بتتكرر عمود ورا عمود:</p>
+      <ol>
+        <li>اكتبي المصفوفة الممتدة [A | B]، وحددي أول عمود فيه عنصر مش صفر.</li>
+        <li>اختاري <b>pivot</b> سهل: الأفضل 1 أو −1، وإلا اقسمي الصف على قيمة العنصر. لو العنصر صفر، بدّلي مع صف تحته فيه قيمة.</li>
+        <li>صفّري كل اللي <b>تحت</b> الـ pivot بعمليات من النوع الثالث (Rᵢ − cRⱼ).</li>
+        <li>انزلي للعمود اللي بعده، وكرّري. لما تخلصي يبقى عندك REF.</li>
+        <li>حلّي من آخر معادلة لفوق (back-substitution)، أو كمّلي تصفير فوق كمان لو عايزة RREF.</li>
+      </ol>
+      <p><b>إزاي تقرأي النتيجة؟</b> صف [0 0 … 0 | c] و c ≠ 0 ⇒ مفيش حل. عمود متغير من غير pivot ⇒ متغير حر ⇒ حلول لا نهائية. كل الأعمدة فيها pivot ⇒ حل وحيد. عدد الحلول مش بيتحدد بعدد المعادلات لوحدها؛ الـ pivots والـ free variables هما اللي بيقرروا.</p>
+      <p><b>أخطاء بتاكل درجات:</b> نسيان إشارة سالبة، القسمة على صفر، عدم كتابة العملية جنب الخطوة، والتسرع في استنتاج «مفيش حل» قبل ما توصل لصف أصفار فعلاً. في الآخر دايمًا عوّضي الحل في المعادلات الأصلية؛ ده أسرع تأكيد.</p>
+    </div></details>
+
   <div class="block essay">
     <h3>Expected essay questions</h3>
     <details><summary>Solve a 3×3 system by Gaussian elimination and by Gauss-Jordan.</summary><p>As in 3.2: write [A|B], reduce to REF, back-substitute; or continue to RREF and read the solution. Always check in the original equations.<span class="tr">الخطوات + التحقق.</span></p></details>
@@ -1015,6 +1099,36 @@ z = t free → y = t, x = 0  → (0, t, t)</pre><span class="tr">معادلتي�
     <details><summary>How do you know from REF whether a system has no, one or infinitely many solutions?</summary><p>Row [0…0|c≠0] → none; every variable has a leading 1 → one; a free variable → infinitely many.<span class="tr">الجدول.</span></p></details>
     <details><summary>Define a homogeneous system. Why is it always consistent?</summary><p>All constants zero; the zero vector is always a solution (trivial). Fewer equations than variables → infinitely many.<span class="tr">التعريف + النظرية.</span></p></details>
   </div>
+  <div class="block lab-end">
+    <h3>تاسك آخر الشابتر: حل نظام 3×3 بـ Gaussian</h3>
+    <p class="goal"><b>الهدف:</b> تمشي على خطة Gauss كاملة وتتأكدي بالتعويض. (الفصل الثالث: الحذف بـ Gauss)</p>
+<pre class="cli"> x +  y +  z = 7
+2x −  y +  z = 7
+ x + 2y −  z = 0</pre>
+    <ol>
+      <li>كوّني المصفوفة الممتدة.</li>
+      <li>صفّري تحت الـ pivot الأول، وبعدين تحت التاني.</li>
+      <li>واصلي لـ REF وحلّي بالتعويض لورا، وبعدين تحققي في المعادلات الأصلية.</li>
+    </ol>
+    <details class="ans"><summary>الحل خطوة بخطوة (افتحيه بعد ما تحاولي)</summary><div class="solbody">
+<pre class="cli">| 1  1  1 | 7 |   R₂ − 2R₁ , R₃ − R₁   | 1  1  1 |  7 |
+| 2 -1  1 | 7 |                          | 0 -3 -1 | -7 |
+| 1  2 -1 | 0 |                          | 0  1 -2 | -7 |
+
+R₂ ↔ R₃   | 1  1  1 |  7 |
+          | 0  1 -2 | -7 |
+          | 0 -3 -1 | -7 |
+
+R₃ + 3R₂ → R₃   | 1  1  1 |  7 |
+                | 0  1 -2 | -7 |
+                | 0  0 -7 |-28 |  ⇒ z = 4
+
+y − 2(4) = −7  ⇒ y = 1
+x + 1 + 4 = 7  ⇒ x = 2</pre>
+      <span class="tr">الحل (2, 1, 4). التحقق: 2+1+4=7 ✓، 4−1+4=7 ✓، 2+2−4=0 ✓. لاحظي إن تبديل الصفين في النص مش مشكلة — الهدف ترتيب الـ pivots في شكل سلّم.</span>
+    </div></details>
+  </div>
+
 </section>
 
 <!-- ================= CH4 INVERSE ================= -->
@@ -1125,6 +1239,17 @@ check: −19 − (−23) = 4 ✓   −19 − (−22) = 3 ✓   114 − 46 − 66
     <div class="note"><b>الترتيب مهم:</b> X = A⁻¹B مش BA⁻¹ (B عمود 3×1 ومينفعش تتضرب قبل 3×3).</div>
   </div>
 
+    <details class="deep"><summary>شرح أعمق: المعكوس = تراجع عن العملية، مش قسمة</summary><div class="dbody">
+      <p>A⁻¹ هي المصفوفة اللي «بترجّع» تأثير A. لو A x = b، يبقى x = A⁻¹ b. المعكوس مش قسمة على A، ومش موجود لكل مصفوفة: لو A بتضغط المستوى على خط (det = 0)، فيه معلومات ضاعت ومفيش طريقة ترجّعها.</p>
+      <ul>
+        <li><b>ليه [A | I] → [I | A⁻¹]؟</b> كل عملية صفوف هي ضرب في مصفوفة أولية (elementary matrix). سلسلة العمليات اللي حوّلت A لـ I هي بالضبط المصفوفة اللي ضربناها في A، وبتطلع A⁻¹ على الناحية التانية.</li>
+        <li><b>قانون 2×2:</b> بنبدّل عنصري القطر الرئيسي، ونغيّر إشارة التانيين، ونقسم على ad − bc. لو ad − bc = 0 نوقف: المصفوفة singular.</li>
+        <li><b>الترتيب في الضرب:</b> (AB)⁻¹ = B⁻¹A⁻¹، و(Aᵀ)⁻¹ = (A⁻¹)ᵀ. وفي حل الأنظمة X = A⁻¹B، مش BA⁻¹.</li>
+        <li><b>اختبار سريع:</b> اضربي A في اللي طلع؛ لازم I. ولو ظهر صف أصفار على الشمال أثناء Gauss، المصفوفة مش invertible من غير ما تكملي.</li>
+      </ul>
+      <p><b>فخ:</b> (A + B)⁻¹ ≠ A⁻¹ + B⁻¹. المعكوس بيتوزع على الضرب مش على الجمع. وكمان لو A أو B singular، الضرب AB يبقى singular حتى لو التانية invertible.</p>
+    </div></details>
+
   <div class="block essay">
     <h3>Expected essay questions</h3>
     <details><summary>Define an invertible matrix. Prove that the inverse is unique.</summary><p>A (n×n) is invertible if AB = BA = Iₙ for some B. If B and C are both inverses: B = BI = B(AC) = (BA)C = IC = C.<span class="tr">التعريف + الإثبات.</span></p></details>
@@ -1133,6 +1258,43 @@ check: −19 − (−23) = 4 ✓   −19 − (−22) = 3 ✓   114 − 46 − 66
     <details><summary>Show that a matrix with a row of zeros has no inverse.</summary><p>If row i of A is zero, row i of AB is zero for every B, so AB ≠ I.<span class="tr">صف الأصفار بيفضل أصفار.</span></p></details>
     <details><summary>Solve a system using X = A⁻¹B.</summary><p>As in 4.5.<span class="tr">المثال.</span></p></details>
   </div>
+  <div class="block lab-end">
+    <h3>تاسك آخر الشابتر: معكوس 3×3 بطريقة Gauss</h3>
+    <p class="goal"><b>الهدف:</b> تحسبي A⁻¹ من غير adjoint، وتتأكدي بالضرب. (الفصل الرابع: المعكوس)</p>
+<pre class="cli">A = | 1  2  0 |
+    | 2  1  3 |
+    | 0  1  2 |</pre>
+    <ol>
+      <li>اكتبي [A | I₃].</li>
+      <li>اختزلي الشمال لـ I₃ بعمليات صفوف، وطبّقي نفس العمليات على اليمين.</li>
+      <li>اكتبي A⁻¹، وتأكدي إن A·A⁻¹ = I.</li>
+    </ol>
+    <details class="ans"><summary>الحل خطوة بخطوة (افتحيه بعد ما تحاولي)</summary><div class="solbody">
+<pre class="cli">| 1  2  0 | 1  0  0 |   R₂ − 2R₁   | 1  2  0 |  1  0  0 |
+| 2  1  3 | 0  1  0 |               | 0 -3  3 | -2  1  0 |
+| 0  1  2 | 0  0  1 |               | 0  1  2 |  0  0  1 |
+
+R₂ ↔ R₃   | 1  2  0 |  1  0  0 |   R₃ + 3R₂   | 1  2  0 |  1  0  0 |
+          | 0  1  2 |  0  0  1 |               | 0  1  2 |  0  0  1 |
+          | 0 -3  3 | -2  1  0 |               | 0  0  9 | -2  1  3 |
+
+⅑R₃ → R₃   | 1  2  0 |  1     0     0   |
+           | 0  1  2 |  0     0     1   |
+           | 0  0  1 | -2/9  1/9   1/3 |
+
+R₂ − 2R₃   | 1  2  0 |  1    0    0 |
+R₁ − 2R₂   | 0  1  0 |  4/9 -2/9  1/3 |
+           | 0  0  1 | -2/9  1/9  1/3 |
+
+A⁻¹ = |  1/9   4/9  -2/3 |
+      |  4/9  -2/9   1/3 |
+      | -2/9   1/9   1/3 |   = ⅑ · | 1  4 -6 |
+                                    | 4 -2  3 |
+                                    | -2  1  3 |</pre>
+      <span class="tr">التحقق: الصف الأول من A في العمود الأول من A⁻¹ = 1/9 + 8/9 = 1، وفي العمود التاني = 4/9 − 4/9 = 0، وفي التالت = −2/3 + 2/3 = 0. وباقي الصفوف نفس الفكرة.</span>
+    </div></details>
+  </div>
+
 </section>
 
 <!-- ================= CH5 DETERMINANTS ================= -->
@@ -1250,6 +1412,18 @@ R₃ + R₂ (no change)              | 1  2  3 |
 det(A) = 2 · 3 = 6</pre><span class="tr">بنحوّلها لمثلثية بعمليات صفوف ونتابع تأثير كل عملية. لما طلّعنا 2 من الصف الأول، الـ det الأصلي = 2 × det الجديدة.</span></details>
   </div>
 
+    <details class="deep"><summary>شرح أعمق: الـ determinant بمعناه الهندسي، وليه كل القواعد منطقية</summary><div class="dbody">
+      <p>في 2×2، |det A| هو <b>معامل تكبير المساحة</b> اللي المصفوفة بتعمله، والإشارة بتقول إذا كان الاتجاه اتقلب ولا لأ. وفي 3×3 هو معامل تكبير الحجم. من هنا كل القواعد بتبقى طبيعية:</p>
+      <ul>
+        <li><b>det = 0:</b> المساحة/الحجم اتصفّروا؛ المصفوفة ضغطت الفضاء على خط أو مستوى، فمفيش معكوس.</li>
+        <li><b>تبديل صفين:</b> بيقلب الاتجاه، فالإشارة تتقلب. <b>ضرب صف في c:</b> بيكبّر بُعد واحد بـ c، فالـ det يتضرب في c. <b>إضافة مضاعف صف:</b> «قص» shear مش بيغيّر المساحة، فالـ det ثابت.</li>
+        <li><b>det(AB) = det(A)det(B):</b> لو عملتي تكبيرين ورا بعض، معامل التكبير الكلي = حاصل ضربهم. ومنها det(A⁻¹) = 1/det(A).</li>
+        <li><b>det(2A) = 2ⁿdet(A)</b> لمصفوفة n×n: إنتي بتكبّري كل الاتجاهات في 2، مش اتجاه واحد. عشان كده الإجابة الشهيرة الغلط هي 2·det(A).</li>
+      </ul>
+      <p><b>الفك بالـ cofactors:</b> هو تقسيم الحجم على صف واحد؛ إشارات رقعة الشطرنج (+ − + / − + − / + − +) بتعوّض اتجاه كل حد. طريقة Sarrus للـ 3×3 بس؛ لأي مصفوفة أكبر استخدمي cofactors أو حوّليها لمثلثية.</p>
+      <p><b>نصيحة:</b> قبل أي حساب كبير، دوّري على صف/عمود فيه أصفار، أو على صفين متساويين/مضاعفين — ساعات الـ det = 0 من غير أي حساب.</p>
+    </div></details>
+
   <div class="block essay">
     <h3>Expected essay questions</h3>
     <details><summary>Define the minor and the cofactor of an entry. Compute det of a 3×3 matrix by cofactor expansion.</summary><p>Mᵢⱼ = det after deleting row i and column j; Cᵢⱼ = (−1)^(i+j) Mᵢⱼ. Example in 5.3 (det = −1).<span class="tr">التعريفين + المثال.</span></p></details>
@@ -1258,10 +1432,37 @@ det(A) = 2 · 3 = 6</pre><span class="tr">بنحوّلها لمثلثية بعم
     <details><summary>Prove: if A is invertible then det(A⁻¹) = 1/det(A).</summary><p>AA⁻¹ = I ⇒ det(A)·det(A⁻¹) = det(I) = 1 ⇒ det(A⁻¹) = 1/det(A).<span class="tr">من det(AB) = det(A)det(B).</span></p></details>
     <details><summary>Show that a 3×3 with det = 0 is not invertible, and give det(2A) if det(A) = 5.</summary><p>A invertible ⇔ det ≠ 0. det(2A) = 2³·5 = 40.<span class="tr">cⁿ.</span></p></details>
   </div>
+  <div class="block lab-end">
+    <h3>تاسك آخر الشابتر: خواص الـ determinant زي ما بتيجي في الامتحان</h3>
+    <p class="goal"><b>الهدف:</b> تحسبي det وتستخدمي خواصه من غير فك كامل. (الفصل الخامس: المحددات)</p>
+<pre class="cli">A = | 1  2  3 |
+    | 0  1  4 |
+    | 5  6  0 |
+
+Given det(A) = 1.</pre>
+    <ol>
+      <li>احسبي det(A) بالفك على الصف الأول وتأكدي إنها 1.</li>
+      <li>احسبي det(2A) وdet(A⁻¹) وdet(Aᵀ) وdet(A²).</li>
+      <li>لو عرفتي إن B ناتجة من A بتبديل صفين، إيه det(B)؟</li>
+    </ol>
+    <details class="ans"><summary>الحل خطوة بخطوة (افتحيه بعد ما تحاولي)</summary><div class="solbody">
+<pre class="cli">det(A) = 1·(1·0 − 4·6) − 2·(0·0 − 4·5) + 3·(0·6 − 1·5)
+       = 1·(−24) − 2·(−20) + 3·(−5)
+       = −24 + 40 − 15 = 1   ✓
+
+det(2A)  = 2³ · det(A) = 8 · 1 = 8        (n = 3)
+det(A⁻¹) = 1/det(A)  = 1
+det(Aᵀ)  = det(A)    = 1
+det(A²)  = det(A)²   = 1
+B (صفين مبدّلين) ⇒ det(B) = −det(A) = −1</pre>
+      <span class="tr">أهم فخين: det(2A) مش 2·det(A) لأن كل صفوف المصفوفة اتضربت في 2، والـ determinant بيتضرب في 2 لكل صف (2³). وتبديل صفين بيقلب الإشارة بس.</span>
+    </div></details>
+  </div>
+
 </section>
 
 <!-- ================= CH6 VECTOR SPACES ================= -->
-<section class="view" id="v-ch6" style="--k:var(--c8)" hidden>
+<section class="view" id="v-ch6" style="--k:var(--c6)" hidden>
   <div class="chap-head"><svg class="doodle art" viewBox="0 0 160 120" role="img" aria-label="span and subspace"><path class="s" d="M20 100L140 20"/><path class="s dash" d="M20 60H140"/><circle cx="60" cy="60" r="5"/><circle cx="100" cy="40" r="5"/><text class="t" x="80" y="115" text-anchor="middle">span · subspace · independence</text></svg><small>Chapter 6 · Sections 6.1 – 6.4</small><h2>Vector Spaces</h2><p>The 10 axioms of a vector space, examples and non-examples, the subspace test, span, and linear independence.</p><span class="tr">تعريف الـ vector space (10 شروط)، أمثلة وغير أمثلة، اختبار الـ subspace، الـ span، والاستقلال الخطي.</span></div>
   <div class="chapvid"><div class="cv-h">🎬 شرح بالعربي (فيديو)<span>اتفرجي عليه الأول، وبعدين ذاكري من الملخص تحت.</span></div><div class="cv-b"><a class="cvid" href="https://www.youtube.com/watch?v=dOZ_cyk0i1g" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span><b>بداية فهم الفضاءات المتجهة</b><small>34:13 · Dr. Ahmed Hagag</small></span></a><a class="cvid" href="https://www.youtube.com/watch?v=JECqAXf-zJc" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span><b>Linear Combinations: بناء المتجهات من متجهات تانية</b><small>1:06:59 · Dr. Ahmed Hagag</small></span></a><a class="cvid" href="https://www.youtube.com/watch?v=cCIMWrB77qU" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span><b>Vector Spaces: تعريف الفضاء المتجهي بالشروط</b><small>1:47:08 · Dr. Ahmed Hagag</small></span></a><a class="cvid" href="https://www.youtube.com/watch?v=gNUpjbzMOgs" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span><b>Subspaces: إزاي تتأكد إن المجموعة فضاء جزئي</b><small>35:42 · Dr. Ahmed Hagag</small></span></a><a class="cvid" href="https://www.youtube.com/watch?v=uB2lR6ub1X0" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span><b>Spanning Sets: من متجهين لفضاء كامل</b><small>48:40 · Dr. Ahmed Hagag</small></span></a><a class="cvid" href="https://www.youtube.com/watch?v=NWf6bN9MQ6g" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span><b>Linear Independence: هل المتجهات بتعتمد على بعض؟</b><small>44:51 · Dr. Ahmed Hagag</small></span></a></div></div>
   <div class="mm" data-map></div>
@@ -1330,6 +1531,17 @@ Non-trivial solution  →  DEPENDENT.
 Check: (1,3,1) − 3(0,1,2) − (1,0,−5) = (0,0,0) ✓</pre><span class="tr">لقينا حل غير صفري (1، −3، −1)، يبقى المتجهات متعلقة. الـ check بيأكد.</span></details>
   </div>
 
+    <details class="deep"><summary>شرح أعمق: الـ vector space هو «نفس قواعد Rⁿ» في مكان تاني</summary><div class="dbody">
+      <p>الـ 10 شروط مش لازم تتحفظيها كقائمة؛ معناها الحقيقي: المجموعة بتتصرف زي Rⁿ بالظبط تحت الجمع والضرب في عدد. عندك صفر، وعندك سالب لكل عنصر، والجمع تبديلي وتجميعي، والضرب في عدد بيتوزع. أي مجموعة فيها العمليات دي بتبقى vector space.</p>
+      <ul>
+        <li><b>Subspace test:</b> مش محتاجة تتأكدي من الـ 10 شروط لمجموعة جوه فضاء معروف. تلاتة كفاية: 0 ∈ W، مغلقة تحت الجمع، ومغلقة تحت الضرب في عدد. باقي الشروط بتتورث من الفضاء الكبير.</li>
+        <li><b>Span:</b> كل التركيبات الخطية. عشان تعرفي إذا كان b جوه span{v₁,…,vₖ}، حلّي النظام [v₁ … vₖ | b]: لو consistent يبقى b جوه الـ span.</li>
+        <li><b>Independence:</b> مفيش تركيبة غير تافهة بتساوي صفر. عمليًا: حطي المتجهات أعمدة وحلّي Ax = 0. أي free variable معناها فيه حل غير صفري ⇒ متعلقة.</li>
+      </ul>
+      <p><b>أمثلة بتوقّع الناس:</b> كثيرات الحدود درجتها <b>بالظبط</b> 2 مش فضاء (الصفر مش فيها، ومجموع اتنين ممكن تقل درجته). المصفوفات invertible مش فضاء (مجموعهم ممكن يبقى singular). واتحاد فضاءين جزئيين غالبًا مش فضاء: محور x ∪ محور y، مجموع (1,0) و(0,1) بيطلع (1,1) برّه الاتحاد.</p>
+      <p><b>في الامتحان:</b> لو مطلوب «اثبتي إنها subspace» استخدمي التلاتة. ولو مطلوب «اثبتي إنها مش subspace» مثال واحد مضاد يكفي — وغالبًا أسرع مثال هو الصفر مش موجود.</p>
+    </div></details>
+
   <div class="block essay">
     <h3>Expected essay questions</h3>
     <details><summary>List the ten axioms of a vector space and verify them for Rⁿ (or prove a set is not a vector space).</summary><p>Closure, addition axioms, scalar axioms (see 6.1). For a non-example, name the axiom that fails, e.g. zero vector missing.<span class="tr">اسردي الشروط، وفي الـ non-example اذكري الشرط اللي بيقع.</span></p></details>
@@ -1337,10 +1549,30 @@ Check: (1,3,1) − 3(0,1,2) − (1,0,−5) = (0,0,0) ✓</pre><span class="tr">�
     <details><summary>Show that the span of a set is a subspace.</summary><p>Sum and scalar multiple of combinations are combinations; 0 = 0·v₁ + … is in the span.<span class="tr">المجموع والضرب بيفضلوا تركيبات خطية.</span></p></details>
     <details><summary>Define linear independence and test whether a given set is independent.</summary><p>Only trivial solution to c₁v₁ + … + cₖvₖ = 0; use Ax = 0 with the vectors as columns.<span class="tr">التعريف + طريقة الاختبار.</span></p></details>
   </div>
+  <div class="block lab-end">
+    <h3>تاسك آخر الشابتر: subspace وindependence في سؤال واحد</h3>
+    <p class="goal"><b>الهدف:</b> تطبّقي اختبار الـ subspace وتختاري طريقة اختبار الاستقلال. (الفصل السادس: الفضاءات المتجهة)</p>
+    <ol>
+      <li>هل W = {(x, y, z) : x + y + z = 0} subspace من ℝ³؟ برّري.</li>
+      <li>هل المتجهات (1, 2, 3)، (0, 1, 4)، (1, 3, 7) مستقلة؟ لو لأ، اكتبي العلاقة بينهم.</li>
+    </ol>
+    <details class="ans"><summary>الحل خطوة بخطوة (افتحيه بعد ما تحاولي)</summary><div class="solbody">
+      <p><b>1)</b> نعم. الصفر (0,0,0) بيحقق 0+0+0=0 ⇒ داخل W. ولو u وv في W وc عدد: (u+v) ومجموع إحداثياته = (x₁+x₂)+(y₁+y₂)+(z₁+z₂) = 0+0 = 0، و(cu) مجموع إحداثياته = c·0 = 0. يبقى W مقفولة تحت الجمع والضرب في عدد، فهي subspace.</p>
+<pre class="cli">2) (1,2,3) + (0,1,4) = (1,3,7)   ⇒  v₁ + v₂ − v₃ = 0
+
+أو بالنظام: c₁(1,2,3) + c₂(0,1,4) + c₃(1,3,7) = 0
+c₁ + c₃ = 0 → c₁ = −c₃
+2c₁ + c₂ + 3c₃ = 0
+3c₁ + 4c₂ + 7c₃ = 0
+باختيار c₃ = −1: c₁ = 1، c₂ = 1، والمعادلة التالتة: 3 + 4 − 7 = 0 ✓</pre>
+      <span class="tr">العلاقة غير تافهة (المعاملات 1، 1، −1)، يبقى المتجهات متعلقة. لاحظي إن المتجه التالت = مجموع الأول والتاني، فوجوده ما زادش أي «اتجاه جديد».</span>
+    </div></details>
+  </div>
+
 </section>
 
 <!-- ================= CH7 BASIS & DIMENSION ================= -->
-<section class="view" id="v-ch7" style="--k:var(--c1)" hidden>
+<section class="view" id="v-ch7" style="--k:var(--c7)" hidden>
   <div class="chap-head"><svg class="doodle art" viewBox="0 0 160 120" role="img" aria-label="basis"><path class="s" d="M30 90L30 20M30 90L120 90"/><path class="s" d="M30 90L100 50"/><path class="s" d="M30 90L70 30"/><text class="t" x="80" y="115" text-anchor="middle">basis · dimension · rank</text></svg><small>Chapter 7 · Sections 7.1 – 7.5</small><h2>Basis, Dimension &amp; Rank</h2><p>Basis, unique coordinates, dimension, the row/column/null spaces of a matrix, rank–nullity, and change of basis.</p><span class="tr">الـ basis، الإحداثيات بالنسبة للـ basis، الـ dimension، فضاء الصفوف والأعمدة والـ null، الـ rank–nullity، وتغيير الـ basis.</span></div>
   <div class="chapvid"><div class="cv-h">🎬 شرح بالعربي (فيديو)<span>اتفرجي عليه الأول، وبعدين ذاكري من الملخص تحت.</span></div><div class="cv-b"><a class="cvid" href="https://www.youtube.com/watch?v=eX4ixRDKQSQ" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span><b>Basis and Dimension: نحدد الهيكل الحقيقي للفضاء المتجهي</b><small>1:03:33 · Dr. Ahmed Hagag</small></span></a></div></div>
   <div class="mm" data-map></div>
@@ -1412,6 +1644,17 @@ R₂ − R₁:  | 1  0 | 1  1 |
 Check: Q·[b₂]_B = Q(0,1)ᵀ = (1,1) = [b₂]_C ✓</pre><span class="tr">العمود الأول من Q = إحداثيات الـ vector الأول من B بالنسبة لـ C. التحقق مهم: لازم تستخدمي الـ [v]_B الصح لما تحطيها في Q.</span></details>
   </div>
 
+    <details class="deep"><summary>شرح أعمق: الـ basis = أقل عدد من المتجهات يكفي لتوليد الفضاء</summary><div class="dbody">
+      <p>الـ basis فيها صفتين في نفس الوقت: <b>بتولّد</b> الفضاء كله (span) و<b>مفيش فيها تكرار زايد</b> (independent). يعني أقل عدد من المتجهات يقدر يوصلك لأي متجه، وأكتر عدد ممكن من غير تبعية. عشان كده أي basis للفضاء نفسه ليها نفس العدد، وده اللي بنسميه الـ dimension.</p>
+      <ul>
+        <li><b>ليه الإحداثيات وحيدة؟</b> لو المتجه ليه تمثيلين مختلفين بنفس الـ basis، الفرق بينهم تركيبة خطية بتساوي صفر بمعاملات مش كلها صفر — وده يخالف الاستقلال.</li>
+        <li><b>Row و Col و Null:</b> row space بتتأثرش بعمليات الصفوف، فبناخد الصفوف غير الصفرية من الـ RREF. الـ column space بيتغيّر، فبناخد الأعمدة <b>الأصلية</b> عند أماكن الـ pivots. الـ null space بنحله من المعادلات.</li>
+        <li><b>rank + nullity = n:</b> كل عمود إما pivot (بيدخل في الـ rank) أو free (بيدّي متجه في الـ null). مفيش حالة تالتة، فالمجموع = عدد الأعمدة.</li>
+        <li><b>Change of basis:</b> [C | B] → [I | Q]، وأعمدة Q هي إحداثيات متجهات B بالنسبة لـ C. دايمًا تحققي عمود واحد بالتعويض.</li>
+      </ul>
+      <p><b>فخ:</b> في فضاء بُعده n، أي n متجه <b>مستقلة</b> بتبقى basis، وأي n متجه <b>بتولّد</b> الفضاء بتبقى basis. لكن n متجه مش مستقلة ومش مولّدة في نفس الوقت؟ ممكن — العدد لوحده مش كفاية، لازم تتحققي من الصفة المطلوبة.</p>
+    </div></details>
+
   <div class="block essay">
     <h3>Expected essay questions</h3>
     <details><summary>Define a basis and prove that every basis of a finite-dimensional space has the same size.</summary><p>Basis = independent + spanning. Proof uses the exchange lemma: if V is spanned by m vectors, any n &gt; m vectors are dependent.<span class="tr">التعريف + الـ exchange lemma.</span></p></details>
@@ -1419,10 +1662,40 @@ Check: Q·[b₂]_B = Q(0,1)ᵀ = (1,1) = [b₂]_C ✓</pre><span class="tr">ال
     <details><summary>State and prove the rank–nullity theorem.</summary><p>rank + nullity = n: the pivot columns give rank; each free variable gives one null vector, so nullity = number of free columns; pivots + free = n.<span class="tr">عدد الـ pivots + عدد الـ free = عدد الأعمدة.</span></p></details>
     <details><summary>Explain how to compute a transition matrix between two bases.</summary><p>[C | B] → EROs → [I | Q]; the columns of Q are the coordinates of the vectors of B in basis C.<span class="tr">الطريقة في 7.5.</span></p></details>
   </div>
+  <div class="block lab-end">
+    <h3>تاسك آخر الشابتر: rank وnullity وbasis لمصفوفة 3×4</h3>
+    <p class="goal"><b>الهدف:</b> تطلعي الـ RREF وتقرأي منها كل الفضاءات. (الفصل السابع: الـ basis والأبعاد)</p>
+<pre class="cli">A = | 1  0  2  1 |
+    | 0  1  3  2 |
+    | 1  2  8  5 |</pre>
+    <ol>
+      <li>اختزلي A لـ RREF.</li>
+      <li>حددي rank(A) وnullity(A)، وتأكدي من rank + nullity = عدد الأعمدة.</li>
+      <li>اكتبي basis للـ Row(A) وCol(A) وNull(A).</li>
+    </ol>
+    <details class="ans"><summary>الحل خطوة بخطوة (افتحيه بعد ما تحاولي)</summary><div class="solbody">
+<pre class="cli">R₃ − R₁ → (0 2 6 4) = 2R₂  ⇒  R₃ − R₁ − 2R₂ → R₃ = (0 0 0 0)
+
+RREF = | 1  0  2  1 |
+       | 0  1  3  2 |
+       | 0  0  0  0 |
+
+pivots في العمودين 1 و2  ⇒ rank = 2
+free variables: x₃, x₄    ⇒ nullity = 2
+2 + 2 = 4 = عدد الأعمدة ✓
+
+Row(A) basis: {(1,0,2,1), (0,1,3,2)}
+Col(A) basis: أعمدة A الأصلية 1 و2 = {(1,0,1)ᵀ, (0,1,2)ᵀ}
+Null(A): x₁ = −2x₃ − x₄ , x₂ = −3x₃ − 2x₄
+basis: {(−2,−3,1,0), (−1,−2,0,1)}</pre>
+      <span class="tr">الـ Col ناخدها من A الأصلية مش من RREF، لأن عمليات الصفوف بتحافظ على العلاقات بين الأعمدة لكن مش على الأعمدة نفسها. جربي تعوّضي متجه من الـ null في A للتأكد: A·(−1,−2,0,1) = (0,0,0).</span>
+    </div></details>
+  </div>
+
 </section>
 
 <!-- ================= CH8 LINEAR TRANSFORMATIONS ================= -->
-<section class="view" id="v-ch8" style="--k:var(--c2)" hidden>
+<section class="view" id="v-ch8" style="--k:var(--c8)" hidden>
   <div class="chap-head"><svg class="doodle art" viewBox="0 0 160 120" role="img" aria-label="linear transformation"><rect class="s" x="20" y="30" width="40" height="40"/><path class="s dash" d="M70 50H95"/><path class="s" d="M100 25l40 25-40 25z"/><text class="t" x="80" y="110" text-anchor="middle">T(x) = Ax · ker · range</text></svg><small>Chapter 8 · Sections 8.1 – 8.3</small><h2>Linear Transformations</h2><p>Definition and test, the standard matrix, composition and inverse, kernel and range, rank–nullity for transformations, and one-to-one / onto.</p><span class="tr">تعريف الـ linear transformation، الـ standard matrix، التركيب والمعكوس، الـ kernel والـ range، والـ rank–nullity للتحويلات، والـ one-to-one والـ onto.</span></div>
   <div class="chapvid"><div class="cv-h">🎬 شرح بالعربي (فيديو)<span>اتفرجي عليه الأول، وبعدين ذاكري من الملخص تحت.</span></div><div class="cv-b"><a class="cvid" href="https://www.youtube.com/watch?v=8OT1UcyR_8M" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span><b>Linear Transformations: إزاي المتجهات تتحول داخل الفضاءات؟</b><small>1:23:29 · Dr. Ahmed Hagag</small></span></a><a class="cvid" href="https://www.youtube.com/watch?v=rGCQNZRZn9g" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span><b>Kernel (Null Space) and Range: إزاي نحسب النواة والمدى</b><small>1:37:09 · Dr. Ahmed Hagag</small></span></a></div></div>
   <div class="mm" data-map></div>
@@ -1468,6 +1741,18 @@ range D = all of P₂ (onto)            dim = 3
 1 + 3 = 4 = dim P₃ ✓</pre><span class="tr">كل الـ polynomials اللي مشتقها صفر هي الثوابت، وكل الـ P₂ بتتكون من مشتقات.</span></details>
   </div>
 
+    <details class="deep"><summary>شرح أعمق: كل linear transformation هي مصفوفة مخفية</summary><div class="dbody">
+      <p>التحويل الخطي بيتحدد بالكامل من صور متجهات الأساس. لو عرفتي T(e₁), …, T(eₙ)، تقدری تحسبي T لأي متجه لأن أي متجه = تركيبة خطية من الـ e's. عشان كده الـ standard matrix أعمدةها هي صور الـ e's.</p>
+      <ul>
+        <li><b>Kernel:</b> كل المدخلات اللي بتطلع صفر. لو فيه أكتر من الصفر، التحويل بيضغط أكتر من متجه على نفس الصورة، ومش one-to-one.</li>
+        <li><b>Range:</b> كل الصور الممكنة. لو الـ range مش بيغطي W كله، التحويل مش onto.</li>
+        <li><b>البُعد:</b> dim V = dim ker T + dim range T. من غير أي حسابات زيادة، لو عرفتي بُعد واحد تعرفي التاني.</li>
+        <li><b>التركيب:</b> لو T مصفوفتها A و S مصفوفتها B، يبقى S∘T مصفوفتها BA. الترتيب بيتعكس لأن S بتتطبق بعد T.</li>
+      </ul>
+      <p><b>ربط بالهندسة:</b> الدوران والانعكاس والإسقاط والمشتقة كلهم تحويلات خطية. الإسقاط (x,y,z)→(x,y,0) بيضيّع z، فkernel بُعده 1 ومش one-to-one، والـ range مستوى بُعده 2. المشتقة D: P₃→P₂ بترمي الثوابت، فkernel الثوابت وبُعده 1، والـ range كل P₂.</p>
+      <p><b>اختبار سريع للخطية:</b> T(0) لازم يساوي 0. لو T(0) ≠ 0، مش خطي من غير أي تفكير. لكن T(0)=0 لوحدها مش كفاية — لازم تتحققي من الجمع والضرب في عدد كمان.</p>
+    </div></details>
+
   <div class="block essay">
     <h3>Expected essay questions</h3>
     <details><summary>Show that T(x, y) = (x − y, x + 2y) is linear and find its standard matrix.</summary><p>Verify both properties, then A = [T(e₁) T(e₂)] = [1 −1; 1 2].<span class="tr">اثبتي الخطية بالتعريف، وبعدين اكتبي الـ matrix.</span></p></details>
@@ -1475,10 +1760,37 @@ range D = all of P₂ (onto)            dim = 3
     <details><summary>State the rank–nullity theorem for a linear transformation and apply it.</summary><p>dim V = dim ker T + dim range T. Use it to decide injectivity/surjectivity (example: D: P₃ → P₂).<span class="tr">النظرية + مثال الـ derivative.</span></p></details>
     <details><summary>Prove that the composition of two linear maps is linear and that its matrix is BA.</summary><p>(S∘T)(cu+dv) = S(cT(u)+dT(v)) = c(S∘T)(u) + d(S∘T)(v). Matrix: columns of BA are B(Aeⱼ) = (BA)eⱼ.<span class="tr">التركيب خطي، والـ matrix بتاعه BA.</span></p></details>
   </div>
+  <div class="block lab-end">
+    <h3>تاسك آخر الشابتر: kernel وrange وتحويل خطي</h3>
+    <p class="goal"><b>الهدف:</b> تربطي التحويل بمصفوفته وتحددي one-to-one/onto. (الفصل الثامن: التحويلات الخطية)</p>
+<pre class="cli">T(x, y, z) = (x + y, y − z)</pre>
+    <ol>
+      <li>اكتبي الـ standard matrix A.</li>
+      <li>احسبي ker T وdim(ker T).</li>
+      <li>احسبي range T وقولي هل T one-to-one؟ هل onto؟</li>
+      <li>تحققي من dim V = dim ker + dim range.</li>
+    </ol>
+    <details class="ans"><summary>الحل خطوة بخطوة (افتحيه بعد ما تحاولي)</summary><div class="solbody">
+<pre class="cli">A = | 1  1  0 |
+    | 0  1 -1 |
+
+ker T: x + y = 0 , y − z = 0  ⇒  y = −x , z = y = −x
+     ⇒ (x, y, z) = x(1, −1, −1)
+     basis {(1, −1, −1)}  ⇒ dim ker = 1
+
+range T = Col(A) = span{(1,0), (1,1), (0,−1)} = ℝ²  ⇒ dim range = 2
+dim V = 3 = 1 + 2 ✓
+
+T ليست one-to-one (الـ kernel فيه أكتر من الصفر)
+T onto ℝ² (الـ range كل ℝ²)</pre>
+      <span class="tr">بُعده 3 وrange بُعدها 2، فلازم الـ kernel تكون بُعدها 1. وأي تحويل من ℝ³ لـ ℝ² مستحيل يكون one-to-one لأن مفيش مكان لـ 3 متجهات مستقلة في الصورة.</span>
+    </div></details>
+  </div>
+
 </section>
 
 <!-- ================= CH9 EIGENVALUES ================= -->
-<section class="view" id="v-ch9" style="--k:var(--c3)" hidden>
+<section class="view" id="v-ch9" style="--k:var(--c9)" hidden>
   <div class="chap-head"><svg class="doodle art" viewBox="0 0 160 120" role="img" aria-label="eigenvector"><path class="s" d="M20 90L120 30"/><path class="s dash" d="M20 90L80 60"/><path class="s" d="M40 85L140 25" opacity=".4"/><text class="t" x="80" y="115" text-anchor="middle">Av = λv · χ(λ) = det(λI − A)</text></svg><small>Chapter 9 · Sections 9.1 – 9.3</small><h2>Eigenvalues &amp; Cayley–Hamilton</h2><p>Eigenvalues and eigenvectors, the characteristic polynomial, eigenspaces, similar matrices, and the Cayley–Hamilton theorem.</p><span class="tr">القيم الذاتية والمتجهات الذاتية، الـ characteristic polynomial، الـ eigenspace، المصفوفات المتشابهة، ونظرية Cayley–Hamilton.</span></div>
   <div class="chapvid"><div class="cv-h">🎬 شرح بالعربي (فيديو)<span>اتفرجي عليه الأول، وبعدين ذاكري من الملخص تحت.</span></div><div class="cv-b"><a class="cvid" href="https://www.youtube.com/watch?v=Y5ADqqTc-rc" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span><b>Eigenvalues and Eigenvectors: مقدمة في القيم والمتجهات الذاتية</b><small>1:37:12 · Dr. Ahmed Hagag</small></span></a><a class="cvid" href="https://www.youtube.com/watch?v=y3YMRcDc0QE" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span><b>Diagonalization Part 1: كيف تُبسط المصفوفات</b><small>1:09:21 · Dr. Ahmed Hagag</small></span></a><a class="cvid" href="https://www.youtube.com/watch?v=fAc2hFo2-3U" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span><b>Diagonalization Part 2: أمثلة إضافية على المصفوفات القابلة للتحويل</b><small>1:09:58 · Dr. Ahmed Hagag</small></span></a></div></div>
   <div class="mm" data-map></div>
@@ -1519,6 +1831,18 @@ A(A − 4I) = 5I  →  A⁻¹ = (1/5)(A − 4I) = (1/5) | −3  4 |
 check: A · (A − 4I) = | 1 4 ; 2 3 | · | −3 4 ; 2 −1 | = | 5 0 ; 0 5 | ✓</pre><span class="tr">من الـ Cayley–Hamilton طلع A² = 4A + 5I، فقسمنا على A وحصلنا المعكوس بدون ما نحسب adjoint.</span></details>
   </div>
 
+    <details class="deep"><summary>شرح أعمق: eigenvalue = الاتجاه اللي المصفوفة مش بتغيّره</summary><div class="dbody">
+      <p>معظم المتجهات لما تضربيها في A بتتغير اتجاهها. الـ eigenvector هو المتجه اللي بيفضل على نفس الخط، والمصفوفة بتعمله تكبير أو تصغير بس: Av = λv. الـ λ هو معامل التكبير (وممكن يكون سالب = انعكاس، أو صفر = ضغط على الصفر).</p>
+      <ul>
+        <li><b>منين بنجيب λ؟</b> من det(λI − A) = 0. ده polynomial درجته n، فمصفوفة n×n عندها n جذر بالعد مع التكرار (ممكن مركبة).</li>
+        <li><b>اختبار سريع 2×2:</b> مجموع القيم = trace، وحاصل ضربهم = det. استخدميه للتأكد قبل ما تكملي.</li>
+        <li><b>Eigenspace:</b> Null(λI − A). الـ geometric multiplicity = بُعدها، ولازم تكون ≤ التكرار الجبري.</li>
+        <li><b>لي فايدة؟</b> لو عندك n متجهات مستقلة، A = PDP⁻¹ وD diagonal. ساعتها Aᵏ = PDᵏP⁻¹، وحساب القوى بيبقى تافه.</li>
+        <li><b>Cayley–Hamilton:</b> المصفوفة بتحقق polynomial بتاعها، χ(A) = 0. من المعادلة دي بنطلع A⁻¹ من الحد الثابت من غير adjoint ولا Gauss.</li>
+      </ul>
+      <p><b>فخ:</b> λ = 0 eigenvalue معناها det = 0 ومصفوفة singular. ومصفوفة ممكن يكون لها eigenvalues مركبة (زي مصفوفة الدوران 90°: λ = ±i) — دي مش عيب، معناها مفيش اتجاه حقيقي بيفضل ثابت.</p>
+    </div></details>
+
   <div class="block essay">
     <h3>Expected essay questions</h3>
     <details><summary>Define eigenvalue and eigenvector. Find them for a given 2×2 matrix.</summary><p>Av = λv, v ≠ 0. Steps: χ(λ) = det(λI − A), roots, then Null(λI − A) for each root. Example in 9.1.<span class="tr">التعريف + الخطوات + المثال.</span></p></details>
@@ -1526,10 +1850,39 @@ check: A · (A − 4I) = | 1 4 ; 2 3 | · | −3 4 ; 2 −1 | = | 5 0 ; 0 5 | �
     <details><summary>State the Cayley–Hamilton theorem and use it to compute A⁻¹.</summary><p>χ_A(A) = 0; for a 2×2 with χ = λ² − 4λ − 5 see 9.3.<span class="tr">نظرية Cayley–Hamilton + المثال.</span></p></details>
     <details><summary>Show that eigenvectors of distinct eigenvalues are linearly independent.</summary><p>Induction on the number of vectors: suppose c₁v₁ + … + cₖvₖ = 0; apply A and subtract λₖ times the original to remove vₖ, then use the induction hypothesis.<span class="tr">بالـ induction.</span></p></details>
   </div>
+  <div class="block lab-end">
+    <h3>تاسك آخر الشابتر: eigenvalues ومعكوس بـ Cayley–Hamilton</h3>
+    <p class="goal"><b>الهدف:</b> تطلعي القيم والمتجهات، وتستخدمي النظرية في المعكوس. (الفصل التاسع: القيم الذاتية)</p>
+<pre class="cli">A = | 2  1 |
+    | 2  3 |</pre>
+    <ol>
+      <li>احسبي χ(λ) = det(λI − A) وقيمها.</li>
+      <li>لكل eigenvalue، اطلعي eigenvector واحد، وتحققتي من Av = λv.</li>
+      <li>استخدمي Cayley–Hamilton لإيجاد A⁻¹.</li>
+    </ol>
+    <details class="ans"><summary>الحل خطوة بخطوة (افتحيه بعد ما تحاولي)</summary><div class="solbody">
+<pre class="cli">χ(λ) = | λ−2   −1 | = (λ−2)(λ−3) − 2 = λ² − 5λ + 4 = (λ−1)(λ−4)
+       |  −2  λ−3 |
+⇒ λ = 1, 4        (check: sum = 5 = trace, product = 4 = det ✓)
+
+λ = 1: (I − A) = | −1 −1 ; −2 −2 |  ⇒ x + y = 0 ⇒ v = (1, −1)
+check: A(1,−1) = (1,−1) ✓
+
+λ = 4: (4I − A) = | 2 −1 ; −2 1 | ⇒ 2x − y = 0 ⇒ v = (1, 2)
+check: A(1,2) = (4,8) = 4(1,2) ✓
+
+Cayley–Hamilton: A² − 5A + 4I = 0
+A(A − 5I) = −4I  ⇒  A⁻¹ = −¼(A − 5I) = ¼(5I − A)
+A⁻¹ = ¼ | 3 −1 | = |  3/4  −1/4 |
+        | −2 2 |   | −1/2   1/2 |</pre>
+      <span class="tr">تحقق سريع للمعكوس: det(A) = 4، والقانون 2×2 بيدّي ¼[3 −1; −2 2] — نفس الإجابة. الأثر والحاصل بيفحصوا القيم بسرعة قبل أي حسابات طويلة.</span>
+    </div></details>
+  </div>
+
 </section>
 
 <!-- ================= CH10 INNER PRODUCT ================= -->
-<section class="view" id="v-ch10" style="--k:var(--c4)" hidden>
+<section class="view" id="v-ch10" style="--k:var(--c10)" hidden>
   <div class="chap-head"><svg class="doodle art" viewBox="0 0 160 120" role="img" aria-label="orthogonal projection"><path class="s" d="M20 100L130 30"/><path class="s dash" d="M20 100L80 100"/><path class="s" d="M80 100L130 30"/><text class="t" x="80" y="115" text-anchor="middle">⟨u,v⟩ · proj · Gram–Schmidt</text></svg><small>Chapter 10 · Sections 10.1 – 10.6</small><h2>Inner Product &amp; Gram–Schmidt</h2><p>Dot product and inner products, norm and angle, Cauchy–Schwarz and the triangle inequality, orthogonal projection, orthonormal bases, and the Gram–Schmidt process.</p><span class="tr">الـ dot product والـ inner product، الطول والزاوية، متباينة Cauchy–Schwarz والمثلث، الإسقاط العمودي، الـ orthonormal bases، وGram–Schmidt.</span></div>
   <div class="chapvid"><div class="cv-h">🎬 شرح بالعربي (فيديو)<span>اتفرجي عليه الأول، وبعدين ذاكري من الملخص تحت.</span></div><div class="cv-b"><a class="cvid" href="https://www.youtube.com/watch?v=N2kZXIY3weg" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span><b>Inner Product Space: الضرب الداخلي والطول والزاوية</b><small>1:25:21 · IT Zone Plus</small></span></a></div></div>
   <div class="mm" data-map></div>
@@ -1599,6 +1952,17 @@ u₁ = (1/√2, 1/√2),   u₂ = (−1/√2, 1/√2)
 check: (1,1)·(−1,1) = 0 ✓</pre><span class="tr">المتجه التاني بعد ما استبعدنا منه المكون اللي على w₁، بقى عمودي.</span></details>
   </div>
 
+    <details class="deep"><summary>شرح أعمق: الإسقاط = أقرب نقطة، والـ dot بيقيس الزاوية</summary><div class="dbody">
+      <p>الـ dot product بيقيس قد إيه متجهين «متوافقين» في الاتجاه. لما يكون صفر، مفيش توافق خالص: عموديين. ومن هنا جاية فكرة الإسقاط: عايزة أقرب نقطة على الخط اللي في اتجاه v للنقطة u.</p>
+      <ul>
+        <li><b>اشتقاق القانون:</b> أي نقطة على الخط هي cv. الباقي u − cv لازم يكون عمودي على v عشان cv تكون أقرب نقطة. يبقى ⟨u − cv, v⟩ = 0 ⇒ c = ⟨u,v⟩/⟨v,v⟩. عشان كده proj = (⟨u,v⟩/⟨v,v⟩)v.</li>
+        <li><b>الـ remainder:</b> u − proj عمودي على v دايمًا، وده اللي بيخلي proj أقرب نقطة (فيثاغورس).</li>
+        <li><b>Orthonormal basis:</b> لو الأساس متعامد وكل متجه طوله 1، الإحداثيات بتبقى مجرد dot products — مفيش نظام معادلات خالص.</li>
+        <li><b>Gram–Schmidt:</b> بناخد v₁ زي ما هو، وبنشيل من كل متجه جديد إسقاطاته على اللي قبله. اللي فاضل بيبقى عمودي عليهم، وبعدين نطبّع في الآخر.</li>
+      </ul>
+      <p><b>أخطاء شائعة:</b> نسيان التطبيع (normalisation) في الآخر، أو استخدام قانون الإسقاط على v واحد لما المطلوب إسقاط على subspace كامل — ساعتها لازم نجمع الإسقاطات على أساس متعامد للـ subspace. وفي Cauchy–Schwarz دايمًا |⟨u,v⟩| ≤ ‖u‖‖v‖، ولو التساوي حصل يبقى المتجهين على نفس الخط.</p>
+    </div></details>
+
   <div class="block essay">
     <h3>Expected essay questions</h3>
     <details><summary>State the axioms of an inner product and show that the dot product satisfies them.</summary><p>Symmetry, linearity in the first slot, positivity. For the dot product: u·v = v·u, linear by distributivity, and v·v = Σvᵢ² ≥ 0 with equality iff v = 0.<span class="tr">الثلاثة شروط واثبتيهم للـ dot.</span></p></details>
@@ -1606,10 +1970,38 @@ check: (1,1)·(−1,1) = 0 ✓</pre><span class="tr">المتجه التاني �
     <details><summary>Compute the orthogonal projection of u onto v and show the remainder is orthogonal to v.</summary><p>proj = (⟨u,v⟩/⟨v,v⟩)v; ⟨u − proj, v⟩ = ⟨u,v⟩ − ⟨u,v⟩ = 0. Example in 10.4.<span class="tr">المثال في 10.4.</span></p></details>
     <details><summary>Apply Gram–Schmidt to a basis of R² (or R³) and give the orthonormal basis.</summary><p>Follow 10.6: subtract projections on previous wⱼ, then normalise. Example: B = {(1,1),(0,1)}.<span class="tr">اتبعي الخطوات بالترتيب.</span></p></details>
   </div>
+  <div class="block lab-end">
+    <h3>تاسك آخر الشابتر: Gram–Schmidt وإسقاط</h3>
+    <p class="goal"><b>الهدف:</b> تحوّلي أساس عادي لأساس متعامد ومطبّع، وتستخدميه في الإسقاط. (الفصل العاشر: الـ inner product)</p>
+<pre class="cli">v₁ = (1, 1, 0),  v₂ = (1, 0, 1)</pre>
+    <ol>
+      <li>طبّقي Gram–Schmidt للحصول على u₁ وu₂.</li>
+      <li>تحققي إن u₁ · u₂ = 0 وإن الطولين = 1.</li>
+      <li>احسبي إسقاط u = (2, 1, 2) على v = (1, 0, 1).</li>
+    </ol>
+    <details class="ans"><summary>الحل خطوة بخطوة (افتحيه بعد ما تحاولي)</summary><div class="solbody">
+<pre class="cli">w₁ = v₁ = (1, 1, 0)
+w₂ = v₂ − (⟨v₂,w₁⟩/⟨w₁,w₁⟩) w₁
+   = (1, 0, 1) − (1/2)(1, 1, 0)
+   = (1/2, −1/2, 1)
+
+u₁ = w₁/‖w₁‖ = (1/√2, 1/√2, 0)
+u₂ = w₂/‖w₂‖ ;  ‖w₂‖ = √(1/4 + 1/4 + 1) = √(3/2)
+u₂ = (1/√6, −1/√6, 2/√6)
+
+check: u₁·u₂ = 1/√12 − 1/√12 + 0 = 0 ✓
+       ‖u₁‖ = 1، ‖u₂‖ = √(1/6 + 1/6 + 4/6) = 1 ✓
+
+proj_v(u) = (⟨u,v⟩/⟨v,v⟩) v = ((2+2)/2)(1,0,1) = (2, 0, 2)
+u − proj = (0, 1, 0) ، و (0,1,0)·(1,0,1) = 0 ✓</pre>
+      <span class="tr">الخطوة اللي بتتنسي هي التطبيع في الآخر. ولاحظي إن w₂ مش طوله 1، فلو حسبتي الإحداثيات بيه مباشرة هتطلع غلط — لازم u₂ المطبّع. الإسقاط على v واحد مش محتاج u₂ خالص.</span>
+    </div></details>
+  </div>
+
 </section>
 
 <!-- ================= LAB / PRACTICE ================= -->
-<section class="view" id="v-lab" style="--k:var(--c7)" hidden>
+<section class="view" id="v-lab" style="--k:var(--lab)" hidden>
   <div class="chap-head"><svg class="doodle art" viewBox="0 0 160 120" role="img" aria-label="notebook table and pencil"><rect class="f" x="18" y="8" width="104" height="104" rx="6"/><path class="s" d="M28 30h84"/><path class="s" d="M28 48h84"/><path class="s" d="M28 66h84"/><path class="s" d="M28 84h84"/><path class="s" d="M60 22v74"/><text class="t" x="32" y="43">i</text><text class="t" x="66" y="43">T(n)</text><path class="f" d="M128 30l14 14-44 44-18 4 4-18z"/></svg><small>Practice · Shahd's notes + extra exam-style problems</small><h2>Problem Lab</h2><p>Every example from the lecture notes plus extra problems, each solved step by step.</p><span class="tr">كل أمثلة كشكول شهد ومسائل زيادة شكل الامتحان، محلولة خطوة خطوة.</span></div>
   
 
@@ -1758,6 +2150,11 @@ check eq.3: −3(−66) + 2(−25) − 44 = 104 → 104/13 = 8 ✓</pre><span cl
         <button data-f="3" aria-pressed="false">Gauss</button>
         <button data-f="4" aria-pressed="false">Inverse</button>
         <button data-f="5" aria-pressed="false">Determinants</button>
+        <button data-f="6" aria-pressed="false">Vector Spaces</button>
+        <button data-f="7" aria-pressed="false">Basis &amp; Dim</button>
+        <button data-f="8" aria-pressed="false">Transformations</button>
+        <button data-f="9" aria-pressed="false">Eigenvalues</button>
+        <button data-f="10" aria-pressed="false">Inner Product</button>
       </div>
       <div class="dg-ctl"><label>Type <select id="eType"></select></label><span class="muted">Showing <b id="eShown"></b></span><button class="btn ghost" type="button" id="eOpen">Open all answers</button><button class="btn ghost" type="button" id="eClose">Close all</button></div>
       <div id="eList"></div>
@@ -2245,13 +2642,68 @@ orthonormal basis: coordinates = ⟨v, uᵢ⟩     Gram–Schmidt: subtract proj
    [9,"Cayley–Hamilton: if χ(λ) = λ² − 4λ − 5, then A² equals…",["4A + 5I","4A − 5I","−4A − 5I","5A + 4I"],0,"A² − 4A − 5I = 0."],
    [10,"The dot product (1, 2) · (2, −1) equals…",["0 (so they are orthogonal)","4","−1","5"],0,"2 − 2 = 0 ⇒ متعامدين."],
    [10,"For v₁ = (1, 1) and v₂ = (0, 1), Gram–Schmidt gives w₂ =",["(−1/2, 1/2)","(1/2, 1/2)","(0, 1)","(1, 0)"],0,"w₂ = v₂ − (1/2)(1,1)."],
-   [10,"Cauchy–Schwarz inequality states that |⟨u, v⟩| ≤",["‖u‖ + ‖v‖","‖u‖‖v‖","‖u‖² + ‖v‖²","1"],1,"حاصل الضرب الداخلي أقل من أو يساوي ضرب الطولين."]
+   [10,"Cauchy–Schwarz inequality states that |⟨u, v⟩| ≤",["‖u‖ + ‖v‖","‖u‖‖v‖","‖u‖² + ‖v‖²","1"],1,"حاصل الضرب الداخلي أقل من أو يساوي ضرب الطولين."],
+   [6,"The zero vector of a vector space is…",["not unique","unique","only defined in Rⁿ","optional"],1,"الـ zero vector واحد بس، ولو فيه اتنين يبقوا متساويين."],
+   [6,"Which set is a subspace of R³?",["{(x, y, z) : x + 2y − z = 0}","{(x, y, z) : x + y + z = 1}","{(x, y, z) : x ≥ 0}","{(x, y, z) : xyz = 1}"],0,"مستوى بيعدي على الأصل، فمقفول على الجمع والضرب في عدد."],
+   [6,"Which is NOT one of the vector-space axioms?",["u + v = v + u","There is a zero vector","c(u + v) = cu + cv","u · v = v · u for a product of two vectors"],3,"الـ vector space مالوش عملية ضرب متجه × متجه؛ الـ dot product حاجة زيادة في الفصل العاشر."],
+   [6,"span{(1, 2), (2, 4)} is…",["R²","the line y = 2x","{(0, 0)}","the line y = x"],1,"المتجه التاني ضعف الأول، فالاتجاه واحد بس."],
+   [6,"Are (1, 0, 0), (0, 1, 0), (0, 0, 1) linearly independent?",["Yes","No","Only in R²","Cannot tell"],0,"مفيش تركيبة غير تافهة بتساوي الصفر."],
+   [6,"The polynomials of degree exactly 2 (ax² + bx + c, a ≠ 0) form…",["a vector space","not a vector space: the zero polynomial is missing","a subspace of P₂","a basis of P₂"],1,"الصفر درجته مش 2، ومجموع اتنين ممكن تقل درجته."],
+   [6,"If {v₁, v₂, v₃} is linearly independent, then dim span{v₁, v₂, v₃} =",["0","1","2","3"],3,"عدد المتجهات المستقلة = بُعد الـ span."],
+   [6,"Is W = {(x, y) : x + y = 1} a subspace of R²?",["Yes","No, (0, 0) is not in W"],1,"أي subspace لازم تحتوي على الصفر."],
+   [6,"In R³, any set of 4 vectors is…",["independent","dependent","a basis","empty"],1,"أكتر من عدد أبعاد الفضاء ⇒ تبعية مؤكدة."],
+   [6,"The 2×2 matrices with trace 0 form…",["a subspace of M₂₂","not a subspace","the whole M₂₂","only the zero matrix"],0,"الصفر أثره 0، والأثر خطي في الجمع والضرب في عدد."],
+
+   [7,"dim R³ =",["1","2","3","4"],2,"الأساس القياسي فيه 3 متجهات."],
+   [7,"A is 3×5 with rank(A) = 3. Then nullity(A) =",["0","1","2","3"],2,"rank–nullity: 5 − 3 = 2."],
+   [7,"Every basis of R³ contains…",["2 vectors","3 vectors","4 vectors","any number"],1,"كل أساس للفضاء نفسه له نفس العدد = البُعد."],
+   [7,"Is {(1, 0), (0, 1)} a basis of R²?",["Yes","No, only one vector","No, they are dependent","Only over ℂ"],0,"مستقلة وبتولّد R²."],
+   [7,"Row operations on A preserve…",["the column space only","the row space and the null space","the column space and the null space","nothing"],1,"الـ row space والـ null space مش بيتغيروا؛ الـ column space بيتغير."],
+   [7,"A basis for Col(A) is taken from…",["the pivot columns of the original A","the pivot columns of the RREF","all columns of the RREF","the zero rows"],0,"عمليات الصفوف بتحافظ على العلاقات بس، مش على الأعمدة نفسها."],
+   [7,"A is 4×6 and rank(A) = 2. Then nullity(A) =",["2","4","6","8"],1,"6 − 2 = 4."],
+   [7,"If dim V = 4, any set of 5 vectors in V is…",["independent","dependent","a basis","spanning"],1,"أكتر من البُعد ⇒ تبعية."],
+   [7,"dim P₃ (polynomials of degree ≤ 3) =",["2","3","4","5"],2,"الأساس {1, x, x², x³} فيه 4 عناصر."],
+   [7,"Which statement is FALSE?",["rank(A) = dim Col(A)","rank(A) = dim Row(A)","rank(A) = number of pivots","rank(A) = number of columns"],3,"عدد الأعمدة = rank + nullity، مش الـ rank لوحده."],
+
+   [8,"The columns of the standard matrix of T are…",["T(e₁), …, T(eₙ)","e₁, …, eₙ","the rows of T","the kernel of T"],0,"صورة متجهات الأساس القياسي."],
+   [8,"The standard matrix of T(x, y) = (2x, y − x) is…",["[2 0; −1 1]","[2 −1; 0 1]","[2 0; 1 −1]","[0 2; 1 −1]"],0,"T(e₁) = (2, −1)، T(e₂) = (0, 1)."],
+   [8,"T(x, y) = (x + 2, y) is…",["linear","not linear because T(0) ≠ 0","linear only on R²","one-to-one"],1,"أي تحويل خطي لازم يبعت الصفر للصفر."],
+   [8,"For T : V → W, dim V =",["dim ker T + dim range T","dim ker T − dim range T","dim range T only","dim W"],0,"نظرية البُعد للتحويلات الخطية."],
+   [8,"The projection (x, y, z) ↦ (x, y, 0) has kernel of dimension…",["0","1","2","3"],1,"الـ kernel = {(0, 0, z)}، بُعده 1."],
+   [8,"T with matrix [1 0; 0 0] is…",["one-to-one and onto","neither one-to-one nor onto","one-to-one only","onto only"],1,"الـ kernel بُعده 1، والـ range خط مش R²."],
+   [8,"If T has matrix A and S has matrix B, then S∘T has matrix…",["AB","BA","A + B","B⁻¹A"],1,"S بتتطبق بعد T، فالترتيب بيتعكس."],
+   [8,"The matrix of a 90° counter-clockwise rotation in R² is…",["[0 −1; 1 0]","[0 1; −1 0]","[1 0; 0 −1]","[1 1; 1 1]"],0,"e₁ ↦ (0, 1)، e₂ ↦ (−1, 0)."],
+   [8,"If T : R⁴ → R³ is onto, then dim ker T =",["0","1","2","3"],1,"4 = dim ker + dim range = dim ker + 3 ⇒ 1."],
+   [8,"T is one-to-one if and only if…",["ker T = {0}","range T = W","T(0) ≠ 0","det T = 1"],0,"مفيش مدخلين مختلفين بيطلعوا نفس الصورة."],
+
+   [9,"λ is an eigenvalue of A if Av = λv for some…",["v = 0","v ≠ 0","scalar v","matrix v"],1,"المتجه الذاتي لازم يكون غير صفري."],
+   [9,"The characteristic polynomial of A is…",["det(A − λI)","det(λI − A)","det(A) − λ","det(A) + λ"],1,"في الكورس χ(λ) = det(λI − A)."],
+   [9,"The eigenvalues of [3 0; 0 −2] are…",["3 and 2","3 and −2","−3 and 2","0 and 1"],1,"المصفوفة قطرية: القيم على القطر."],
+   [9,"The eigenvalues of an upper-triangular matrix are…",["its diagonal entries","its off-diagonal entries","always 1","the roots of A"],0,"الـ determinant بيطلع حاصل ضرب (λ − aᵢᵢ)."],
+   [9,"A = [2 1; 2 3]. Then χ(λ) =",["λ² − 5λ + 4","λ² + 5λ + 4","λ² − 4λ + 5","λ² − 5λ − 4"],0,"(λ−2)(λ−3) − 2."],
+   [9,"If the eigenvalues are 2 and 3, then trace(A) and det(A) are…",["5 and 6","6 and 5","5 and 5","2 and 3"],0,"المجموع = trace، والحاصل = det."],
+   [9,"If λ = 0 is an eigenvalue of A, then A is…",["invertible","singular","diagonal","identity"],1,"det A = حاصل ضرب القيم = 0."],
+   [9,"Eigenvectors belonging to distinct eigenvalues are…",["always dependent","linearly independent","always orthogonal","equal"],1,"قيم مختلفة ⇒ متجهات مستقلة."],
+   [9,"Cayley–Hamilton says that…",["χ(A) = 0","A = 0","χ(0) = 0","A⁻¹ = χ(A)"],0,"المصفوفة بتحقق polynomial بتاعها."],
+   [9,"The geometric multiplicity of λ is…",["dim Null(λI − A)","the degree of λ in χ","always n","trace(A)"],0,"بُعد الـ eigenspace، ولازم يكون ≤ التكرار الجبري."],
+
+   [10,"(1, 2, 3) · (4, −1, 2) =",["8","10","6","0"],0,"4 − 2 + 6 = 8."],
+   [10,"u and v are orthogonal when…",["⟨u, v⟩ = 0","‖u‖ = ‖v‖","u = v","⟨u, v⟩ = 1"],0,"حاصل الضرب الداخلي صفر."],
+   [10,"‖(3, 4)‖ =",["5","7","12","25"],0,"√(9 + 16) = 5."],
+   [10,"proj_v(u) =",["(⟨u, v⟩ / ⟨v, v⟩) v","(⟨u, v⟩ / ⟨u, u⟩) u","⟨u, v⟩ v","(⟨u, v⟩ / ‖u‖) v"],0,"معامل الإسقاط على v."],
+   [10,"The projection of (3, 4) onto (1, 0) is…",["(3, 0)","(0, 4)","(3, 4)","(1, 0)"],0,"⟨u,v⟩/⟨v,v⟩ = 3، × (1,0)."],
+   [10,"Cauchy–Schwarz says |⟨u, v⟩| ≤",["‖u‖ + ‖v‖","‖u‖ ‖v‖","‖u‖² + ‖v‖²","1"],1,"ولو التساوي حصل يبقى المتجهين على نفس الخط."],
+   [10,"In Gram–Schmidt, w₂ is obtained by…",["subtracting the projection of v₂ on w₁ from v₂","adding v₁ to v₂","normalising v₂","taking v₁ × v₂"],0,"بنشيل الجزء الموازي لـ w₁."],
+   [10,"An orthonormal set is…",["orthogonal and every vector has length 1","just orthogonal","just unit length","always a basis of Rⁿ"],0,"التعريف: متعامدة ومطبّعة."],
+   [10,"For proj = projection of u on v, the vector u − proj is…",["parallel to v","orthogonal to v","zero always","equal to u"],1,"ده اللي بيضمن إن proj أقرب نقطة."],
+   [10,"If {u₁, …, uₙ} is an orthonormal basis, the coordinates of x are…",["⟨x, uᵢ⟩","⟨x, x⟩","‖x‖","0"],0,"مفيش نظام معادلات؛ dot product مباشرة."]
+
   ];
   const list=document.getElementById('qList'), score=document.getElementById('qScore');
   let filter='all', done={};
   function render(){
     const items=Q.map((q,i)=>({q,i})).filter(o=>filter==='all'||String(o.q[0])===filter);
-    list.innerHTML=items.map(({q,i},n)=>'<div class="q" data-i="'+i+'"><p>'+(n+1)+'. <span class="pill">'+({"1": "Matrices", "2": "Systems", "3": "Gauss", "4": "Inverse", "5": "Determinants"}[q[0]]||'Ch'+q[0])+'</span> <span class="pill">'+(/^True or False/.test(q[1])?'True/False':/____/.test(q[1])?'Fill in':/^What is printed/.test(q[1])?'Output':'MCQ')+'</span> '+q[1]+'</p><div class="opts">'+
+    list.innerHTML=items.map(({q,i},n)=>'<div class="q" data-i="'+i+'"><p>'+(n+1)+'. <span class="pill">'+({"1": "Matrices", "2": "Systems", "3": "Gauss", "4": "Inverse", "5": "Determinants", "6": "Vector spaces", "7": "Basis", "8": "Transformations", "9": "Eigenvalues", "10": "Inner product"}[q[0]]||'Ch'+q[0])+'</span> <span class="pill">'+(/^True or False/.test(q[1])?'True/False':/____/.test(q[1])?'Fill in':/^What is printed/.test(q[1])?'Output':'MCQ')+'</span> '+q[1]+'</p><div class="opts">'+
       q[2].map((o,j)=>'<button type="button" data-j="'+j+'">'+o+'</button>').join('')+'</div><div class="why note" hidden></div></div>').join('');
     list.querySelectorAll('.q').forEach(el=>{const i=+el.dataset.i; if(done[i]!==undefined) mark(el,i,done[i])});
     upd();
@@ -2587,7 +3039,13 @@ orthonormal basis: coordinates = ⟨v, uᵢ⟩     Gram–Schmidt: subtract proj
    [5,"List","State the effect of each ERO on the determinant.","Swap: −det; cRᵢ: c·det; Rᵢ + cRⱼ: unchanged.","الجدول."],
    [5,"Calculation","det A = 2, det B = −3 (3×3). Find det(AB), det(A⁻¹), det(Aᵀ), det(2A), det(A²B⁻¹).","−6; 1/2; 2; 16; −4/3.","القواعد."],
    [5,"Proof","Prove det(A⁻¹) = 1/det(A).","det(A)det(A⁻¹) = det(AA⁻¹) = det(I) = 1.","من det(AB)."],
-   [5,"Explain","Explain why det [1 2 3; 2 4 6; 7 8 9] = 0 without computing.","Row 2 = 2·Row 1.","صف مضاعف."]
+   [5,"Explain","Explain why det [1 2 3; 2 4 6; 7 8 9] = 0 without computing.","Row 2 = 2·Row 1.","صف مضاعف."],
+   [6,"Proof","Prove that W = {(x, y, z) : x + y + z = 0} is a subspace of R³.","(0,0,0) ∈ W. If u, v ∈ W then (x₁+x₂)+(y₁+y₂)+(z₁+z₂) = 0+0 = 0, and c(x+y+z) = c·0 = 0, so W is closed under addition and scalar multiplication.","اختبار الـ subspace: الصفر + الجمع + الضرب في عدد."],
+   [7,"Calculation","A = [1 0 2 1; 0 1 3 2; 1 2 8 5]. Find rank(A), nullity(A), and a basis of Null(A).","R₃ − R₁ − 2R₂ = 0 ⇒ RREF = [1 0 2 1; 0 1 3 2; 0 0 0 0]. rank = 2, nullity = 2, basis {(−2,−3,1,0), (−1,−2,0,1)}.","rank + nullity = 4 أعمدة."],
+   [8,"Calculation","T(x, y, z) = (x + y, y − z). Find the standard matrix, ker T and range T; is T one-to-one? onto?","A = [1 1 0; 0 1 −1]. ker T = span{(1,−1,−1)}; range T = R². Not one-to-one, but onto R².","3 = 1 + 2."],
+   [9,"Calculation","Find the eigenvalues and eigenvectors of A = [2 1; 2 3], then use Cayley–Hamilton to find A⁻¹.","χ(λ) = λ² − 5λ + 4 = (λ−1)(λ−4). Eigenvectors (1,−1) for λ=1 and (1,2) for λ=4. A² − 5A + 4I = 0 ⇒ A⁻¹ = ¼(5I − A) = ¼[3 −1; −2 2].","تحقق: trace = 5، det = 4."],
+   [10,"Calculation","Apply Gram–Schmidt to v₁ = (1,1,0), v₂ = (1,0,1), then project u = (2,1,2) onto v = (1,0,1).","u₁ = (1/√2, 1/√2, 0); w₂ = (1/2, −1/2, 1); u₂ = (1/√6, −1/√6, 2/√6). proj_v(u) = (4/2)(1,0,1) = (2,0,2).","التطبيع في الآخر، والباقي u − proj عمودي على v."]
+
   ];
   const eList=document.getElementById('eList'),types=[...new Set(ES.map(e=>e[1]))];
   document.getElementById('eCount').textContent=ES.length;
@@ -2595,7 +3053,7 @@ orthonormal basis: coordinates = ⟨v, uᵢ⟩     Gram–Schmidt: subtract proj
   let fc='all';
   function render(){
     const t=fT.value,items=ES.filter(e=>(fc==='all'||String(e[0])===fc)&&(!t||e[1]===t));
-    eList.innerHTML=items.map((e,i)=>`<div class="eq"><p><b>${i+1}.</b> <span class="pill">${{"1": "Matrices", "2": "Systems", "3": "Gauss", "4": "Inverse", "5": "Determinants"}[e[0]]||'Ch'+e[0]}</span> <span class="pill">${e[1]}</span> ${e[2]}</p><details><summary>Show model answer</summary><div class="ea">${e[3]}<span class="tr">${e[4]}</span></div></details></div>`).join('')||'<p class="muted">No questions.</p>';
+    eList.innerHTML=items.map((e,i)=>`<div class="eq"><p><b>${i+1}.</b> <span class="pill">${{"1": "Matrices", "2": "Systems", "3": "Gauss", "4": "Inverse", "5": "Determinants", "6": "Vector spaces", "7": "Basis", "8": "Transformations", "9": "Eigenvalues", "10": "Inner product"}[e[0]]||'Ch'+e[0]}</span> <span class="pill">${e[1]}</span> ${e[2]}</p><details><summary>Show model answer</summary><div class="ea">${e[3]}<span class="tr">${e[4]}</span></div></details></div>`).join('')||'<p class="muted">No questions.</p>';
     document.getElementById('eShown').textContent=items.length;
   }
   document.getElementById('eFilters').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;fc=b.dataset.f;document.querySelectorAll('#eFilters button').forEach(x=>x.setAttribute('aria-pressed',x===b));render();});
