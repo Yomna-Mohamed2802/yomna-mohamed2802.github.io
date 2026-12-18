@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ملخص أم سميحة لتجنب الفضيحة</title>
-<meta name="site-version" content="hub-2026-12-14-r13">
+<meta name="site-version" content="hub-2026-12-14-r14">
 <script>
 (function(){
   try{
-    var cur='hub-2026-12-14-r13';
+    var cur='hub-2026-12-14-r14';
     fetch(location.pathname+'?nocache='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():'';}).then(function(t){
       var m=t.match(/name="site-version" content="([^"]+)"/);
       if(m&&m[1]!==cur&&!sessionStorage.getItem('reloaded-'+m[1])){sessionStorage.setItem('reloaded-'+m[1],'1');location.reload();}
@@ -134,6 +134,26 @@ header::after{background:linear-gradient(90deg,var(--c1) 0 20%,var(--c2) 20% 40%
     </a>
   </div>
 </main>
+<footer class="wrap" style="margin-top:40px;padding-block:24px 34px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;color:var(--muted);font-size:.9rem">
+  <span>ملخص أم سميحة · Yomna Mohamed</span>
+  <span id="visits" hidden style="display:inline-flex;align-items:center;gap:7px"></span>
+</footer>
+<script>
+(function(){
+  var el=document.getElementById('visits');
+  if(!el||window.top!==window.self)return;
+  var base='https://abacus.jasoncameron.dev/',ns='yomna-mohamed',key='om-samiha';
+  var counted=false;try{counted=sessionStorage.getItem('om-samiha-counted')==='1';}catch(e){}
+  fetch(base+(counted?'get':'hit')+'/'+ns+'/'+key,{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(d){
+    if(!d||typeof d.value!=='number')return;
+    try{sessionStorage.setItem('om-samiha-counted','1');}catch(e){}
+    el.innerHTML='<svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" style="flex:none"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12Z" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>';
+    var b=document.createElement('b');b.style.color='var(--fg)';b.style.fontWeight='700';b.textContent=d.value.toLocaleString('en-US');
+    el.append(b,document.createTextNode(' زيارة'));
+    el.hidden=false;
+  }).catch(function(){});
+})();
+</script>
 <script>
 (function(){
   var root=document.documentElement,btn=document.getElementById('themeBtn');
