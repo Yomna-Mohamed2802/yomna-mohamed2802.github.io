@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Data Structures in Java</title>
-<meta name="site-version" content="ds-2026-11-05-r9">
+<meta name="site-version" content="ds-2026-12-18-r10">
 <script>
 (function(){
   /* auto-update: if the server has a newer version than this cached copy, reload once */
   try{
-    var cur='ds-2026-11-05-r9';
+    var cur='ds-2026-12-18-r10';
     fetch(location.pathname+'?nocache='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():'';}).then(function(t){
       var m=t.match(/name="site-version" content="([^"]+)"/);
       if(m&&m[1]!==cur&&!sessionStorage.getItem('reloaded-'+m[1])){sessionStorage.setItem('reloaded-'+m[1],'1');location.reload();}
@@ -640,9 +640,12 @@ details.ans .tr{border:0!important;padding:0!important}
   <button role="tab" data-v="ch3" style="--k:var(--c3)"><i></i>ArrayList</button>
   <button role="tab" data-v="ch4" style="--k:var(--c4)"><i></i>Linked List</button>
   <button role="tab" data-v="ch5" style="--k:var(--lab)"><i></i>Stack</button>
+  <button role="tab" data-v="ch6" style="--k:var(--c8)"><i></i>Queue</button>
+  <button role="tab" data-v="ch7" style="--k:var(--c5)"><i></i>Map</button>
   <button role="tab" data-v="lab" style="--k:var(--c7)"><i></i>Code Lab</button>
   <button role="tab" data-v="bank" style="--k:var(--c4)"><i></i>Question Bank</button>
   <button role="tab" data-v="quiz" style="--k:var(--c5)"><i></i>Quiz</button>
+  <button role="tab" data-v="exams" style="--k:var(--c7)"><i></i>Past Exams</button>
   <button role="tab" data-v="review" style="--k:var(--c6)"><i></i>Night Before</button>
 </div></nav>
 
@@ -1431,6 +1434,695 @@ pop() on empty → Caught: Stack is empty — cannot pop</pre>
     <details><summary>Write push and pop for ArrayStack with overflow and underflow checks.</summary><p>See the ArrayStack code above.<span class="tr">الكود.</span></p></details>
   </div>
 </section>
+<!-- ================= CH6 QUEUE ================= -->
+<section class="view" id="v-ch6" style="--k:var(--c8)" hidden>
+  <div class="chap-head"><svg class="doodle art" viewBox="0 0 160 120" role="img" aria-label="queue: enqueue at the rear and dequeue from the front"><rect class="f" x="42" y="44" width="28" height="30" rx="4"/><text class="t" x="56" y="64" text-anchor="middle">10</text><rect class="f" x="78" y="44" width="28" height="30" rx="4"/><text class="t" x="92" y="64" text-anchor="middle">20</text><rect class="f" x="114" y="44" width="28" height="30" rx="4"/><text class="t" x="128" y="64" text-anchor="middle">30</text><path class="s" d="M4 59h26M24 53l7 6-7 6"/><path class="s" d="M156 59h-8M154 53l-6 6 6 6"/><text class="t" x="24" y="34" text-anchor="middle">front</text><text class="t" x="138" y="34" text-anchor="middle">rear</text><text class="t" x="80" y="98" text-anchor="middle">FIFO</text></svg><small>Chapter 6 · lecture pages 62–81</small><h2>Queue</h2><p>FIFO, circular arrays, linked-list queues and Java's built-in Queue / ArrayDeque.</p><span class="tr">الـ Queue: أول واحد يدخل أول واحد يخرج، تنفيذ بالـ Array الدائري أو الـ Linked List، وكلاسات Java الجاهزة.</span></div>
+  <div class="mm" data-map></div>
+
+  <div class="block">
+    <h3>From stack to queue</h3>
+    <ul>
+      <li><b>Stack rule:</b> LIFO (Last In, First Out) — the most recently added item is removed first, like a stack of plates where you always take the top one.<span class="tr">الـ Stack: آخر واحد دخل أول واحد يطلع.</span></li>
+      <li><b>Queue rule:</b> what if the rule changes to “the first item that arrives must be the first item to be served”? That is FIFO.<span class="tr">الـ Queue: أول واحد يوصل هو أول واحد يتخدم.</span></li>
+      <li><b>Restriction:</b> add at the back (rear) and remove from the front only. This is exactly the world of the Queue.<span class="tr">الإضافة من ورا (rear) والحذف من قدام (front) بس.</span></li>
+    </ul>
+  </div>
+
+  <div class="block">
+    <h3>6.1 What is a queue?</h3>
+    <ul>
+      <li><b>Queue:</b> a linear abstract data type in which elements are inserted at one end, called the <b>rear</b>, and removed from the other end, called the <b>front</b>.<span class="tr">هيكل خطي: الإدخال من الـ rear والحذف من الـ front.</span></li>
+      <li><b>FIFO:</b> First In, First Out — the first element added is the first one removed.<span class="tr">أول واحد يدخل هو أول واحد يخرج.</span></li>
+      <li><b>Real-life example:</b> a line at a movie ticket counter — the first person in line gets the first ticket; new people join at the back and leave from the front.<span class="tr">طابور تذاكر السينما: أول واحد في الطابور ياخد أول تذكرة، والجديد يقف في الآخر.</span></li>
+      <li><b>Other examples:</b> supermarket checkout, printer jobs, call center waiting line.<span class="tr">الكاشير، طابور الطباعة، والانتظار في الكول سنتر.</span></li>
+    </ul>
+  </div>
+
+  <div class="block">
+    <h3>Core concepts &amp; standard operations</h3>
+    <ul>
+      <li><b>Rear / Back:</b> the endpoint where elements are inserted or added; this operation is historically called <b>Enqueue</b>.<span class="tr">الـ rear هو مكان الإضافة (Enqueue).</span></li>
+      <li><b>Front:</b> the endpoint where elements are removed or deleted; this operation is historically called <b>Dequeue</b>.<span class="tr">الـ front هو مكان الحذف (Dequeue).</span></li>
+      <li><b>Two ends, two jobs:</b> rear is responsible for insertion; front is responsible for deletion.<span class="tr">طرف للإضافة وطرف للحذف.</span></li>
+    </ul>
+    <div class="tw"><table>
+      <tr><th>Operation</th><th>Purpose</th><th>Time</th></tr>
+      <tr><td>enqueue()</td><td>Add an element at the rear of the queue</td><td>O(1)</td></tr>
+      <tr><td>dequeue()</td><td>Remove and return the element at the front</td><td>O(1)</td></tr>
+      <tr><td>peek() / front()</td><td>Return the front element without removing it</td><td>O(1)</td></tr>
+      <tr><td>isEmpty()</td><td>Check whether the queue has no elements</td><td>O(1)</td></tr>
+      <tr><td>size()</td><td>Return the number of elements</td><td>O(1)</td></tr>
+      <tr><td>isFull()</td><td>Check whether a fixed-size queue reached its capacity</td><td>O(1)</td></tr>
+    </table></div>
+    <span class="tr">كل العمليات الأساسية O(1) ثابتة، زي الـ Stack.</span>
+  </div>
+
+  <div class="block">
+    <h3>5.4 How to build a queue (ADT)</h3>
+    <ul>
+      <li><b>Abstract Data Type:</b> a queue is an ADT — it defines which operations exist, not how the data is stored.<span class="tr">الـ Queue نوع مجرّد: بيحدد العمليات مش طريقة التخزين.</span></li>
+      <li><b>Array-based queue:</b> use an array with two variables: <code>front</code> (index of the first element) and <code>rear</code> (index of the last element). Enqueue increments rear and places the item; dequeue saves <code>array[front]</code> then increments front.<span class="tr">array + متغيرين front و rear.</span></li>
+      <li><b>The array problem:</b> if front and rear keep incrementing, they eventually run off the end of the array. The fix is a <b>circular array</b>: when rear reaches the end, wrap around to index 0 using <code>% capacity</code>.<span class="tr">المشكلة إن المؤشرات تخرج من آخر الـ array، والحل اللف بالـ modulo.</span></li>
+      <li><b>Linked-list queue:</b> use a singly linked list with both a <code>head</code> (front) and a <code>tail</code> (rear) pointer. Enqueue adds a node at the tail; dequeue removes the node at the head.<span class="tr">singly linked list بـ head و tail: إضافة من الآخر وحذف من الأول.</span></li>
+    </ul>
+    <div class="tw"><table>
+      <tr><th></th><th>Array-based queue</th><th>Linked-list queue</th><th class="ar">بالعربي</th></tr>
+      <tr><td>How</td><td>Array + front and rear indices (circular to wrap)</td><td>Singly linked list with head (front) and tail (rear)</td><td class="ar">الطريقة</td></tr>
+      <tr><td>Enqueue</td><td>Increment rear (mod capacity), store at array[rear]</td><td>Add a new node at the tail</td><td class="ar">الإضافة</td></tr>
+      <tr><td>Dequeue</td><td>Read array[front], increment front (mod capacity)</td><td>Remove the node at the head</td><td class="ar">الحذف</td></tr>
+      <tr><td>Pros</td><td>Very fast, cache-friendly</td><td>Grows and shrinks dynamically; no fixed size limit</td><td class="ar">المميزات</td></tr>
+      <tr><td>Cons</td><td>Fixed capacity (unless resized, which is complex for circular queues)</td><td>Slightly slower than arrays due to reference overhead</td><td class="ar">العيوب</td></tr>
+    </table></div>
+    <div class="dg" data-dg="queue"></div>
+  </div>
+
+  <div class="block">
+    <h3>Types of queues &amp; the false-overflow problem</h3>
+    <ul>
+      <li><b>Simple Queue (Linear):</b> the basic FIFO line; enqueue at the rear, dequeue at the front, but freed cells at the beginning cannot be reused.<span class="tr">الطابور البسيط: إضافة من ورا وحذف من قدام، ومش بيستغل الأماكن اللي فضيت.</span></li>
+      <li><b>Circular Queue:</b> fixed-size array that reuses empty spaces at the beginning by wrapping around with <code>%</code>.<span class="tr">الطابور الدائري: بيلف على الأول ويستغل الأماكن الفاضية.</span></li>
+      <li><b>Priority Queue:</b> processes elements by priority, not by arrival order (just for information; a standard queue has no priority).<span class="tr">Priority Queue: بالأولوية مش بترتيب الوصول.</span></li>
+      <li><b>Double-Ended Queue (Deque):</b> insertion and deletion are allowed at both ends; Java's ArrayDeque implements it.<span class="tr">Deque: إضافة وحذف من الطرفين.</span></li>
+      <li><b>False overflow:</b> enqueue 4, 5, 6, 3, 9 into an array of size 5, then dequeue 4, 5, 6, 3. Now front = 4 and rear = 4; indices 0–3 are free, but a linear queue still reports overflow on the next enqueue.<span class="tr">False overflow: في أماكن فاضية في الأول بس الطابور الخطي يقولك مليان.</span></li>
+    </ul>
+    <div class="tw"><table>
+      <tr><th>Limitation of a simple array queue</th><th>Meaning</th></tr>
+      <tr><td>Fixed capacity</td><td>The queue has a limited size</td></tr>
+      <tr><td>Wasted space</td><td>Positions freed by <code>dequeue()</code> cannot be reused in a linear array implementation</td></tr>
+      <tr><td>False overflow</td><td>The queue may appear full even though there are empty positions at the beginning</td></tr>
+      <tr><td>Costly resizing</td><td>Increasing capacity requires creating another array and copying into it</td></tr>
+    </table></div>
+    <div class="note"><b>الحلّين:</b> (1) Circular Queue: السعة ثابتة لكن المساحة الفاضية بتُستخدم تاني باللف بالـ <code>%</code>. (2) Linked-List Queue: التخزين ديناميكي، بيكبر ويصغر حسب الحاجة ومعندوش سعة ثابتة.</div>
+    <p><b>Wrap-around example:</b> capacity = 5, <code>front = 3</code>, <code>rear = 4</code>, <code>count = 2</code> (the queue holds 40 at index 3 and 50 at index 4). Enqueue 60:</p>
+<pre class="cli">rear = (rear + 1) % capacity;   // (4 + 1) % 5 = 0
+queue[0] = 60;                  // wrapped around to index 0
+// Logical order from front: index 3 → index 4 → index 0  (40, 50, 60)</pre>
+    <span class="tr">الـ rear لفّ من 4 لـ 0، فاستخدمنا أول خانة فاضية بدل ما نعمل Overflow.</span>
+  </div>
+
+  <div class="block">
+    <h3>Circular ArrayQueue: fields, constructor, isEmpty &amp; isFull</h3>
+    <ul>
+      <li><b>queue:</b> the array that stores the elements.<span class="tr">الـ array اللي شايل العناصر.</span></li>
+      <li><b>front:</b> index of the element that will be removed next (the first element).<span class="tr">أول عنصر هيتشال.</span></li>
+      <li><b>rear:</b> index of the most recently inserted element (the last element).<span class="tr">آخر عنصر اتضاف.</span></li>
+      <li><b>count:</b> how many items are currently in the queue; <code>capacity</code> stores the fixed size.<span class="tr">count = عدد العناصر الحالي، capacity = السعة.</span></li>
+      <li><b>isEmpty():</b> <code>count == 0</code> · <b>isFull():</b> <code>count == capacity</code>.<span class="tr">شرط الفاضي والمليان.</span></li>
+    </ul>
+<pre class="cli">public class ArrayQueue {
+    private int[] queue;
+    private int front;
+    private int rear;
+    private int capacity;
+    private int count;              // how many items are currently in the queue
+
+    public ArrayQueue(int size) {
+        capacity = size;
+        queue = new int[capacity];
+        <b>front = 0;
+        rear = -1;
+        count = 0;</b>
+    }
+
+    public boolean isEmpty() { return count == 0; }
+    public boolean isFull()  { return count == capacity; }
+}</pre>
+    <div class="note"><b>البداية:</b> <code>front = 0</code> و <code>rear = -1</code> و <code>count = 0</code>. الـ <code>rear = -1</code> معناها مفيش عنصر لسه اتضاف، وأول <code>enqueue</code> هيزوّده لـ 0.</div>
+  </div>
+
+  <div class="block">
+    <h3>ArrayQueue: enqueue, dequeue, peek &amp; display</h3>
+    <ul>
+      <li><b>enqueue(item):</b> check <code>isFull()</code> first; if full print “Queue Overflow” and return. Otherwise move <code>rear = (rear + 1) % capacity</code>, store the item, then <code>count++</code>.<span class="tr">لو مليانة Overflow، غير كده حرّك rear بالـ modulo وحط العنصر وزوّد count.</span></li>
+      <li><b>dequeue():</b> check <code>isEmpty()</code> first; if empty print “Queue Underflow” and return −1. Otherwise save <code>queue[front]</code>, move <code>front = (front + 1) % capacity</code>, <code>count--</code>, then return the saved value.<span class="tr">لو فاضية Underflow، غير كده خد اللي في الـ front وحرّك front ونقّص count.</span></li>
+      <li><b>peek():</b> return <code>queue[front]</code> without removing it; if empty print a message and return −1. Pointers and count do not change.<span class="tr">بيبص على أول واحد من غير ما يشيله.</span></li>
+      <li><b>Dequeued values are ignored, not deleted:</b> the old value stays physically in the array's memory, but because front moved forward the queue ignores it. It is overwritten later when the rear wraps around.<span class="tr">القيمة القديمة بتفضل في الميموري لكن الـ front مش شايفاها، وبتتكتب فوقها لما الـ rear يلف.</span></li>
+    </ul>
+<pre class="cli">public void enqueue(int item) {
+    if (isFull()) {
+        System.out.println("Queue Overflow! Cannot enqueue " + item);
+        return;
+    }
+    <b>rear = (rear + 1) % capacity;</b>
+    queue[rear] = item;
+    count++;
+}
+
+public int dequeue() {
+    if (isEmpty()) {
+        System.out.println("Queue Underflow! The queue is empty.");
+        return -1;
+    }
+    int dequeuedItem = queue[front];
+    <b>front = (front + 1) % capacity;</b>
+    count--;
+    return dequeuedItem;
+}
+
+public int peek() {
+    if (isEmpty()) { System.out.println("Queue is empty."); return -1; }
+    return queue[front];
+}
+
+public void display() {
+    if (isEmpty()) { System.out.println("Queue is empty."); return; }
+    System.out.print("Queue (front to rear): ");
+    int i = front;
+    for (int step = 0; step &lt; count; step++) {
+        System.out.print(queue[i] + " ");
+        i = (i + 1) % capacity;
+    }
+    System.out.println();
+}</pre>
+<pre class="cli">ArrayQueue myQueue = new ArrayQueue(5);
+enqueue(12), enqueue(20), enqueue(30)
+display()          → Queue (front to rear): 12 20 30
+peek()             → 12
+dequeue()          → 12
+display()          → Queue (front to rear): 20 30
+enqueue(40)        → rear = 3; count = 3
+display()          → Queue (front to rear): 20 30 40
+dequeue(), dequeue(), dequeue() → 20, 30, 40
+dequeue()          → Queue Underflow! The queue is empty.  then -1</pre>
+    <div class="tw"><table>
+      <tr><th>Operation</th><th>Complexity</th></tr>
+      <tr><td>enqueue()</td><td>O(1)</td></tr>
+      <tr><td>dequeue()</td><td>O(1)</td></tr>
+      <tr><td>peek()</td><td>O(1)</td></tr>
+      <tr><td>isEmpty() / isFull()</td><td>O(1)</td></tr>
+      <tr><td>size()</td><td>O(1)</td></tr>
+    </table></div>
+  </div>
+
+  <div class="block">
+    <h3>5.8 LinkedQueue: Node, fields &amp; constructor</h3>
+    <ul>
+      <li><b>Dynamic storage:</b> instead of a contiguous array with fixed capacity and modulo arithmetic, use nodes scattered in memory and connected by references.<span class="tr">بدل الـ array الثابت، Nodes متفرقة ومترابطة بـ references.</span></li>
+      <li><b>Node:</b> holds the integer <code>data</code> and a <code>next</code> reference to the next node in line.<span class="tr">الـ Node فيها data و next.</span></li>
+      <li><b>front:</b> reference to the first node (where we dequeue). <b>rear:</b> reference to the last node (where we enqueue).<span class="tr">front لأول Node و rear لآخر Node.</span></li>
+      <li><b>count:</b> number of nodes; there is no capacity variable and no <code>isFull()</code> method — a linked queue is full only when the computer runs out of RAM.<span class="tr">مفيش capacity ولا isFull؛ الامتلاء بس لما الرامات تخلص.</span></li>
+      <li><b>Why rear?</b> Because we keep a rear pointer, adding at the back is O(1) — we do not have to walk from the front to find the end.<span class="tr">وجود rear بيخلّي الإضافة من الآخر O(1).</span></li>
+    </ul>
+<pre class="cli">class Node {
+    int data;
+    Node next;
+    public Node(int data) {
+        this.data = data;
+        this.next = null;
+    }
+}
+
+public class LinkedQueue {
+    private Node front;
+    private Node rear;
+    private int count;
+
+    public LinkedQueue() {
+        front = null;
+        rear = null;
+        count = 0;
+    }
+
+    public boolean isEmpty() { return front == null; }
+    public int size()        { return count; }
+}</pre>
+  </div>
+
+  <div class="block">
+    <h3>LinkedQueue: enqueue, dequeue, peek &amp; display</h3>
+    <ul>
+      <li><b>enqueue(item), empty queue:</b> the new node becomes both <code>front</code> and <code>rear</code>.<span class="tr">لو فاضية: الـ Node الجديدة تبقى front و rear.</span></li>
+      <li><b>enqueue(item), non-empty:</b> attach the new node after the current rear (<code>rear.next = newNode</code>), then update <code>rear = newNode</code>; <code>count++</code>. Time O(1) — only two references change, no loop.<span class="tr">لو فيها عناصر: نوصّل الـ rear بالجديدة وننقل الـ rear.</span></li>
+      <li><b>dequeue(), one node:</b> after removing it <code>front</code> becomes null, so we must also set <code>rear = null</code>; count becomes 0.<span class="tr">لو كانت Node واحدة: front و rear الاتنين يبقوا null.</span></li>
+      <li><b>dequeue(), many nodes:</b> save <code>front.data</code>, move <code>front = front.next</code>; the old front is now garbage and Java's Garbage Collector removes it. Time O(1).<span class="tr">لو فيه كذا Node: front يتحرك للتالية والقديمة الـ GC بيشيلها.</span></li>
+      <li><b>peek():</b> return <code>front.data</code>; if empty print a message and return −1.<span class="tr">peek بيرجّع بيانات أول Node.</span></li>
+      <li><b>display():</b> start at front and follow <code>next</code> until <code>null</code>, printing <code>current.data</code>.<span class="tr">نمشي بـ next لحد null.</span></li>
+    </ul>
+<pre class="cli">public void enqueue(int item) {
+    Node newNode = new Node(item);
+    if (isEmpty()) {
+        front = newNode;
+        rear = newNode;
+    } else {
+        <b>rear.next = newNode;</b>   // link the old rear to the new node
+        <b>rear = newNode;</b>        // move the rear pointer to the new node
+    }
+    count++;
+    System.out.println("Enqueued: " + item);
+}
+
+public int dequeue() {
+    if (isEmpty()) {
+        System.out.println("Queue Underflow! The queue is empty.");
+        return -1;
+    }
+    int dequeuedItem = front.data;
+    <b>front = front.next;</b>
+    <b>if (front == null) rear = null;</b>   // the queue had only one node
+    count--;
+    return dequeuedItem;
+}
+
+public int peek() {
+    if (isEmpty()) { System.out.println("Queue is empty."); return -1; }
+    return front.data;
+}
+
+public void display() {
+    if (isEmpty()) { System.out.println("Queue is empty."); return; }
+    System.out.print("Queue (front to rear): ");
+    Node current = front;
+    while (current != null) {
+        System.out.print(current.data + " ");
+        current = current.next;
+    }
+    System.out.println();
+}</pre>
+<pre class="cli">LinkedQueue myQueue = new LinkedQueue();
+enqueue 10, 20, 30  → Queue (front to rear): 10 20 30
+peek()              → 10
+dequeue()           → 10
+display()           → Queue (front to rear): 20 30
+enqueue(40)
+display()           → Queue (front to rear): 20 30 40
+dequeue(), dequeue(), dequeue() → 20, 30, 40
+dequeue()           → Queue Underflow! The queue is empty.  then -1</pre>
+    <span class="tr">لاحظي إن الـ LinkedQueue ملهاش سعة ثابتة، فمفيش Overflow، بس ممكن يحصل Underflow لو فضيت.</span>
+  </div>
+
+  <div class="block">
+    <h3>5.7–5.9 Java's built-in Queue interface: ArrayDeque</h3>
+    <ul>
+      <li><b>Queue is an interface</b> in <code>java.util</code>; it extends <code>Collection</code> and provides specialized methods for inserting, removing and inspecting elements.<span class="tr">Queue في Java interface مش كلاس، وموجودة في java.util.</span></li>
+      <li><b>Implementing classes:</b> <code>ArrayDeque</code> and <code>LinkedList</code>. You cannot write <code>new Queue&lt;&gt;()</code> — that is a compilation error because an interface cannot be instantiated.<span class="tr">مينفعش new Queue؛ لازم تختاري كلاس بيطبّقها زي ArrayDeque أو LinkedList.</span></li>
+      <li><b>ArrayDeque:</b> “Array Double-Ended Queue” — a resizable array implementation of the <code>Deque</code> interface, similar to the circular array class we built: head and tail references wrap around using modulo arithmetic. It needs no node objects and gives O(1) adding/removing at both ends. It is the most recommended concrete class for a Queue in modern Java.<span class="tr">ArrayDeque هي الحل المفضّل: array قابلة للكبر مع لف بالـ modulo، أسرع من الـ Nodes.</span></li>
+      <li><b>Polymorphism:</b> declare the reference as <code>Queue&lt;Integer&gt;</code> and create the object as <code>new ArrayDeque&lt;&gt;()</code>; the program decides at runtime which concrete method to call.<span class="tr">المرجع Queue والـ object ArrayDeque — ده polymorphism.</span></li>
+    </ul>
+<pre class="cli">import java.util.Queue;
+import java.util.ArrayDeque;
+
+<b>Queue&lt;Integer&gt; myQueue = new ArrayDeque&lt;&gt;();</b></pre>
+    <div class="tw"><table>
+      <tr><th>Operation</th><th>Throws exception if it fails</th><th>Returns special value</th><th>Description</th></tr>
+      <tr><td>Insert</td><td>add(e)</td><td>offer(e)</td><td>Add at the rear; returns false if full (in a bounded queue)</td></tr>
+      <tr><td>Remove</td><td>remove()</td><td>poll()</td><td>Remove and return the front; returns null if empty</td></tr>
+      <tr><td>Examine</td><td>element()</td><td>peek()</td><td>Look at the front without removing; returns null if empty</td></tr>
+    </table></div>
+    <ul>
+      <li><b>add(e):</b> inserts an element; returns true if successful, throws an exception if it fails.<span class="tr">add: لو فشلت ترمي exception.</span></li>
+      <li><b>offer(e):</b> inserts an element; returns true if successful, false if it fails.<span class="tr">offer: بترجّع true/false بدل الـ exception.</span></li>
+      <li><b>remove():</b> removes and returns the head; throws an exception if empty.<span class="tr">remove: على فاضية ترمي exception.</span></li>
+      <li><b>poll():</b> removes and returns the head; returns null if empty.<span class="tr">poll: على فاضية ترمي null.</span></li>
+      <li><b>element():</b> returns the head without removing; throws an exception if empty.<span class="tr">element: ترمي exception على فاضية.</span></li>
+      <li><b>peek():</b> returns the head without removing; returns null if empty.<span class="tr">peek: ترمي null على فاضية.</span></li>
+      <li><b>Best practice:</b> for queues it is generally best to use the special-value versions: <code>offer()</code>, <code>poll()</code>, <code>peek()</code>. Unlike <code>java.util.Stack.pop()</code>, which throws <code>EmptyStackException</code>, <code>poll()</code> safely returns null.<span class="tr">استخدمي offer/poll/peek، و poll على فاضية بترجّع null مش exception.</span></li>
+    </ul>
+<pre class="cli">Queue&lt;Integer&gt; q1 = new ArrayDeque&lt;&gt;();
+q1.offer(10); q1.offer(20); q1.offer(30); q1.offer(40); q1.offer(50);
+System.out.println("After offers: " + q1);   // [10, 20, 30, 40, 50]  (front → rear)
+System.out.println("Front element: " + q1.peek());  // 10
+System.out.println("Current size: " + q1.size());  // 5
+System.out.println("Polled: " + q1.poll());        // 10
+System.out.println("Polled: " + q1.poll());        // 20
+System.out.println("After polls: " + q1);          // [30, 40, 50]
+System.out.println("Is empty? " + q1.isEmpty());   // false
+q1.poll(); q1.poll(); q1.poll();
+System.out.println("Is empty? " + q1.isEmpty());   // true
+System.out.println("Poll on empty queue: " + q1.poll()); // null</pre>
+<pre class="cli">// Same idea using the exception-throwing set: add(), remove(), element()
+Queue&lt;Integer&gt; q2 = new ArrayDeque&lt;&gt;();
+for (int i = 1; i &lt;= 5; i++) q2.add(i * 10);       // [10, 20, 30, 40, 50]
+System.out.println("Front element: " + q2.element()); // 10
+System.out.println("Removed: " + q2.remove());        // 10
+System.out.println("Removed: " + q2.remove());        // 20
+System.out.println("After removes: " + q2);           // [30, 40, 50]
+q2.remove(); q2.remove(); q2.remove();
+try {
+    q2.remove();                                      // empty now
+} catch (java.util.NoSuchElementException e) {
+    System.out.println("Caught Exception: Cannot remove - the queue is empty!");
+}</pre>
+    <div class="note"><b>ملاحظة:</b> لما تطبعي Queue في Java بتتطبع من الـ front للـ rear: <code>[10, 20, 30]</code>. و<code>NoSuchElementException</code> موجودة في <code>java.util</code> ومرتبطة بالـ Queue interface.</div>
+  </div>
+
+  <div class="block">
+    <h3>Java's built-in Queue with LinkedList</h3>
+    <ul>
+      <li><b>Declaring the object:</b> <code>Queue&lt;Integer&gt; myQueue = new LinkedList&lt;&gt;();</code> — <code>LinkedList</code> is a class that implements the <code>Queue</code> interface, so the same polymorphism applies.<span class="tr">LinkedList برضه بتطبّق Queue، فتنفع بنفس طريقة الإعلان.</span></li>
+      <li><b>Same methods:</b> a LinkedList queue uses exactly the same Queue methods as ArrayDeque (<code>offer</code>, <code>poll</code>, <code>peek</code>, <code>add</code>, <code>remove</code>, <code>element</code>) because both inherit them from the <code>Queue</code> interface. Only the object-creation line changes.<span class="tr">نفس الـ methods بالظبط، اللي بيتغير بس سطر إنشاء الـ object.</span></li>
+      <li><b>How it stores data:</b> unlike ArrayDeque's contiguous array, LinkedList stores each element inside a separate Node object that holds the data, a reference to the next node and a reference to the previous node (a doubly linked list).<span class="tr">LinkedList = Nodes منفصلة فيها data و next و prev (doubly linked).</span></li>
+      <li><b>Performance &amp; memory:</b> O(1) time for adding and removing at both ends and no fixed capacity, but it uses more memory than ArrayDeque and is slightly slower because every element is a separate object with extra pointers (reference overhead and poor CPU cache performance).<span class="tr">O(1) من الطرفين وبتكبر بحرية، بس بتاخد ميموري أكتر وأبطأ شوية من ArrayDeque.</span></li>
+      <li><b>Queue vs Deque interfaces (assignment):</b> a Queue inserts at the rear, removes from the front and inspects the front; a Deque (double-ended queue) allows insertion, removal and inspection at both ends. ArrayDeque and LinkedList implement Deque, and Deque extends Queue.<span class="tr">الـ Queue من الآخر للأول، والـ Deque من الطرفين. ArrayDeque و LinkedList بيطبّقوا Deque.</span></li>
+    </ul>
+    <div class="tw"><table>
+      <tr><th></th><th>ArrayDeque as a Queue</th><th>LinkedList as a Queue</th></tr>
+      <tr><td>Internal structure</td><td>Resizable circular array</td><td>Doubly linked nodes (data, next, prev)</td></tr>
+      <tr><td>Memory</td><td>Less (no node objects)</td><td>More (extra object + two references per element)</td></tr>
+      <tr><td>Speed</td><td>Usually faster, cache-friendly</td><td>Slightly slower (reference overhead, poor cache locality)</td></tr>
+      <tr><td>Capacity</td><td>Grows automatically, no fixed capacity</td><td>Grows and shrinks dynamically</td></tr>
+      <tr><td>Recommended?</td><td>Most recommended for a Queue</td><td>Traditional choice; implements both List and Deque</td></tr>
+    </table></div>
+<pre class="cli">import java.util.Queue;
+import java.util.LinkedList;
+
+Queue&lt;Integer&gt; ql = new LinkedList&lt;&gt;();
+ql.offer(10); ql.offer(20); ql.offer(30); ql.offer(40); ql.offer(50);
+System.out.println("After offers: " + ql);   // [10, 20, 30, 40, 50]
+System.out.println("Front element: " + ql.peek()); // 10
+System.out.println("Polled: " + ql.poll());       // 10
+System.out.println("Polled: " + ql.poll());       // 20
+System.out.println("After polls: " + ql);         // [30, 40, 50]
+System.out.println("Is empty? " + ql.isEmpty());  // false
+ql.poll(); ql.poll(); ql.poll();
+System.out.println("Is empty? " + ql.isEmpty());  // true
+System.out.println("Poll on empty queue: " + ql.poll()); // null</pre>
+  </div>
+
+  <div class="block">
+    <h3>5.10–5.12 Advantages, disadvantages &amp; real-world use cases</h3>
+    <ul>
+      <li><b>Fairness (order preservation):</b> a queue strictly guarantees FIFO behavior; tasks are processed in the exact order they arrive and no task can cut in line.<span class="tr">عدالة وترتيب: مفيش حد يعدّي من غير دوره.</span></li>
+      <li><b>High performance:</b> enqueue and dequeue are O(1); adding the 1st item or the millionth item takes the same amount of time.<span class="tr">أداء ثابت O(1) مهما كان الحجم.</span></li>
+      <li><b>Decoupling:</b> queues separate producers from consumers — a web server can push incoming requests into a queue and immediately go back to accepting more requests, while worker threads process the queue at their own pace.<span class="tr">فصل المنتِج عن المستهلك: السيرفر يرمي الطلبات في الطابور ويرجع يستقبل، والعمال يخدمّوا براحتهم.</span></li>
+      <li><b>No random access:</b> you cannot jump to the middle of a queue to find or modify an element; you can only look at the front. To find a specific item in a queue of 1,000,000 items you may have to dequeue 1,000,000 items.<span class="tr">مفيش وصول عشوائي: الدخول من الأول بس.</span></li>
+      <li><b>Searching is slow (O(n)):</b> locating an element requires traversing item by item because there is no structure to help you find it quickly.<span class="tr">البحث O(n) لأنك لازم تلف على العناصر واحد واحد.</span></li>
+      <li><b>No priority:</b> a standard queue processes strictly by arrival time; an urgent task must wait behind all earlier tasks. (Read about <code>PriorityQueue</code> just for information.)<span class="tr">مفيش أولوية: المستعجل يقف ورا كل اللي قبله.</span></li>
+      <li><b>Printer spooling:</b> multiple computers send documents; the printer queues them and prints one by one in arrival order.<span class="tr">طابور الطباعة.</span></li>
+      <li><b>Message queues:</b> in microservices, services communicate by putting messages into a queue; the receiver processes them when it has resources.<span class="tr">طوابير الرسائل بين الخدمات.</span></li>
+      <li><b>Call center routing:</b> customers wait in a queue; the first caller is routed to the first free agent.<span class="tr">توزيع المكالمات على الموظفين.</span></li>
+      <li><b>Keyboard buffer:</b> when you type fast, keystrokes are stored in a queue and the computer processes them in order.<span class="tr">بافر الكيبورد لما تكتبي بسرعة.</span></li>
+      <li><b>Next step — why Map:</b> linear structures are great for keeping order but terrible for searching. If we want to check whether an item exists or look up a phone number by name instantly, we need a structure that relies on hashing math: <b>Set and Map</b> (next chapter).<span class="tr">الـ Queue ممتازة للترتيب بس وحشة في البحث؛ عشان كده جاي الـ Map بيعتمد على الـ hashing.</span></li>
+    </ul>
+    <div class="note"><b>ملخص سريع:</b> Queue = FIFO · إضافة من rear (enqueue) وحذف من front (dequeue) · كل العمليات O(1) · Array دائري بـ <code>%</code> أو Linked List بـ front/rear · في Java استخدمي <code>Queue&lt;Integer&gt; q = new ArrayDeque&lt;&gt;();</code> و <code>offer / poll / peek</code>.</div>
+  </div>
+
+  <div class="block essay">
+    <h3>Expected essay questions</h3>
+    <details><summary>Define a queue and explain FIFO with a real-world example.</summary><p>A linear ADT where insertion happens at the rear and removal at the front; the first element added is the first removed. Example: a ticket counter line — the first person in line gets the first ticket, newcomers join at the rear.<span class="tr">التعريف + FIFO + مثال الطابور.</span></p></details>
+    <details><summary>List the standard queue operations and their time complexity.</summary><p>enqueue(item) O(1) at the rear; dequeue() O(1) from the front; peek() O(1) front without removing; isEmpty(), size(), isFull() O(1).<span class="tr">الجدول كامل.</span></p></details>
+    <details><summary>Compare an array-based queue and a linked-list queue.</summary><p>Array: front/rear indices, circular wrap using %, very fast and cache-friendly, fixed capacity (overflow or costly resize). Linked list: head/tail references, enqueue at tail and dequeue at head, dynamic growth with no fixed size, slightly slower due to node/reference overhead.<span class="tr">المقارنة من الجدول.</span></p></details>
+    <details><summary>Explain false overflow in a simple array queue and the two solutions.</summary><p>After enqueues and dequeues, front and rear advance; freed cells at the beginning are not reused, so the queue reports overflow even with free slots. Solutions: (1) circular queue reuses space with modulo wrap-around; (2) linked-list queue grows dynamically.<span class="tr">False overflow + الحلّين.</span></p></details>
+    <details><summary>Write the ArrayQueue class: constructor, enqueue, dequeue, peek and display.</summary><p>See the full code in the chapter above: front = 0, rear = −1, count = 0; full when count == capacity; empty when count == 0; wrap both pointers with % capacity; display loops count times from front.<span class="tr">اكتبي الكود كامل.</span></p></details>
+    <details><summary>Write the LinkedQueue class: Node, enqueue, dequeue, peek and display.</summary><p>Node has data and next; queue has front, rear and count. Enqueue: empty → front = rear = newNode; else rear.next = newNode and rear = newNode. Dequeue: save front.data, front = front.next, if front == null set rear = null, count−−. Peek returns front.data; display follows next until null.<span class="tr">كود الـ LinkedQueue.</span></p></details>
+    <details><summary>Compare Java's Queue interface with its two implementing classes ArrayDeque and LinkedList.</summary><p>Queue is an interface (cannot instantiate); ArrayDeque is a resizable circular array implementation of Deque, usually faster and more memory-efficient; LinkedList is a doubly linked node implementation that implements List and Deque, O(1) at both ends but more memory and slower cache behavior. Both use the same Queue methods.<span class="tr">المقارنة + Polymorphism.</span></p></details>
+    <details><summary>Explain the two sets of built-in Queue methods and when to use each.</summary><p>Throwing set: add(e), remove(), element() throw exceptions on failure (e.g. NoSuchElementException on empty). Special-value set: offer(e) returns false if it cannot insert, poll() returns null if empty, peek() returns null if empty. Best practice: use offer/poll/peek.<span class="tr">الفرق بين المجموعتين.</span></p></details>
+  </div>
+</section>
+
+<!-- ================= CH7 MAP ================= -->
+<section class="view" id="v-ch7" style="--k:var(--c5)" hidden>
+  <div class="chap-head"><svg class="doodle art" viewBox="0 0 160 120" role="img" aria-label="map: keys linked to values"><rect class="f" x="10" y="22" width="52" height="28" rx="5"/><text class="t" x="36" y="41" text-anchor="middle">101</text><rect class="f" x="98" y="22" width="52" height="28" rx="5"/><text class="t" x="124" y="41" text-anchor="middle">Mona</text><rect class="f" x="10" y="70" width="52" height="28" rx="5"/><text class="t" x="36" y="89" text-anchor="middle">102</text><rect class="f" x="98" y="70" width="52" height="28" rx="5"/><text class="t" x="124" y="89" text-anchor="middle">Ahmed</text><path class="s" d="M64 36h28M86 31l6 5-6 5M64 84h28M86 79l6 5-6 5"/><text class="t" x="80" y="14" text-anchor="middle">key → value</text></svg><small>Chapter 7 · sections 7.1–7.9</small><h2>Map</h2><p>Key-value pairs, Map methods, traversal, hashing, HashMap, LinkedHashMap and TreeMap.</p><span class="tr">الـ Map: علاقة key ← value، دوال الحفظ والبحث واللف، الـ hashing، وأنواع HashMap و LinkedHashMap و TreeMap في Java.</span></div>
+  <div class="mm" data-map></div>
+
+  <div class="block">
+    <h3>7.1 Why do we need a Map?</h3>
+    <ul>
+      <li><b>From Set to Map:</b> in the previous lecture we studied a Set, which stores distinct elements. Now consider a university system that must find a student's name using the student's ID — a Map stores this relationship directly.<span class="tr">الـ Set بيخزن عناصر متكررة مش مسموحة، لكن الـ Map بيربط key بقيمة على طول.</span></li>
+      <li><b>Main idea:</b> a Map stores <b>key-value pairs</b>. Each key is unique and identifies at most one value; values may be duplicated.<span class="tr">كل key فريد وبيربط بقيمة واحدة على الأكثر، لكن القيم نفسها ممكن تتكرر.</span></li>
+      <li><b>Fast access:</b> it enables fast retrieval, deletion and updating of the pair through the key. The map stores the values along with the keys; keys are like indexes, but in a List the indexes are integers, while in a Map the keys can be any objects.<span class="tr">الوصول والحذف والتعديل سريع عن طريق الـ key. الـ key شبه الـ index بس ممكن يكون أي object مش رقم بس.</span></li>
+      <li><b>Entry:</b> a key and its corresponding value form one entry stored in the map. A map cannot contain duplicate keys.<span class="tr">الـ entry = (key + value)، ومفيش key مكرر.</span></li>
+    </ul>
+    <div class="tw"><table>
+      <tr><th>Key (Student ID)</th><th>Value (Student Name)</th></tr>
+      <tr><td>2024001</td><td>Mona</td></tr>
+      <tr><td>2024002</td><td>Ahmed</td></tr>
+      <tr><td>2024003</td><td>Salma</td></tr>
+    </table></div>
+    <ul>
+      <li><b>Student ID → Student record</b><span class="tr">رقم الطالب ← ملفه.</span></li>
+      <li><b>Product code → Product information</b><span class="tr">كود المنتج ← بياناته.</span></li>
+      <li><b>Username → User account details</b><span class="tr">اسم المستخدم ← بيانات الحساب.</span></li>
+      <li><b>Country code → Country name</b><span class="tr">كود الدولة ← اسم الدولة.</span></li>
+      <li><b>Word → Number of occurrences</b><span class="tr">الكلمة ← عدد مرات ظهورها.</span></li>
+      <li><b>Course code → Course title</b><span class="tr">كود المادة ← اسم المادة.</span></li>
+    </ul>
+  </div>
+
+  <div class="block">
+    <h3>7.2 What is a Map? &amp; key terminology</h3>
+    <ul>
+      <li><b>Map:</b> an object that maps keys to values; a key acts as an identifier used to retrieve its associated value.<span class="tr">الـ Map object بيربط كل key بالقيمة بتاعته، والـ key هو المعرّف اللي بندور بيه.</span></li>
+      <li><b>Replacing a value:</b> if the same key is inserted again, its old value is replaced. Different keys may map to equal values.<span class="tr">لو دخلتي نفس الـ key تاني، القيمة القديمة بتتستبدل. لكن مفاتيح مختلفة ممكن تشاور لنفس القيمة.</span></li>
+      <li><b>Interface, not a class:</b> <code>Map</code> itself is an interface and cannot be instantiated. A Map is created using one of its three concrete classes: <code>HashMap</code>, <code>LinkedHashMap</code> or <code>TreeMap</code>.<span class="tr">Map interface مش كلاس؛ بنستخدم HashMap أو LinkedHashMap أو TreeMap.</span></li>
+    </ul>
+    <div class="tw"><table>
+      <tr><th>Term</th><th>Meaning</th><th>Example</th></tr>
+      <tr><td><b>Key</b></td><td>Unique identifier</td><td>Student ID 101</td></tr>
+      <tr><td><b>Value</b></td><td>Data associated with a key</td><td>Mona</td></tr>
+      <tr><td><b>Entry</b></td><td>One key-value pair</td><td>101 = Mona</td></tr>
+      <tr><td><b>Mapping</b></td><td>Association between key and value</td><td>101 → Mona</td></tr>
+      <tr><td><b>Key set</b></td><td>Set of all keys</td><td>{101, 102, 103}</td></tr>
+      <tr><td><b>Values collection</b></td><td>All values; duplicates allowed</td><td>[Mona, Ahmed, Mona]</td></tr>
+      <tr><td><b>Entry set</b></td><td>All key-value entries</td><td>{101=Mona, 102=Ahmed}</td></tr>
+    </table></div>
+  </div>
+
+  <div class="block">
+    <h3>Map vs List vs Set</h3>
+    <ul>
+      <li><b>List:</b> stores individual elements, duplicates allowed, indexed positions.<span class="tr">List: عناصر عادية، التكرار مسموح، وليها index.</span></li>
+      <li><b>Set:</b> stores individual elements, duplicates not allowed.<span class="tr">Set: عناصر عادية من غير تكرار.</span></li>
+      <li><b>Map:</b> stores key-value pairs; keys unique, values may repeat.<span class="tr">Map: أزواج key-value، الـ keys فريدة والقيم ممكن تتكرر.</span></li>
+      <li><b>Not a Collection subtype:</b> a Map is not a subtype of <code>Collection</code>. It is a separate interface in the Java Collections Framework because it represents associations rather than a simple group of individual elements.<span class="tr">Map مش Collection: بيمثّل علاقات key-value مش مجموعة عناصر مفردة.</span></li>
+    </ul>
+    <div class="tw"><table>
+      <tr><th>Structure</th><th>What it stores</th><th>Uniqueness / order</th><th>Example</th></tr>
+      <tr><td>List</td><td>Individual elements</td><td>Duplicates allowed; indexed positions</td><td>Student names</td></tr>
+      <tr><td>Set</td><td>Individual elements</td><td>Duplicates not allowed</td><td>Unique student IDs</td></tr>
+      <tr><td>Map</td><td>Key-value pairs</td><td>Keys unique; values may repeat</td><td>Student ID → name</td></tr>
+    </table></div>
+    <div class="note"><b>افتكري:</b> <code>HashMap</code> و <code>LinkedHashMap</code> و <code>TreeMap</code> هم التلات كلاسات اللي بنعمل بيهم Map. الـ <code>Map</code> نفسها interface مش هنكتب <code>new Map&lt;&gt;()</code>.</div>
+  </div>
+
+  <div class="block">
+    <h3>7.3 Creating a Map &amp; generics</h3>
+    <ul>
+      <li><b>Import:</b> import <code>Map</code> and the selected implementation (for example <code>HashMap</code>) from <code>java.util</code>.<span class="tr">اعملي import للـ Map وللكلاس اللي هتستخدميه.</span></li>
+      <li><b>Generic order:</b> generic types specify the <b>key type first</b> and the <b>value type second</b>: <code>Map&lt;K, V&gt;</code>.<span class="tr">الترتيب: نوع الـ key الأول وبعده نوع الـ value.</span></li>
+      <li><b>Reference types only:</b> Java generics use reference types — <code>Integer</code> rather than <code>int</code>, and <code>Double</code> rather than <code>double</code>.<span class="tr">في الـ generics نستخدم wrapper classes مش الأنواع الأولية.</span></li>
+    </ul>
+<pre class="cli">import java.util.Map;
+import java.util.HashMap;
+
+public class MapExample {
+    public static void main(String[] args) {
+        Map&lt;Integer, String&gt; students = new HashMap&lt;&gt;();   // Integer key → String value
+        Map&lt;String, Double&gt; products = new HashMap&lt;&gt;();    // String product code → Double price
+        Map&lt;String, Integer&gt; wordCount = new HashMap&lt;&gt;();   // String word → Integer frequency
+    }
+}</pre>
+  </div>
+
+  <div class="block">
+    <h3>7.4 Map constructors: capacity &amp; load factor</h3>
+    <ul>
+      <li><b>Who has them:</b> <code>HashMap</code> and <code>LinkedHashMap</code> provide three constructors: default, initial capacity, and initial capacity + load factor.<span class="tr">HashMap و LinkedHashMap ليهم 3 constructors.</span></li>
+      <li><b>Default constructor:</b> <code>new HashMap&lt;&gt;()</code> creates an empty map with default initial capacity <b>16</b> buckets and default load factor <b>0.75</b>.<span class="tr">الافتراضي: 16 bucket و load factor 0.75.</span></li>
+      <li><b>Load factor &amp; resizing:</b> the load factor decides when the map should increase its internal capacity. Threshold = capacity × load factor. For the default: 16 × 0.75 = <b>12</b>; when the number of entries exceeds 12 the HashMap resizes, typically doubling capacity from 16 to 32.<span class="tr">لما عدد الـ entries يعدّي الـ threshold، السعة بتتضاعف غالبًا من 16 لـ 32.</span></li>
+      <li><b>Initial capacity constructor:</b> <code>new HashMap&lt;&gt;(20)</code> gives 20 buckets with load factor 0.75 → threshold 20 × 0.75 = <b>15</b> entries.<span class="tr">سعة ابتدائية 20 ← threshold = 15.</span></li>
+      <li><b>Capacity + load factor:</b> <code>new HashMap&lt;&gt;(20, 0.8f)</code> gives 20 buckets with load factor 0.8 → threshold 20 × 0.8 = <b>16</b> entries.<span class="tr">20 × 0.8 = 16.</span></li>
+      <li><b>Why TreeMap has no such constructors:</b> hash-based implementations (<code>HashSet</code>/<code>LinkedHashSet</code> for Set and <code>HashMap</code>/<code>LinkedHashMap</code> for Map) use hash tables internally, so they support capacity and load factor. <code>TreeSet</code> and <code>TreeMap</code> use Red-Black trees instead, so they do not support constructors with initial capacity or load factor.<span class="tr">TreeMap/TreeSet شجر أحمر-أسود مش hash table، فمفيش عندهم capacity أو load factor.</span></li>
+    </ul>
+    <div class="tw"><table>
+      <tr><th>Constructor call</th><th>Initial capacity</th><th>Load factor</th><th>Resize threshold</th></tr>
+      <tr><td><code>new HashMap&lt;&gt;()</code></td><td>16</td><td>0.75</td><td>16 × 0.75 = 12</td></tr>
+      <tr><td><code>new HashMap&lt;&gt;(20)</code></td><td>20</td><td>0.75 (default)</td><td>20 × 0.75 = 15</td></tr>
+      <tr><td><code>new HashMap&lt;&gt;(20, 0.8f)</code></td><td>20</td><td>0.8</td><td>20 × 0.8 = 16</td></tr>
+    </table></div>
+    <div class="note"><b>نفس الفكرة في الـ Set:</b> <code>HashSet</code> و <code>LinkedHashSet</code> عندهم نفس أنواع الـ constructors لأنهم hash tables، أما <code>TreeSet</code> و <code>TreeMap</code> لأ.</div>
+  </div>
+
+  <div class="block">
+    <h3>7.5 The most important Map methods</h3>
+    <ul>
+      <li><b>Two categories:</b> Map methods are grouped into <b>update methods</b> that change the contents of the map, and <b>query methods</b> that examine the map without changing it.<span class="tr">دوال تعديل (بتغيّر الـ map) ودوال استعلام (بتقرأ بس).</span></li>
+    </ul>
+    <div class="tw"><table>
+      <tr><th>Category</th><th>Method</th><th>Purpose</th><th>Return behaviour</th></tr>
+      <tr><td rowspan="4">Update</td><td><code>put(K key, V value)</code></td><td>Adds the key-value pair; if the key already exists, its value is replaced</td><td>Returns the previous value for that key; returns <code>null</code> if there was no previous mapping</td></tr>
+      <tr><td><code>remove(Object key)</code></td><td>Removes the entry associated with the key, if it exists</td><td>Returns the value associated with the key; returns <code>null</code> if no mapping existed</td></tr>
+      <tr><td><code>putAll(Map m)</code></td><td>Copies all key-value mappings from map <code>m</code> into the current map; existing keys are updated</td><td>void — returns no value</td></tr>
+      <tr><td><code>clear()</code></td><td>Removes all key-value entries from the map</td><td>void — returns no value</td></tr>
+      <tr><td rowspan="6">Query</td><td><code>get(Object key)</code></td><td>Retrieves the value for a key</td><td>Value, or <code>null</code> if the key is not found</td></tr>
+      <tr><td><code>containsKey(Object key)</code></td><td>Checks whether the map contains a mapping for the key</td><td>boolean — true if the key exists, otherwise false</td></tr>
+      <tr><td><code>containsValue(Object value)</code></td><td>Checks whether at least one key is mapped to the value</td><td>boolean — true if the value is present, otherwise false</td></tr>
+      <tr><td><code>isEmpty()</code></td><td>Checks whether the map contains zero entries</td><td>boolean — true if the map is empty, otherwise false</td></tr>
+      <tr><td><code>size()</code></td><td>Counts the number of key-value mappings</td><td>int — the number of entries</td></tr>
+      <tr><td><code>keySet()</code> / <code>values()</code> / <code>entrySet()</code></td><td>Views of keys / values / key-value entries used for traversal</td><td><code>Set&lt;K&gt;</code> / <code>Collection&lt;V&gt;</code> / <code>Set&lt;Map.Entry&lt;K,V&gt;&gt;</code></td></tr>
+    </table></div>
+    <ul>
+      <li><b>put(key, value):</b> if the key does not exist, adds a new entry and returns <code>null</code>; if the key already exists, updates its value and returns the old value.<span class="tr">put على key جديد بترجّع null، وعلى key موجود بترجّع القيمة القديمة.</span></li>
+      <li><b>remove(key):</b> if the key exists, removes the entry and returns the value that was deleted; if the key does not exist, returns <code>null</code>.<span class="tr">remove بترجّع القيمة اللي اتشالت، أو null لو الـ key مش موجود.</span></li>
+      <li><b>remove(key, value):</b> removes the entry only if the key is currently mapped to that specific value; if they do not match, nothing happens.<span class="tr">فيه نسخة remove(key, value) بتحذف بس لو القيمة مطابقة.</span></li>
+      <li><b>The get-null trap:</b> maps like HashMap and LinkedHashMap permit null values. If <code>get(key)</code> returns <code>null</code>, it does not definitively prove that the key is missing: either the key does not exist, or it exists and its value was explicitly set to <code>null</code> (e.g. <code>students.put(101, null)</code>). To accurately check whether a key is truly absent, use <code>containsKey()</code>.<span class="tr">get بترجّع null في حالتين: الـ key مش موجود، أو موجود وقيمته null. عشان كده استخدمي containsKey.</span></li>
+      <li><b>containsValue(value):</b> may need to examine all values, so it usually takes O(n).<span class="tr">containsValue غالبًا O(n) لأنه بيلف على كل القيم.</span></li>
+      <li><b>values().remove(value):</b> you can get the values collection and call <code>remove(value)</code>; it removes only the first occurrence it finds.<span class="tr">values().remove() بتشيل أول قيمة تطابق بس.</span></li>
+      <li><b>clear():</b> removes all entries, leaving the map empty (the map object still exists).<span class="tr">clear بتفضي الـ map لكن الـ object نفسه فاضل.</span></li>
+    </ul>
+    <div class="note"><b>مهم جدًا:</b> <code>put</code> بترجّع القيمة القديمة مش القيمة الجديدة، و<code>remove</code> بترجّع القيمة اللي اتشالت، و<code>get</code> = <code>null</code> مش دليل إن الـ key مش موجود — استخدمي <code>containsKey()</code>.</div>
+  </div>
+
+  <div class="block">
+    <h3>Traversing a Map: keySet, values &amp; entrySet</h3>
+    <ul>
+      <li><b>No numeric index:</b> a Map does not have a numerical index like 0, 1, 2; you cannot loop through it with a standard <code>for (int i = 0; i &lt; map.size(); i++)</code>.<span class="tr">الـ Map مالهاش index رقمي، فمفيش for عادية بالـ i.</span></li>
+      <li><b>Method 1 — keySet():</b> loop through the keys when you need the keys or want to look up the value manually using <code>get()</code> inside the loop.<span class="tr">keySet: تلفي على الـ keys وبتجيبي القيمة بـ get.</span></li>
+      <li><b>Method 2 — values():</b> loop through the values when you only care about the data and do not need the keys.<span class="tr">values: للقيم بس.</span></li>
+      <li><b>Method 3 — entrySet() (BEST):</b> the most efficient way to loop through a Map; it retrieves the key and the value together as a single object (an Entry). It is faster than keySet because the map does not have to look up the value using <code>get()</code> on every iteration — it grabs both at the exact same time.<span class="tr">entrySet الأفضل: بيجيب الـ key والـ value مع بعض من غير get كل لفة.</span></li>
+    </ul>
+    <div class="tw"><table>
+      <tr><th>View</th><th>What you get</th><th>When to use</th></tr>
+      <tr><td><code>keySet()</code></td><td><code>Set&lt;K&gt;</code> — all keys</td><td>You need the keys, or you will call <code>get(key)</code> inside the loop</td></tr>
+      <tr><td><code>values()</code></td><td><code>Collection&lt;V&gt;</code> — all values (duplicates possible)</td><td>You only want to print or process the values</td></tr>
+      <tr><td><code>entrySet()</code></td><td><code>Set&lt;Map.Entry&lt;K,V&gt;&gt;</code> — both key and value</td><td>You need both at the same time (best / fastest)</td></tr>
+    </table></div>
+<pre class="cli">Map&lt;Integer, String&gt; students = new HashMap&lt;&gt;();
+students.put(101, "Mona");
+students.put(102, "Ahmed");
+students.put(103, "Salma");
+
+// 1) keySet()
+for (Integer id : students.keySet())
+    System.out.println(id + " -> " + students.get(id));
+
+// 2) values()
+for (String name : students.values())
+    System.out.println(name);
+
+// 3) entrySet() — best when you need both
+for (Map.Entry&lt;Integer, String&gt; e : students.entrySet())
+    System.out.println(e.getKey() + " = " + e.getValue());</pre>
+    <div class="note"><b>الترتيب حسب النوع:</b> HashMap مش مضمون الترتيب، LinkedHashMap بيحفظ ترتيب الإدخال (أو الوصول لو اتفعّل)، وTreeMap بترتّب الـ keys تلقائيًا.</div>
+  </div>
+
+  <div class="block">
+    <h3>7.6 How maps use hashing: collisions, hashCode &amp; equals</h3>
+    <ul>
+      <li><b>Hash table:</b> just like HashSet, hash-based Maps (HashMap and LinkedHashMap) use a hash table internally to achieve lightning-fast performance (O(1) time).<span class="tr">الـ HashMap و LinkedHashMap جواهم hash table عشان الأداء O(1).</span></li>
+      <li><b>Inserting an entry — 3 steps:</b> (1) Java calculates <code>hashCode()</code> of the <b>key</b> (not the value); (2) it uses that hash code to calculate the bucket index; (3) it stores the entire key-value pair in that bucket.<span class="tr">1) hashCode للـ key مش للـ value، 2) نحسب الـ bucket index، 3) نخزن الـ key-value مع بعض في الـ bucket.</span></li>
+      <li><b>Collision:</b> a collision occurs when two different keys are mapped to the same bucket index. A collision does <b>not</b> mean the keys are equal — different hash codes can mathematically map to the same bucket index. HashMap handles collisions by storing multiple entries in the same bucket, forming a linked list.<span class="tr">الـ collision لما key-ين مختلفين يروحوا لنفس الـ bucket؛ ده مش معناه إنهم متساويين. HashMap بيخزنهم في linked list جوه نفس الـ bucket.</span></li>
+      <li><b>hashCode():</b> used to calculate the bucket index — it tells the Map where to look.<span class="tr">hashCode بيقول للـ Map تدوّر فين (الـ bucket).</span></li>
+      <li><b>equals():</b> used to check if two keys are logically the same — it tells the Map if the exact key matches once it is inside that bucket.<span class="tr">equals بيتأكد إن الـ key ده هو هو بعد ما نوصل للـ bucket.</span></li>
+      <li><b>Same teamwork as Set:</b> this is exactly the same teamwork between <code>hashCode()</code> and <code>equals()</code> that we studied in the Set lecture.<span class="tr">نفس فكرة الـ Set بالظبط.</span></li>
+    </ul>
+    <div class="dg" data-dg="map"></div>
+  </div>
+
+  <div class="block">
+    <h3>7.7 Map based on HashMap</h3>
+    <ul>
+      <li><b>HashMap:</b> a concrete class that implements the Map interface; internally it stores key-value pairs using a hash table (the same underlying mechanism as HashSet).<span class="tr">HashMap كلاس بيطبّق Map، وجواه hash table زي HashSet.</span></li>
+      <li><b>Performance:</b> designed for highly efficient insertion, searching by key and deletion — typically O(1) time.<span class="tr">إضافة وبحث بالـ key وحذف في وقت ثابت غالبًا O(1).</span></li>
+      <li><b>Keys vs values:</b> keys are unique; values may be duplicated. Different keys may point to the exact same value.<span class="tr">الـ keys فريدة، أما القيم ممكن تتكرر.</span></li>
+      <li><b>Null rules:</b> HashMap allows one null key (it goes to bucket 0) and multiple null values.<span class="tr">مفتاح null واحد بس (بيروح bucket 0)، وقيم null كتير مسموحة.</span></li>
+      <li><b>No order:</b> HashMap does not guarantee any order (neither insertion order nor sorted order); if you print it, the order looks random / hash-based. If you need insertion order, use LinkedHashMap.<span class="tr">مفيش ترتيب مضمون: لا إدخال ولا ترتيب أبجدي/رقمي.</span></li>
+      <li><b>When to use it:</b> when you need the fastest possible performance and you do not care about the order of the data.<span class="tr">استخدميه لما يهمك السرعة ومش يهمك الترتيب.</span></li>
+      <li><b>Example — phone book:</b> you just type a name (key) and get the number (value) instantly without caring whether the list is alphabetical.<span class="tr">مثال: دفتر تليفونات بتكتب الاسم يجيبلك الرقم فورًا.</span></li>
+    </ul>
+<pre class="cli">Map&lt;Integer, String&gt; students = new HashMap&lt;&gt;();
+students.put(101, "Mona");    // new key → adds entry, returns null
+students.put(102, "Ahmed");   // new key → adds entry, returns null
+students.put(101, "Salma");   // key 101 exists → replaces value, returns "Mona"
+System.out.println(students.get(101));   // Salma
+System.out.println(students.get(999));   // null (key does not exist)
+students.put(103, null);                 // null VALUE is allowed
+System.out.println(students.get(103));   // null
+System.out.println(students.containsKey(103));  // true  ← containsKey proves the key exists
+System.out.println(students.containsValue("Ahmed")); // true
+System.out.println(students.remove(102)); // Ahmed
+System.out.println(students.remove(102)); // null (already removed)
+System.out.println(students);             // order is not guaranteed (hash-based)</pre>
+  </div>
+
+  <div class="block">
+    <h3>7.8 Map based on LinkedHashMap &amp; access order</h3>
+    <ul>
+      <li><b>Why LinkedHashMap:</b> to solve the unpredictable order of HashMap, Java provides LinkedHashMap. It uses a hash table <b>plus a doubly linked list</b> internally to remember the exact order you inserted the keys.<span class="tr">LinkedHashMap = hash table + doubly linked list عشان يفتكر ترتيب الإدخال.</span></li>
+      <li><b>Default order:</b> maintains <b>insertion order</b> — the keys print in the order you added them. It still does not sort them: if you add keys out of alphabetical or numerical order, they stay in that insertion order. If you need sorting, use TreeMap.<span class="tr">افتراضيًا بيحفظ ترتيب الإدخال، مش بيرتّب أبجديًا ولا رقميًا.</span></li>
+      <li><b>Null rules:</b> LinkedHashMap also allows one null key (stored in bucket 0) and multiple null values.<span class="tr">null key واحد و null values كتير مسموحين.</span></li>
+      <li><b>Cost:</b> maintaining the doubly linked list requires extra memory and a tiny bit of extra processing time (CPU) compared to HashMap.<span class="tr">بياخد ميموري أكتر ووقت CPU زيادة شوية بسبب الـ linked list.</span></li>
+      <li><b>When to use it:</b> when you need fast lookup and want to remember the exact order entries were added — for example a web browser's “Recently Visited” list (prevent duplicates using keys, and show pages in visit order).<span class="tr">لما تحتاجي بحث سريع + تحفظي ترتيب الإضافة زي “آخر الصفحات اللي زرتها”.</span></li>
+      <li><b>Access order:</b> by default LinkedHashMap keeps insertion order, but it can be configured to maintain <b>access order</b> instead. When access order is enabled, the map automatically moves an entry to the very end of the linked list every time its key is accessed (via <code>get()</code>) — so the most recently accessed or inserted element always prints last. This makes it ideal for browser history and an <b>LRU (Least Recently Used) cache</b>.<span class="tr">لو فعّلتي access order، أي get بيحرّك العنصر لآخر الطابور، فالأحدث وصولًا/إضافة بيظهر في الآخر — مثالي لـ LRU cache.</span></li>
+    </ul>
+<pre class="cli">// Default: insertion order
+Map&lt;String, Integer&gt; m = new LinkedHashMap&lt;&gt;();
+m.put("C", 3); m.put("A", 1); m.put("B", 2);
+System.out.println(m.keySet());   // [C, A, B]  ← insertion order, not sorted
+
+// Access order enabled: new LinkedHashMap&lt;&gt;(initialCapacity, loadFactor, accessOrder)
+Map&lt;String, Integer&gt; pages = new LinkedHashMap&lt;&gt;(16, 0.75f, true);
+pages.put("Google", 1);
+pages.put("YouTube", 2);
+pages.put("GitHub", 3);
+pages.get("Google");                // Google is accessed → moved to the end
+pages.put("Twitter", 4);            // new entries are added at the end
+System.out.println(pages.keySet()); // [YouTube, GitHub, Google, Twitter]</pre>
+    <div class="note"><b>افتكري:</b> الـ constructor التالت <code>new LinkedHashMap&lt;&gt;(16, 0.75f, true)</code> هو اللي بيفعّل الـ access order. القيمة <code>true</code> معناها رتّبي حسب آخر وصول، مش حسب الإدخال.</div>
+  </div>
+
+  <div class="block">
+    <h3>7.9 Map based on TreeMap</h3>
+    <ul>
+      <li><b>Sorted keys:</b> to keep keys automatically sorted, Java provides TreeMap (like TreeSet for sorted data). It sorts keys alphabetically for Strings or numerically for Integers.<span class="tr">TreeMap بيرتّب الـ keys تلقائيًا: Strings أبجديًا و Integers رقميًا.</span></li>
+      <li><b>Underlying structure:</b> a Red-Black tree (not a hash table), which is why TreeMap does not have initial-capacity or load-factor constructors.<span class="tr">شجرة Red-Black مش hash table، فمفيش capacity/load factor.</span></li>
+      <li><b>Null key — CRITICAL RULE:</b> TreeMap does <b>not</b> allow a null key. Trying to <code>put(null, ...)</code> crashes with <code>NullPointerException</code>, because the tree cannot compare null to other keys to sort them.<span class="tr">ممنوع null key — يعمل NullPointerException لأنه مش قادر يقارن null بغيره ويرتّب.</span></li>
+      <li><b>Null values:</b> TreeMap does allow multiple null values.<span class="tr">قيم null متعددة مسموحة.</span></li>
+      <li><b>Performance:</b> because it constantly compares keys to stay sorted, <code>put</code>, <code>get</code> and <code>remove</code> are slower than HashMap — O(log n) time instead of O(1).<span class="tr">أبطأ من HashMap: العمليات O(log n) مش O(1).</span></li>
+      <li><b>When to use it:</b> when you need your data to be automatically sorted at all times and you frequently need the first, last or nearest keys (for example a high-score leaderboard).<span class="tr">لما تحتاجي ترتيب دايم وأول/آخر/أقرب key — زي leaderboard.</span></li>
+    </ul>
+<pre class="cli">Map&lt;Integer, String&gt; scores = new TreeMap&lt;&gt;();
+scores.put(50, "Omar");
+scores.put(10, "Mona");
+scores.put(30, "Salma");
+System.out.println(scores.keySet());   // [10, 30, 50]  ← sorted by key
+
+// scores.put(null, "Ali");            // NullPointerException (null key is not allowed)
+scores.put(20, null);                  // multiple null values are allowed
+System.out.println(scores.get(20));    // null
+System.out.println(scores.containsKey(20)); // true</pre>
+  </div>
+
+  <div class="block">
+    <h3>HashMap vs LinkedHashMap vs TreeMap + complexity</h3>
+    <ul>
+      <li><b>HashMap:</b> fastest, O(1) average, no order guarantee, one null key + multiple null values.<span class="tr">الأسرع، بدون ترتيب، null key واحد.</span></li>
+      <li><b>LinkedHashMap:</b> O(1) average, insertion order (or access order if enabled), one null key + multiple null values, slightly more memory/time.<span class="tr">نفس سرعة HashMap تقريبًا مع حفظ الترتيب.</span></li>
+      <li><b>TreeMap:</b> O(log n), keys always sorted, no null key, multiple null values allowed, Red-Black tree.<span class="tr">مرتّب دايمًا، O(log n)، وممنوع null key.</span></li>
+      <li><b>containsValue:</b> O(n) for all Map implementations because it may need to scan every value.<span class="tr">containsValue بطيء O(n) في كل الأنواع.</span></li>
+    </ul>
+    <div class="tw"><table>
+      <tr><th>Feature</th><th>HashMap</th><th>LinkedHashMap</th><th>TreeMap</th></tr>
+      <tr><td>Order</td><td>None guaranteed</td><td>Insertion order (or access order if enabled)</td><td>Sorted by key (natural order)</td></tr>
+      <tr><td>Null key</td><td>One (bucket 0)</td><td>One (bucket 0)</td><td>Not allowed → NullPointerException</td></tr>
+      <tr><td>Null values</td><td>Multiple allowed</td><td>Multiple allowed</td><td>Multiple allowed</td></tr>
+      <tr><td>Internal structure</td><td>Hash table</td><td>Hash table + doubly linked list</td><td>Red-Black tree</td></tr>
+      <tr><td>Typical get / put / remove</td><td>O(1) average</td><td>O(1) average</td><td>O(log n)</td></tr>
+      <tr><td>Best for</td><td>Fastest lookup; order irrelevant</td><td>Fast lookup + remember insertion/access order</td><td>Sorted keys; first, last or nearest key</td></tr>
+    </table></div>
+    <div class="tw"><table>
+      <tr><th>Operation</th><th>HashMap</th><th>LinkedHashMap</th><th>TreeMap</th></tr>
+      <tr><td><code>put(key, value)</code></td><td>O(1) average</td><td>O(1) average</td><td>O(log n)</td></tr>
+      <tr><td><code>get(key)</code> / <code>containsKey(key)</code></td><td>O(1) average</td><td>O(1) average</td><td>O(log n)</td></tr>
+      <tr><td><code>remove(key)</code></td><td>O(1) average</td><td>O(1) average</td><td>O(log n)</td></tr>
+      <tr><td><code>containsValue(value)</code></td><td>O(n)</td><td>O(n)</td><td>O(n)</td></tr>
+      <tr><td>Typical traversal</td><td>O(n) average</td><td>O(n)</td><td>O(n)</td></tr>
+    </table></div>
+    <div class="note"><b>ملاحظة:</b> الـ O(1) في HashMap و LinkedHashMap هي متوسط/معتاد؛ لو حصل collisions كتير في bucket ممكن الأداء يقل. ولو محتاجة ترتيب دايم بالـ key استخدمي TreeMap، ولو مش فارقة معاكي استخدمي HashMap.</div>
+  </div>
+
+  <div class="block essay">
+    <h3>Expected essay questions</h3>
+    <details><summary>Define a Map and explain key-value pairs with real-life examples.</summary><p>A Map maps unique keys to values (each key at most one value; values may repeat). It supports fast retrieval/update/deletion by key. Examples: student ID → student record, product code → product info, username → account, country code → country name, word → count, course code → course title.<span class="tr">التعريف + الأمثلة.</span></p></details>
+    <details><summary>Compare Map, List and Set. Why is Map not a subtype of Collection?</summary><p>List: elements, duplicates allowed, indexed. Set: distinct elements, no duplicates. Map: key-value pairs, unique keys, duplicate values allowed. Map represents associations, not a group of individual elements, so it is a separate interface in the Collections Framework.<span class="tr">المقارنة + السبب.</span></p></details>
+    <details><summary>Explain the three Map constructors of HashMap with the resize threshold.</summary><p>Default: capacity 16, load factor 0.75, threshold 12. Capacity only: capacity 20, load 0.75, threshold 15. Capacity + load: 20 and 0.8, threshold 16. On exceeding the threshold, capacity typically doubles. TreeMap has none of these because it uses a Red-Black tree.<span class="tr">الثلاثة + الفرق عن TreeMap.</span></p></details>
+    <details><summary>Explain put, get, remove, containsKey and the get-null trap.</summary><p>put returns the old value or null for a new key. get returns the value or null if absent. remove(key) returns the removed value or null. Because null values are allowed, get(key) == null does not prove absence; use containsKey(key). containsValue is usually O(n).<span class="tr">الفخ + الحل.</span></p></details>
+    <details><summary>Compare keySet, values and entrySet for traversing a Map.</summary><p>keySet gives Set&lt;K&gt; (use get inside the loop); values gives Collection&lt;V&gt;; entrySet gives Set&lt;Map.Entry&lt;K,V&gt;&gt; with key and value together — best because it avoids a get lookup per iteration. A Map has no numeric index.<span class="tr">الثلاث طرق + الأفضل.</span></p></details>
+    <details><summary>Explain hashing in HashMap, collisions, and the roles of hashCode() and equals().</summary><p>Java computes hashCode() of the key, computes the bucket index, and stores the key-value pair in that bucket. A collision is two different keys in the same bucket (they are not necessarily equal); HashMap chains them in a linked list. hashCode finds the bucket; equals checks logical key equality inside it.<span class="tr">خطوات الـ hashing + الـ collision + الفرق بين الدالتين.</span></p></details>
+    <details><summary>Compare HashMap, LinkedHashMap and TreeMap.</summary><p>Use the comparison table: order (none / insertion or access / sorted), null key (one / one / not allowed), null values (multiple in all), structure (hash table / hash table + doubly linked list / Red-Black tree), get-put-remove (O(1) average / O(1) average / O(log n)), and when to use each.<span class="tr">جدول المقارنة كامل.</span></p></details>
+    <details><summary>Explain LinkedHashMap access order and its use in an LRU cache.</summary><p>With accessOrder = true, e.g. <code>new LinkedHashMap&lt;&gt;(16, 0.75f, true)</code>, every get() moves the accessed entry to the end of the doubly linked list; newly inserted entries also go to the end. So the least recently used entry is at the front and the most recently used at the end — ideal for browser history and LRU cache.<span class="tr">الـ access order واستخدامه في الـ LRU.</span></p></details>
+  </div>
+</section>
+
 <!-- ================= CODE LAB ================= -->
 <section class="view" id="v-lab" style="--k:var(--c7)" hidden>
   <div class="chap-head"><svg class="doodle art" viewBox="0 0 160 120" role="img" aria-label="code window"><rect class="f" x="10" y="10" width="140" height="100" rx="8"/><path class="s" d="M10 28h140"/><circle class="d" cx="22" cy="19" r="3"/><circle class="d" cx="32" cy="19" r="3"/><circle class="d" cx="42" cy="19" r="3"/><text class="t big" x="80" y="68" text-anchor="middle">&lt;/&gt;</text><path class="s" d="M30 86h60M30 96h90"/></svg><small>Practice</small><h2>Code Lab</h2><p>Predict-the-output exercises from the labs and the lecture assignments, all solved step by step.</p><span class="tr">تمارين "الكود ده هيطبع إيه؟" من السكاشن، والـ assignments اللي في المحاضرة، محلولين خطوة خطوة.</span></div>
@@ -2157,6 +2849,8 @@ list.addAll(1, List.of("X", "Y"));   // [A, X, Y, B, C, D]</pre>
         <button data-f="3" aria-pressed="false">ArrayList</button>
         <button data-f="4" aria-pressed="false">Linked List</button>
         <button data-f="5" aria-pressed="false">Stack</button>
+        <button data-f="6" aria-pressed="false">Queue</button>
+        <button data-f="7" aria-pressed="false">Map</button>
       </div>
       <p class="score" id="qScore">Score: 0 / 0</p>
       <button class="btn ghost" id="qReset" type="button">Reset answers</button>
@@ -2178,10 +2872,239 @@ list.addAll(1, List.of("X", "Y"));   // [A, X, Y, B, C, D]</pre>
         <button data-f="3" aria-pressed="false">ArrayList</button>
         <button data-f="4" aria-pressed="false">Linked List</button>
         <button data-f="5" aria-pressed="false">Stack</button>
+        <button data-f="6" aria-pressed="false">Queue</button>
+        <button data-f="7" aria-pressed="false">Map</button>
       </div>
       <div class="dg-ctl"><label>Type <select id="eType"></select></label><span class="muted">Showing <b id="eShown"></b></span><button class="btn ghost" type="button" id="eOpen">Open all answers</button><button class="btn ghost" type="button" id="eClose">Close all</button></div>
       <div id="eList"></div>
     </div>
+  </div>
+</section>
+
+<!-- ================= PAST EXAMS ================= -->
+<section class="view" id="v-exams" style="--k:var(--c7)" hidden>
+  <div class="chap-head"><svg class="doodle art" viewBox="0 0 160 120" role="img" aria-label="exam paper with answers"><rect class="f" x="36" y="12" width="88" height="98" rx="6"/><path class="s" d="M50 32h60M50 46h44M50 60h52M50 74h30"/><path class="s" d="M92 86l9 9 19-21"/></svg><small>Past assessments · 2026–2027</small><h2>Actual Quiz &amp; Midterm</h2><p>Real questions from the uploaded Quiz (29 Nov 2026) and Midterm (7 Nov 2026), with full model answers.</p><span class="tr">أسئلة حقيقية من الكويز والميدتيرم اللي نزلتهم، مع الإجابات النموذجية خطوة بخطوة.</span></div>
+
+  <div class="block">
+    <h3>Actual Quiz — 29 Nov 2026 · 9 code traces</h3>
+    <p>Try each trace on paper first, then open the model answer.<span class="tr">حلّي كل سؤال على ورقة الأول، وبعدين افتحي الإجابة.</span></p>
+
+    <details class="ans"><summary>Q1 · ArrayQueue trace (enqueue, dequeue, peek)</summary>
+<pre class="cli">ArrayQueue q = new ArrayQueue(4);
+q.enqueue(5); q.enqueue(10); q.enqueue(15);
+q.enqueue(q.dequeue() + q.peek());
+q.dequeue();
+q.enqueue(25);
+q.display();</pre>
+      <p><b>Answer:</b></p>
+<pre class="cli">Queue (front to rear): 15 15 25</pre>
+      <p><b>Steps:</b> after the first three enqueues the queue is [5, 10, 15]. <code>dequeue()</code> returns 5, <code>peek()</code> returns 10, so <code>dequeue() + peek()</code> = 15 → enqueue 15 gives [10, 15, 15]. <code>dequeue()</code> removes 10 → [15, 15]. <code>enqueue(25)</code> → [15, 15, 25].<span class="tr">5 اتشالت، peek = 10، فالمجموع 15 اتضاف في الآخر. بعدها 10 اتشالت و25 اتضافت.</span></p>
+    </details>
+
+    <details class="ans"><summary>Q2 · ArrayList retainAll</summary>
+<pre class="cli">ArrayList&lt;String&gt; list = new ArrayList&lt;&gt;(List.of("Apple", "Banana", "Cherry", "Date"));
+ArrayList&lt;String&gt; targets = new ArrayList&lt;&gt;(List.of("Banana", "Date", "Fig"));
+list.retainAll(targets);
+System.out.println(list);</pre>
+      <p><b>Answer:</b></p>
+<pre class="cli">[Banana, Date]</pre>
+      <p><b>Why:</b> <code>retainAll(targets)</code> keeps only the elements that also exist in <code>targets</code> (intersection), preserving their order in <code>list</code>. Apple and Cherry are removed; Fig is not in <code>list</code>.<span class="tr">retainAll بتسيب اللي موجود في الاتنين بس: Banana و Date.</span></p>
+    </details>
+
+    <details class="ans"><summary>Q3 · ArrayList sorting and searching</summary>
+<pre class="cli">ArrayList&lt;Integer&gt; nums = new ArrayList&lt;&gt;(List.of(50, 20, 80, 10));
+Collections.sort(nums, Collections.reverseOrder());
+System.out.println(nums.get(1) + " : " + nums.indexOf(80));</pre>
+      <p><b>Answer:</b></p>
+<pre class="cli">50 : 0</pre>
+      <p><b>Steps:</b> sorting descending gives <code>[80, 50, 20, 10]</code>. <code>get(1)</code> is 50, and <code>indexOf(80)</code> is 0.<span class="tr">الترتيب العكسي: 80, 50, 20, 10. العنصر رقم 1 هو 50، ورقم 80 في index 0.</span></p>
+    </details>
+
+    <details class="ans"><summary>Q4 · ArrayList index manipulations</summary>
+<pre class="cli">ArrayList&lt;String&gt; names = new ArrayList&lt;&gt;();
+names.add("Heartin");
+names.add("Sneha");
+names.add(1, "Jacob");
+names.set(1, "June");
+names.remove(0);
+System.out.println(names);</pre>
+      <p><b>Answer:</b></p>
+<pre class="cli">[June, Sneha]</pre>
+      <p><b>Steps:</b> [Heartin, Sneha] → <code>add(1, "Jacob")</code> inserts and shifts → [Heartin, Jacob, Sneha] → <code>set(1, "June")</code> replaces at index 1 → [Heartin, June, Sneha] → <code>remove(0)</code> removes Heartin and shifts left → [June, Sneha].<span class="tr">add بتحشر، set بتستبدل، remove(0) بتشيل أول عنصر.</span></p>
+    </details>
+
+    <details class="ans"><summary>Q5 · ArrayStack push, pop and underflow</summary>
+<pre class="cli">ArrayStack s = new ArrayStack(2);
+s.push(5);
+System.out.println(s.pop());
+System.out.println(s.pop());</pre>
+      <p><b>Answer:</b></p>
+<pre class="cli">5
+Stack Underflow! The stack is empty.
+-1</pre>
+      <p><b>Why:</b> pushing 5 fills index 0; the first <code>pop()</code> returns 5 and makes the stack empty. The second <code>pop()</code> prints the underflow message and returns −1, which <code>println</code> prints on the next line.<span class="tr">أول pop رجّع 5، والتاني على stack فاضية فطبع رسالة الـ Underflow ورجّع -1.</span></p>
+    </details>
+
+    <details class="ans"><summary>Q6 · Doubly linked list head and tail after delete</summary>
+<pre class="cli">DoublyLinkedList dll = new DoublyLinkedList();
+dll.add(100);
+dll.add(200);
+dll.add(300);
+dll.delete(300);
+System.out.println("Head=" + dll.getHead().data + ", Tail=" + dll.getTail().data);</pre>
+      <p><b>Answer:</b></p>
+<pre class="cli">Head=100, Tail=200</pre>
+      <p><b>Steps:</b> list is 100 ⇄ 200 ⇄ 300. Deleting the tail 300 sets <code>tail = tail.prev</code> (200) and <code>tail.next = null</code>. Head is still 100.<span class="tr">لما اتحذف آخر Node، الـ tail رجع لـ 200، والـ head فضل 100.</span></p>
+    </details>
+
+    <details class="ans"><summary>Q7 · Stack into Queue, then rotate the front</summary>
+<pre class="cli">Stack&lt;Integer&gt; s = new Stack&lt;&gt;();
+Queue&lt;Integer&gt; q = new ArrayDeque&lt;&gt;();
+for (int i = 1; i &lt;= 4; i++) { s.push(i * 10); }
+while (!s.isEmpty()) { q.offer(s.pop()); }
+q.offer(q.poll());
+System.out.println(q);</pre>
+      <p><b>Answer:</b></p>
+<pre class="cli">[30, 20, 10, 40]</pre>
+      <p><b>Steps:</b> stack top → bottom is 40, 30, 20, 10; popping into the queue gives [40, 30, 20, 10]. <code>q.poll()</code> removes 40, then <code>offer</code> adds it at the rear → [30, 20, 10, 40].<span class="tr">الـ stack بيطلع 40,30,20,10 فالـ queue بقت كده. بعدين poll شال 40 وoffer رجّعه في الآخر.</span></p>
+    </details>
+
+    <details class="ans"><summary>Q8 · Custom Array class (capacity = 5)</summary>
+<pre class="cli">Array arr = new Array(5);
+arr.append(10);
+arr.append(50);
+arr.append(60);
+arr.insertElement(1000, 1);
+arr.deleteAtIndex(2);
+arr.traverse();</pre>
+      <p><b>Answer:</b></p>
+<pre class="cli">10 1000 60</pre>
+      <p><b>Steps:</b> after appends: [10, 50, 60]. <code>insertElement(1000, 1)</code> shifts right from index 1 then inserts → [10, 1000, 50, 60] (count 4). <code>deleteAtIndex(2)</code> removes 50 and shifts left → [10, 1000, 60]. traverse prints 10 1000 60.<span class="tr">insert(1000,1) دخلت في index 1 وزحزحت، وبعدين deleteAtIndex(2) شالت 50.</span></p>
+    </details>
+
+    <details class="ans"><summary>Q9 · ArrayDeque + Stack output</summary>
+<pre class="cli">Queue&lt;String&gt; q = new ArrayDeque&lt;&gt;(List.of("A", "B", "C"));
+Stack&lt;String&gt; st = new Stack&lt;&gt;();
+st.push(q.poll());
+q.offer(q.peek());
+st.push(q.poll());
+System.out.println(q + " | " + st.pop() + " " + st.peek());</pre>
+      <p><b>Answer:</b></p>
+<pre class="cli">[C, B] | B A</pre>
+      <p><b>Steps:</b> <code>q.poll()</code> removes A and pushes it: q = [B, C], st = [A]. <code>q.peek()</code> is B; <code>q.offer(B)</code> → q = [B, C, B]. <code>q.poll()</code> removes B and pushes it: q = [C, B], st = [A, B] (top B). Printing: <code>q</code> = [C, B], space, <code>|</code>, space, <code>st.pop()</code> = B, space, <code>st.peek()</code> = A.<span class="tr">الـ queue فضلت [C, B]، والـ stack بقى فيه A وتحته B، فـ pop طلع B و peek طلّع A.</span></p>
+    </details>
+  </div>
+
+  <div class="block">
+    <h3>Quiz preview — 3 quick MCQs</h3>
+    <details class="ans"><summary>Which of the following best describes a non-linear data structure?</summary>
+      <p><b>Answer:</b> Elements are arranged in a hierarchical or random manner where one element can connect to n elements (e.g. trees and graphs).<span class="tr">الغير خطي: ترتيب هرمي/عشوائي والعنصر ممكن يتوصل بـ n عناصر. العناصر المتجاورة في الميموري والترتيب التسلسلي ده وصف الـ linear.</span></p>
+    </details>
+    <details class="ans"><summary>What is the worst-case time complexity of inserting an element at index 0 of a Java ArrayList containing n elements?</summary>
+      <p><b>Answer:</b> O(n) — inserting at index 0 forces all n existing elements to shift one position to the right (and possibly a resize/copy).<span class="tr">الإدخال في أول الـ ArrayList بيزحزح كل العناصر، فالتكلفة O(n).</span></p>
+    </details>
+    <details class="ans"><summary>Why does <code>ArrayList&lt;int&gt; list = new ArrayList&lt;&gt;();</code> fail to compile?</summary>
+      <p><b>Answer:</b> Generic types in Java collections require object/wrapper types such as <code>Integer</code>, not primitive types such as <code>int</code>. Use <code>ArrayList&lt;Integer&gt;</code>.<span class="tr">الـ generics لازمها wrapper classes: Integer مش int.</span></p>
+    </details>
+  </div>
+
+  <div class="block">
+    <h3>Midterm — 7 Nov 2026 · Question 1: MCQs (5 marks)</h3>
+    <div class="tw"><table>
+      <tr><th>#</th><th>Question</th><th>Answer</th><th>Why</th></tr>
+      <tr><td>1</td><td>How many references does each node in a Doubly Linked List contain?</td><td><b>b) 2</b></td><td><code>next</code> and <code>prev</code></td></tr>
+      <tr><td>2</td><td>Output of <code>ArrayList&lt;Integer&gt; x = new ArrayList&lt;&gt;(); x.add(7); x.add(0, 10); x.add(3);</code> when printed?</td><td><b>c) [10, 7, 3]</b></td><td>7 → [7]; add(0,10) inserts at front → [10, 7]; add(3) appends → [10, 7, 3]</td></tr>
+      <tr><td>3</td><td>Which condition detects a full fixed array stack of capacity S when <code>top</code> is an index?</td><td><b>c) top == S − 1</b></td><td>Valid indices are 0 … S−1, so top reaches S−1 when full</td></tr>
+      <tr><td>4</td><td>Which category stores data in consecutive memory locations where one element connects to only one other element in sequential order?</td><td><b>a) linear DS</b></td><td>Array, stack, queue and linked list are linear; trees/graphs are non-linear</td></tr>
+      <tr><td>5</td><td>Time complexity of adding a new node at the head of a singly linked list that maintains a head reference?</td><td><b>c) O(1)</b></td><td>newNode.next = head; head = newNode — two reference changes, no loop</td></tr>
+    </table></div>
+  </div>
+
+  <div class="block">
+    <h3>Midterm — Question 2: Trace the code (6 marks)</h3>
+
+    <details class="ans"><summary>Trace 1 · ArrayList addAll</summary>
+<pre class="cli">ArrayList&lt;String&gt; listA = new ArrayList&lt;&gt;(List.of("C", "B"));
+ArrayList&lt;String&gt; listB = new ArrayList&lt;&gt;(List.of("A", "D"));
+listA.addAll(listB);
+System.out.println(listA);</pre>
+      <p><b>Answer:</b></p>
+<pre class="cli">[C, B, A, D]</pre>
+      <p><code>addAll(listB)</code> appends all elements of listB at the end of listA, in order.<span class="tr">addAll بتحط عناصر listB في آخر listA.</span></p>
+    </details>
+
+    <details class="ans"><summary>Trace 2 · Two references to one SinglyLinkedList</summary>
+<pre class="cli">SinglyLinkedList list1 = new SinglyLinkedList();
+SinglyLinkedList list2 = new SinglyLinkedList();
+list1.add(5);
+list2.add(6);
+list1 = list2;
+list1.add(7);
+list2.display();</pre>
+      <p><b>Answer:</b></p>
+<pre class="cli">6 -&gt; 7 -&gt; null</pre>
+      <p><b>Why:</b> after <code>list1 = list2</code>, both variables reference the same list object. <code>list1.add(7)</code> appends 7 to that shared list, so <code>list2.display()</code> prints 6 then 7. The first list (containing 5) has no references left and is garbage-collected.<span class="tr">list1 و list2 بقوا بيشاوروا على نفس الـ object؛ فالإضافة على list1 ظهرت في list2. القائمة القديمة اللي فيها 5 اتشالت بالـ GC.</span></p>
+    </details>
+
+    <details class="ans"><summary>Trace 3 · LinkedList remove by index vs remove by value, then add at index</summary>
+<pre class="cli">LinkedList&lt;Integer&gt; list = new LinkedList&lt;&gt;();
+for (int i = 1; i &lt;= 5; i++)
+    list.add(i * 10);
+list.remove(1);
+list.remove(Integer.valueOf(40));
+list.add(2, 99);
+System.out.println(list);</pre>
+      <p><b>Answer:</b></p>
+<pre class="cli">[10, 30, 99, 50]</pre>
+      <p><b>Steps:</b> loop gives [10, 20, 30, 40, 50]. <code>remove(1)</code> removes index 1 (value 20) → [10, 30, 40, 50]. <code>remove(Integer.valueOf(40))</code> removes the object 40 by value → [10, 30, 50]. <code>add(2, 99)</code> inserts at index 2 → [10, 30, 99, 50].<span class="tr">remove(1) شالت بالـ index (20)، وremove(Integer.valueOf(40)) شالت بالقيمة (40)، وبعدين add(2, 99) حشرت 99 في index 2.</span></p>
+    </details>
+
+    <details class="ans"><summary>Trace 4 · MysteryMethod with array {2, 5, 7, 8} and element 4</summary>
+<pre class="cli">public void MysteryMethod(int[] var, int element) {
+    int[] newData = new int[var.length + 1];
+    newData[0] = element;
+    for (int i = 0; i &lt; var.length; i++) {
+        newData[i + 1] = var[i];
+    }
+    System.out.println(java.util.Arrays.toString(newData));
+}
+// called with var = {2, 5, 7, 8}, element = 4</pre>
+      <p><b>Answer:</b></p>
+<pre class="cli">[4, 2, 5, 7, 8]</pre>
+      <p><b>Why:</b> the method creates a new array of length 5, stores the new element 4 at index 0, then copies the original array starting at index 1. The original array <code>var</code> is unchanged.<span class="tr">بيعمل array جديد أطول بواحد، يحط الـ element في الأول وينسخ القديم بعديه. الـ array الأصلي مش بيتغير.</span></p>
+    </details>
+  </div>
+
+  <div class="block">
+    <h3>Midterm — Question 3: Coding (4 marks)</h3>
+    <details class="ans"><summary>1) Write a Java method that inserts a new node at the end of a doubly linked list.</summary>
+<pre class="cli">public void addLast(int value) {
+    Node newNode = new Node(value);
+    if (head == null) {                 // empty list
+        head = newNode;
+        tail = newNode;
+    } else {                            // link after the current tail
+        newNode.prev = tail;
+        tail.next = newNode;
+        tail = newNode;
+    }
+}</pre>
+      <p><b>Checklist:</b> set <code>newNode.prev = tail</code>, link <code>tail.next = newNode</code>, then move <code>tail = newNode</code>. If the list is empty, both <code>head</code> and <code>tail</code> point to the new node.<span class="tr">3 خطوات: prev للـ node الجديدة، next للـ tail القديم، وبعدين حرّكي الـ tail. وفي الفاضية head و tail للـ node الجديدة.</span></p>
+    </details>
+    <details class="ans"><summary>2) Implement a Stack using a Java array: write isEmpty() and pop().</summary>
+<pre class="cli">public boolean isEmpty() {
+    return top == -1;
+}
+
+public int pop() {
+    if (isEmpty()) {
+        System.out.println("Stack Underflow! The stack is empty.");
+        return -1;
+    }
+    return stack[top--];       // return the top value, then move top down
+}</pre>
+      <p><b>Checklist:</b> empty when <code>top == -1</code>; pop must check underflow before reading <code>stack[top]</code>, return the value first, then decrement <code>top</code> (post-decrement <code>top--</code>).<span class="tr">الـ stack فاضية لما top = -1. في pop اتأكدي من الـ underflow الأول، وبعدين رجّعي القيمة ونقّصي top (post-decrement).</span></p>
+    </details>
   </div>
 </section>
 
@@ -2196,6 +3119,9 @@ list.addAll(1, List.of("X", "Y"));   // [A, X, Y, B, C, D]</pre>
         <tr><td>ArrayList</td><td>O(1) get</td><td>O(n)</td><td>end amortized O(1), index O(n)</td></tr>
         <tr><td>Linked List</td><td>O(n)</td><td>O(n)</td><td>O(1) when node known / at head</td></tr>
         <tr><td>Stack</td><td>top only</td><td>—</td><td>push/pop O(1)</td></tr>
+        <tr><td>Queue</td><td>front only</td><td>O(n)</td><td>enqueue/dequeue O(1)</td></tr>
+        <tr><td>HashMap / LinkedHashMap</td><td>by key O(1) avg</td><td>containsValue O(n)</td><td>put/remove O(1) avg</td></tr>
+        <tr><td>TreeMap</td><td>by key O(log n)</td><td>containsValue O(n)</td><td>put/remove O(log n)</td></tr>
       </table></div>
       <span class="tr">O(1) ثابت، O(log n) binary search، O(n) لفة، O(n²) لفة جوه لفة.</span>
     </div>
@@ -2232,6 +3158,29 @@ list.addAll(1, List.of("X", "Y"));   // [A, X, Y, B, C, D]</pre>
         <li>Overflow = push on full · Underflow = pop on empty<span class="tr">الأخطاء.</span></li>
         <li>java.util.Stack pop on empty → EmptyStackException<span class="tr">الكلاس الجاهز.</span></li>
         <li>Uses: undo, back button, call stack, parentheses<span class="tr">الاستخدامات.</span></li>
+      </ul>
+    </div>
+    <div class="block"><h3>Queue</h3>
+      <ul>
+        <li>FIFO: insert at rear (enqueue), remove from front (dequeue)<span class="tr">أول داخل أول خارج.</span></li>
+        <li>ArrayQueue: front, rear, count; wrap with (index + 1) % capacity<span class="tr">اللف بالـ modulo.</span></li>
+        <li>Full: count == capacity (Overflow) · Empty: count == 0 (Underflow → −1)<span class="tr">الشرطين.</span></li>
+        <li>LinkedQueue: front, rear, count; enqueue at rear, dequeue at front; no fixed capacity<span class="tr">Nodes بدل array.</span></li>
+        <li>Java: Queue is an interface; Queue&lt;Integer&gt; q = new ArrayDeque&lt;&gt;();<span class="tr">ArrayDeque هو الأفضل.</span></li>
+        <li>offer / poll / peek return false / null / null instead of throwing<span class="tr">النسخة الآمنة.</span></li>
+        <li>No random access; search O(n); uses: printer, message queue, call center, keyboard buffer<span class="tr">العيوب والاستخدامات.</span></li>
+      </ul>
+    </div>
+    <div class="block"><h3>Map</h3>
+      <ul>
+        <li>Key → value; keys unique, values may repeat; Map is an interface (not Collection)<span class="tr">key فريد والقيمة ممكن تتكرر.</span></li>
+        <li>HashMap default capacity 16, load factor 0.75 → threshold 12<span class="tr">16 × 0.75 = 12.</span></li>
+        <li>put returns old value or null · get returns value or null · get-null trap → containsKey<span class="tr">فخ الـ null.</span></li>
+        <li>Traversal: keySet() + get(), values(), entrySet() (best: key + value together)<span class="tr">entrySet الأفضل.</span></li>
+        <li>hashCode() finds the bucket; equals() checks key equality; collision = chain in one bucket<span class="tr">التصادم في نفس الـ bucket.</span></li>
+        <li>HashMap: no order, 1 null key + many null values, O(1) avg<span class="tr">الأسرع بدون ترتيب.</span></li>
+        <li>LinkedHashMap: insertion order (or access order → LRU cache), 1 null key, O(1) avg<span class="tr">يحفظ الترتيب.</span></li>
+        <li>TreeMap: Red-Black tree, keys sorted, NO null key (NullPointerException), O(log n)<span class="tr">مرتّب وممنوع null key.</span></li>
       </ul>
     </div>
     <div class="block"><h3>Definitions</h3>
@@ -2641,7 +3590,107 @@ list.addAll(1, List.of("X", "Y"));   // [A, X, Y, B, C, D]</pre>
    [5,'Fill in: In ArrayStack, isEmpty() returns top == ____.',['0','-1','capacity','null'],1,'-1.'],
    [5,'Which method would you call to see the next item to be removed without removing it?',['pop','peek','push','size'],1,'peek.'],
    [5,'Ctrl+Z (undo) pops…',['the oldest action','the most recent action','all actions','nothing'],1,'آخر حاجة.'],
-   [5,'Why can a linked list be a perfect engine for a stack?',['because we can hide extra capabilities and use one end only','because it has random access','because it is sorted','because it is static'],0,'بنستخدم طرف واحد.']
+   [5,'Why can a linked list be a perfect engine for a stack?',['because we can hide extra capabilities and use one end only','because it has random access','because it is sorted','because it is static'],0,'بنستخدم طرف واحد.'],
+  [6,"A Queue follows the ____ principle.",["LIFO (Last In, First Out)", "FIFO (First In, First Out)", "LILO (Last In, Last Out)", "Random access by index"],1,"أول واحد يدخل أول واحد يخرج."],
+  [6,"In a queue, elements are inserted at the ____ and removed from the ____.",["front / rear", "rear / front", "top / bottom", "middle / ends"],1,"الإضافة من الـ rear والحذف من الـ front."],
+  [6,"The operation that adds an element at the rear of a queue is called…",["dequeue()", "enqueue()", "peek()", "pop()"],1,"enqueue = إضافة في الآخر."],
+  [6,"The dequeue operation removes an element from the…",["rear", "front", "middle", "top"],1,"dequeue بتشيل من أول الطابور (front)."],
+  [6,"Which operation returns the front element without removing it?",["enqueue()", "dequeue()", "peek()", "clear()"],2,"peek بتقرأ من غير ما تشيل."],
+  [6,"True or False: A queue is a linear data structure.",["True", "False"],0,"صح، عناصرها في ترتيب خطي."],
+  [6,"True or False: In a queue, the most recently added element is removed first.",["True", "False"],1,"دي قاعدة الـ Stack (LIFO)؛ الـ Queue FIFO."],
+  [6,"What is the time complexity of enqueue() and dequeue() in a queue?",["O(1)", "O(log n)", "O(n)", "O(n²)"],0,"كل العمليات الأساسية ثابتة O(1)."],
+  [6,"A Queue is an ____ Data Type because it defines operations, not the storage details.",["Abstract", "Array", "Static", "Primitive"],0,"ADT = Abstract Data Type."],
+  [6,"Which real-life situation best describes a queue?",["A stack of plates — take the top one", "A waiting line at a ticket counter — first in line is served first", "A dictionary looked up by page number", "A tree with a root and children"],1,"الطابور: أول واحد في الصف يتخدم الأول."],
+  [6,"After enqueueing 4, 5, 6, 3, 9 into an array of size 5 and dequeueing 4, 5, 6, 3, what is the problem?",["The queue is empty", "False overflow: indices 0–3 are free but a linear queue reports overflow", "The array automatically shrinks", "rear wraps to index 0 automatically"],1,"الخطي مش بيرجع للأول فبيقول Overflow رغم إن فيه أماكن فاضية."],
+  [6,"False overflow in a simple linear array queue happens because…",["elements are deleted from the rear", "positions freed at the beginning by dequeue() cannot be reused", "the queue is linked dynamically", "the array has no front pointer"],1,"الأماكن اللي فضيت في الأول مش بتُستخدم تاني."],
+  [6,"Which two implementations solve the limitations of a simple linear array queue?",["Circular queue and linked-list queue", "Stack and tree", "HashMap and TreeMap", "Static array and Set"],0,"إما لف بالـ modulo أو Linked List ديناميكية."],
+  [6,"A circular queue reuses free spaces at the beginning of the array using the…",["division operator /", "modulo operator %", "power operator ^", "increment operator ++ only"],1,"اللف بيكون بـ % capacity."],
+  [6,"A circular queue has capacity = 5, front = 3, rear = 4, count = 2. Where does enqueue(60) store 60?",["index 5", "index 0", "index 1", "index 4"],1,"rear = (4 + 1) % 5 = 0."],
+  [6,"In the ArrayQueue constructor with capacity size, the initial values are…",["front = 0, rear = -1, count = 0", "front = -1, rear = 0, count = 0", "front = 0, rear = 0, count = 1", "front = 1, rear = 0, count = 0"],0,"البداية front=0 و rear=-1 و count=0."],
+  [6,"In ArrayQueue, isFull() returns true when…",["count == 0", "count == capacity", "front == rear", "count == capacity - 1"],1,"امتلأت لما count تساوي السعة."],
+  [6,"In ArrayQueue, isEmpty() returns true when…",["count == 0", "count == capacity", "front == 0", "rear == -1 only"],0,"فاضية لما count = 0."],
+  [6,"What does enqueue() do in the lecture's ArrayQueue when the queue is full?",["Doubles the capacity automatically", "Prints “Queue Overflow” and returns without adding", "Throws NoSuchElementException", "Overwrites the front element"],1,"الكود بيطبع Queue Overflow ويرجع من غير إضافة."],
+  [6,"What does dequeue() do in the lecture's ArrayQueue when the queue is empty?",["Returns 0", "Prints “Queue Underflow” and returns -1", "Throws EmptyStackException", "Wraps to the rear"],1,"بيطبع Queue Underflow ويرجّع -1."],
+  [6,"After dequeue() moves front forward, the value that was at the old front…",["is always set to 0", "remains physically in the array but the queue ignores it", "is moved to the rear", "causes a compile error"],1,"القيمة بتفضل في الميموري لكن front مش شايفاها."],
+  [6,"Which line correctly advances rear when enqueueing in a circular ArrayQueue?",["rear = rear + capacity;", "rear = (rear + 1) % capacity;", "rear = (front + 1) % capacity;", "rear = capacity % (rear + 1);"],1,"الزيادة بالـ modulo عشان اللف."],
+  [6,"In a circular ArrayQueue, dequeue() advances front using…",["front = front + 1 only", "front = (front + 1) % capacity", "front = (rear + 1) % capacity", "front--"],1,"نفس فكرة اللف على الـ front."],
+  [6,"ArrayQueue display() loops exactly ____ times starting from front and wrapping with % capacity.",["capacity", "count", "rear", "front"],1,"بيلف بعدد العناصر الحالي count بس."],
+  [6,"What is printed: ArrayQueue(3); enqueue(12); enqueue(20); enqueue(30); println(peek()); println(dequeue()); display();",["12 / 12 / Queue (front to rear): 20 30", "20 / 12 / Queue (front to rear): 12 20 30", "12 / 20 / Queue (front to rear): 30 20", "30 / 30 / Queue (front to rear): 12 20"],0,"peek=12، dequeue=12، وبعدها الباقي 20 30."],
+  [6,"True or False: A circular ArrayQueue of capacity 3 can accept a 4th enqueue after one dequeue without resizing.",["True", "False"],0,"بعد الـ dequeue فيه خانة فضيت واللف بيستخدمها."],
+  [6,"A LinkedQueue maintains which references/fields?",["front and rear only", "front, rear and count", "head only", "prev pointers only"],1,"front و rear و count."],
+  [6,"In a LinkedQueue, the Node class contains…",["int data only", "int data and Node next", "Node prev and Node next only", "capacity and count"],1,"data + next."],
+  [6,"In LinkedQueue.enqueue() on an empty queue, the new node becomes…",["only rear", "only front", "both front and rear", "the node after rear"],2,"الفاضية: front و rear للـ Node الجديدة."],
+  [6,"In LinkedQueue.enqueue() on a non-empty queue, which lines are executed?",["front = newNode; count++;", "rear.next = newNode; rear = newNode; count++;", "newNode.prev = rear; tail = newNode;", "front.next = rear; front = newNode;"],1,"نربط الـ rear القديم بالجديدة وننقل الـ rear."],
+  [6,"In LinkedQueue.dequeue(), when the queue had only one node, what must happen after front = front.next?",["rear = front", "rear = null, and count becomes 0", "front = rear", "capacity++"],1,"front بقى null فلازم rear يبقى null كمان."],
+  [6,"In LinkedQueue.dequeue() when multiple nodes exist, the old front node…",["is moved to the rear", "becomes garbage and is removed by the Garbage Collector", "stays linked as front", "throws an exception"],1,"مفيش حد شايله فالـ GC بيشيله."],
+  [6,"Why is LinkedQueue.enqueue() O(1)?",["It loops through all nodes", "It uses the rear pointer and changes only two references", "It copies the whole list", "It sorts the nodes"],1,"معانا rear فمش محتاجين نمشي للآخر."],
+  [6,"In LinkedQueue, peek() returns…",["rear.data always", "front.data, or a message and -1 if empty", "count", "null always"],1,"peek على أول Node."],
+  [6,"What is printed: LinkedQueue: enqueue 10, 20, 30; dequeue(); enqueue(40); display();",["Queue (front to rear): 10 20 30 40", "Queue (front to rear): 20 30 40", "Queue (front to rear): 30 40", "Queue is empty."],1,"10 اتشالت، وبعدها 40 اتضافت في الآخر."],
+  [6,"In Java, Queue is a(n)…",["class in java.util", "interface in java.util", "primitive type", "abstract class with a constructor"],1,"Queue interface في java.util."],
+  [6,"Why does Queue&lt;Integer&gt; q = new Queue&lt;&gt;(); fail to compile?",["Queue is abstract and has no methods", "An interface cannot be instantiated", "Queue needs an initial capacity", "Integer is not allowed as a type"],1,"new Queue ممنوع لأنها interface."],
+  [6,"Which classes can be used to create a Queue object?",["ArrayList and Vector", "ArrayDeque and LinkedList", "HashMap and TreeMap", "Stack and HashSet"],1,"ArrayDeque و LinkedList بيطبّقوا Queue."],
+  [6,"ArrayDeque is best described as…",["a fixed-size array queue", "a resizable circular array implementation of Deque", "a doubly linked list of nodes", "a sorted Red-Black tree"],1,"ArrayDeque = array قابلة للكبر بلف دائري."],
+  [6,"Which built-in Queue method inserts an element and returns false if it fails?",["add(e)", "offer(e)", "put(e)", "push(e)"],1,"offer بترجّع false بدل ما ترمي exception."],
+  [6,"Which built-in Queue method removes and returns the head, and returns null if the queue is empty?",["remove()", "poll()", "peek()", "element()"],1,"poll بترجّع null على الفاضية."],
+  [6,"Which built-in Queue method looks at the head without removing it, and returns null if empty?",["element()", "peek()", "poll()", "offer()"],1,"peek بتبص من غير حذف."],
+  [6,"Which built-in Queue method removes the head but throws NoSuchElementException when the queue is empty?",["poll()", "remove()", "offer()", "peek()"],1,"remove() بترمي NoSuchElementException."],
+  [6,"True or False: poll() on an empty ArrayDeque returns null, unlike Stack.pop() which throws EmptyStackException.",["True", "False"],0,"صح، poll آمنة على الفاضية."],
+  [6,"What is printed: Queue&lt;Integer&gt; q = new ArrayDeque&lt;&gt;(); q.offer(10); q.offer(20); q.offer(30); q.poll(); q.offer(q.peek()); println(q);",["[10, 20, 30]", "[20, 30, 20]", "[20, 30, 10]", "[30, 20, 10]"],1,"poll شال 10، peek=20، offer ضاف 20 في الآخر."],
+  [6,"What does q.offer(q.poll()) do to a queue [A, B, C]?",["Removes A permanently", "Moves A from the front to the rear → [B, C, A]", "Reverses the queue → [C, B, A]", "Duplicates A at the front"],1,"poll بيشيل A وoffer بيرجّعه في الآخر."],
+  [6,"What is printed: Queue&lt;String&gt; q = new ArrayDeque&lt;&gt;(List.of(\"A\",\"B\",\"C\")); Stack&lt;String&gt; st = new Stack&lt;&gt;(); st.push(q.poll()); q.offer(q.peek()); st.push(q.poll()); println(q + \" | \" + st.pop() + \" \" + st.peek());",["[C, B] | B A", "[B, C] | A B", "[C, B, B] | B A", "[B, C] | B A"],0,"q بقت [C, B] والـ stack فيه A وتحته B."],
+  [6,"Which is a disadvantage of a standard Queue?",["It cannot preserve FIFO order", "No random access; search is O(n) and there is no priority", "Enqueue is O(n)", "It cannot store duplicates"],1,"الوصول من الـ front بس والبحث O(n)."],
+  [6,"Which use case is NOT a queue?",["Printer spooling", "Keyboard buffer", "Call center routing", "Undo in a text editor"],3,"Undo بيستخدم Stack (LIFO)."],
+  [6,"When comparing LinkedList and ArrayDeque as queues, LinkedList…",["uses less memory and is always faster", "uses more memory and is slightly slower due to node overhead and poor cache locality", "cannot implement Queue", "has a fixed capacity"],1,"الـ Nodes بتاخد ميموري أكتر والكاش أسوأ."],
+  [7,"A Map stores…",["individual elements only", "key-value pairs", "sorted arrays only", "only primitive values"],1,"الـ Map علاقة key ← value."],
+  [7,"In a Map, keys are ____ and values are ____.",["duplicated / unique", "unique / allowed to be duplicated", "both duplicated", "both unique only"],1,"الـ key فريد والقيم ممكن تتكرر."],
+  [7,"In Java, Map is a(n)…",["concrete class", "interface in java.util", "primitive type", "method in Collection"],1,"Map interface مش كلاس."],
+  [7,"Which of the following is NOT a concrete Map class?",["HashMap", "LinkedHashMap", "TreeMap", "Map"],3,"Map نفسها interface."],
+  [7,"Why is Map NOT a subtype of Collection?",["It stores only numbers", "It represents associations (key-value) rather than a group of individual elements", "It has no methods", "It cannot be iterated"],1,"علاقات مش عناصر مفردة."],
+  [7,"Which structure stores individual elements at indexed positions and allows duplicates?",["Set", "List", "Map", "TreeMap"],1,"List: indexed + duplicates allowed."],
+  [7,"In the generic declaration Map&lt;K, V&gt;, the order of types is…",["value type first, then key type", "key type first, then value type", "both must be the same type", "only the value type is written"],1,"Map&lt;K, V&gt;: key الأول وبعده value."],
+  [7,"Why does Map&lt;int, String&gt; fail to compile in Java?",["Map cannot store Strings", "Generics require reference types, so use Integer instead of int", "The key must be a String", "HashMap is not generic"],1,"الـ generics محتاجة wrapper classes."],
+  [7,"What is the default initial capacity of a HashMap?",["8", "16", "20", "32"],1,"الافتراضي 16 bucket."],
+  [7,"What is the default load factor of a HashMap?",["0.5", "0.75", "0.8", "1.0"],1,"الافتراضي 0.75."],
+  [7,"What is the resize threshold of a default HashMap (16 buckets, 0.75 load factor)?",["8", "12", "16", "32"],1,"16 × 0.75 = 12."],
+  [7,"What is the resize threshold of new HashMap&lt;&gt;(20)?",["12", "15", "16", "20"],1,"20 × 0.75 = 15."],
+  [7,"What is the resize threshold of new HashMap&lt;&gt;(20, 0.8f)?",["12", "15", "16", "20"],2,"20 × 0.8 = 16."],
+  [7,"Which Map classes support constructors with initial capacity and/or load factor?",["TreeMap only", "HashMap and LinkedHashMap", "TreeMap and LinkedHashMap", "All Map classes"],1,"الـ hash-based بس؛ TreeMap شجرة Red-Black."],
+  [7,"When put(key, value) is called with a key that already exists, it…",["ignores the new value", "replaces the old value and returns the old value", "throws an exception", "removes the key"],1,"بيقفل على القيمة القديمة ويرجّعها."],
+  [7,"When put(key, value) is called with a new key, it returns…",["the new value", "null", "true", "0"],1,"مفيش قيمة قديمة فالنتيجة null."],
+  [7,"What does get(key) return when the key is not found?",["0", "null", "false", "an exception"],1,"مفيش mapping فالنتيجة null."],
+  [7,"If get(key) returns null, does that prove the key is missing?",["Yes, always", "No — the key may exist with a null value; use containsKey(key)", "Yes, unless the map is a TreeMap", "Only for LinkedHashMap"],1,"ممكن الـ key موجود وقيمته null."],
+  [7,"What does remove(key) return when the key exists?",["true", "the value that was removed", "the key", "void"],1,"بيرجّع القيمة اللي اتشالت."],
+  [7,"remove(key, value) removes the entry only when…",["the key exists, regardless of value", "the key is currently mapped to that specific value", "the value exists anywhere in the map", "the map is empty"],1,"لازم الـ key مطابق للقيمة المحددة."],
+  [7,"What is the typical time complexity of containsValue(value)?",["O(1) always", "O(log n)", "O(n), because it may examine all values", "O(n²)"],2,"ممكن يلف على كل القيم."],
+  [7,"Which method returns a Set&lt;K&gt; view of the keys?",["values()", "keySet()", "entrySet()", "getKeys()"],1,"keySet بترجّع Set&lt;K&gt;."],
+  [7,"Which method returns a Collection&lt;V&gt; view of all values (duplicates included)?",["keySet()", "values()", "entrySet()", "get()"],1,"values بترجّع Collection&lt;V&gt;."],
+  [7,"Which method returns a Set&lt;Map.Entry&lt;K,V&gt;&gt; view?",["keySet()", "values()", "entrySet()", "entrySet(K,V)"],2,"entrySet بترجّع أزواج key-value."],
+  [7,"What is the best/most efficient way to traverse a Map when you need both key and value?",["keySet() + get()", "values() only", "entrySet()", "for (int i = 0; i &lt; map.size(); i++)"],2,"entrySet بيجيب الاتنين مع بعض."],
+  [7,"Why is entrySet() faster than keySet() + get()?",["It sorts the keys first", "It retrieves the key and value together, avoiding a lookup on every iteration", "It removes duplicates automatically", "It uses no memory"],1,"مفيش get لكل لفة."],
+  [7,"Can you traverse a Map with a standard indexed loop for (int i = 0; i &lt; map.size(); i++)?",["Yes, always", "No — a Map has no numerical index", "Only for HashMap", "Only for TreeMap"],1,"الـ Map مالهاش index رقمي."],
+  [7,"In a hash-based Map, hashCode() is calculated on…",["the value", "the key (not the value)", "the bucket index", "the size"],1,"الـ hashCode بيتحسب للـ key."],
+  [7,"What is a collision in a HashMap?",["Two equal keys in the map", "Two different keys mapped to the same bucket index", "A null value overwriting a key", "A map that is full"],1,"مفتاحين مختلفين يوصلوا لنفس الـ bucket."],
+  [7,"How does HashMap handle collisions?",["It deletes the older entry", "It stores multiple entries in the same bucket, forming a linked list", "It renames the keys", "It converts the map to a List"],1,"Chaining داخل نفس الـ bucket."],
+  [7,"What is the role of equals() in a HashMap?",["It calculates the bucket index", "It checks logical key equality once inside the bucket", "It sorts the keys", "It doubles the capacity"],1,"hashCode بيحدد المكان وequals بيتأكد من التطابق."],
+  [7,"What order does HashMap guarantee when printed?",["Insertion order", "Sorted order", "No guaranteed order (hash-based)", "Reverse insertion order"],2,"مفيش ترتيب مضمون."],
+  [7,"How many null keys does a HashMap allow?",["None", "One (bucket 0)", "Two", "Unlimited"],1,"null key واحد بس."],
+  [7,"How many null values does a HashMap allow?",["None", "One only", "Multiple null values", "Exactly two"],2,"قيم null متعددة مسموحة."],
+  [7,"When you need the fastest possible lookup and do not care about order, which Map should you use?",["HashMap", "LinkedHashMap", "TreeMap", "List"],0,"HashMap الأسرع وبدون ترتيب."],
+  [7,"LinkedHashMap is internally built from…",["only a doubly linked list", "a hash table plus a doubly linked list", "a Red-Black tree", "an ArrayList"],1,"Hash table + doubly linked list."],
+  [7,"What is the default ordering of a LinkedHashMap?",["Sorted order", "Insertion order", "Reverse order", "Random hash order"],1,"افتراضيًا ترتيب الإدخال."],
+  [7,"When LinkedHashMap access order is enabled (accessOrder = true), what happens when get(key) is called?",["The map throws an exception", "The accessed entry moves to the end of the linked list", "The map sorts all keys", "The entry is removed"],1,"العنصر اللي اتقرأ بيتنقل للآخر (most recently used)."],
+  [7,"LinkedHashMap with access order is especially suitable for…",["A leaderboard sorted by score", "An LRU (Least Recently Used) cache and recently visited pages", "Storing only null keys", "Compile-time constants"],1,"الأقل استخدامًا يفضل في الأول فيطلع بسهولة."],
+  [7,"Compared with HashMap, LinkedHashMap…",["uses less memory and is faster", "uses extra memory and is slightly slower because it maintains a doubly linked list", "does not allow null values", "sorts its keys automatically"],1,"الـ linked list بتاخد ميموري ووقت إضافي."],
+  [7,"TreeMap keeps its keys…",["in random order", "sorted (alphabetically for Strings, numerically for Integers)", "in access order only", "in reverse insertion order"],1,"TreeMap بيرتّب الـ keys تلقائيًا."],
+  [7,"What internal structure does TreeMap use?",["Hash table", "Resizable circular array", "Red-Black tree", "Doubly linked list only"],2,"شجرة Red-Black مش hash table."],
+  [7,"What happens if you put a null key into a TreeMap?",["It is stored in bucket 0", "It is ignored", "NullPointerException is thrown", "It replaces the first key"],2,"TreeMap مش قادر يقارن null فيرمي NPE."],
+  [7,"Which statement about null values in TreeMap is correct?",["TreeMap allows multiple null values", "TreeMap allows only one null value", "TreeMap allows no null values", "TreeMap converts null to 0"],0,"قيم null المسموح بها متعددة."],
+  [7,"What is the time complexity of put, get and remove in a TreeMap?",["O(1)", "O(log n)", "O(n)", "O(n²)"],1,"الشجرة المتوازنة O(log n)."],
+  [7,"Which Map is the best choice when keys must always be sorted and you need the first/last/nearest key?",["HashMap", "LinkedHashMap", "TreeMap", "HashSet"],2,"TreeMap للترتيب الدائم والـ first/last/nearest."],
+  [7,"What is printed: Map&lt;String,Integer&gt; m = new HashMap&lt;&gt;(); println(m.put(\"A\", 1)); println(m.put(\"A\", 2)); println(m.get(\"A\"));",["null, null, 2", "null, 1, 2", "1, 2, 2", "1, 1, 1"],1,"أول put جديد رجّع null، والتاني رجّع القديم 1، و get رجّع 2."],
+  [7,"A LinkedHashMap has accessOrder = true. After put(\"A\",1), put(\"B\",2), put(\"C\",3), then get(\"A\"), what does keySet() print?",["[A, B, C]", "[B, C, A]", "[C, B, A]", "[A, C, B]"],1,"get(\"A\") نقل A لآخر الطابور."],
+  [7,"A TreeMap gets put(30,\"x\"), put(10,\"y\"), put(20,\"z\"). What does keySet() print?",["[30, 10, 20]", "[10, 20, 30]", "[30, 20, 10]", "[20, 10, 30]"],1,"TreeMap بيرتّب الـ keys تصاعديًا."],
+  [7,"Which statement is correct when keys C, A, B are inserted in that order?",["LinkedHashMap prints [C, A, B]; TreeMap prints [A, B, C]; HashMap has no guaranteed order", "All three print [A, B, C]", "HashMap always prints [C, A, B]", "TreeMap prints [C, A, B]"],0,"LinkedHashMap بالإدخال، TreeMap بالترتيب، HashMap بدون ضمان."],
   ];
   const list=document.getElementById('qList'), score=document.getElementById('qScore');
   let filter='all', done={};
@@ -2818,6 +3867,84 @@ list.addAll(1, List.of("X", "Y"));   // [A, X, Y, B, C, D]</pre>
     draw();say(f.log,[['new ArrayStack(5): top = −1 (empty). Push 5 values, then try a 6th.','ابدئي بـ push لحد ما تتملي، وجربي السادسة.']]);
   };
 
+  /* Circular ArrayQueue demo */
+  W.queue=h=>{
+    const f=frame(h,'Circular ArrayQueue: enqueue, dequeue & peek','اضغطي enqueue و dequeue وشوفي front و rear بيلفّوا بالـ modulo، ولما تتملي بتظهر Queue Overflow.');
+    const cap=5;let arr=Array(cap).fill(null),front=0,rear=-1,count=0,nextVal=10,busy=false;
+    f.body.innerHTML='<div class="cells small" data-q></div><div class="meta" data-m></div>';
+    const B=f.body.querySelector('[data-q]'),M=f.body.querySelector('[data-m]');
+    function draw(hi){
+      B.innerHTML=Array.from({length:cap},(_,i)=>{
+        const inside=count>0&&Array.from({length:count},(_,s)=>(front+s)%cap).includes(i);
+        const tag=i===front?'front':i===rear&&count>0?'rear':'';
+        const val=inside?arr[i]:'';
+        return `<div class="cell${inside?' used':''}${hi===i?' new':''}"><span>${val===''?'·':val}</span><small>${tag||'['+i+']'}</small></div>`;
+      }).join('');
+      let order=[];
+      for(let s=0;s<count;s++)order.push(arr[(front+s)%cap]);
+      M.innerHTML=`front = <b>${front}</b> · rear = <b>${rear}</b> · count = <b>${count}</b> / ${cap} · ${count===0?'isEmpty() = true':count===cap?'isFull() = true':''} · order: <b>[${order.join(', ')}]</b>`;
+    }
+    f.ctl.innerHTML='<label>value <input type="number" value="10" data-v aria-label="Value to enqueue"></label><button class="btn" type="button" data-e>enqueue</button><button class="btn" type="button" data-d>dequeue</button><button class="btn ghost" type="button" data-k>peek</button><button class="btn ghost" type="button" data-r>Reset</button>';
+    const V=f.ctl.querySelector('[data-v]');
+    f.ctl.querySelector('[data-e]').onclick=()=>{
+      if(busy)return;const v=num(V,nextVal);
+      if(count===cap){draw();say(f.log,[[`Queue Overflow! Cannot enqueue ${v} (count == capacity).`,'مليانة: مفيش مكان.'],['Try dequeue() first — freed cells are reused by wrap-around.','اعملي dequeue عشان الخانة تفضى.']]);return;}
+      const old=rear;rear=(rear+1)%cap;arr[rear]=v;count++;nextVal=Math.max(nextVal+10,v+10);V.value=nextVal;
+      draw(rear);say(f.log,[[`rear = (${old < 0 ? -1 : old} + 1) % ${cap} = ${rear}; queue[${rear}] = ${v}; count = ${count}.`,'حرّكنا الـ rear بالـ modulo وخزّنا القيمة.'+(old>=0&&rear===0?' ← لفّ من آخر الـ array لأول index 0!':'')]]);
+    };
+    f.ctl.querySelector('[data-d]').onclick=()=>{
+      if(busy)return;if(count===0){say(f.log,[['Queue Underflow! The queue is empty. → returns -1','فاضية: مفيش حاجة تطلع.']]);return;}
+      const v=arr[front],old=front;arr[front]=null;front=(front+1)%cap;count--;
+      draw();say(f.log,[[`dequeued ${v} from old front = ${old}; front = (${old} + 1) % ${cap} = ${front}; count = ${count}.`,'القيمة طلعت من الـ front والـ front اتحرك.'+(old===cap-1?' ← لفّ من آخر الـ array لأول index 0!':'')]]);
+    };
+    f.ctl.querySelector('[data-k]').onclick=()=>{
+      if(busy)return;if(count===0){say(f.log,[['Queue is empty. → -1','فاضية.']]);return;}
+      draw(front);say(f.log,[[`peek() → ${arr[front]} (still at the front, count unchanged).`,'بيبص على أول واحد من غير ما يشيله.']]);
+    };
+    f.ctl.querySelector('[data-r]').onclick=()=>{arr=Array(cap).fill(null);front=0;rear=-1;count=0;nextVal=10;V.value=10;draw();say(f.log,[['Reset: front = 0, rear = −1, count = 0.','ابدئي من الأول.']]);};
+    draw();say(f.log,[['Empty ArrayQueue(5). Try enqueue until full, then dequeue and enqueue again to see wrap-around.','جرّبي تعمّليها لحد ما تتملي، وبعدين dequeue و enqueue تاني عشان تشوفي اللف.']]);
+  };
+
+  /* HashMap bucket demo */
+  W.map=h=>{
+    const f=frame(h,'HashMap: key-value pairs, hashing & collisions','جرّبي put و get و remove وشوفي إزاي الـ key بيتحول لـ bucket، وإزاي key-ين مختلفين ممكن يقعوا في نفس الـ bucket (collision).');
+    const NB=5;let map=new Map(),busy=false;
+    const hash=s=>{let x=0;for(const ch of String(s))x=(x*31+ch.codePointAt(0))>>>0;return x;};
+    const bucket=k=>hash(k)%NB;
+    f.body.innerHTML='<div class="tw" data-b></div><div class="meta" data-m></div>';
+    const B=f.body.querySelector('[data-b]'),M=f.body.querySelector('[data-m]');
+    function draw(hi){
+      B.innerHTML='<table><tr><th>Bucket</th><th>Chain (key = value)</th><th class="ar">بالعربي</th></tr>'+Array.from({length:NB},(_,i)=>{
+        const rows=[...map.entries()].filter(([k])=>bucket(k)===i);
+        const txt=rows.length?rows.map(([k,v])=>`${esc(k)} = ${esc(String(v))}`).join(' → '):'—';
+        return `<tr${i===hi?' style="outline:2px solid var(--k)"':''}><td><b>${i}</b></td><td>${txt}</td><td class="ar">${rows.length>1?'collision (linked list)':rows.length?'entry':'فاضي'}</td></tr>`;
+      }).join('')+'</table>';
+      M.innerHTML=`size = <b>${map.size}</b> · buckets = <b>${NB}</b> · hashCode(key) % ${NB} decides the bucket · order is not guaranteed`;
+    }
+    f.ctl.innerHTML='<label>key <input type="text" value="101" data-key size="7" aria-label="Key"></label><label>value <input type="text" value="Mona" data-val size="9" aria-label="Value"></label><button class="btn" type="button" data-p>put</button><button class="btn" type="button" data-g>get</button><button class="btn" type="button" data-c>containsKey</button><button class="btn ghost" type="button" data-d>remove</button><button class="btn ghost" type="button" data-r>Reset</button>';
+    const K=f.ctl.querySelector('[data-key]'),V=f.ctl.querySelector('[data-val]');
+    f.ctl.querySelector('[data-p]').onclick=()=>{
+      if(busy)return;const k=K.value.trim(),v=V.value;if(!k){say(f.log,[['Type a key first.','اكتبي key.']]);return;}
+      const had=map.has(k),old=map.get(k),b=bucket(k);map.set(k,v);draw(b);
+      say(f.log,[[`put(${esc(k)}, ${esc(String(v))}) → bucket ${b} (hashCode(${esc(k)}) % ${NB}) · returns ${had?esc(JSON.stringify(String(old))):'null'}${had?' (replaced the old value)':' (new entry)'}.`,had?'الـ key كان موجود: القيمة القديمة اتستبدلت والـ put رجّعها.':'key جديد: اتضاف والـ put رجّع null.'+(map.size>1&&[...map.keys()].some(x=>x!==k&&bucket(x)===b)?' ← collision: فيه key تاني في نفس الـ bucket!':'')]]);
+    };
+    f.ctl.querySelector('[data-g]').onclick=()=>{
+      if(busy)return;const k=K.value.trim();if(!k)return;const b=bucket(k),has=map.has(k),val=map.get(k);draw(b);
+      say(f.log,[[`get(${esc(k)}) → bucket ${b} → ${has?esc(JSON.stringify(String(val))):'null'}.`,has?'القيمة اتلقت.':'مش موجود (أو قيمته null — استخدمي containsKey للتأكيد).']]);
+    };
+    f.ctl.querySelector('[data-c]').onclick=()=>{
+      if(busy)return;const k=K.value.trim();if(!k)return;draw(bucket(k));
+      say(f.log,[[`containsKey(${esc(k)}) → ${map.has(k)}.`,'containsKey بتقولك الـ key موجود فعلاً حتى لو قيمته null.']]);
+    };
+    f.ctl.querySelector('[data-d]').onclick=()=>{
+      if(busy)return;const k=K.value.trim();if(!k)return;const b=bucket(k),old=map.get(k);if(map.has(k))map.delete(k);draw(b);
+      say(f.log,[[`remove(${esc(k)}) → ${esc(JSON.stringify(String(old)))} (bucket ${b}).`,map.has(k)?'':'الـ key اتشال والقيمة اللي كانت معاه هي اللي رجعت، أو null لو مكنش موجود.']]);
+    };
+    f.ctl.querySelector('[data-r]').onclick=()=>{map=new Map();K.value='101';V.value='Mona';draw();say(f.log,[['Reset: empty HashMap.','ابدئي من جديد.']]);};
+    map.set('101','Mona');map.set('102','Ahmed');draw();
+    say(f.log,[['Example map: 101 = Mona, 102 = Ahmed. Notice the buckets chosen by hashCode(key) % 5.','مثال جاهز: 101 و 102. جرّبي 101 بقيمة تانية أو key جديد.']]);
+  };
+
   document.querySelectorAll('[data-dg]').forEach(h=>{try{W[h.dataset.dg](h);}catch(err){h.innerHTML='<p class="err">Diagram failed to load.</p>';console.error(err);}});
 })();
 </script>
@@ -2854,7 +3981,9 @@ list.addAll(1, List.of("X", "Y"));   // [A, X, Y, B, C, D]</pre>
     [1,'Big-O',[['O(1)','Access numbers[2]'],['O(n)','Linear search / traversal'],['O(log n)','Binary search on a sorted array'],['O(n²)','Nested loops to n'],['Stack push/pop','O(1) constant'],['Array insertion','O(n) because of shifting'],['Linked list access','O(n) walking from head'],['Hash table search','Average O(1)']]],
     [3,'ArrayList methods',[['add(i, x)','Insert at index i and shift right'],['set(i, x)','Replace element at i, size unchanged'],['get(i)','Read the element at index i'],['indexOf(x)','Index of the first match or -1'],['lastIndexOf(x)','Index of the last match'],['removeAll(c)','Delete every occurrence of values in c'],['retainAll(c)','Keep only elements found in c'],['clear()','Empty the list; the object still exists']]],
     [4,'Linked lists',[['head','Reference to the first node'],['tail','Reference to the last node'],['next','Reference to the following node'],['prev','Reference to the previous node (doubly)'],['null','No adjacent node / end of the list'],['addFirst','Insert at the front (LinkedList)'],['displayBackward','Walk from tail using prev'],['java.util.LinkedList','Built-in doubly linked list']]],
-    [5,'Stack',[['LIFO','Last In, First Out'],['push','Add an item to the top'],['pop','Remove and return the top item'],['peek','Return the top without removing it'],['top = -1','Array stack is empty'],['Stack Overflow','Push on a full stack'],['Stack Underflow','Pop on an empty stack'],['EmptyStackException','Thrown by java.util.Stack pop on empty']]]
+    [5,'Stack',[['LIFO','Last In, First Out'],['push','Add an item to the top'],['pop','Remove and return the top item'],['peek','Return the top without removing it'],['top = -1','Array stack is empty'],['Stack Overflow','Push on a full stack'],['Stack Underflow','Pop on an empty stack'],['EmptyStackException','Thrown by java.util.Stack pop on empty']]],
+    [6,"Queue",[["FIFO","First In, First Out — the first element added is the first removed"], ["Rear","The endpoint where elements are inserted (enqueue)"], ["Front","The endpoint where elements are removed (dequeue)"], ["Circular queue","Uses modulo wrapping to reuse freed cells in a fixed array"], ["False overflow","A full-looking queue even though free cells exist at the beginning"], ["Linked-list queue","Dynamic queue using front/rear node references, no fixed capacity"], ["offer(e)","Adds at the rear; returns false if it fails (no exception)"], ["poll()","Removes and returns the front; returns null if the queue is empty"]]],
+    [7,"Map",[["Key","Unique identifier used to retrieve a value (e.g. Student ID)"], ["Value","Data associated with a key; duplicates are allowed"], ["Entry","One key-value pair stored in the map"], ["HashMap","Hash table; no order guarantee; one null key allowed"], ["LinkedHashMap","Hash table + doubly linked list; remembers insertion or access order"], ["TreeMap","Red-Black tree; keys sorted; null key throws NullPointerException"], ["hashCode()","Calculates the bucket index — tells the Map where to look"], ["entrySet()","View returning both keys and values; best for traversal"]]],
   ];
   const mBox=document.getElementById('mList');
   const L='ABCDEFGH';
@@ -2943,7 +4072,39 @@ list.addAll(1, List.of("X", "Y"));   // [A, X, Y, B, C, D]</pre>
    [5,'Tracing','java.util.Stack: push 6, 12, 22, 10, 99; print s1, peek(), size(), pop(), pop(), s1.','[6, 12, 22, 10, 99]; 99; 5; 99; 10; [6, 12, 22].','الكلاس الجاهز.'],
    [5,'Explain','Explain the difference between stack[++top] = item and return stack[top--].','++top increments top first then stores (pre-increment), so the first push goes to index 0. top-- returns the value at top first, then decrements (post-decrement).','pre و post.'],
    [5,'Explain','Why is a stack called an ADT, and why is a linked list a good engine for a stack?','ADT: defines what operations exist, not how data is stored. A linked list grows dynamically; using only its head as the top hides the extra capabilities and gives O(1) push/pop.','ADT.'],
-   [5,'Explain','What exception does java.util.Stack throw on pop of an empty stack, and how do you handle it?','EmptyStackException; wrap in try { s.pop(); } catch (java.util.EmptyStackException e) { print a message }.','try/catch.']
+   [5,'Explain','What exception does java.util.Stack throw on pop of an empty stack, and how do you handle it?','EmptyStackException; wrap in try { s.pop(); } catch (java.util.EmptyStackException e) { print a message }.','try/catch.'],
+  [6,"Definition","Define a Queue and explain FIFO with a real-life example.","A Queue is a linear abstract data type in which elements are inserted at one end called the <b>rear</b> and removed from the other end called the <b>front</b>. It follows <b>FIFO (First In, First Out)</b>: the first element added is the first one removed. Real-life example: a queue at a ticket counter — the first person in line gets the first ticket, new people join at the rear and leave from the front.","التعريف + FIFO + مثال."],
+  [6,"List","List the standard Queue operations and give the time complexity of each.","<code>enqueue(item)</code>: add at the rear, O(1). <code>dequeue()</code>: remove and return the front, O(1). <code>peek()/front()</code>: return the front without removing it, O(1). <code>isEmpty()</code>, <code>size()</code>, <code>isFull()</code> (for fixed-size queues): O(1).","العمليات + التعقيد."],
+  [6,"Compare","Compare an array-based queue with a linked-list queue.","<b>Array-based:</b> array + front and rear indices; circular wrapping with <code>% capacity</code>; very fast and cache-friendly; fixed capacity (overflow / costly resizing). <b>Linked-list:</b> singly linked nodes with head/front and tail/rear; enqueue at tail, dequeue at head; dynamic growth and shrink with no fixed size; slightly slower due to reference overhead.","الجدول: الطريقة، المميزات، العيوب."],
+  [6,"Explain","Explain false overflow in a simple array queue and the two solutions.","After enqueueing and dequeueing, front and rear advance forward. Positions freed at the beginning are never reused, so the queue may report overflow even when free cells exist at the beginning. Solutions: (1) <b>Circular queue</b> — reuse free cells by wrapping with <code>% capacity</code>; (2) <b>Linked-list queue</b> — dynamic storage with no fixed capacity.","False overflow + الحلّين."],
+  [6,"Explain","Explain the wrap-around behavior of a circular queue with an example.","Example: capacity = 5, front = 3, rear = 4, count = 2 (elements 40 at index 3 and 50 at index 4). To enqueue 60: <code>rear = (rear + 1) % capacity = (4 + 1) % 5 = 0</code>; store <code>queue[0] = 60</code>. The logical queue flows from index 3 → 4 → 0. The modulo operator wraps the pointer to the beginning instead of causing false overflow.","مثال اللف بالـ modulo."],
+  [6,"Write code","Write the fields, constructor, isEmpty() and isFull() of ArrayQueue.","<pre class=\"cli\">public class ArrayQueue {\n    private int[] queue;\n    private int front, rear, capacity, count;\n\n    public ArrayQueue(int size) {\n        capacity = size;\n        queue = new int[capacity];\n        front = 0;\n        rear = -1;\n        count = 0;\n    }\n    public boolean isEmpty() { return count == 0; }\n    public boolean isFull()  { return count == capacity; }\n}</pre>","بداية الـ ArrayQueue."],
+  [6,"Write code","Write enqueue() and dequeue() for ArrayQueue with overflow and underflow checks.","<pre class=\"cli\">public void enqueue(int item) {\n    if (isFull()) {\n        System.out.println(\"Queue Overflow! Cannot enqueue \" + item);\n        return;\n    }\n    rear = (rear + 1) % capacity;\n    queue[rear] = item;\n    count++;\n}\n\npublic int dequeue() {\n    if (isEmpty()) {\n        System.out.println(\"Queue Underflow! The queue is empty.\");\n        return -1;\n    }\n    int dequeuedItem = queue[front];\n    front = (front + 1) % capacity;\n    count--;\n    return dequeuedItem;\n}</pre>","enqueue و dequeue بالـ modulo."],
+  [6,"Write code","Write peek() and display() for ArrayQueue.","<pre class=\"cli\">public int peek() {\n    if (isEmpty()) { System.out.println(\"Queue is empty.\"); return -1; }\n    return queue[front];\n}\n\npublic void display() {\n    if (isEmpty()) { System.out.println(\"Queue is empty.\"); return; }\n    System.out.print(\"Queue (front to rear): \");\n    int i = front;\n    for (int step = 0; step &lt; count; step++) {\n        System.out.print(queue[i] + \" \");\n        i = (i + 1) % capacity;\n    }\n    System.out.println();\n}</pre>","peek و display. لاحظي إن الـ loop بعدد count."],
+  [6,"Tracing","ArrayQueue(3): enqueue(12), enqueue(20), enqueue(30); display(); peek(); dequeue(); enqueue(40); display(); enqueue(50); dequeue(); dequeue(); dequeue(); dequeue(); Write the output.","<pre class=\"cli\">Queue (front to rear): 12 20 30\n12\nQueue (front to rear): 20 30 40\nQueue Overflow! Cannot enqueue 50\n20\n30\n40\nQueue Underflow! The queue is empty.\n-1</pre>After the first display, peek returns 12, dequeue returns 12, enqueue(40) wraps into the freed cell (index 0). Then the queue is full again: enqueue(50) prints Queue Overflow. The three remaining elements dequeue as 20, 30, 40; the last dequeue prints Queue Underflow and returns −1.","تتبع خطوة بخطوة."],
+  [6,"Write code","Write the Node class and the fields/constructor/isEmpty()/size() of LinkedQueue.","<pre class=\"cli\">class Node {\n    int data;\n    Node next;\n    public Node(int data) { this.data = data; this.next = null; }\n}\n\npublic class LinkedQueue {\n    private Node front, rear;\n    private int count;\n\n    public LinkedQueue() {\n        front = null; rear = null; count = 0;\n    }\n    public boolean isEmpty() { return front == null; }\n    public int size()        { return count; }\n}</pre>","مفيش capacity ولا isFull."],
+  [6,"Write code","Write enqueue() and dequeue() for LinkedQueue, handling all cases.","<pre class=\"cli\">public void enqueue(int item) {\n    Node newNode = new Node(item);\n    if (isEmpty()) {\n        front = newNode;\n        rear = newNode;\n    } else {\n        rear.next = newNode;\n        rear = newNode;\n    }\n    count++;\n}\n\npublic int dequeue() {\n    if (isEmpty()) {\n        System.out.println(\"Queue Underflow! The queue is empty.\");\n        return -1;\n    }\n    int dequeuedItem = front.data;\n    front = front.next;\n    if (front == null) rear = null;\n    count--;\n    return dequeuedItem;\n}</pre>","حالتين enqueue وحالتين dequeue."],
+  [6,"Write code","Write peek() and display() for LinkedQueue.","<pre class=\"cli\">public int peek() {\n    if (isEmpty()) { System.out.println(\"Queue is empty.\"); return -1; }\n    return front.data;\n}\n\npublic void display() {\n    if (isEmpty()) { System.out.println(\"Queue is empty.\"); return; }\n    System.out.print(\"Queue (front to rear): \");\n    Node current = front;\n    while (current != null) {\n        System.out.print(current.data + \" \");\n        current = current.next;\n    }\n    System.out.println();\n}</pre>","peek على الـ front، وdisplay بتمشي بـ next لحد null."],
+  [6,"Tracing","LinkedQueue: enqueue(10), enqueue(20), enqueue(30); display(); peek(); dequeue(); enqueue(40); display(); dequeue(); dequeue(); dequeue(); dequeue(); Write the output.","<pre class=\"cli\">Queue (front to rear): 10 20 30\n10\nQueue (front to rear): 20 30 40\n20\n30\n40\nQueue Underflow! The queue is empty.\n-1</pre>After dequeue() removes 10, the front points to 20; adding 40 links it after the rear (30). Removing all elements leaves front and rear null; the extra dequeue triggers underflow.","نفس فكرة الـ Array لكن بالـ Nodes."],
+  [6,"Explain","Explain Java's built-in Queue interface and how ArrayDeque is used as a Queue.","<code>Queue</code> is an interface in <code>java.util</code> that extends <code>Collection</code>; it cannot be instantiated with <code>new Queue&lt;&gt;()</code>. Concrete classes include <code>ArrayDeque</code> and <code>LinkedList</code>. <code>ArrayDeque</code> is a resizable circular-array implementation of <code>Deque</code> with O(1) operations at both ends and no node objects. Example: <code>Queue&lt;Integer&gt; q = new ArrayDeque&lt;&gt;();</code> — polymorphism lets the Queue reference point to an ArrayDeque object.","الـ interface + Polymorphism + ArrayDeque."],
+  [6,"Compare","Compare ArrayDeque and LinkedList when used as a Queue in Java.","<b>ArrayDeque:</b> resizable circular array, fewer objects, less memory, cache-friendly, usually faster, most recommended. <b>LinkedList:</b> doubly linked nodes (data, next, prev), implements both List and Deque/Queue, O(1) at both ends, grows dynamically, but uses more memory and is slightly slower due to reference overhead and poor CPU cache locality. Both are declared as <code>Queue&lt;Integer&gt; q = new ...&lt;&gt;();</code> and share the same Queue methods.","مقارنة ArrayDeque و LinkedList."],
+  [6,"Explain","List the advantages, disadvantages and real-world use cases of a Queue.","<b>Advantages:</b> fairness and FIFO order preservation; O(1) enqueue/dequeue; decoupling producers from consumers. <b>Disadvantages:</b> no random access (front only); search is O(n); no priority (urgent tasks wait). <b>Use cases:</b> printer spooling, message queues between microservices, call center routing, keyboard buffer. Linear structures keep order but search slowly, which motivates hashing (Set and Map).","المميزات والعيوب والاستخدامات."],
+  [7,"Definition","Define a Map and explain key-value pairs with real-life examples.","A Map is an object that maps <b>keys to values</b>: a key is a unique identifier used to retrieve its associated value; values may be duplicated. A key and its value form an <b>entry</b>. If the same key is inserted again, its old value is replaced. Examples: Student ID → student record; Product code → product information; Username → account details; Country code → country name; Word → number of occurrences; Course code → course title.","التعريف + الأمثلة."],
+  [7,"Compare","Compare Map, List and Set, and explain why Map is not a subtype of Collection.","<b>List:</b> individual elements, duplicates allowed, indexed. <b>Set:</b> individual elements, duplicates not allowed. <b>Map:</b> key-value pairs; keys unique, values may repeat. Map is a separate interface because it represents <b>associations</b> rather than a simple group of individual elements. It is an interface and cannot be instantiated; create it with HashMap, LinkedHashMap or TreeMap.","المقارنة + سبب عدم الوراثة من Collection."],
+  [7,"Explain","Explain how to create a Map and why generics use Integer instead of int.","Import <code>Map</code> and the chosen implementation, e.g. <code>import java.util.Map; import java.util.HashMap;</code>. Generic types put the key type first and the value type second: <code>Map&lt;Integer, String&gt; students = new HashMap&lt;&gt;();</code>, <code>Map&lt;String, Double&gt; products = new HashMap&lt;&gt;();</code>, <code>Map&lt;String, Integer&gt; wordCount = new HashMap&lt;&gt;();</code>. Java generics require reference types, so use wrapper classes (<code>Integer</code>, <code>Double</code>) rather than primitives (<code>int</code>, <code>double</code>).","الإنشاء + الـ generics."],
+  [7,"Explain","Explain the three HashMap constructors and the resize threshold.","<b>Default:</b> <code>new HashMap&lt;&gt;()</code> — initial capacity 16, load factor 0.75, threshold 16 × 0.75 = 12. <b>Initial capacity:</b> <code>new HashMap&lt;&gt;(20)</code> — capacity 20, load factor 0.75, threshold 15. <b>Capacity + load factor:</b> <code>new HashMap&lt;&gt;(20, 0.8f)</code> — threshold 20 × 0.8 = 16. The load factor decides when the map resizes; when entries exceed the threshold, capacity typically doubles (16 → 32). TreeMap has no capacity/load-factor constructors because it uses a Red-Black tree, not a hash table.","الثلاث constructors + الفرق عن TreeMap."],
+  [7,"List","List and explain the Map update methods with their return values.","<code>put(K key, V value)</code>: adds a new entry and returns null if the key is new; if the key exists, replaces the value and returns the old value. <code>remove(Object key)</code>: removes the mapping and returns the removed value, or null if the key does not exist. <code>remove(key, value)</code>: removes only if the key is currently mapped to that specific value. <code>putAll(Map m)</code>: copies all mappings from m, updating existing keys; returns void. <code>clear()</code>: removes all entries; returns void.","دوال التعديل والـ return بتاعها."],
+  [7,"Explain","Explain the Map query methods and the get-null trap.","<code>get(key)</code> returns the value or null if not found. <code>containsKey(key)</code> returns true if the key exists. <code>containsValue(value)</code> returns true if any key maps to that value (usually O(n)). <code>size()</code> returns the number of entries; <code>isEmpty()</code> returns true if size is 0. <b>get-null trap:</b> because null values are allowed, <code>get(key) == null</code> may mean the key is missing OR the key exists with value null; use <code>containsKey(key)</code> to know for sure.","الاستعلام + فخ الـ null."],
+  [7,"Explain","Explain the three ways to traverse a Map with code, and say which is best.","A Map has no numeric index, so there is no standard indexed for loop. Use views: <code>keySet()</code> returns <code>Set&lt;K&gt;</code> (loop keys, call <code>get(key)</code> if needed); <code>values()</code> returns <code>Collection&lt;V&gt;</code> (when you only need values); <code>entrySet()</code> returns <code>Set&lt;Map.Entry&lt;K,V&gt;&gt;</code> and gives key and value together — it is the best/fastest because it avoids a <code>get()</code> lookup on every iteration.<pre class=\"cli\">for (Map.Entry&lt;Integer,String&gt; e : map.entrySet())\n    System.out.println(e.getKey() + \" = \" + e.getValue());</pre>","الطرق الثلاثة + entrySet الأفضل."],
+  [7,"Explain","Explain how HashMap uses hashing, what a collision is, and the roles of hashCode() and equals().","When inserting an entry: (1) Java calculates <code>hashCode()</code> of the <b>key</b> (not the value); (2) uses it to compute the bucket index; (3) stores the whole key-value pair in that bucket. A <b>collision</b> happens when two different keys map to the same bucket index; the keys are not necessarily equal. HashMap handles collisions by storing multiple entries in the same bucket as a linked list. <code>hashCode()</code> tells the map where to look (bucket index); <code>equals()</code> checks logical equality once inside the bucket.","خطوات الـ hashing + collision + الدالتين."],
+  [7,"Explain","Explain HashMap characteristics, null rules, ordering and when to use it.","HashMap is a concrete class implementing Map using a hash table internally. It gives typical O(1) insertion, search by key, and deletion. Keys are unique; values may be duplicated. It allows one null key (stored in bucket 0) and multiple null values. It guarantees no order: printing looks hash-based/random, neither insertion nor sorted order. Use it when you need maximum speed and do not care about order, e.g. a phone book name → number lookup.","خصائص HashMap + قاعدة الـ null + الاستخدام."],
+  [7,"Explain","Explain LinkedHashMap: structure, insertion order vs access order, use cases and trade-offs.","LinkedHashMap uses a hash table <b>plus a doubly linked list</b> to remember order. By default it keeps <b>insertion order</b> (not sorted); it allows one null key and multiple null values. It costs extra memory and a little extra CPU compared with HashMap. It is ideal for a browser “Recently Visited” list. With <b>access order</b> enabled, e.g. <code>new LinkedHashMap&lt;&gt;(16, 0.75f, true)</code>, every <code>get(key)</code> moves that entry to the end (most recently accessed/inserted prints last), making it ideal for an LRU cache.","التركيب + ترتيب الإدخال/الوصول + LRU."],
+  [7,"Explain","Explain TreeMap: structure, sorting, null rules, complexity and when to use it.","TreeMap keeps keys automatically sorted — alphabetically for Strings and numerically for Integers — using a Red-Black tree rather than a hash table. It does <b>not</b> allow a null key: <code>put(null, ...)</code> throws <code>NullPointerException</code> because null cannot be compared for sorting. It does allow multiple null values. Because it keeps comparing keys to stay sorted, put/get/remove are O(log n), slower than HashMap. Use it when keys must always be sorted and you frequently need the first, last or nearest key, e.g. a high-score leaderboard. It has no capacity/load-factor constructors.","TreeMap + قاعدة الـ null + O(log n)."],
+  [7,"Compare","Compare HashMap, LinkedHashMap and TreeMap in a table.","<div class=\"tw\"><table><tr><th>Feature</th><th>HashMap</th><th>LinkedHashMap</th><th>TreeMap</th></tr><tr><td>Order</td><td>None guaranteed</td><td>Insertion order (or access order if enabled)</td><td>Sorted by key</td></tr><tr><td>Null key</td><td>One (bucket 0)</td><td>One (bucket 0)</td><td>Not allowed → NullPointerException</td></tr><tr><td>Null values</td><td>Multiple</td><td>Multiple</td><td>Multiple</td></tr><tr><td>Internal structure</td><td>Hash table</td><td>Hash table + doubly linked list</td><td>Red-Black tree</td></tr><tr><td>get / put / remove</td><td>O(1) average</td><td>O(1) average</td><td>O(log n)</td></tr><tr><td>Use when</td><td>Fastest lookup, order irrelevant</td><td>Fast lookup + remember order</td><td>Sorted keys, first/last/nearest</td></tr></table></div>","جدول المقارنة كامل."],
+  [7,"Tracing","Trace: Map&lt;String,Integer&gt; m = new HashMap&lt;&gt;(); println(m.put(\"A\",1)); println(m.put(\"A\",2)); println(m.get(\"A\")); println(m.get(\"B\")); println(m.remove(\"A\")); println(m.remove(\"A\"));","<pre class=\"cli\">null\n1\n2\nnull\n2\nnull</pre>The first put adds a new key and returns null; the second put replaces A's value and returns the old value 1; get(\"A\") returns 2; get(\"B\") returns null (missing); the first remove(\"A\") returns 2; the second returns null (already removed).","تتبع put/get/remove."],
+  [7,"Tracing","Trace LinkedHashMap in insertion order and in access order, and TreeMap ordering.","<pre class=\"cli\">// Insertion order\nLinkedHashMap: put C, A, B  → keySet() = [C, A, B]\n\n// Access order = true\nput A, B, C → [A, B, C]\nget(\"A\")    → [B, C, A]\n\n// TreeMap\nput 30, 10, 20 → keySet() = [10, 20, 30]</pre>LinkedHashMap keeps insertion order by default; with access order, get(\"A\") moves A to the end. TreeMap always keeps keys sorted in natural order.","الفرق بين ترتيب الأنواع الثلاثة."],
+  [7,"Tracing","Trace: Map&lt;Integer,String&gt; m = new HashMap&lt;&gt;(); m.put(101,\"Mona\"); m.put(102,\"Ahmed\"); m.put(101,\"Salma\"); m.put(103,null); println(m.get(101)); println(m.get(103)); println(m.containsKey(103)); println(m.containsValue(\"Ahmed\")); println(m.size());","<pre class=\"cli\">Salma\nnull\ntrue\ntrue\n3</pre>put(101,\"Salma\") replaced Mona for key 101. Key 103 exists with a null value, so get(103) prints null but containsKey(103) prints true. containsValue(\"Ahmed\") is true. There are 3 entries: 101, 102, 103.","فخ get = null مع containsKey."],
+  [7,"Write code","Write a Java snippet that maps student IDs to names, replaces one, checks a key, removes an entry, and prints all entries with entrySet().","<pre class=\"cli\">Map&lt;Integer, String&gt; students = new HashMap&lt;&gt;();\nstudents.put(101, \"Mona\");\nstudents.put(102, \"Ahmed\");\nstudents.put(101, \"Salma\");          // replaces Mona, returns \"Mona\"\nSystem.out.println(students.get(101));          // Salma\nSystem.out.println(students.containsKey(103));  // false\nstudents.remove(102);\nfor (Map.Entry&lt;Integer, String&gt; e : students.entrySet())\n    System.out.println(e.getKey() + \" = \" + e.getValue());\n// 101 = Salma</pre>Use entrySet() whenever you need both key and value; it is faster than keySet() + get().","مثال كود كامل."],
   ];
   const eList=document.getElementById('eList'),types=[...new Set(ES.map(e=>e[1]))];
   document.getElementById('eCount').textContent=ES.length;
