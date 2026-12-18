@@ -142,7 +142,7 @@ header::after{background:linear-gradient(90deg,var(--c1) 0 20%,var(--c2) 20% 40%
 (function(){
   var el=document.getElementById('visits');
   if(!el||window.top!==window.self)return;
-  var base='https://abacus.jasoncameron.dev/',ns='yomna-mohamed',key='om-samiha';
+  var base='https://abacus.jasoncameron.dev/',ns='yomna-mohamed',key='om-samiha-visits';
   var counted=false;try{counted=sessionStorage.getItem('om-samiha-counted')==='1';}catch(e){}
   fetch(base+(counted?'get':'hit')+'/'+ns+'/'+key,{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(d){
     if(!d||typeof d.value!=='number')return;
