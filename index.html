@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ملخص أم سميحة لتجنب الفضيحة</title>
-<meta name="site-version" content="hub-2026-12-20-r16">
+<meta name="site-version" content="hub-2026-12-20-r17">
 <script>
 (function(){
   try{
-    var cur='hub-2026-12-20-r16';
+    var cur='hub-2026-12-20-r17';
     fetch(location.pathname+'?nocache='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():'';}).then(function(t){
       var m=t.match(/name="site-version" content="([^"]+)"/);
       if(m&&m[1]!==cur&&!sessionStorage.getItem('reloaded-'+m[1])){sessionStorage.setItem('reloaded-'+m[1],'1');location.reload();}
@@ -35,7 +35,7 @@ body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 var(--f-body)}
 .wrap{max-width:1000px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 header{border-bottom:1px solid var(--line);position:relative}
 header .wrap{padding-block:34px 22px;position:relative}
-header::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:4px;background:linear-gradient(90deg,var(--c1) 0 16.6%,var(--c2) 16.6% 33.3%,var(--c3) 33.3% 50%,var(--c4) 50% 66.6%,var(--c5) 66.6% 83.3%,var(--c6) 83.3%)}
+header::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:4px;background:linear-gradient(90deg,var(--c1) 0 16.666%,var(--c2) 16.666% 33.333%,var(--c3) 33.333% 50%,var(--c4) 50% 66.666%,var(--c5) 66.666% 83.333%,var(--c6) 83.333%)}
 h1{margin:0;font:800 clamp(1.8rem,5vw,2.6rem)/1.15 var(--f-body);letter-spacing:-.02em;text-wrap:balance}
 .sub{margin:.4rem 0 0;font:500 1.1rem var(--f-ar);direction:rtl;text-align:left}
 .by{margin:.2rem 0 0;color:var(--muted);font-weight:600}
@@ -64,10 +64,10 @@ main{padding-block:28px 56px}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .doodle{filter:invert(1);mix-blend-mode:screen}}
 @media (max-width:560px){.card{padding-right:20px;padding-bottom:96px}.doodle{height:80px}.doodle.hd{right:16px;height:84px}}
 /*THEME*/
-:root{--bg:#f7f7f6;--panel:#ffffff;--fg:#1d1f21;--muted:#5d6266;--line:#e3e4e2;--c1:#2c4a6d;--c2:#2c6d4f;--c3:#6d442c;--c4:#4a2c6d;--c5:#6d2c42;--c6:#6d442c;--lab:#2c4a6d;color-scheme:light}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111213;--panel:#191a1c;--fg:#ececec;--muted:#a3a6a9;--line:#2c2e30;--c1:#98b1cd;--c2:#98cdb4;--c3:#cdac98;--c4:#b198cd;--c5:#cd98aa;--c6:#cdac98;--lab:#98b1cd;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#111213;--panel:#191a1c;--fg:#ececec;--muted:#a3a6a9;--line:#2c2e30;--c1:#98b1cd;--c2:#98cdb4;--c3:#cdac98;--c4:#b198cd;--c5:#cd98aa;--c6:#cdac98;--lab:#98b1cd;color-scheme:dark}
-header::after{background:linear-gradient(90deg,var(--c1) 0 20%,var(--c2) 20% 40%,var(--c3) 40% 60%,var(--c4) 60% 80%,var(--c5) 80%)!important}
+:root{--bg:#f7f7f6;--panel:#ffffff;--fg:#1d1f21;--muted:#5d6266;--line:#e3e4e2;--c1:#2c4a6d;--c2:#2c6d4f;--c3:#6d442c;--c4:#4a2c6d;--c5:#6d2c42;--c6:#2f5f8a;--lab:#2c4a6d;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111213;--panel:#191a1c;--fg:#ececec;--muted:#a3a6a9;--line:#2c2e30;--c1:#98b1cd;--c2:#98cdb4;--c3:#cdac98;--c4:#b198cd;--c5:#cd98aa;--c6:#8ab8e0;--lab:#98b1cd;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#111213;--panel:#191a1c;--fg:#ececec;--muted:#a3a6a9;--line:#2c2e30;--c1:#98b1cd;--c2:#98cdb4;--c3:#cdac98;--c4:#b198cd;--c5:#cd98aa;--c6:#8ab8e0;--lab:#98b1cd;color-scheme:dark}
+header::after{background:linear-gradient(90deg,var(--c1) 0 16.666%,var(--c2) 16.666% 33.333%,var(--c3) 33.333% 50%,var(--c4) 50% 66.666%,var(--c5) 66.666% 83.333%,var(--c6) 83.333%)!important}
 /*/THEME*/
 /*ART*/
 .art.doodle{filter:none!important;mix-blend-mode:normal!important;transform:translateY(-50%)!important;height:112px;width:150px;max-width:150px}
@@ -131,6 +131,14 @@ header::after{background:linear-gradient(90deg,var(--c1) 0 20%,var(--c2) 20% 40%
       <div class="chips"><span>Passive voice</span><span>Modals</span><span>First conditional</span><span>Quantifiers</span></div>
       <div class="stats">3 units · 152 MCQs · 3 mock exams · 22 written questions</div>
       <span class="go">Open English →</span>
+    </a>
+    <a class="card" href="human-rights/" style="--k:var(--c6)"><svg class="doodle art" viewBox="0 0 160 120" role="img" aria-label="scales of justice next to a shield"><circle class="d" cx="64" cy="16" r="5"/><path class="s" d="M64 22v76M42 98h44"/><path class="s" d="M28 38h72"/><path class="s" d="M28 38L16 64h24zM100 38L88 64h24z"/><path class="f" d="M12 64h32c0 10-7 16-16 16S12 74 12 64zM84 64h32c0 10-7 16-16 16s-16-6-16-16z"/><path class="f" d="M128 56l18 6v16c0 11-8 17-18 22-10-5-18-11-18-22V62z"/><path class="s" d="M120 79l6 6 11-12"/></svg>
+      <small>Subject 6</small>
+      <h2>Human Rights &amp; Computing Ethics</h2>
+      <span class="ar">حقوق الإنسان وأخلاقيات الحوسبة: الأساسيات، والخصوصية، والتحيز في الـ AI، والإشراف البشري، والمراقبة، وحرية التعبير، وأمن المعلومات، والملكية الفكرية</span>
+      <div class="chips"><span>Human Rights</span><span>Digital Rights</span><span>AI Fairness</span><span>Privacy</span><span>Surveillance</span><span>IP &amp; Licensing</span></div>
+      <div class="stats">8 chapters · 128 MCQs · 48 essay questions · 8 matching sets + question bank</div>
+      <span class="go">Open Human Rights →</span>
     </a>
   </div>
 </main>
