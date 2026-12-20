@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Design &amp; Analysis of Algorithms</title>
-<meta name="site-version" content="algo-2026-12-03-r6">
+<meta name="site-version" content="algo-2026-12-20-r7">
 <script>
 (function(){
   /* auto-update: if the server has a newer version than this cached copy, reload once */
   try{
-    var cur='algo-2026-12-03-r6';
+    var cur='algo-2026-12-20-r7';
     fetch(location.pathname+'?nocache='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():'';}).then(function(t){
       var m=t.match(/name="site-version" content="([^"]+)"/);
       if(m&&m[1]!==cur&&!sessionStorage.getItem('reloaded-'+m[1])){sessionStorage.setItem('reloaded-'+m[1],'1');location.reload();}
@@ -657,9 +657,7 @@ details.ans .tr{border:0!important;padding:0!important}
   <button role="tab" data-v="ch6" style="--k:var(--c8)"><i></i>Quick Sort &amp; Matrices</button>
 <button role="tab" data-v="ch7" style="--k:var(--c7)"><i></i>Greedy</button>
 <button role="tab" data-v="ch8" style="--k:var(--c8)"><i></i>DP</button>
-<button role="tab" data-v="ch9" style="--k:var(--c3)"><i></i>Sorting</button>
 <button role="tab" data-v="ch10" style="--k:var(--c4)"><i></i>Graphs</button>
-<button role="tab" data-v="ch11" style="--k:var(--lab)"><i></i>Correctness</button>
 <button role="tab" data-v="ch12" style="--k:var(--c6)"><i></i>P vs NP</button>
   <button role="tab" data-v="lab" style="--k:var(--c7)"><i></i>Lab</button>
   <button role="tab" data-v="bank" style="--k:var(--c8)"><i></i>Question Bank</button>
@@ -683,6 +681,7 @@ details.ans .tr{border:0!important;padding:0!important}
       <li>Grading: assignments 10%, quizzes 10%, task 10%, midterm 20%, final 50%.<span class="tr">توزيع الدرجات: assignments ‏10%، كويزات 10%، task ‏10%، ميدترم 20%، فاينال 50%.</span></li>
       <li>Suggested study cycle: before class read the definitions and the worked example; during class trace the pseudocode on paper; after class reproduce the complexity derivation without looking.<span class="tr">طريقة المذاكرة اللي الدكتور قالها: اقري التعريفات قبل المحاضرة، وتتبّعي الكود على ورقة في المحاضرة، وبعدها حاولي تطلّعي الـ complexity لوحدك من غير ما تبصّي.</span></li>
     </ul>
+    <div class="note"><b>المنهج المطلوب:</b> فصل <b>Sorting &amp; Searching</b> (Chapter 7 في الكتاب) وفصل <b>Algorithm Correctness</b> (Chapter 9 في الكتاب) ملغيين، فاتشالوا من الملخص (كانوا شابتر 9 و11 هنا) ومعاهم كل أسئلتهم في الـ Quiz والـ Question Bank والـ Night Before.<span class="tr">لو دورتي على شابتر 9 أو 11 ومش لاقيتيهم، فده لأنهم ملغيين. ركّزي على الباقي بس.</span></div>
   </div>
 
   <div class="block">
@@ -2004,188 +2003,6 @@ for i = 1 to n
 <details><summary>Give the 0/1 knapsack recurrence and its complexity. Why is it called pseudo-polynomial?</summary><p>K[i][w] = max(K[i−1][w], vᵢ + K[i−1][w−wᵢ]) when wᵢ ≤ w, otherwise K[i−1][w]. Time and space Θ(nW). It is pseudo-polynomial because W is a numeric value in the input, not the input size; a large W makes the table huge.</p><span class="tr">المعادلة + Θ(nW) + تفسير pseudo-polynomial.</span></details>
 </div>
 </section>
-<section class="view" id="v-ch9" style="--k:var(--c3)" hidden>
-<div class="chap-head"><svg class="doodle art" viewBox="0 0 160 120" role="img" aria-label="sorting bars and a heap tree"><rect class="f" x="10" y="74" width="12" height="28" rx="2"/><rect class="f" x="26" y="58" width="12" height="44" rx="2"/><rect class="d" x="42" y="40" width="12" height="62" rx="2"/><rect class="f" x="58" y="64" width="12" height="38" rx="2"/><rect class="f" x="74" y="50" width="12" height="52" rx="2"/><rect class="f" x="90" y="30" width="12" height="72" rx="2"/><circle class="f" cx="126" cy="28" r="10"/><circle class="f" cx="112" cy="52" r="8"/><circle class="f" cx="140" cy="52" r="8"/><path class="s" d="M126 38l-12 8M126 38l12 8"/><rect class="f" x="104" y="72" width="12" height="12" rx="2"/><rect class="f" x="120" y="72" width="12" height="12" rx="2"/><rect class="f" x="136" y="72" width="12" height="12" rx="2"/><path class="s" d="M118 66l-6 6M134 66l6 6"/></svg><small>Chapter 9 · Book chapter 7 · Lectures 4 and 10</small><h2>Sorting &amp; Searching</h2><p>The comparison table, the Ω(n log n) lower bound, heapsort, counting/bucket/radix sort, and when to use binary search or hashing.</p><span class="tr">جدول مقارنة الخوارزميات، والحد الأدنى Ω(n log n)، وheapsort، وcounting/bucket/radix، وإمتى نستخدم binary search أو hashing.</span></div>
-<div class="chapvid"><div class="cv-h">🎬 شرح بالعربي (فيديو)<span>اتفرجي عليه الأول، وبعدين ذاكري من الملخص تحت.</span></div><div class="cv-b"><a class="cvid" href="https://www.youtube.com/watch?v=dCkfXtMk1IQ" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span><b>Radix Sort شرح بالعربي</b><small>Programming With Farah · 5:31</small></span></a><a class="cvid" href="https://www.youtube.com/watch?v=PvYXnpxWdYA" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span><b>Heap Sort (Heapify و Build Max Heap) شرح بالعربي</b><small>Programming With Farah · 22:29</small></span></a><a class="cvid" href="https://www.youtube.com/watch?v=fl1PhC1z-Xc" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span><b>Counting Sort شرح بالعربي</b><small>Programming With Farah · 9:18</small></span></a></div></div>
-<div class="mm" data-map></div>
-
-<div class="block">
-<h3>9.1 Comparison of the sorting algorithms</h3>
-<div class="tw"><table>
-<tr><th>Algorithm</th><th>Best</th><th>Average</th><th>Worst</th><th>Stable?</th><th>Extra space</th></tr>
-<tr><td>Insertion</td><td>Θ(n)</td><td>Θ(n²)</td><td>Θ(n²)</td><td>Yes</td><td>Θ(1)</td></tr>
-<tr><td>Merge</td><td>Θ(n log n)</td><td>Θ(n log n)</td><td>Θ(n log n)</td><td>Yes</td><td>Θ(n)</td></tr>
-<tr><td>Quick</td><td>Θ(n log n)</td><td>Θ(n log n)</td><td>Θ(n²)</td><td>Usually no</td><td>stack</td></tr>
-<tr><td>Heap</td><td>Θ(n log n)</td><td>Θ(n log n)</td><td>Θ(n log n)</td><td>No</td><td>Θ(1)</td></tr>
-<tr><td>Counting</td><td>Θ(n+k)</td><td>Θ(n+k)</td><td>Θ(n+k)</td><td>Can be</td><td>Θ(n+k)</td></tr>
-<tr><td>Radix</td><td>Θ(d(n+k))</td><td>Θ(d(n+k))</td><td>Θ(d(n+k))</td><td>Depends on inner sort</td><td>Θ(n+k)</td></tr>
-</table></div>
-<ul>
-<li><b>Stable</b> means equal keys keep their original relative order. Stability matters when we sort by one field and then by another.<span class="tr">الـ stable معناه العناصر المتساوية تحافظ على ترتيبها الأصلي. ده مهم لو بنرتب بأكتر من مفتاح.</span></li>
-<li><b>In-place</b> means Θ(1) extra space (apart from recursion); merge sort is not in-place, heapsort is.<span class="tr">الـ in-place معناه Θ(1) مساحة إضافية (بغض النظر عن الـ recursion)؛ merge sort مش in-place، وheapsort in-place.</span></li>
-<li>Comparison sorts have an Ω(n log n) lower bound; counting and radix avoid comparisons, so they can beat it under their assumptions.<span class="tr">خوارزميات المقارنة ليها حد أدنى Ω(n log n)؛ counting وradix بيتجنبوا المقارنات فيقدروا يتخطوه بشروطهم.</span></li>
-</ul>
-</div>
-
-<div class="block">
-<h3>9.2 The Ω(n log n) lower bound</h3>
-<ul>
-<li>Model any comparison sort as a <b>binary decision tree</b>: each internal node is one comparison, and each leaf is one possible output permutation.<span class="tr">أي comparison sort ممكن نمثّله بـ binary decision tree: كل عقدة مقارنة، وكل leaf ترتيب ناتج محتمل.</span></li>
-<li>With n distinct elements there are <b>n!</b> possible relative orders, so the tree needs at least <b>n!</b> leaves.<span class="tr">مع n عنصر مختلف فيه n! ترتيب محتمل، فالـ tree محتاج على الأقل n! leaves.</span></li>
-<li>A binary tree of height h has at most 2ʰ leaves, so <b>2ʰ ≥ n!</b>, hence <b>h ≥ log₂(n!)</b>.<span class="tr">شجرة ارتفاعها h عندها 2ʰ leaf على الأكثر، إذن 2ʰ ≥ n!، وبالتالي h ≥ log₂(n!).</span></li>
-<li>By Stirling, <b>log₂(n!) = Θ(n log n)</b>. Therefore every comparison sort needs <b>Ω(n log n)</b> comparisons in the worst case.<span class="tr">بصيغة ستيرلينج log₂(n!) = Θ(n log n)، إذن أي comparison sort محتاج Ω(n log n) في أسوأ حالة.</span></li>
-<li>This is a <b>lower bound</b>, not an algorithm: it says no comparison sort can do better, and merge/heap sort achieve it.<span class="tr">ده حد أدنى مش خوارزمية: معناه مفيش comparison sort أفضل، وmerge/heap بيحققوه.</span></li>
-</ul>
-<div class="note"><b>Why counting sort is not a counterexample:</b> it does not compare elements; it uses the integer keys as array indices, which is outside the comparison model.<span class="tr">counting sort مش مثال مضاد لأنه مش بيقارن؛ بيستخدم القيم كـ indices، وده خارج نموذج المقارنة.</span></div>
-</div>
-
-<div class="block">
-<h3>9.3 Heapsort</h3>
-<ul>
-<li>A <b>max-heap</b> is a complete binary tree where every parent is ≥ its children; the maximum is always at the root.<span class="tr">الـ max-heap شجرة binary كاملة كل parent فيها ≥ أولاده؛ الأكبر دايمًا في الجذر.</span></li>
-<li>In a <b>1-based</b> array: parent(i) = ⌊i/2⌋, left(i) = 2i, right(i) = 2i + 1. In a <b>0-based</b> array: parent(i) = ⌊(i−1)/2⌋, left(i) = 2i + 1, right(i) = 2i + 2.<span class="tr">في array 1-based: parent = ⌊i/2⌋ وleft = 2i وright = 2i+1. وفي 0-based: parent = ⌊(i−1)/2⌋ وleft = 2i+1 وright = 2i+2.</span></li>
-<li><b>MAX-HEAPIFY(A, i)</b> assumes the subtrees are already heaps and lets A[i] sink until the heap property is restored. It costs <b>O(log n)</b>.<span class="tr">MAX-HEAPIFY بيفترض إن الشجرتين الفرعيتين heaps، وينزّل A[i] لحد ما الخاصية ترجع. تكلفته O(log n).</span></li>
-<li><b>BUILD-MAX-HEAP</b> calls MAX-HEAPIFY on the non-leaf nodes from ⌊n/2⌋ down to 1. Its tight cost is <b>Θ(n)</b>, not Θ(n log n).<span class="tr">BUILD-MAX-HEAP بينادي MAX-HEAPIFY على الـ non-leaf nodes من ⌊n/2⌋ لـ 1. تكلفته Θ(n) مش Θ(n log n).</span></li>
-<li>Then repeat: swap the root with the last heap element, shrink the heap, and heapify the root. n − 1 extractions × O(log n) → <b>Θ(n log n)</b> in all cases.<span class="tr">بعدها نكرر: بدّل الجذر بآخر عنصر، قلل حجم الـ heap، واعمل heapify للجذر. n−1 استخراج × O(log n) → Θ(n log n) في كل الحالات.</span></li>
-<li>Heapsort is <b>in-place</b> and <b>not stable</b>; it is a good choice when worst-case n log n and O(1) extra space are both required.<span class="tr">heapsort in-place ومش stable؛ اختيار كويس لو عايزين أسوأ حالة n log n ومساحة O(1).</span></li>
-</ul>
-<pre class="cli">MAX-HEAPIFY(A, i)
-1 l = LEFT(i); r = RIGHT(i)
-2 largest = i
-3 if l ≤ heap-size[A] and A[l] &gt; A[largest]: largest = l
-4 if r ≤ heap-size[A] and A[r] &gt; A[largest]: largest = r
-5 if largest ≠ i
-6     exchange A[i] with A[largest]
-7     MAX-HEAPIFY(A, largest)
-
-HEAPSORT(A)
-1 BUILD-MAX-HEAP(A)
-2 for i = length[A] downto 2
-3     exchange A[1] with A[i]
-4     heap-size[A] = heap-size[A] - 1
-5     MAX-HEAPIFY(A, 1)</pre>
-<h4>Trace — A = [4, 10, 3, 5, 1]</h4>
-<div class="tw"><table>
-<tr><th>Phase</th><th>Array</th><th>Comment</th></tr>
-<tr><td>Build</td><td>[10, 5, 3, 4, 1]</td><td>4 sinks below 10, then below 5</td></tr>
-<tr><td>Extract 10</td><td>[5, 4, 3, 1 | 10]</td><td>swap root/last, heapify</td></tr>
-<tr><td>Extract 5</td><td>[4, 1, 3 | 5, 10]</td><td>heapify</td></tr>
-<tr><td>Extract 4</td><td>[3, 1 | 4, 5, 10]</td><td>heapify</td></tr>
-<tr><td>Extract 3</td><td>[1 | 3, 4, 5, 10]</td><td>done</td></tr>
-</table></div>
-<p>Sorted: <b>[1, 3, 4, 5, 10]</b>.<span class="tr">النتيجة النهائية مترتبة تصاعديًا.</span></p>
-</div>
-
-<div class="block">
-<h3>9.4 Counting sort</h3>
-<ul>
-<li>Counting sort is a <b>non-comparison</b> algorithm for integers in a small known range [0, k].<span class="tr">counting sort مش comparison، وبيشتغل مع أعداد صحيحة في مدى صغير معروف [0,k].</span></li>
-<li>It counts how many times each value occurs, turns the counts into <b>cumulative positions</b>, then places each element directly into its final position.<span class="tr">بيعد كل قيمة كام مرة، يحوّل العد لـ cumulative positions، وبعدين يحط كل عنصر في مكانه النهائي مباشرة.</span></li>
-<li>Time <b>Θ(n + k)</b>, space <b>Θ(n + k)</b>. If k = O(n), the time is linear.<span class="tr">الوقت Θ(n+k) والمساحة Θ(n+k). لو k = O(n) فالوقت خطي.</span></li>
-<li>It is <b>stable</b> if the output loop goes from n down to 1; that stability is what radix sort relies on.<span class="tr">بيبقى stable لو لفة الإخراج من n لـ 1؛ والـ stability دي أساس radix sort.</span></li>
-</ul>
-<pre class="cli">COUNTING-SORT(A, B, k)
-1 for i = 0 to k: C[i] = 0
-2 for j = 1 to n: C[A[j]] = C[A[j]] + 1
-3 for i = 1 to k: C[i] = C[i] + C[i-1]
-4 for j = n downto 1
-5     B[C[A[j]]] = A[j]
-6     C[A[j]] = C[A[j]] - 1
-7 return B</pre>
-<h4>Trace — A = [3, 0, 2, 3, 1, 2]</h4>
-<div class="tw"><table>
-<tr><th>Value</th><th>0</th><th>1</th><th>2</th><th>3</th></tr>
-<tr><td>Frequency</td><td>1</td><td>1</td><td>2</td><td>2</td></tr>
-<tr><td>Cumulative</td><td>1</td><td>2</td><td>4</td><td>6</td></tr>
-</table></div>
-<p>Output by scanning right-to-left: <b>[0, 1, 2, 2, 3, 3]</b>.<span class="tr">الإخراج النهائي [0,1,2,2,3,3].</span></p>
-<div class="dg" data-dg="count"></div>
-</div>
-
-<div class="block">
-<h3>9.5 Bucket sort</h3>
-<ul>
-<li>Bucket sort distributes values into <b>n buckets</b>, sorts each bucket individually, then concatenates the buckets in order.<span class="tr">bucket sort بيوزّع القيم على n bucket، يرتب كل bucket لوحده، وبعدين يضمهم بالترتيب.</span></li>
-<li>For values in [0, 1), element x goes to bucket <b>⌊n·x⌋</b>.<span class="tr">للقيم في [0,1)، العنصر x يدخل bucket رقم ⌊n·x⌋.</span></li>
-<li>With approximately uniform input, the expected time is <b>Θ(n + k)</b>; if k = Θ(n), it is <b>Θ(n)</b>.<span class="tr">مع توزيع شبه منتظم، الوقت المتوقع Θ(n+k)؛ ولو k=Θ(n) يبقى Θ(n).</span></li>
-<li>Worst case: all elements land in one bucket and the inner sort is quadratic → <b>Θ(n²)</b>. Space is <b>Θ(n + k)</b>.<span class="tr">أسوأ حالة: كل العناصر في bucket واحد والترتيب الداخلي تربيعي → Θ(n²). المساحة Θ(n+k).</span></li>
-</ul>
-<div class="tw"><table>
-<tr><th>Input</th><th>Bucket index</th><th>Buckets</th></tr>
-<tr><td>0.78, 0.17, 0.39, 0.26, 0.72, 0.94, 0.21, 0.12, 0.23, 0.68</td><td>B7, B1, B3, B2, B7, B9, B2, B1, B2, B6</td><td>B1 [0.12,0.17], B2 [0.21,0.23,0.26], B3 [0.39], B6 [0.68], B7 [0.72,0.78], B9 [0.94]</td></tr>
-</table></div>
-<p>Concatenation: <b>[0.12, 0.17, 0.21, 0.23, 0.26, 0.39, 0.68, 0.72, 0.78, 0.94]</b>.<span class="tr">بعد ترتيب كل bucket وضمهم، النتيجة مرتبة.</span></p>
-</div>
-
-<div class="block">
-<h3>9.6 Radix sort</h3>
-<ul>
-<li>Radix sort sorts digit by digit, from the <b>least significant digit (LSD)</b> to the most significant, using a <b>stable</b> subroutine (usually counting sort) for each digit.<span class="tr">radix sort بيرتب رقم رقم من الأقل أهمية (LSD) للأعلى، باستخدام خوارزمية stable لكل رقم (عادة counting sort).</span></li>
-<li>Stability is essential: when the next digit is sorted, the previous digit's order must be preserved for equal keys.<span class="tr">الـ stability ضرورية: لما نرتب الرقم اللي بعده، ترتيب الرقم السابق لازم يفضل محفوظ للقيم المتساوية.</span></li>
-<li>With n numbers, d digits and digit range k: time <b>Θ(d(n + k))</b>, space <b>Θ(n + k)</b>.<span class="tr">مع n رقم وd خانة ومدى k: الوقت Θ(d(n+k)) والمساحة Θ(n+k).</span></li>
-</ul>
-<pre class="cli">RADIX-SORT(A, d)
-1 for pos = 1 to d          // least significant to most
-2     use a stable sort on digit pos
-3 return A</pre>
-<h4>Trace — [329, 457, 657, 839, 436, 720, 355]</h4>
-<div class="tw"><table>
-<tr><th>Pass</th><th>Array after the stable pass</th></tr>
-<tr><td>Units</td><td>[720, 355, 436, 457, 657, 329, 839]</td></tr>
-<tr><td>Tens</td><td>[720, 329, 436, 839, 355, 457, 657]</td></tr>
-<tr><td>Hundreds</td><td>[329, 355, 436, 457, 657, 720, 839]</td></tr>
-</table></div>
-<div class="note"><b>Correction in the book:</b> the first pass is written with <b>327</b>, but the input contains <b>329</b>; the stable units pass must keep 329. The table above is the corrected trace.<span class="tr">تصحيح في الكتاب: أول pass مكتوب فيه 327، لكن الـ input فيه 329؛ الـ stable pass لازم يحافظ على 329. الجدول فوق هو التتبع الصح.</span></div>
-</div>
-
-<div class="block">
-<h3>9.7 Choosing a method</h3>
-<div class="tw"><table>
-<tr><th>Situation</th><th>Good starting point</th></tr>
-<tr><td>Small or nearly sorted array</td><td>Insertion sort</td></tr>
-<tr><td>Guaranteed n log n comparison sort</td><td>Merge or heap sort</td></tr>
-<tr><td>Fast average sorting, in-place</td><td>Quicksort with a good pivot</td></tr>
-<tr><td>Small integer key range</td><td>Counting sort</td></tr>
-<tr><td>Fixed-length digit keys</td><td>Radix sort</td></tr>
-<tr><td>Sorted array lookup</td><td>Binary search</td></tr>
-<tr><td>Many exact-key lookups</td><td>Hashing</td></tr>
-</table></div>
-<div class="tw"><table>
-<tr><th>Feature</th><th>Binary search</th><th>Hashing</th></tr>
-<tr><td>Structure</td><td>sorted array/list</td><td>hash table</td></tr>
-<tr><td>Typical lookup</td><td>Θ(log n)</td><td>expected O(1)</td></tr>
-<tr><td>Worst case</td><td>Θ(log n)</td><td>Θ(n) with collisions</td></tr>
-<tr><td>Needs sorted order</td><td>yes</td><td>no</td></tr>
-<tr><td>Range queries</td><td>yes</td><td>not natural</td></tr>
-<tr><td>Main concern</td><td>keeping data sorted</td><td>collisions and load factor</td></tr>
-</table></div>
-<ul>
-<li>Binary search needs <b>random access</b> and a sorted array; it halves the interval each step.<span class="tr">binary search محتاج random access وarray مترتبة؛ كل خطوة بيقسم الفترة نصين.</span></li>
-<li>Hashing gives expected O(1) but no order; a bad hash or high load factor degrades it to O(n).<span class="tr">hashing بيدي O(1) متوقع لكن من غير ترتيب؛ hash وحش أو load factor عالي يخليه O(n).</span></li>
-</ul>
-</div>
-
-<div class="block">
-<h3>9.8 Exam traps</h3>
-<ul>
-<li><b>Heapsort is not stable</b>, even though it is in-place and always Θ(n log n).<span class="tr">heapsort مش stable، رغم إنه in-place ودايمًا Θ(n log n).</span></li>
-<li><b>BUILD-MAX-HEAP is Θ(n)</b>; only the extraction loop is Θ(n log n). Do not multiply n by log n for the build.<span class="tr">BUILD-MAX-HEAP تكلفته Θ(n)؛ لفة الاستخراج بس هي Θ(n log n). متضربش n في log n للبناء.</span></li>
-<li><b>Counting sort is stable only with the reverse output loop</b>; writing the loop forward destroys stability.<span class="tr">counting sort stable بس مع لفة الإخراج العكسية؛ لو كتبتها للأمام تفقد الـ stability.</span></li>
-<li><b>Radix sort is not comparison-based</b>; its Θ(d(n+k)) can be linear, so it does not violate the Ω(n log n) comparison lower bound.<span class="tr">radix مش comparison؛ Θ(d(n+k)) ممكن يكون خطي، فمش بيتعارض مع حد Ω(n log n) للمقارنة.</span></li>
-<li><b>Bucket sort's Θ(n) is expected</b>, not worst-case; the worst case is Θ(n²).<span class="tr">Θ(n) في bucket sort متوقعة مش أسوأ حالة؛ الأسوأ Θ(n²).</span></li>
-<li><b>Lower bound applies to comparison sorts only</b>; an exam question may ask why counting sort is allowed to be faster.<span class="tr">الحد الأدنى للـ comparison sorts بس؛ سؤال شائع: ليه counting sort أسرع؟</span></li>
-</ul>
-</div>
-
-<div class="block">
-<h3>Expected essay questions — Sorting &amp; Searching</h3>
-<details><summary>Derive the Ω(n log n) lower bound for comparison sorting.</summary><p>A comparison sort is a binary decision tree. There are n! possible input orders, so it needs at least n! leaves. A binary tree of height h has at most 2ʰ leaves, so 2ʰ ≥ n!, h ≥ log₂(n!), and log₂(n!) = Θ(n log n).</p><span class="tr">الشجرة + n! + 2ʰ ≥ n! + Stirling.</span></details>
-<details><summary>Explain BUILD-MAX-HEAP and why its cost is Θ(n), not Θ(n log n).</summary><p>Call MAX-HEAPIFY on nodes ⌊n/2⌋ down to 1. A node at height h costs O(h), and there are at most ⌈n/2^(h+1)⌉ such nodes; summing gives O(n). Most nodes are near the bottom and have tiny height.</p><span class="tr">الـ summation + إن أغلب العقد قريبة من الأسفل.</span></details>
-<details><summary>Trace heapsort on [4, 10, 3, 5, 1].</summary><p>Build → [10,5,3,4,1]. Extract 10 → [5,4,3,1|10]; extract 5 → [4,1,3|5,10]; extract 4 → [3,1|4,5,10]; extract 3 → [1|3,4,5,10]. Sorted [1,3,4,5,10].</p><span class="tr">خطوات الـ build والاستخراج بالترتيب.</span></details>
-<details><summary>Trace counting sort on [3, 0, 2, 3, 1, 2] and state its complexity.</summary><p>Frequencies [1,1,2,2], cumulative [1,2,4,6], reverse scan places elements → [0,1,2,2,3,3]. Time Θ(n+k), space Θ(n+k), stable with the reverse loop.</p><span class="tr">الجدول + الإخراج + التعقيد.</span></details>
-<details><summary>Compare binary search and hashing for dictionary lookup.</summary><p>Binary search: sorted array, Θ(log n) worst case, supports range queries, needs order. Hashing: expected O(1), no order, worst Θ(n) under collisions, needs extra table space and a good hash function.</p><span class="tr">الجدول + متى تختار كل واحد.</span></details>
-</div>
-</section>
 <section class="view" id="v-ch10" style="--k:var(--c4)" hidden>
 <div class="chap-head"><svg class="doodle art" viewBox="0 0 160 120" role="img" aria-label="graph with BFS layers and a spanning tree"><path class="s" d="M30 30L80 24L128 52L104 96L54 100L22 70Z" opacity=".45"/><path class="s" d="M30 30L80 24M80 24L128 52M128 52L104 96M104 96L54 100M54 100L22 70M22 70L30 30M80 24L54 100"/><circle class="f" cx="30" cy="30" r="10"/><circle class="f" cx="80" cy="24" r="10"/><circle class="f" cx="128" cy="52" r="10"/><circle class="f" cx="104" cy="96" r="10"/><circle class="f" cx="54" cy="100" r="10"/><circle class="f" cx="22" cy="70" r="10"/><path class="d" d="M30 30L80 24L128 52L104 96L54 100" stroke-width="3"/><text class="t" x="72" y="116">V + E</text></svg><small>Chapter 10 · Book chapter 8 · Lectures 8 and 11</small><h2>Graph Algorithms</h2><p>Representations, BFS/DFS, shortest paths, minimum spanning trees, topological order and connectivity — with the complexity of each traversal.</p><span class="tr">تمثيل الـ graph، وBFS/DFS، وأقصر المسارات، والـ MST، والترتيب الطوبولوجي، والاتصال — مع تعقيد كل traversal.</span></div>
 <div class="chapvid"><div class="cv-h">🎬 شرح بالعربي (فيديو)<span>اتفرجي عليه الأول، وبعدين ذاكري من الملخص تحت.</span></div><div class="cv-b"><a class="cvid" href="https://www.youtube.com/watch?v=uzuAtV1X3GY" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span><b>Graph Traversals: DFS و BFS</b><small>Ahmed Kamal · 2013</small></span></a><a class="cvid" href="https://www.youtube.com/watch?v=f88H3lTjekA" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span><b>Dijkstra: شرح خوارزمية وحل مثال</b><small>Dr. Mustafa Al-Khafaji · 13:54</small></span></a><a class="cvid" href="https://www.youtube.com/watch?v=L77PJaA2GFs" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span><b>Topological Sort + مثال</b><small>Ahmed Elswedy · 10:45</small></span></a></div></div>
@@ -2364,127 +2181,6 @@ DFS-VISIT(G, u)
 <details><summary>Compare Dijkstra and Bellman–Ford.</summary><p>Dijkstra: nonnegative weights, priority queue, O((V+E) log V), settles each vertex once. Bellman–Ford: allows negative edges, relaxes all edges V−1 times, O(VE), and detects negative cycles on the V-th pass.</p><span class="tr">الشروط + التعقيد + كشف الـ negative cycle.</span></details>
 <details><summary>Give Kahn's topological-sort algorithm and explain how it detects a cycle.</summary><p>Compute in-degrees, enqueue all zero in-degree vertices, repeatedly remove one and decrement its neighbors. If the output has fewer than V vertices, the remaining vertices are in a cycle.</p><span class="tr">الخطوات + شرط الـ cycle.</span></details>
 <details><summary>Distinguish an MST from a shortest-path tree.</summary><p>An MST minimizes the sum of all tree edge weights; an SPT minimizes the distance from a source to each vertex. An MST can contain a long edge if it is needed to connect a component, while an SPT prefers short paths from the source.</p><span class="tr">الهدف + مثال يوضح الاختلاف.</span></details>
-</div>
-</section>
-<section class="view" id="v-ch11" style="--k:var(--lab)" hidden>
-<div class="chap-head"><svg class="doodle art" viewBox="0 0 160 120" role="img" aria-label="proof checkmarks and a loop invariant"><path class="s" d="M20 96h120M20 96V18"/><path class="s" d="M32 78h22M32 58h44M32 38h66"/><circle class="f" cx="104" cy="58" r="18"/><path class="s" d="M96 58l6 6 12-14" stroke-width="4"/><text class="t" x="124" y="30">✓</text><text class="t" x="74" y="112">∀ input</text></svg><small>Chapter 11 · Book chapter 9 · Lecture 11</small><h2>Algorithm Correctness</h2><p>How to prove an algorithm is right: loop invariants, induction for recursion, the greedy exchange argument, and complete proof skeletons for binary search and merge sort.</p><span class="tr">إزاي نثبت إن الخوارزمية صح: loop invariants، والـ induction للـ recursion، والـ exchange argument للـ greedy، وقوالب إثبات كاملة لـ binary search وmerge sort.</span></div>
-<div class="mm" data-map></div>
-
-<div class="chapvid"><div class="cv-h">🎬 شرح بالعربي (فيديو)<span>اتفرجي عليه الأول، وبعدين ذاكري من الملخص تحت.</span></div><div class="cv-b"><a class="cvid" href="https://www.youtube.com/watch?v=Tegx7EfkK6g" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span><b>Correctness of Algorithms بالعربي</b><small>Mohammed Eydan · 28:00</small></span></a><a class="cvid" href="https://www.youtube.com/watch?v=SElE4RlAji0" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span><b>إثبات صحة Insertion Sort باستخدام ثابت الحلقة (Loop Invariant)</b><small>Anand Seetharam · 12:55</small></span></a></div></div>
-<div class="block">
-<h3>11.1 What does “correct” mean?</h3>
-<ul>
-<li>An algorithm is <b>correct</b> if, for every valid input, it terminates and returns the required output.<span class="tr">الخوارزمية صح لو لكل input صالح بتهدي وترجع الناتج المطلوب.</span></li>
-<li><b>Partial correctness:</b> if the algorithm terminates, the result is correct.<span class="tr">partial correctness: لو الخوارزمية هديت، النتيجة صح.</span></li>
-<li><b>Termination:</b> the algorithm always finishes. Correctness = partial correctness + termination.<span class="tr">termination: الخوارزمية دايمًا بتنتهي. الصح = partial correctness + termination.</span></li>
-<li>Testing is not a proof: a million successful tests do not cover the input you did not try. A proof covers <b>all</b> valid inputs at once.<span class="tr">الاختبار مش إثبات: مليون اختبار ناجح مش بيغطي الـ input اللي مجربتهوش. الإثبات بيغطي كل الـ inputs مرة واحدة.</span></li>
-<li>Efficiency and correctness are independent: a fast algorithm that returns the wrong answer is useless, and a correct algorithm that never finishes is also useless.<span class="tr">الكفاءة والصح حاجتين مستقلتين: خوارزمية سريعة وغلط ملهاش قيمة، وصحيحة ومش بتنتهي برضه ملهاش قيمة.</span></li>
-</ul>
-</div>
-
-<div class="block">
-<h3>11.2 Loop invariants</h3>
-<ul>
-<li>A <b>loop invariant</b> is a statement that is true before and after every iteration of a loop. It describes what the loop has accomplished so far.<span class="tr">الـ loop invariant جملة صح قبل وبعد كل لفة في الـ loop، وبتوصف اللي الـ loop خلّصه لحد دلوقتي.</span></li>
-<li><b>Initialization:</b> the invariant is true before the first iteration.<span class="tr">initialization: الـ invariant صح قبل أول لفة.</span></li>
-<li><b>Maintenance:</b> if it is true before an iteration, it remains true after that iteration.<span class="tr">maintenance: لو صح قبل اللفة، يفضل صح بعدها.</span></li>
-<li><b>Termination:</b> when the loop ends, the invariant plus the exit condition gives the property we need.<span class="tr">termination: لما الـ loop تخلص، الـ invariant + شرط الخروج بيدّونا الخاصية المطلوبة.</span></li>
-<li>These three steps mirror <b>mathematical induction</b>: initialization = base case, maintenance = inductive step.<span class="tr">التلات خطوات زي الـ induction: initialization = base، وmaintenance = الخطوة الاستقرائية.</span></li>
-</ul>
-<pre class="cli">INSERTION-SORT(A)
-1 for j = 2 to A.length
-2     key = A[j]
-3     i = j - 1
-4     while i &gt; 0 and A[i] &gt; key
-5         A[i+1] = A[i]
-6         i = i - 1
-7     A[i+1] = key</pre>
-<span class="tr">الـ invariant هنا: قبل كل لفة، A[1..j−1] مترتبة وبتحتوي نفس عناصر الجزء ده من الـ input.</span>
-<details class="ans" open><summary>Full proof for insertion sort</summary><p><b>Invariant:</b> at the start of the iteration with index j, the subarray A[1..j−1] is sorted and contains exactly the elements originally in A[1..j−1].</p><p><b>Initialization:</b> j = 2, so A[1..1] has one element; it is sorted and contains the original first element.</p><p><b>Maintenance:</b> the while loop shifts every element greater than key one position right and stops at the first element ≤ key. Inserting key there keeps the prefix sorted, and no element is lost because each shift is a copy into the hole.</p><p><b>Termination:</b> the loop ends with j = n + 1, so A[1..n] is sorted and contains all n original elements. Therefore the algorithm is correct.</p><span class="tr">الإثبات كامل: الـ invariant + initialization + maintenance + termination. لاحظ إن الـ while بتزحزح الأكبر من key وبتوقف عند أول أصغر أو يساوي.</span></details>
-</div>
-
-<div class="block">
-<h3>11.3 Proving recursive algorithms by induction</h3>
-<ul>
-<li><b>Base case:</b> prove the algorithm is correct for the smallest input (empty array, one element, n = 1).<span class="tr">base case: أثبت الصحة لأصغر input (array فاضية، عنصر واحد، n=1).</span></li>
-<li><b>Inductive hypothesis:</b> assume every recursive call on a smaller input returns the correct result.<span class="tr">الفرض الاستقرائي: افتري إن كل recursive call على input أصغر بترجع النتيجة الصح.</span></li>
-<li><b>Inductive step:</b> use that assumption to prove the current call is correct, combining the recursive results correctly.<span class="tr">الخطوة: استخدم الافتراض لإثبات إن النداء الحالي صح، وإنك بتدمج نتائج الـ recursion صح.</span></li>
-<li>The recursion must make progress toward the base; otherwise the induction has no foundation and the algorithm may not terminate.<span class="tr">الـ recursion لازم تقرب من الـ base، وإلا الـ induction ملهاش أساس والخوارزمية ممكن متخلصش.</span></li>
-<li>For divide-and-conquer, prove <b>correctness of combine</b> separately: merging two sorted halves must produce one sorted array with all elements.<span class="tr">في divide-and-conquer، أثبت صحة الـ combine لوحده: دمج نصين مترتبين لازم يطلع array مترتبة وكل العناصر موجودة.</span></li>
-</ul>
-<pre class="cli">MERGE-SORT(A, p, r)
-1 if p &lt; r
-2     q = floor((p + r) / 2)
-3     MERGE-SORT(A, p, q)
-4     MERGE-SORT(A, q + 1, r)
-5     MERGE(A, p, q, r)</pre>
-<details class="ans"><summary>Merge-sort correctness proof</summary><p><b>Base:</b> if p ≥ r the subarray has 0 or 1 element, already sorted.</p><p><b>Hypothesis:</b> the two recursive calls correctly sort A[p..q] and A[q+1..r].</p><p><b>Step:</b> MERGE scans the two sorted halves, repeatedly copies the smaller front element, and stops when one half is exhausted. Every element is copied exactly once and the output is nondecreasing, so A[p..r] is sorted.</p><p><b>Termination:</b> each call splits the interval into two strictly smaller intervals; the base is reached after Θ(log n) levels.</p><span class="tr">الـ base + الفرض + صحة الدمج + إن كل نداء بيصغر الفترة → termination.</span></details>
-</div>
-
-<div class="block">
-<h3>11.4 Greedy correctness — exchange argument</h3>
-<ul>
-<li><b>Greedy choice:</b> identify exactly which item/edge/activity the algorithm picks first.<span class="tr">حدد بالظبط الاختيار الأول اللي الـ greedy بياخده.</span></li>
-<li><b>Optimal solution:</b> take an optimal solution O that agrees with the greedy choice for as long as possible; let a be its first different choice.<span class="tr">خُد حل أمثل O متفق مع الـ greedy لأطول فترة؛ وa أول اختيار مختلف.</span></li>
-<li><b>Exchange:</b> replace a with the greedy choice g in O.<span class="tr">بدّل a بالاختيار الجشع g في O.</span></li>
-<li><b>Feasibility:</b> prove the replacement does not violate any constraint (time overlap, capacity, cycle, etc.).<span class="tr">أثبت إن التبديل مش بيكسر أي شرط (تداخل وقت، سعة، cycle، إلخ).</span></li>
-<li><b>Optimality:</b> prove the objective does not get worse (same number of activities, no larger weight, no smaller value).<span class="tr">أثبت إن الهدف مش بقى أسوأ (نفس عدد الأنشطة، وزن مش أكبر، قيمة مش أقل).</span></li>
-<li><b>Induction:</b> after the exchange, the remaining subproblem is the same type, so repeat the argument.<span class="tr">بعد التبديل، الجزء الباقي نفس نوع المشكلة، فكرر الحجة بالـ induction.</span></li>
-</ul>
-<div class="note"><b>Activity-selection example:</b> if O starts with activity a and the earliest-finishing compatible activity is g, then f(g) ≤ f(a). Every activity compatible with a starts after f(a), hence after f(g), so it is still compatible with g. Replacing a by g keeps the same number of activities, so an optimal solution starts with g.<span class="tr">مثال activity selection: g بيخلص قبل a، فأي نشاط متوافق مع a هيبدأ بعد f(a) ≥ f(g)، يبقى لسه متوافق مع g. التبديل بيحافظ على نفس العدد، ففيه حل أمثل بيبدأ بـg.</span></div>
-</div>
-
-<div class="block">
-<h3>11.5 Proof skeleton — binary search</h3>
-<pre class="cli">BINARY-SEARCH(A, key)
-1 lo = 1; hi = A.length
-2 while lo &lt;= hi
-3     mid = floor((lo + hi) / 2)
-4     if A[mid] == key: return mid
-5     else if A[mid] &lt; key: lo = mid + 1
-6     else: hi = mid - 1
-7 return NOT-FOUND</pre>
-<ul>
-<li><b>Invariant:</b> if key occurs in A, then it occurs in A[lo..hi].<span class="tr">الـ invariant: لو الـ key موجودة في A، فهي موجودة في A[lo..hi].</span></li>
-<li><b>Initialization:</b> lo = 1 and hi = n, so the interval is the whole array.<span class="tr">initialization: lo=1 وhi=n، الفترة هي الـ array كلها.</span></li>
-<li><b>Maintenance:</b> because A is sorted, if A[mid] &lt; key then no element in A[lo..mid] can equal key, so lo = mid + 1 is safe; the other case is symmetric.<span class="tr">maintenance: لأن A مترتبة، لو A[mid] &lt; key يبقى مفيش عنصر في A[lo..mid] يساويها، فنقل lo لـmid+1 آمن؛ والحالة التانية بالتماثل.</span></li>
-<li><b>Termination:</b> if the loop returns mid, A[mid] = key. If it exits with lo &gt; hi, the interval is empty; by the invariant, key was never in the array → NOT-FOUND.<span class="tr">termination: لو رجعت mid فـ A[mid]=key. لو خرجت بـlo>hi، الفترة فاضية، وبالـ invariant الـ key مكانتش موجودة → NOT-FOUND.</span></li>
-<li><b>Termination of the loop:</b> mid is strictly between lo and hi, so each iteration removes at least one element; the interval shrinks to empty.<span class="tr">الـ loop نفسها بتنتهي: mid بين lo وhi، وكل لفة بتشيل عنصر على الأقل، فالفترة بتفضى.</span></li>
-</ul>
-</div>
-
-<div class="block">
-<h3>11.6 Proof skeleton — merge and merge sort</h3>
-<ul>
-<li><b>MERGE invariant:</b> before each copy, the output prefix contains the smallest elements of the two halves in sorted order, and the remaining elements are still in their halves.<span class="tr">invariant الـ MERGE: قبل كل نسخة، الـ output prefix فيه أصغر عناصر النصين بترتيب، والباقي لسه في نصه.</span></li>
-<li><b>MERGE termination:</b> one half is exhausted; appending the rest of the other half preserves sorted order because that half is already sorted.<span class="tr">termination: نص بيخلص، وباقي التاني بنضمه لأنه مترتب أصلاً، فالترتيب محفوظ.</span></li>
-<li><b>MERGE-SORT induction:</b> base = 0/1 element; hypothesis = both halves are sorted; step = MERGE combines them into a sorted whole.<span class="tr">induction: base = 0 أو 1 عنصر؛ الفرض = النصين مترتبين؛ الخطوة = MERGE بيدمجهم في كل مترتب.</span></li>
-<li><b>No loss/duplication:</b> each element is copied exactly once from a half to the output, and the indices only move forward.<span class="tr">مفيش فقد أو تكرار: كل عنصر بيتنسخ مرة واحدة، والـ indices بتتحرك للأمام بس.</span></li>
-<li><b>Complexity link:</b> the recurrence T(n) = 2T(n/2) + Θ(n) solves to Θ(n log n); correctness and complexity are separate arguments.<span class="tr">الربط بالتعقيد: T(n)=2T(n/2)+Θ(n) = Θ(n log n)؛ الصحة والتعقيد حجتين منفصلتين.</span></li>
-</ul>
-<details class="ans"><summary>Complete merge-sort proof in exam form</summary><p><b>Claim:</b> MERGE-SORT(A, p, r) sorts A[p..r].</p><p><b>Base:</b> p ≥ r → 0 or 1 element, sorted.</p><p><b>Hypothesis:</b> the two recursive calls sort A[p..q] and A[q+1..r].</p><p><b>Step:</b> MERGE takes the smaller front element of the two sorted halves at each step. The output is nondecreasing, and every element is copied exactly once. Hence A[p..r] is sorted.</p><p><b>Termination:</b> q is strictly inside [p, r], so both recursive inputs are smaller; the base case is reached.</p><span class="tr">اكتب claim + base + hypothesis + step + termination. دي الصيغة اللي بتاخد الدرجة كاملة.</span></details>
-</div>
-
-<div class="block">
-<h3>11.7 Common proof mistakes</h3>
-<ul>
-<li><b>Proving by example:</b> one trace shows the algorithm can work, not that it always works.<span class="tr">الإثبات بمثال: trace واحد بيوضح إنها ممكن تشتغل، مش إنها دايمًا صح.</span></li>
-<li><b>Missing the base case:</b> induction without a base is a circle with no starting point.<span class="tr">نسيان الـ base: induction من غير base دايرة ملهاش بداية.</span></li>
-<li><b>Wrong invariant:</b> an invariant that is too weak cannot imply the final result; one that is too strong may not be maintained.<span class="tr">invariant غلط: ضعيف زيادة مش هيوصل للنتيجة، وقوي زيادة ممكن ميتحافظش عليه.</span></li>
-<li><b>Confusing termination with complexity:</b> “the loop ends” is not “the algorithm runs in O(n)”.<span class="tr">الخلط بين termination والتعقيد: "الـ loop بتخلص" مش معناها "الوقت O(n)".</span></li>
-<li><b>Assuming the recursive call is correct without stating it:</b> the inductive hypothesis must be explicit.<span class="tr">تفترض إن الـ recursive call صح من غير ما تكتب الفرض الاستقرائي؛ لازم تكتبه صريح.</span></li>
-<li><b>Greedy proof without exchange:</b> saying “the greedy choice is obviously best” earns no marks; show the swap.<span class="tr">إثبات greedy من غير exchange: "الاختيار الجشع واضح إنه الأفضل" مش بياخد درجات؛ اعمل التبديل.</span></li>
-</ul>
-<div class="note"><b>Exam template:</b> Claim → definitions → invariant/base → maintenance/step → termination → conclusion. Keep each step labeled; graders look for the labels.<span class="tr">قالب الامتحان: claim → تعريفات → invariant/base → maintenance/step → termination → conclusion. اكتب كل خطوة بعنوان؛ المصحح بيدور على العناوين.</span></div>
-</div>
-
-<div class="block">
-<h3>Expected essay questions — Correctness</h3>
-<details><summary>Prove insertion sort correct using a loop invariant.</summary><p>Invariant: before iteration j, A[1..j−1] is sorted and contains the original elements. Initialization: j=2, one element. Maintenance: shift larger elements right and insert key, preserving sortedness and the element set. Termination: j=n+1, so the whole array is sorted.</p><span class="tr">الـ invariant + التلات خطوات + الاستنتاج.</span></details>
-<details><summary>Prove binary search correct, including termination.</summary><p>Invariant: if key is in A, it is in A[lo..hi]. Initially the whole array. Each comparison discards the half that cannot contain key because A is sorted. The interval strictly shrinks, so the loop terminates; if it exits, the interval is empty and key is absent.</p><span class="tr">الـ invariant + إن الفترة بتصغر + حالة الخروج.</span></details>
-<details><summary>Prove merge sort correct by induction.</summary><p>Base: 0/1 element is sorted. Hypothesis: both halves are sorted recursively. Step: merge repeatedly takes the smaller front element, so the output is sorted and contains every element exactly once. Termination: the interval strictly shrinks.</p><span class="tr">base + hypothesis + صحة الدمج + termination.</span></details>
-<details><summary>Give the exchange argument for activity selection.</summary><p>Let g be the earliest-finishing compatible activity and O an optimal solution starting with a. Since f(g) ≤ f(a), replacing a with g keeps all later activities compatible and the count unchanged. Hence an optimal solution starts with g; induction completes the proof.</p><span class="tr">الـ exchange + feasibility + نفس العدد + induction.</span></details>
-<details><summary>Why is testing not a correctness proof?</summary><p>Testing checks finitely many inputs, while correctness is a statement about all valid inputs. A single untested input can expose a bug; a proof covers the entire input space.</p><span class="tr">finite tests vs all inputs + مثال.</span></details>
 </div>
 </section>
 <section class="view" id="v-ch12" style="--k:var(--c6)" hidden>
@@ -3282,7 +2978,7 @@ pivot always extreme  → T(n) = T(n−1) + Θ(n) = Θ(n²)   (e.g. sorted input
   </div>
 
 <div class="block">
-<h3>Chapters 5–10: extra practice</h3>
+<h3>Chapters 5, 6, 8 and 10: extra practice</h3>
 <p>Exam-style questions from the second half of the textbook. Try first, then open the answer.<span class="tr">أسئلة على النص التاني من الكتاب؛ حاولي الأول وبعدين افتحي الإجابة.</span></p>
 <div class="qb"><p>Question 1 — Greedy choice<br>Activities: (1,4), (3,5), (0,6), (5,7), (3,9), (5,9), (6,10), (8,11), (8,12), (2,14), (12,16). Find the maximum compatible set by earliest finish.</p><details class="ans"><summary>Show answer</summary><p>(1,4), (5,7), (8,11), (12,16) → 4 activities. At each step pick the compatible activity with the smallest finish time.</p></details></div>
 <div class="qb"><p>Question 2 — Fractional knapsack<br>Capacity 6, items A(4,40), B(7,42), C(5,25), D(3,12). What is the optimum?</p><details class="ans"><summary>Show answer</summary><p>Ratios: 10, 6, 5, 4. Take A (weight 4, value 40), then 2/7 of B (value 12). Total = 52.</p></details></div>
@@ -3290,18 +2986,12 @@ pivot always extreme  → T(n) = T(n−1) + Θ(n) = Θ(n²)   (e.g. sorted input
 <div class="qb"><p>Question 4 — LCS<br>Give the length and one LCS of ABCBDAB and BDCABA.</p><details class="ans"><summary>Show answer</summary><p>Length 4; BCBA or BDAB. Fill the table with the LCS recurrence and trace back from L[7][6].</p></details></div>
 <div class="qb"><p>Question 5 — Matrix chain<br>Dimensions 10 × 20 × 30 × 5. Compare (A₁A₂)A₃ with A₁(A₂A₃).</p><details class="ans"><summary>Show answer</summary><p>(A₁A₂)A₃ = 10·20·30 + 10·30·5 = 7500; A₁(A₂A₃) = 20·30·5 + 10·20·5 = 4000. Best = 4000.</p></details></div>
 <div class="qb"><p>Question 6 — 0/1 knapsack<br>W = 5, items (2,12), (1,10), (3,20), (2,15). Find the best value.</p><details class="ans"><summary>Show answer</summary><p>37, using items 1, 2 and 4 (weight 5). The DP table is Θ(nW) time and space.</p></details></div>
-<div class="qb"><p>Question 7 — Heap sort<br>Trace heap sort on [4, 10, 3, 5, 1].</p><details class="ans"><summary>Show answer</summary><p>Build max-heap → [10,5,3,4,1]; extract 10, 5, 4, 3 → sorted [1,3,4,5,10]. Build is Θ(n), extraction Θ(n log n).</p></details></div>
-<div class="qb"><p>Question 8 — Counting sort<br>Sort [3, 0, 2, 3, 1, 2] with counting sort.</p><details class="ans"><summary>Show answer</summary><p>Frequencies [1,1,2,2], cumulative [1,2,4,6], stable reverse placement → [0,1,2,2,3,3]. Θ(n+k).</p></details></div>
-<div class="qb"><p>Question 9 — Lower bound<br>Why can no comparison sort beat Ω(n log n)?</p><details class="ans"><summary>Show answer</summary><p>The decision tree needs at least n! leaves; a binary tree of height h has at most 2ʰ leaves, so h ≥ log₂(n!) = Ω(n log n).</p></details></div>
-<div class="qb"><p>Question 10 — BFS and DFS<br>Give the BFS and DFS orders from A (neighbors alphabetical) on A–B, A–D, B–C, B–D, C–E, C–F, D–E, E–F.</p><details class="ans"><summary>Show answer</summary><p>BFS: A, B, D, C, E, F. DFS: A, B, C, E, F, D. Both are Θ(V+E) with adjacency lists.</p></details></div>
-<div class="qb"><p>Question 11 — Dijkstra<br>Distances from A with A–B 4, A–D 2, B–C 3, B–D 1, C–E 2, C–F 5, D–E 4, E–F 1.</p><details class="ans"><summary>Show answer</summary><p>A 0, D 2, B 3, C 6, E 6, F 7. Settled order: A, D, B, C, E, F. Dijkstra needs nonnegative weights.</p></details></div>
-<div class="qb"><p>Question 12 — Topological sort<br>How does Kahn's algorithm detect a cycle?</p><details class="ans"><summary>Show answer</summary><p>If the produced order contains fewer than V vertices, the remaining vertices have positive in-degree and form a cycle. Complexity Θ(V+E).</p></details></div>
-<div class="qb"><p>Question 13 — Loop invariant<br>State the insertion-sort invariant and the three proof steps.</p><details class="ans"><summary>Show answer</summary><p>Before iteration j, A[1..j−1] is sorted and contains the original elements. Initialization: j=2. Maintenance: shift larger elements and insert key. Termination: j=n+1, so A[1..n] is sorted.</p></details></div>
-<div class="qb"><p>Question 14 — Binary search<br>Why does binary search terminate, and what does the invariant say?</p><details class="ans"><summary>Show answer</summary><p>Invariant: if key is in A, it is in A[lo..hi]. Each iteration shrinks the interval strictly, so the loop terminates; an empty interval means key is absent.</p></details></div>
-<div class="qb"><p>Question 15 — Exchange argument<br>Why is the earliest-finishing activity always safe?</p><details class="ans"><summary>Show answer</summary><p>Replace the first activity of an optimal solution by the earliest-finishing one; it finishes no later, so all later activities remain compatible and the count is unchanged.</p></details></div>
-<div class="qb"><p>Question 16 — P and NP<br>Define P and NP and prove P ⊆ NP.</p><details class="ans"><summary>Show answer</summary><p>P = deterministic polynomial time; NP = yes instances have a polynomial certificate. A P algorithm can ignore the certificate and solve directly, so every P problem is in NP.</p></details></div>
-<div class="qb"><p>Question 17 — Reductions<br>Which direction proves that a new problem B is NP-hard?</p><details class="ans"><summary>Show answer</summary><p>Reduce a known NP-hard problem A to B (A ≤ₚ B). If B were polynomial, A would be too. Reducing B to SAT only shows B ∈ NP.</p></details></div>
-<div class="qb"><p>Question 18 — Approximation<br>Give the 2-approximation for vertex cover and prove the ratio.</p><details class="ans"><summary>Show answer</summary><p>Pick an uncovered edge, add both endpoints, delete covered edges. Picked edges are disjoint, so OPT needs at least one vertex per edge while the algorithm adds two → ratio ≤ 2.</p></details></div>
+<div class="qb"><p>Question 7 — BFS and DFS<br>Give the BFS and DFS orders from A (neighbors alphabetical) on A–B, A–D, B–C, B–D, C–E, C–F, D–E, E–F.</p><details class="ans"><summary>Show answer</summary><p>BFS: A, B, D, C, E, F. DFS: A, B, C, E, F, D. Both are Θ(V+E) with adjacency lists.</p></details></div>
+<div class="qb"><p>Question 8 — Dijkstra<br>Distances from A with A–B 4, A–D 2, B–C 3, B–D 1, C–E 2, C–F 5, D–E 4, E–F 1.</p><details class="ans"><summary>Show answer</summary><p>A 0, D 2, B 3, C 6, E 6, F 7. Settled order: A, D, B, C, E, F. Dijkstra needs nonnegative weights.</p></details></div>
+<div class="qb"><p>Question 9 — Topological sort<br>How does Kahn's algorithm detect a cycle?</p><details class="ans"><summary>Show answer</summary><p>If the produced order contains fewer than V vertices, the remaining vertices have positive in-degree and form a cycle. Complexity Θ(V+E).</p></details></div>
+<div class="qb"><p>Question 10 — P and NP<br>Define P and NP and prove P ⊆ NP.</p><details class="ans"><summary>Show answer</summary><p>P = deterministic polynomial time; NP = yes instances have a polynomial certificate. A P algorithm can ignore the certificate and solve directly, so every P problem is in NP.</p></details></div>
+<div class="qb"><p>Question 11 — Reductions<br>Which direction proves that a new problem B is NP-hard?</p><details class="ans"><summary>Show answer</summary><p>Reduce a known NP-hard problem A to B (A ≤ₚ B). If B were polynomial, A would be too. Reducing B to SAT only shows B ∈ NP.</p></details></div>
+<div class="qb"><p>Question 12 — Approximation<br>Give the 2-approximation for vertex cover and prove the ratio.</p><details class="ans"><summary>Show answer</summary><p>Pick an uncovered edge, add both endpoints, delete covered edges. Picked edges are disjoint, so OPT needs at least one vertex per edge while the algorithm adds two → ratio ≤ 2.</p></details></div>
 </div>
 </section>
 
@@ -3321,9 +3011,7 @@ pivot always extreme  → T(n) = T(n−1) + Θ(n) = Θ(n²)   (e.g. sorted input
         <button data-f="6" aria-pressed="false">Quick &amp; Matrix</button>
         <button data-f="7" aria-pressed="false">Greedy</button>
 <button data-f="8" aria-pressed="false">DP</button>
-<button data-f="9" aria-pressed="false">Sorting</button>
 <button data-f="10" aria-pressed="false">Graphs</button>
-<button data-f="11" aria-pressed="false">Correctness</button>
 <button data-f="12" aria-pressed="false">P vs NP</button>
 <button data-f="13" aria-pressed="false">Lab</button>
       </div>
@@ -3350,9 +3038,7 @@ pivot always extreme  → T(n) = T(n−1) + Θ(n) = Θ(n²)   (e.g. sorted input
         <button data-f="6" aria-pressed="false">Quick &amp; Matrix</button>
         <button data-f="7" aria-pressed="false">Greedy</button>
 <button data-f="8" aria-pressed="false">DP</button>
-<button data-f="9" aria-pressed="false">Sorting</button>
 <button data-f="10" aria-pressed="false">Graphs</button>
-<button data-f="11" aria-pressed="false">Correctness</button>
 <button data-f="12" aria-pressed="false">P vs NP</button>
 <button data-f="13" aria-pressed="false">Lab</button>
       </div>
@@ -3377,9 +3063,6 @@ pivot always extreme  → T(n) = T(n−1) + Θ(n) = Θ(n²)   (e.g. sorted input
       <tr><td>Matrix multiplication (standard / D&amp;C)</td><td colspan="2">Θ(n³)</td><td>8T(n/2) + Θ(n²)</td></tr>
       <tr><td>Strassen</td><td colspan="2">Θ(n^lg7) ≈ Θ(n^2.81)</td><td>7T(n/2) + Θ(n²)</td></tr>
       <tr><td>Recursive factorial</td><td colspan="2">Θ(n)</td><td>T(n−1) + 1</td></tr>
-<tr><td>Heap sort</td><td>Θ(n log n)</td><td>Θ(n log n)</td><td>— (build Θ(n))</td></tr>
-<tr><td>Counting sort</td><td colspan="2">Θ(n + k)</td><td>—</td></tr>
-<tr><td>Radix sort</td><td colspan="2">Θ(d(n + k))</td><td>—</td></tr>
 <tr><td>BFS / DFS</td><td colspan="2">Θ(V + E)</td><td>—</td></tr>
 <tr><td>Dijkstra (binary heap)</td><td colspan="2">O((V + E) log V)</td><td>—</td></tr>
 <tr><td>Bellman–Ford</td><td colspan="2">O(VE)</td><td>—</td></tr>
@@ -3436,7 +3119,7 @@ approx:     vertex cover ≤ 2·OPT; metric TSP 2-approx (MST) / 1.5 (Christofid
 <li><b>Greedy is safe</b> for activity selection (earliest finish), fractional knapsack (value/weight), MST (cut property) and Dijkstra (nonnegative).<span class="tr">الـ greedy آمن في الأربعة دول بشروطهم.</span></li>
 <li><b>Greedy is not safe</b> for 0/1 knapsack and for weighted shortest paths with negative edges.<span class="tr">مش آمن في 0/1 knapsack ولا المسارات بأوزان سالبة.</span></li>
 <li><b>DP checklist:</b> state → base → transition → order → answer → reconstruct. Complexity = states × work per state.<span class="tr">الست خطوات + التعقيد.</span></li>
-<li><b>Proof checklist:</b> loop invariant (init, maintenance, termination) or induction (base, hypothesis, step); greedy needs an exchange argument.<span class="tr">قوالب الإثبات.</span></li>
+<li><b>Greedy proof checklist:</b> exchange argument or the cut property; “it worked on my example” is not a proof.<span class="tr">إثبات الـ greedy = exchange argument أو cut property.</span></li>
 </ul>
 </div>
 
@@ -3450,7 +3133,6 @@ approx:     vertex cover ≤ 2·OPT; metric TSP 2-approx (MST) / 1.5 (Christofid
       <li>In Lomuto PARTITION, i starts at p − 1 and the pivot goes to i + 1.<span class="tr">i من p − 1.</span></li>
       <li>Strassen: 7 multiplications, 18 additions, year 1968 on the slide.<span class="tr">7 و18.</span></li>
       <li>Notebook mistakes: Σ(0..n)2ⁱ = 2^(n+1) − 1; c = 152 (not 125); first/last occurrence is T(n/2) + 1.<span class="tr">غلطات الكشكول.</span></li>
-<li>Radix sort: the book's first pass writes 327 but the input is 329; the correct units pass keeps 329.<span class="tr">تصحيح 327 → 329.</span></li>
 <li>MST ≠ shortest-path tree; Dijkstra is not BFS when weights differ.<span class="tr">الهدف مختلف.</span></li>
 <li>Reduction direction: known NP-hard → new problem, not the reverse.<span class="tr">اتجاه الـ reduction.</span></li>
 <li>NP means nondeterministic polynomial, not “not polynomial”; P ⊆ NP.<span class="tr">NP مش not polynomial.</span></li>
@@ -3953,26 +3635,6 @@ approx:     vertex cover ≤ 2·OPT; metric TSP 2-approx (MST) / 1.5 (Christofid
 [8,"The 0/1 knapsack DP is called pseudo-polynomial because…",["it is always polynomial","W is a numeric value, not the input length","it uses recursion","it is O(n²)"],1,"الاعتماد على قيمة W الرقمية."],
 [8,"For 0/1 knapsack, the safest exact approach is…",["greedy by value/weight","greedy by weight","dynamic programming","sorting by value"],2,"الـ greedy مش مضمون."],
 [8,"To compute only the LCS length, the table can be reduced to…",["one row","two rows","one column","a stack"],1,"الصف الحالي والسابق."],
-[9,"A stable sort preserves…",["the relative order of equal keys","only the maximum element","the original array in memory","the number of comparisons"],0,"المتساويين بيفضلوا بنفس الترتيب."],
-[9,"An in-place sort uses…",["Θ(n) extra space","Θ(n log n) extra space","Θ(1) extra space (apart from recursion)","Θ(n²) extra space"],2,"مساحة ثابتة إضافية."],
-[9,"Merge sort's main disadvantage is…",["it is not stable","it needs Θ(n) extra space","it is O(n²)","it cannot sort integers"],1,"مش in-place."],
-[9,"Quicksort's worst-case time is…",["Θ(n)","Θ(n log n)","Θ(n²)","Θ(2ⁿ)"],2,"تقسيم غير متوازن متكرر."],
-[9,"The comparison-sorting lower bound is…",["Ω(n)","Ω(n log n)","Ω(n²)","Ω(2ⁿ)"],1,"من شجرة القرار."],
-[9,"A comparison decision tree for n elements needs at least ____ leaves.",["n","2n","n!","n²"],2,"كل ترتيب ممكن leaf."],
-[9,"log₂(n!) is…",["Θ(n)","Θ(n log n)","Θ(n²)","Θ(log n)"],1,"بصيغة ستيرلينج."],
-[9,"Counting sort runs in…",["Θ(n log n)","Θ(n + k)","Θ(n²)","Θ(k²)"],1,"n عناصر وk مدى."],
-[9,"Counting sort is stable when the output loop goes…",["from 1 to n","from n down to 1","in random order","twice forward"],1,"المرور العكسي بيحافظ على الترتيب."],
-[9,"Counting sort on [3, 0, 2, 3, 1, 2] gives…",["[0,1,2,2,3,3]","[0,1,2,3,2,3]","[1,2,2,3,3,0]","[3,3,2,2,1,0]"],0,"العد التراكمي والإخراج العكسي."],
-[9,"Bucket sort's expected linear time requires…",["all keys equal","approximately uniform distribution","a sorted input","no collisions ever"],1,"التوزيع المنتظم."],
-[9,"Bucket sort's worst case is…",["Θ(n)","Θ(n log n)","Θ(n²)","Θ(n³)"],2,"كل القيم في bucket واحد."],
-[9,"Radix sort processes digits from…",["most significant to least","least significant to most","left to right in the string","random order"],1,"LSD."],
-[9,"Radix sort requires the per-digit sort to be…",["stable","in-place","quadratic","recursive"],0,"الـ stability بتحافظ على الترتيب السابق."],
-[9,"After the units pass, [329, 457, 657, 839, 436, 720, 355] becomes…",["[720,355,436,457,657,329,839]","[329,355,436,457,657,720,839]","[720,329,436,839,355,457,657]","[329,457,657,839,436,720,355]"],0,"الوحدات: 720،355،436،457،657،329،839."],
-[9,"BUILD-MAX-HEAP on n elements costs…",["Θ(1)","Θ(log n)","Θ(n)","Θ(n log n)"],2,"التحليل المضبوط Θ(n)."],
-[9,"Heapsort's total time in the worst case is…",["Θ(n)","Θ(n log n)","Θ(n²)","Θ(2ⁿ)"],1,"n−1 استخراج × log n."],
-[9,"Heapsort is…",["stable and in-place","not stable but in-place","stable but not in-place","neither stable nor in-place"],1,"بيبدّل عناصر بعيدة فيفقد الـ stability."],
-[9,"Binary search requires…",["a hash table","a sorted array with random access","a linked list only","all keys distinct"],1,"لازم ترتيب ووصول مباشر."],
-[9,"Hashing's worst-case lookup is…",["Θ(1)","Θ(log n)","Θ(n)","Θ(n²)"],2,"لو كل المفاتيح في bucket واحد."],
 [10,"An adjacency list uses space…",["Θ(V²)","Θ(V + E)","Θ(E²)","Θ(V)"],1,"كل رأس وجيرانه."],
 [10,"An adjacency matrix answers “is (u,v) an edge?” in…",["Θ(1)","Θ(V)","Θ(E)","Θ(log V)"],0,"مباشرة من الخلية."],
 [10,"BFS uses which data structure?",["Stack","Queue","Priority queue","Union-Find"],1,"FIFO."],
@@ -3993,26 +3655,6 @@ approx:     vertex cover ≤ 2·OPT; metric TSP 2-approx (MST) / 1.5 (Christofid
 [10,"Kosaraju's algorithm finds…",["MSTs","strongly connected components","shortest paths","bipartite matchings"],1,"DFS + transpose + DFS."],
 [10,"The number of connected components of an undirected graph equals…",["the number of edges","the number of times BFS/DFS restarts","the maximum degree","V − E"],1,"كل restart = component."],
 [10,"Shortest paths on a DAG with negative edges can be found in…",["Θ(V + E) using topological order","Θ(VE) only","Θ(V³) only","no way"],0,"relax في الترتيب الطوبولوجي."],
-[11,"An algorithm is correct if it…",["is fast","terminates with the right output for every valid input","passes one test","uses little memory"],1,"الصح لكل input صالح + termination."],
-[11,"Partial correctness means…",["the algorithm always terminates","if it terminates, the result is correct","it is correct on half the inputs","it is polynomial"],1,"الصحة بشرط الانتهاء."],
-[11,"The three loop-invariant steps are…",["base, hypothesis, step","initialization, maintenance, termination","input, process, output","best, average, worst"],1,"التلات خطوات المعروفة."],
-[11,"Initialization of a loop invariant proves it holds…",["after the last iteration","before the first iteration","only for even n","only when the loop exits"],1,"قبل أول لفة."],
-[11,"Maintenance of a loop invariant proves…",["the loop terminates","if it holds before an iteration, it holds after","the algorithm is O(n)","the input is sorted"],1,"الانتقال من لفة للفة."],
-[11,"Termination uses the invariant plus ____ to conclude correctness.",["the input size","the loop exit condition","the recursion depth","the memory usage"],1,"شرط الخروج."],
-[11,"For insertion sort, the invariant says A[1..j−1] is…",["unsorted","sorted and contains the original elements","all smaller than key","empty"],1,"الجزء اللي اتظبط لحد دلوقتي."],
-[11,"For binary search, the invariant says if key is in A, it is in…",["A[1..mid]","A[lo..hi]","A[mid..n]","the whole array only at the start"],1,"الفترة الحالية."],
-[11,"Binary search terminates because…",["hi is constant","the interval strictly shrinks","lo never changes","mid is random"],1,"كل لفة بتشيل نصف."],
-[11,"The base case of merge-sort correctness is…",["n = 2","0 or 1 element","a sorted array","n = 100"],1,"أصغر input."],
-[11,"The inductive hypothesis for a recursive sort assumes…",["the current call is correct","the recursive calls on smaller inputs are correct","the array is already sorted","the algorithm is fast"],1,"فرض صحة النداءات الأصغر."],
-[11,"The standard correctness tool for greedy is…",["the master theorem","the exchange argument","a decision tree","a hash table"],1,"تبديل + إثبات."],
-[11,"In an exchange argument, feasibility means…",["the solution is optimal","the new solution still satisfies the constraints","the algorithm terminates","the input is sorted"],1,"الشروط لسه متحققة."],
-[11,"Why is testing not a correctness proof?",["It is too slow","It checks finitely many inputs, not all valid inputs","It uses a computer","It cannot find bugs"],1,"الإثبات بيغطي كل الـ inputs."],
-[11,"A missing base case in an induction proof means…",["the proof is stronger","the induction has no foundation","the algorithm is iterative","the invariant is too strong"],1,"مفيش نقطة بداية."],
-[11,"An invariant that is too weak…",["is always false","may not imply the final result","terminates the loop","proves complexity"],1,"مش هيوصل للنتيجة."],
-[11,"MERGE's invariant says the output prefix contains…",["all elements unsorted","the smallest remaining elements in sorted order","only the left half","the largest elements"],1,"أصغر العناصر بترتيب."],
-[11,"Recursive correctness requires that each recursive call…",["uses the same input","makes progress toward a base case","increases n","is randomized"],1,"وإلا مفيش termination."],
-[11,"MERGE does not lose elements because…",["it copies each element exactly once","it sorts in place","it uses a hash table","it ignores duplicates"],0,"كل عنصر بيتنسخ مرة."],
-[11,"Termination and time complexity are…",["the same property","separate properties","both about memory","both about input size"],1,"الصحة والتعقيد منفصلين."],
 [12,"A decision problem asks…",["for the best value","a yes/no question","for all solutions","to sort the input"],1,"إجابة yes/no."],
 [12,"The optimization version of TSP asks for…",["a yes/no answer","the cheapest tour","a spanning tree","a topological order"],1,"أرخص دورة."],
 [12,"P is the class of decision problems solvable in…",["exponential time","polynomial time deterministically","polynomial space only","logarithmic time"],1,"deterministic polynomial."],
@@ -4371,27 +4013,6 @@ const run=()=>{
 f.ctl.addEventListener('change',run);run();
 };
 
-/* counting sort */
-W.count=h=>{
-const f=frame(h,'Counting sort, one step at a time','الـ array [3,0,2,3,1,2]، والـ counts ثم cumulative positions ثم الإخراج.');
-const A=[3,0,2,3,1,2],K=3;
-const row=(label,arr,hl)=>{let s=`<p class="muted">${label}</p><div class="cells acells">`;arr.forEach((v,i)=>{s+=`<div class="cell ${hl===i?'new':''}">${v===null?'·':v}<small>${i}</small></div>`;});return s+'</div>';};
-stepper(f,()=>{
- const st=[];const C=Array(K+1).fill(0);
- st.push({html:row('A',A),en:'Start with frequencies C = [0,0,0,0].',ar:'بنبدأ والعد كله أصفار.'});
- for(let i=0;i<A.length;i++){C[A[i]]++;st.push({html:row('A',A,i)+row('C (frequencies)',C.slice()),en:`Read A[${i}] = ${A[i]} → C[${A[i]}] = ${C[A[i]]}.`,ar:`العنصر ${A[i]} زوّد العدّ بتاعه.`});}
- const cum=C.slice();for(let i=1;i<=K;i++)cum[i]+=cum[i-1];
- st.push({html:row('C (frequencies)',C)+row('C (cumulative)',cum),en:'Cumulative counts give the last output position for each value.',ar:'الـ cumulative بيحدد آخر مكان لكل قيمة في الـ output.'});
- const B=Array(A.length).fill(null),pos=cum.slice();
- for(let j=A.length-1;j>=0;j--){
-  const v=A[j];pos[v]--;B[pos[v]]=v;
-  st.push({html:row('A',A,j)+row('B (output)',B,pos[v]),en:`Scan right-to-left: A[${j}] = ${v} goes to B[${pos[v]}] (stable).`,ar:`من اليمين للشمال: ${v} راح لـ B[${pos[v]}]، وده اللي بيحافظ على الـ stability.`});
- }
- st.push({html:row('B (sorted)',B),en:'Done: B = [0,1,2,2,3,3]. Time Θ(n + k), space Θ(n + k).',ar:'خلصنا: B مترتبة. الوقت Θ(n+k) والمساحة Θ(n+k).'});
- return st;
-});
-};
-
 /* BFS / DFS */
 W.bfs=h=>{
 const f=frame(h,'BFS and DFS on the same graph','بدّلي بين BFS وDFS وشوفي الـ queue/stack والترتيب.');
@@ -4467,9 +4088,7 @@ document.querySelectorAll('[data-dg]').forEach(h=>{try{W[h.dataset.dg](h);}catch
     [6,"Algorithms and complexity",[["Linear search (worst)","O(n)"],["Binary search (worst)","O(log n)"],["Selection sort","O(n²)"],["Merge sort","Θ(n log n) always"],["Quick sort worst","Θ(n²)"],["Standard matrix multiplication","Θ(n³)"]]],
 [7,"Greedy algorithms",[["Greedy-choice property","Some optimal solution begins with the local best choice"],["Fractional knapsack","Sort by value/weight and take fractions"],["Prim","Grow one tree with the cheapest crossing edge"],["Kruskal","Sort all edges and merge components with Union-Find"],["Dijkstra","Settle the vertex with the smallest tentative distance"],["Exchange argument","Replace an optimal choice with the greedy one"]]],
 [8,"Dynamic programming",[["Optimal substructure","An optimal solution contains optimal subproblems"],["Overlapping subproblems","The same state is solved again and again"],["Memoization","Top-down recursion plus a cache"],["Tabulation","Bottom-up iteration over a table"],["LCS","Longest subsequence appearing in both strings"],["Pseudo-polynomial","Polynomial in a numeric value, not the input length"]]],
-[9,"Sorting and searching",[["Stable sort","Equal keys keep their original relative order"],["In-place sort","Uses Θ(1) extra space apart from recursion"],["BUILD-MAX-HEAP","Converts an array into a heap in Θ(n)"],["Counting sort","Non-comparison sort for a small integer range"],["Radix sort","Stable digit-by-digit sort from LSD to MSD"],["Ω(n log n)","Lower bound for comparison sorting"]]],
 [10,"Graph algorithms",[["BFS","Queue-based traversal by layers"],["DFS","Stack/recursion traversal that goes deep"],["Dijkstra","Nonnegative single-source shortest paths"],["Bellman–Ford","Negative edges allowed, detects negative cycles"],["Topological order","Lists every vertex before its successors in a DAG"],["Strongly connected component","Every vertex reaches every other in the component"]]],
-[11,"Correctness proofs",[["Loop invariant","True before and after every iteration"],["Initialization","The invariant holds before the first iteration"],["Maintenance","The invariant is preserved by one iteration"],["Termination","The invariant plus the exit condition proves the result"],["Exchange argument","Swap an optimal choice for the greedy choice"],["Inductive hypothesis","Assume smaller recursive calls are correct"]]],
 [12,"Complexity classes",[["P","Solvable in deterministic polynomial time"],["NP","Yes instances have a polynomial-time certificate"],["NP-hard","Every NP problem reduces to it"],["NP-complete","In NP and NP-hard"],["Polynomial reduction","Polynomial transformation preserving yes/no answers"],["Approximation ratio","Guaranteed closeness to the optimum"]]]
   ];
   const mBox=document.getElementById('mList');
@@ -4561,24 +4180,12 @@ document.querySelectorAll('[data-dg]').forEach(h=>{try{W[h.dataset.dg](h);}catch
 [8,"Calculation","Write the LCS recurrence and trace its answer for ABCBDAB and BDCABA.","L[i][j] = 0 if i=0 or j=0; L[i−1][j−1]+1 if X[i]=Y[j]; otherwise max(L[i−1][j], L[i][j−1]). The table gives L[7][6] = 4; one LCS is BCBA (or BDAB). Time and space Θ(mn).","المعادلة + الإجابة 4 + التعقيد."],
 [8,"Calculation","Solve the matrix-chain instance with dimensions 10 × 20 × 30 × 5.","(A₁A₂)A₃ = 10·20·30 + 10·30·5 = 7500. A₁(A₂A₃) = 20·30·5 + 10·20·5 = 4000. Best is A₁(A₂A₃) with 4000 scalar multiplications; the DP tries every split k and stores s[i][j].","الحسابين + الأفضل."],
 [8,"Calculation","Give the 0/1 knapsack recurrence and trace W = 5 with items (2,12), (1,10), (3,20), (2,15).","K[i][w] = K[i−1][w] if wᵢ > w; otherwise max(K[i−1][w], vᵢ + K[i−1][w−wᵢ]). The table gives K[4][5] = 37, with items {1,2,4} (weight 5). Time and space Θ(nW), pseudo-polynomial.","المعادلة + 37 + pseudo-polynomial."],
-[9,"Proof","Derive the Ω(n log n) lower bound for comparison sorting.","Model the algorithm as a binary decision tree. There are n! possible output permutations, so at least n! leaves. A binary tree of height h has at most 2ʰ leaves, so 2ʰ ≥ n!, h ≥ log₂(n!), and log₂(n!) = Θ(n log n). Hence every comparison sort needs Ω(n log n) comparisons in the worst case.","الشجرة + n! + Stirling."],
-[9,"Calculation","Trace heapsort on [4, 10, 3, 5, 1].","Build max-heap → [10,5,3,4,1]. Swap 10 with 1, heapify → [5,4,3,1|10]. Extract 5 → [4,1,3|5,10]. Extract 4 → [3,1|4,5,10]. Extract 3 → [1|3,4,5,10]. Sorted [1,3,4,5,10]. Build is Θ(n); the extraction loop is Θ(n log n).","خطوات البناء والاستخراج."],
-[9,"Calculation","Trace counting sort on [3, 0, 2, 3, 1, 2].","Frequencies for 0..3: [1,1,2,2]; cumulative: [1,2,4,6]. Scanning right-to-left places 2 at 4, 1 at 2, 3 at 6, 2 at 3, 0 at 1, 3 at 5 → [0,1,2,2,3,3]. Time Θ(n+k), space Θ(n+k), stable with the reverse loop.","الجدول + الإخراج + التعقيد."],
-[9,"Calculation","Trace radix sort on [329, 457, 657, 839, 436, 720, 355] and explain why stability is required.","Units → [720,355,436,457,657,329,839]; tens → [720,329,436,839,355,457,657]; hundreds → [329,355,436,457,657,720,839]. Each pass must be stable so the order established by previous digits is preserved for equal current digits.","التتبع الصح + سبب الـ stability."],
-[9,"Compare","Compare merge sort, quicksort and heapsort, and state when you would choose each.","Merge: Θ(n log n) always, stable, Θ(n) extra space. Quick: Θ(n log n) average, Θ(n²) worst, in-place, good cache behavior. Heap: Θ(n log n) always, in-place, not stable. Choose merge for stability/linked lists, quick for average speed in-place, heap for worst-case guarantee with O(1) space.","الجدول + متى تختار."],
-[9,"Compare","When would you use counting, bucket or radix sort instead of a comparison sort?","Counting: small integer range [0,k], Θ(n+k), stable with the reverse loop. Bucket: values uniformly distributed in [0,1), expected Θ(n) but worst Θ(n²). Radix: fixed-length digit keys, Θ(d(n+k)), needs a stable digit sort. All avoid the Ω(n log n) comparison bound by not comparing keys.","متى كل واحد + إنهم مش comparison."],
 [10,"Compare","Compare BFS and DFS: data structure, order, complexity and one application of each.","BFS uses a queue and explores by layers; Θ(V+E); shortest paths in unweighted graphs and connected components. DFS uses recursion/stack and goes deep; Θ(V+E); cycle detection, topological sort and SCC. Both need a visited array to avoid repeats.","queue/stack + التطبيقات + التعقيد."],
 [10,"Calculation","Trace BFS from A on the lecture graph and give distances to all vertices.","Order A, B, D, C, E, F. Distances (edge count): A 0, B 1, D 1, C 2, E 2, F 3. A shortest unweighted path to F is A–B–C–F; the weighted shortest path is A–D–E–F = 7.","الترتيب + المسافات + الفرق."],
 [10,"Compare","Compare Dijkstra and Bellman–Ford.","Dijkstra requires nonnegative weights, settles each vertex once, and runs in O((V+E) log V) with a heap. Bellman–Ford allows negative edges, relaxes all edges V−1 times in O(VE), and detects a negative cycle if an edge can still be relaxed on pass V.","الشروط + التعقيد + كشف الدورة."],
 [10,"Explain","Distinguish an MST from a shortest-path tree.","An MST minimizes the total weight of the V−1 tree edges and connects all vertices. A shortest-path tree minimizes the distance from one source to every vertex. An MST may use a long edge to connect a component; an SPT may avoid it. They can contain different edges even on the same graph.","الهدف + مثال."],
 [10,"Algorithm","Give Kahn's topological-sort algorithm and explain cycle detection.","Compute in-degree of every vertex; enqueue all with in-degree 0. Repeatedly dequeue u, append it to the order, and decrement the in-degree of each neighbor; enqueue any neighbor that reaches 0. If the order has fewer than V vertices, the remaining vertices form a directed cycle. Complexity Θ(V+E).","الخطوات + شرط الـ cycle."],
 [10,"Explain","How do we find connected components and strongly connected components?","Undirected: run BFS/DFS from every unvisited vertex; each run discovers one connected component, total Θ(V+E). Directed: SCCs via Kosaraju (DFS finish order, transpose, DFS in decreasing finish order) or Tarjan (one DFS with discovery times and a stack), both Θ(V+E).","الطريقتين + التعقيد."],
-[11,"Definition","Define correctness, partial correctness and termination.","Correctness: for every valid input the algorithm terminates and returns the required output. Partial correctness: if it terminates, the output is correct. Termination: it always terminates. Correctness = partial correctness + termination.","التعريفات + المعادلة."],
-[11,"Proof","Prove insertion sort correct with a loop invariant.","Invariant: before iteration j, A[1..j−1] is sorted and contains exactly the original elements. Initialization: j=2, one element. Maintenance: the while loop shifts elements > key right and inserts key in the correct place, preserving sortedness and the element set. Termination: j=n+1, so A[1..n] is sorted.","الـ invariant + التلات خطوات."],
-[11,"Proof","Prove binary search correct, including termination.","Invariant: if key occurs in A, it occurs in A[lo..hi]. Initially the whole array. If A[mid] < key, sortedness implies key is not in A[lo..mid], so lo=mid+1 is safe; the other case is symmetric. Each iteration strictly shrinks the interval, so the loop terminates. If it exits, the interval is empty and key is absent.","الـ invariant + shrinking + exit."],
-[11,"Proof","Prove merge sort correct by induction.","Base: 0 or 1 element is sorted. Hypothesis: the two recursive calls sort their halves. Step: MERGE repeatedly copies the smaller front element, so the output is nondecreasing and contains every element exactly once. Termination: each call splits into strictly smaller intervals.","base + hypothesis + merge + termination."],
-[11,"Proof","Give the exchange argument for activity selection.","Let g be the earliest-finishing compatible activity and O an optimal solution starting with a. Since f(g) ≤ f(a), every activity compatible with a is still compatible with g. Replacing a by g keeps the same number of activities, so an optimal solution starts with g; induction handles the rest.","exchange + feasibility + نفس العدد."],
-[11,"Explain","List the common mistakes in correctness proofs.","Proving by example; missing the base case; choosing an invariant that is too weak or too strong; confusing termination with complexity; assuming the recursive call is correct without stating the induction hypothesis; claiming a greedy choice is “obvious” without an exchange argument.","الست أغلاط."],
 [12,"Definition","Define P and NP and explain why P ⊆ NP.","P: decision problems solvable by a deterministic algorithm in polynomial time. NP: decision problems whose yes instances have a certificate verifiable in polynomial time. If a problem is in P, ignore the certificate and solve it directly, so it is also in NP.","التعريفين + جملة P⊆NP."],
 [12,"Explain","What is a polynomial reduction, and which direction proves NP-hardness?","A ≤ₚ B is a polynomial-time transformation that preserves yes/no answers. To prove B is NP-hard, reduce a known NP-hard problem A to B (A ≤ₚ B): if B were easy, A would be easy. Reducing B to SAT only shows B ∈ NP.","التعريف + الاتجاه + التحذير."],
 [12,"Compare","Distinguish NP-hard from NP-complete.","NP-hard: every NP problem reduces to it in polynomial time; it need not be in NP or even decidable. NP-complete: in NP and NP-hard. SAT is the first NP-complete problem; the halting problem is undecidable, not NP-complete.","الفرق + مثالين."],
