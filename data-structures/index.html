@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Data Structures in Java</title>
-<meta name="site-version" content="ds-2026-12-18-r10">
+<meta name="site-version" content="ds-2026-12-21-r11">
 <script>
 (function(){
   /* auto-update: if the server has a newer version than this cached copy, reload once */
   try{
-    var cur='ds-2026-12-18-r10';
+    var cur='ds-2026-12-21-r11';
     fetch(location.pathname+'?nocache='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():'';}).then(function(t){
       var m=t.match(/name="site-version" content="([^"]+)"/);
       if(m&&m[1]!==cur&&!sessionStorage.getItem('reloaded-'+m[1])){sessionStorage.setItem('reloaded-'+m[1],'1');location.reload();}
@@ -614,6 +614,55 @@ details.ans .tr{border:0!important;padding:0!important}
 /*/ART*/
 .qb{border-top:1px solid var(--line);padding:.55rem 0}.qb>p{margin:.15rem 0;font-weight:500}.qb details.ans{margin:.3rem 0 .2rem}
 </style>
+<style id="subject-style">
+/* subject restyle (Human Rights look, own colour identity) */
+:root{--hero1:#0c2e20;--hero2:#2c6d4f;--g1:#103f2b;--g2:#2c6d4f;--g3:#35845e;}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--hero1:#082217;--hero2:#1d5039;--g1:#0e3524;--g2:#246347;--g3:#2f7d5a;}}
+:root[data-theme="dark"]{--hero1:#082217;--hero2:#1d5039;--g1:#0e3524;--g2:#246347;--g3:#2f7d5a;}
+body{background:linear-gradient(180deg,color-mix(in srgb,var(--c8) 9%,var(--bg)) 0,var(--bg) 460px) no-repeat!important;background-color:var(--bg)!important}
+header.top{background:linear-gradient(120deg,var(--hero1),var(--hero2) 72%)!important;border-bottom:0!important;border-radius:0 0 22px 22px!important;margin-bottom:6px;box-shadow:0 10px 28px color-mix(in srgb,var(--g1) 22%,transparent)!important}
+header.top h1{color:#fff!important}
+header.top .subtitle{color:rgba(255,255,255,.94)!important;font-weight:700!important;font-size:clamp(1.1rem,3vw,1.4rem)!important}
+header.top .byline{color:rgba(255,255,255,.82)!important}
+header.top .hub-back{color:#fff!important;background:rgba(255,255,255,.12)!important;border:1px solid rgba(255,255,255,.28)!important;border-radius:99px!important;padding:4px 12px!important}
+header.top .hub-back:hover{background:rgba(255,255,255,.22)!important;color:#fff!important}
+header.top .theme-btn{background:rgba(255,255,255,.12)!important;border-color:rgba(255,255,255,.42)!important;color:#fff!important;box-shadow:none!important}
+header.top .theme-btn .ti{color:#fff!important}
+header.top::after{background:linear-gradient(90deg,var(--g3),var(--c8),var(--g2))!important;height:4px}
+nav.tabs{background:color-mix(in srgb,var(--panel) 94%,var(--c8))!important;border-bottom:1px solid var(--line)!important}
+nav.tabs .wrap{align-items:center;gap:4px;padding-block:8px;scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--g3) 45%,transparent) transparent}
+nav.tabs .wrap::-webkit-scrollbar{height:6px}
+nav.tabs .wrap::-webkit-scrollbar-thumb{background:color-mix(in srgb,var(--g3) 40%,transparent);border-radius:99px}
+nav.tabs .wrap::-webkit-scrollbar-track{background:transparent}
+nav.tabs button{border-bottom:0!important;border-radius:999px!important;padding:.5rem .9rem!important;min-height:36px}
+nav.tabs button:hover{background:color-mix(in srgb,var(--c8) 10%,transparent)!important;color:var(--fg)!important}
+nav.tabs button[aria-selected="true"],nav.tabs button[aria-selected="true"]:hover{background:linear-gradient(135deg,var(--g1),var(--g3))!important;color:#fff!important;border-bottom-color:transparent!important;box-shadow:0 4px 12px color-mix(in srgb,var(--g3) 30%,transparent)!important}
+nav.tabs button i{background:var(--k)!important}
+nav.tabs button[aria-selected="true"] i{background:#fff!important}
+.chap-head{--k:#eef7ff;background:linear-gradient(125deg,var(--g1),var(--g3))!important;border:0!important;border-radius:14px!important;padding:22px 24px!important;box-shadow:0 10px 24px color-mix(in srgb,var(--g2) 24%,transparent)!important}
+.chap-head h2{color:#fff!important}
+.chap-head p{color:rgba(255,255,255,.92)!important}
+.chap-head .tr{color:rgba(255,255,255,.9)!important;border:0!important}
+.chap-head small{color:rgba(255,255,255,.86)!important}
+.chap-head:has(.doodle){padding-right:190px!important}
+.mm-root{background:linear-gradient(135deg,var(--g1),var(--g3))!important;box-shadow:0 6px 16px color-mix(in srgb,var(--g2) 30%,transparent)!important;color:#fff!important}
+.dg-tag{background:linear-gradient(135deg,var(--g1),var(--g3))!important;color:#fff!important}
+.btn{background:linear-gradient(135deg,var(--g1),var(--g3))!important;border-color:transparent!important;color:#fff!important}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:transparent!important;color:var(--c7)!important;border-color:color-mix(in srgb,var(--c8) 45%,var(--line))!important}
+.btn.ghost:hover{background:color-mix(in srgb,var(--c8) 10%,transparent)!important}
+.studied[aria-pressed="true"]{background:linear-gradient(135deg,var(--g1),var(--g3))!important;border-color:transparent!important;color:#fff!important}
+.toc-prog i{background:linear-gradient(90deg,var(--g3),var(--c8))!important}
+.toc li a.cur{color:var(--c7)!important;border-left-color:var(--g3)!important}
+.filters button[aria-pressed="true"]{background:linear-gradient(135deg,var(--g1),var(--g3))!important;color:#fff!important;border-color:transparent!important}
+.seg button[aria-pressed="true"]{background:linear-gradient(135deg,var(--g1),var(--g3))!important;color:#fff!important}
+.mm{--k:color-mix(in srgb,var(--accent) 52%,#fff)!important}
+.mmg-reset{background:#26222b!important;color:#d9d6dd!important;border-color:#3a3540!important}
+.ios-term{background:#0d1117!important;color:#e6edf3!important;border-radius:6px!important}
+.view code{overflow-wrap:anywhere}
+
+@media (max-width:640px){.chap-head{padding:18px!important}.chap-head:has(.doodle){padding-right:88px!important}.chap-head .art.doodle{height:64px;width:76px;max-width:76px}}
+</style>
 
 <header class="top"><div class="wrap">
   <a class="hub-back" href="../">← All subjects</a>
@@ -641,6 +690,7 @@ details.ans .tr{border:0!important;padding:0!important}
   <button role="tab" data-v="ch4" style="--k:var(--c4)"><i></i>Linked List</button>
   <button role="tab" data-v="ch5" style="--k:var(--lab)"><i></i>Stack</button>
   <button role="tab" data-v="ch6" style="--k:var(--c8)"><i></i>Queue</button>
+  <button role="tab" data-v="set" style="--k:var(--c6)"><i></i>Set</button>
   <button role="tab" data-v="ch7" style="--k:var(--c5)"><i></i>Map</button>
   <button role="tab" data-v="lab" style="--k:var(--c7)"><i></i>Code Lab</button>
   <button role="tab" data-v="bank" style="--k:var(--c4)"><i></i>Question Bank</button>
@@ -1829,6 +1879,167 @@ System.out.println("Poll on empty queue: " + ql.poll()); // null</pre>
   </div>
 </section>
 
+<!-- ================= CH8 SET ================= -->
+<section class="view" id="v-set" style="--k:var(--c6)" hidden>
+  <div class="chap-head"><svg class="doodle art" viewBox="0 0 160 120" role="img" aria-label="two overlapping sets with unique elements"><circle class="f" cx="58" cy="54" r="36"/><circle class="f" cx="102" cy="54" r="36"/><text class="t" x="38" y="46" text-anchor="middle">10</text><text class="t" x="58" y="70" text-anchor="middle">20</text><text class="t" x="102" y="70" text-anchor="middle">30</text><text class="t" x="122" y="46" text-anchor="middle">40</text><text class="t" x="80" y="110" text-anchor="middle">unique only</text></svg><small>Chapter 8 · Set lecture + final review</small><h2>Set</h2><p>No duplicates: HashSet, LinkedHashSet and TreeSet, the core methods, set operations and tracing.</p><span class="tr">الـ Set: مجموعة عناصر من غير تكرار، وأنواعها الثلاثة في Java، والترتيب والعمليات الأساسية والاتحاد والتقاطع والفرق.</span></div>
+  <div class="mm" data-map></div>
+
+  <div class="block">
+    <h3>8.1 Why do we need a Set?</h3>
+    <ul>
+      <li><b>Problem with List:</b> a List stores elements by position and allows duplicates — adding the same student ID twice keeps both copies. A Set solves this by storing each element only once.<span class="tr">الـ List بيسمح بالتكرار وبالـ index؛ الـ Set بيحفظ كل عنصر مرة واحدة بس.</span></li>
+      <li><b>Set idea:</b> a Set models a mathematical set: a collection of distinct elements with no duplicates and no positions. Trying to add an existing element is simply ignored.<span class="tr">فكرة الـ Set = مجموعة رياضية: عناصر مختلفة من غير تكرار ومن غير ترتيب بموضع.</span></li>
+      <li><b>Real-life examples:</b> unique student IDs, usernames, tags on a post, visited pages, and removing duplicates from an ArrayList with <code>new HashSet&lt;&gt;(list)</code>.<span class="tr">أمثلة: أرقام الطلبة، أسماء المستخدمين، التاجات، الصفحات اللي زرتيها، وإزالة التكرار من ArrayList.</span></li>
+      <li><b>Fast membership:</b> the hash-based sets (HashSet / LinkedHashSet) answer <code>add</code>, <code>remove</code> and <code>contains</code> in O(1) average time, and TreeSet keeps elements sorted in O(log n).<span class="tr">الـ hash sets بتجاوب في O(1) في المتوسط، والـ TreeSet بيرتّب في O(log n).</span></li>
+    </ul>
+  </div>
+
+  <div class="block">
+    <h3>8.2 What is a Set? (interface &amp; three classes)</h3>
+    <ul>
+      <li><b>Set is an interface:</b> in <code>java.util</code>; you cannot write <code>new Set&lt;&gt;()</code>. You create a Set using one of its three concrete classes: <code>HashSet</code>, <code>LinkedHashSet</code> or <code>TreeSet</code>.<span class="tr">الـ Set interface مش كلاس؛ بنعملها بـ HashSet أو LinkedHashSet أو TreeSet.</span></li>
+      <li><b>No duplicates:</b> a Set checks whether an element already exists before adding it. In HashSet and LinkedHashSet duplicates are detected with <code>hashCode()</code> + <code>equals()</code>; in TreeSet they are detected with <code>compareTo()</code>.<span class="tr">التكرار بيتعرف عليه بـ hashCode و equals في الـ hash sets، وبـ compareTo في TreeSet.</span></li>
+      <li><b>No index:</b> unlike List, a Set has no positions — no <code>get(i)</code> or <code>set(i, x)</code>. You read elements with a for-each loop or an Iterator.<span class="tr">مفيش index في الـ Set: مفيش get(i) ولا set(i, x)؛ اللف بالـ for-each أو Iterator.</span></li>
+      <li><b>Set vs List vs Map:</b> List = elements, duplicates allowed, indexed; Set = distinct elements, no duplicates; Map = unique keys mapped to values (values may repeat).<span class="tr">List عناصر بتتكرار وبـ index، Set عناصر من غير تكرار، Map أزواج key-value.</span></li>
+    </ul>
+    <div class="tw"><table>
+      <tr><th>Structure</th><th>What it stores</th><th>Duplicates</th><th>Order / index</th></tr>
+      <tr><td>List</td><td>Individual elements</td><td>Allowed</td><td>Indexed positions</td></tr>
+      <tr><td>Set</td><td>Individual elements</td><td>Not allowed</td><td>Depends on the class</td></tr>
+      <tr><td>Map</td><td>Key-value pairs</td><td>Keys unique, values may repeat</td><td>Depends on the class</td></tr>
+    </table></div>
+  </div>
+
+  <div class="block">
+    <h3>8.3 Creating a Set &amp; generics</h3>
+    <ul>
+      <li><b>Import:</b> import <code>Set</code> and the chosen implementation from <code>java.util</code>.<span class="tr">اعملي import للـ Set وللكلاس اللي هتستخدميه.</span></li>
+      <li><b>Generic type:</b> <code>Set&lt;String&gt;</code> — one type parameter (the element type), unlike <code>Map&lt;K, V&gt;</code> which has two.<span class="tr">الـ Set نوع واحد بس، عكس الـ Map اللي نوعين.</span></li>
+      <li><b>Reference types only:</b> Java generics use wrapper classes — <code>Integer</code> not <code>int</code>, <code>Double</code> not <code>double</code>.<span class="tr">في الـ generics نستخدم wrapper classes مش الأنواع الأولية.</span></li>
+      <li><b>Diamond operator:</b> <code>new HashSet&lt;&gt;()</code> lets Java infer the type from the left side (<code>Set&lt;String&gt; names = new HashSet&lt;&gt;();</code>).<span class="tr">الـ &lt;&gt; الفاضية بتخلي Java تستنتج النوع.</span></li>
+    </ul>
+<pre class="cli">import java.util.Set;
+import java.util.HashSet;
+import java.util.LinkedHashSet;
+import java.util.TreeSet;
+
+Set&lt;String&gt; tags  = new HashSet&lt;&gt;();          // no guaranteed order
+Set&lt;Integer&gt; ids  = new LinkedHashSet&lt;&gt;();   // insertion order
+Set&lt;String&gt; names = new TreeSet&lt;&gt;();         // sorted A → Z</pre>
+  </div>
+
+  <div class="block">
+    <h3>8.4 Set constructors</h3>
+    <ul>
+      <li><b>HashSet / LinkedHashSet constructors:</b> default constructor, initial capacity, and initial capacity + load factor — the same three as HashMap / LinkedHashMap because both use a hash table.<span class="tr">HashSet و LinkedHashSet ليهم نفس الـ 3 constructors بتوع HashMap لأنهم hash table.</span></li>
+      <li><b>Default values:</b> <code>new HashSet&lt;&gt;()</code> starts with initial capacity 16 and load factor 0.75 → threshold 16 × 0.75 = 12; when the size exceeds 12 the set resizes (typically doubling to 32).<span class="tr">الافتراضي 16 bucket و load factor 0.75 ← threshold = 12.</span></li>
+      <li><b>Capacity &amp; load factor:</b> <code>new HashSet&lt;&gt;(32)</code> gives 32 buckets and 0.75 → 24; <code>new LinkedHashSet&lt;&gt;(20, 0.8f)</code> gives 20 × 0.8 = 16 entries before resizing.<span class="tr">السعة × الـ load factor = الحد اللي بعده بيكبر.</span></li>
+      <li><b>Copy constructor:</b> <code>new LinkedHashSet&lt;&gt;(a)</code> or <code>new TreeSet&lt;&gt;(a)</code> copies another collection; duplicates are dropped, and the original collection is not changed.<span class="tr">constructor النسخ بياخد collection تانية ويشيل التكرار من غير ما يغيّر الأصل.</span></li>
+      <li><b>TreeSet constructors:</b> it uses a Red-Black tree, not a hash table, so it has no capacity or load-factor constructors — only a default constructor, a <code>Comparator</code> constructor and a <code>Collection</code> constructor.<span class="tr">TreeSet شجرة Red-Black، فمفيش عنده capacity ولا load factor.</span></li>
+    </ul>
+<pre class="cli">Set&lt;Integer&gt; a = new HashSet&lt;&gt;();             // capacity 16, load 0.75
+Set&lt;Integer&gt; b = new HashSet&lt;&gt;(64);          // capacity 64, load 0.75
+Set&lt;Integer&gt; c = new LinkedHashSet&lt;&gt;(32, 0.8f);
+Set&lt;String&gt;  d = new TreeSet&lt;&gt;();           // sorted
+Set&lt;Integer&gt; e = new LinkedHashSet&lt;&gt;(List.of(4, 2, 4, 1));   // [4, 2, 1]</pre>
+  </div>
+
+  <div class="block">
+    <h3>8.5 Core methods</h3>
+    <ul>
+      <li><b>add(x):</b> adds x if it is not already present; returns <code>true</code> if the set changed and <code>false</code> if x was a duplicate.<span class="tr">add بترجّع true لو اتضاف، و false لو العنصر موجود أصلاً.</span></li>
+      <li><b>remove(x):</b> removes the element by value (not by index — there is no index) and returns <code>true</code> if it was found.<span class="tr">remove بالـ value مش بالـ index، وبترجّع boolean.</span></li>
+      <li><b>contains(x):</b> checks membership and returns <code>boolean</code>; in hash sets it is O(1) average.<span class="tr">contains بترجّع boolean بسرعة O(1) في المتوسط.</span></li>
+      <li><b>size() / isEmpty() / clear():</b> number of unique elements, emptiness check, and removing all elements.<span class="tr">size عدد العناصر الفريدة، و isEmpty و clear.</span></li>
+      <li><b>Traversal:</b> enhanced for loop or <code>Iterator&lt;T&gt;</code>. There is no <code>get(i)</code>.<span class="tr">اللف بالـ for-each أو Iterator؛ مفيش get.</span></li>
+    </ul>
+    <div class="tw"><table>
+      <tr><th>Method</th><th>What it does</th><th>Returns</th></tr>
+      <tr><td><code>add(x)</code></td><td>Adds x; a duplicate is ignored</td><td>true if added, false if duplicate</td></tr>
+      <tr><td><code>remove(x)</code></td><td>Removes x by value if present</td><td>true if removed, false if absent</td></tr>
+      <tr><td><code>contains(x)</code></td><td>Checks whether x exists</td><td>boolean</td></tr>
+      <tr><td><code>size()</code></td><td>Counts the unique elements</td><td>int</td></tr>
+      <tr><td><code>isEmpty()</code></td><td>Checks whether the set has no elements</td><td>boolean</td></tr>
+      <tr><td><code>clear()</code></td><td>Removes all elements</td><td>void</td></tr>
+    </table></div>
+  </div>
+
+  <div class="block">
+    <h3>8.6 Set operations: union, intersection, difference</h3>
+    <ul>
+      <li><b>Union — a.addAll(b):</b> adds every element of b into a; a ends up with everything from both sets, without duplicates.<span class="tr">الاتحاد: a.addAll(b) بيضيف كل عناصر b جوه a.</span></li>
+      <li><b>Intersection — a.retainAll(b):</b> keeps only the elements of a that are also in b.<span class="tr">التقاطع: a.retainAll(b) بتسيب العناصر المشتركة بس.</span></li>
+      <li><b>Difference — a.removeAll(b):</b> removes from a every element that exists in b (a − b).<span class="tr">الفرق: a.removeAll(b) بتشيل من a كل اللي موجود في b.</span></li>
+      <li><b>They modify a:</b> all three mutate the set they are called on and return boolean. To keep the original, copy first: <code>Set&lt;T&gt; u = new LinkedHashSet&lt;&gt;(a); u.addAll(b);</code>.<span class="tr">الثلاثة بيعدّلوا الـ set الأصلية؛ لو عايزة تحافظي عليها اعملـي copy الأول.</span></li>
+      <li><b>Subset check — a.containsAll(b):</b> returns true when every element of b is in a.<span class="tr">containsAll بتتأكد إن كل عناصر b موجودة في a.</span></li>
+    </ul>
+<pre class="cli">Set&lt;String&gt; a = new LinkedHashSet&lt;&gt;(List.of("Java", "C", "Python"));
+Set&lt;String&gt; b = new LinkedHashSet&lt;&gt;(List.of("Go", "C", "Java"));
+
+Set&lt;String&gt; union = new LinkedHashSet&lt;&gt;(a); union.addAll(b);      // [Java, C, Python, Go]
+Set&lt;String&gt; inter = new LinkedHashSet&lt;&gt;(a); inter.retainAll(b);   // [Java, C]
+Set&lt;String&gt; diff  = new LinkedHashSet&lt;&gt;(b); diff.removeAll(a);    // [Go]
+// a and b are unchanged because we copied first</pre>
+    <div class="note"><b>خلي بالك:</b> <code>addAll</code> / <code>retainAll</code> / <code>removeAll</code> بتعدّل الـ set اللي بتتنادى عليها. لو الامتحان بيقول «without changing a» لازم تبدأي بـ <code>new LinkedHashSet&lt;&gt;(a)</code>.</div>
+  </div>
+
+  <div class="block">
+    <h3>8.7 HashSet vs LinkedHashSet vs TreeSet</h3>
+    <ul>
+      <li><b>HashSet:</b> no guaranteed order; one null allowed; O(1) average for add / remove / contains; duplicates detected by <code>hashCode()</code> + <code>equals()</code>.<span class="tr">HashSet: بدون ترتيب مضمون، يسمح بـ null واحد، وسريع O(1).</span></li>
+      <li><b>LinkedHashSet:</b> keeps insertion order using a linked list over the hash table; one null allowed; O(1) average.<span class="tr">LinkedHashSet: بيحفظ ترتيب الإدخال، يسمح بـ null واحد، وسريع O(1).</span></li>
+      <li><b>TreeSet:</b> keeps elements sorted (natural order or a Comparator); uses a Red-Black tree; NO null allowed → <code>NullPointerException</code>; add / remove / contains are O(log n); duplicates detected by <code>compareTo()</code>.<span class="tr">TreeSet: مرتّب تصاعديًا، شجرة Red-Black، ممنوع null، والعمليات O(log n).</span></li>
+      <li><b>Which one to pick:</b> fastest lookup with no order → HashSet; remove duplicates and keep first-appearance order → LinkedHashSet; always sorted / first-last / range → TreeSet.<span class="tr">الاختيار: سرعة من غير ترتيب HashSet، ترتيب إدخال LinkedHashSet، ترتيب دائم TreeSet.</span></li>
+    </ul>
+    <div class="tw"><table>
+      <tr><th>Feature</th><th>HashSet</th><th>LinkedHashSet</th><th>TreeSet</th></tr>
+      <tr><td>Order</td><td>None guaranteed</td><td>Insertion order</td><td>Sorted (ascending)</td></tr>
+      <tr><td>Null element</td><td>One null allowed</td><td>One null allowed</td><td>Not allowed → NullPointerException</td></tr>
+      <tr><td>Duplicates detected by</td><td>hashCode + equals</td><td>hashCode + equals</td><td>compareTo (or Comparator)</td></tr>
+      <tr><td>Internal structure</td><td>Hash table</td><td>Hash table + doubly linked list</td><td>Red-Black tree</td></tr>
+      <tr><td>add / remove / contains</td><td>O(1) average</td><td>O(1) average</td><td>O(log n)</td></tr>
+      <tr><td>Best for</td><td>Fastest lookup, order irrelevant</td><td>Fast lookup + insertion order</td><td>Sorted data and range queries</td></tr>
+    </table></div>
+    <div class="note"><b>ملاحظة:</b> ترتيب HashSet مش مضمون وممكن يتغيّر لو الـ set كبرت واتعمل resize، فمتحاوليش تعتمدي عليه في الامتحان. Iterating over any Set of n elements is O(n).</div>
+  </div>
+
+  <div class="block">
+    <h3>8.8 Tracing Sets &amp; common traps</h3>
+    <ul>
+      <li><b>Trace 27 — duplicates are ignored:</b> for <code>nums = {50, 20, 50, 10, 40}</code>: LinkedHashSet prints <code>[50, 20, 10, 40]</code>, TreeSet prints <code>[10, 20, 40, 50]</code>, and HashSet size is 4 (the second 50 is ignored by all three).<span class="tr">التكرار بيتجاهل في التلاتة؛ Linked بالإدخال وTree مرتّب وHash بدون ترتيب.</span></li>
+      <li><b>Trace 28 — union / intersection / difference:</b> <code>a = [Java, C, Python]</code>, <code>b = [Go, C, Java]</code> → union <code>[Java, C, Python, Go]</code>, intersection <code>[Java, C]</code>, difference (b − a) <code>[Go]</code>.<span class="tr">الاتحاد بياخد عناصر a الأول وبعدين الجديد من b، والتقاطع بترتيب a، والفرق Go بس.</span></li>
+      <li><b>Trace 29 — copy from a List:</b> <code>list = [4, 2, 4, 1, 2]</code> → <code>new LinkedHashSet&lt;&gt;(list)</code> prints <code>[4, 2, 1]</code>, <code>new TreeSet&lt;&gt;(list)</code> prints <code>[1, 2, 4]</code>, and <code>list.size()</code> stays 5 because the original list is unchanged.<span class="tr">الـ Set بيشيل التكرار، لكن الـ list الأصلية زي ما هي!</span></li>
+      <li><b>Trace 30 — TreeSet operations:</b> start <code>[apple, fig, pear]</code> → remove apple, add kiwi, add fig again (ignored) → <code>[fig, kiwi, pear]</code>, size 3, contains("apple") false.<span class="tr">remove وبعدين add عنصر جديد، والتكرار بيتجاهل، فالنتيجة 3 عناصر.</span></li>
+      <li><b>Trap — add duplicate returns false:</b> it does not throw an exception and does not replace the element; just returns false.<span class="tr">فخ: إضافة عنصر مكرر مش خطأ، بترجّع false وخلاص.</span></li>
+      <li><b>Trap — no index, no get:</b> Set has no <code>get(0)</code>; convert to a List if you really need indexing, or iterate.<span class="tr">فخ: مفيش get في الـ Set.</span></li>
+    </ul>
+<pre class="cli">int[] nums = {50, 20, 50, 10, 40};
+Set&lt;Integer&gt; l = new LinkedHashSet&lt;&gt;();
+Set&lt;Integer&gt; t = new TreeSet&lt;&gt;();
+for (int x : nums) { l.add(x); t.add(x); }
+System.out.println(l);        // [50, 20, 10, 40]
+System.out.println(t);        // [10, 20, 40, 50]
+System.out.println(l.size()); // 4</pre>
+  </div>
+
+  <div class="block essay">
+    <h3>Expected essay questions</h3>
+    <details><summary>Define a Set and explain why duplicates are not allowed.</summary><p>A Set is a collection of distinct elements with no duplicates and no positional index. It checks membership before adding: hashCode() + equals() in HashSet/LinkedHashSet, and compareTo() in TreeSet. Adding a duplicate is ignored and add() returns false.<span class="tr">التعريف + إزاي بيكشف التكرار + إن add بترجّع false.</span></p></details>
+    <details><summary>Compare List, Set and Map.</summary><p>List stores individual elements in indexed positions and allows duplicates. Set stores distinct elements with no index and no duplicates. Map stores key-value pairs: keys are unique, values may repeat. Set and Map are interfaces in java.util; List is also an interface.<span class="tr">المقارنة من الجدول: list عناصر بتكرار، set عناصر فريدة، map أزواج key-value.</span></p></details>
+    <details><summary>Compare HashSet, LinkedHashSet and TreeSet.</summary><p>HashSet: no order, one null, O(1) average, hash table. LinkedHashSet: insertion order, one null, O(1) average, hash table + linked list. TreeSet: sorted, no null (NullPointerException), O(log n), Red-Black tree and compareTo for duplicates.<span class="tr">الجدول كامل: الترتيب، null، السرعة، الهيكل، وطريقة كشف التكرار.</span></p></details>
+    <details><summary>Explain the constructors of HashSet and why TreeSet has no capacity constructor.</summary><p>HashSet / LinkedHashSet have a default constructor (capacity 16, load factor 0.75), a capacity constructor, and a capacity + load factor constructor, plus a copy constructor from a Collection. TreeSet uses a Red-Black tree, not a hash table, so it has no capacity or load-factor constructors — only default, Comparator and Collection constructors.<span class="tr">الثلاثة + النسخ + سبب اختلاف TreeSet.</span></p></details>
+    <details><summary>List the core Set methods and what each returns.</summary><p>add(x) → true if added, false if duplicate; remove(x) → boolean; contains(x) → boolean; size() → int; isEmpty() → boolean; clear() → void; traversal with for-each or Iterator; no get(i).<span class="tr">الجدول: كل method وبترجّع إيه.</span></p></details>
+    <details><summary>Explain union, intersection and difference using addAll, retainAll and removeAll.</summary><p>a.addAll(b) = union (a gets everything in b); a.retainAll(b) = intersection (a keeps only common elements); a.removeAll(b) = difference (a loses everything in b). All three modify a. To preserve the original, copy first: new LinkedHashSet&lt;&gt;(a).<span class="tr">الثلاث عمليات + إنهم بيعدّلوا a + الحل بالنسخ.</span></p></details>
+    <details><summary>How does HashSet detect duplicates, and what is the role of hashCode() and equals()?</summary><p>HashSet computes the element's hashCode() to find the bucket, then compares with equals() only the elements in that bucket. If an equal element is found, add() ignores the new one and returns false. Both methods must be consistent: equal objects must have equal hash codes.<span class="tr">hashCode بيلاقي الـ bucket و equals بيقارن جواه.</span></p></details>
+    <details><summary>Why does TreeSet reject null while HashSet allows it?</summary><p>TreeSet keeps elements sorted and compares each new element with existing ones using compareTo() (or a Comparator); calling compareTo on null throws NullPointerException. HashSet uses hashCode(), which can handle one null element in bucket 0.<span class="tr">TreeSet محتاج مقارنة، وnull مش بيتقارن.</span></p></details>
+    <details><summary>Trace: LinkedHashSet, TreeSet and HashSet with duplicates.</summary><p>For nums = {50, 20, 50, 10, 40}: LinkedHashSet → [50, 20, 10, 40]; TreeSet → [10, 20, 40, 50]; HashSet size = 4. The duplicate 50 is ignored, insertion order is kept by LinkedHashSet, and TreeSet sorts ascending.<span class="tr">27: التكرار بيتجاهل والترتيب حسب الكلاس.</span></p></details>
+    <details><summary>Trace: union, intersection and difference of two sets.</summary><p>a = [Java, C, Python], b = [Go, C, Java]. Copy-then-addAll gives union [Java, C, Python, Go]; copy-then-retainAll gives intersection [Java, C]; copy-then-removeAll on b gives difference [Go]. Copying keeps a and b unchanged.<span class="tr">28: الاتحاد والتقاطع والفرق مع نسخ الأول.</span></p></details>
+    <details><summary>Write code to remove duplicates from an ArrayList while keeping first-appearance order.</summary><p>Use LinkedHashSet: <code>Set&lt;Integer&gt; s = new LinkedHashSet&lt;&gt;(list);</code> or add each element with <code>s.add(x)</code>; HashSet would also remove duplicates but loses the order, and TreeSet would sort them.<span class="tr">LinkedHashSet بيشيل التكرار ويحافظ على أول ظهور.</span></p></details>
+    <details><summary>Trace: build three sets from {50, 20, 50, 10, 40} and from the comparing ArrayList {4, 2, 4, 1, 2}.</summary><p>From the int array: LinkedHashSet [50, 20, 10, 40], TreeSet [10, 20, 40, 50], size 4. From the ArrayList [4, 2, 4, 1, 2]: LinkedHashSet [4, 2, 1], TreeSet [1, 2, 4], original list size 5. The Set drops duplicates; the source list is unchanged.<span class="tr">مقارنة بين trace 27 و trace 29: نفس فكرة إزالة التكرار بدون تغيير الأصل.</span></p></details>
+    <details><summary>Write code: given an ArrayList of names, print the unique names sorted, and the names that appear in both of two lists.</summary><p>Sorted unique: <code>Set&lt;String&gt; s = new TreeSet&lt;&gt;(names); System.out.println(s);</code>. Common names: <code>Set&lt;String&gt; common = new LinkedHashSet&lt;&gt;(a); common.retainAll(new HashSet&lt;&gt;(b));</code> — HashSet for the argument gives O(1) contains checks.<span class="tr">TreeSet للترتيب، retainAll للتقاطع.</span></p></details>
+  </div>
+</section>
+
 <!-- ================= CH7 MAP ================= -->
 <section class="view" id="v-ch7" style="--k:var(--c5)" hidden>
   <div class="chap-head"><svg class="doodle art" viewBox="0 0 160 120" role="img" aria-label="map: keys linked to values"><rect class="f" x="10" y="22" width="52" height="28" rx="5"/><text class="t" x="36" y="41" text-anchor="middle">101</text><rect class="f" x="98" y="22" width="52" height="28" rx="5"/><text class="t" x="124" y="41" text-anchor="middle">Mona</text><rect class="f" x="10" y="70" width="52" height="28" rx="5"/><text class="t" x="36" y="89" text-anchor="middle">102</text><rect class="f" x="98" y="70" width="52" height="28" rx="5"/><text class="t" x="124" y="89" text-anchor="middle">Ahmed</text><path class="s" d="M64 36h28M86 31l6 5-6 5M64 84h28M86 79l6 5-6 5"/><text class="t" x="80" y="14" text-anchor="middle">key → value</text></svg><small>Chapter 7 · sections 7.1–7.9</small><h2>Map</h2><p>Key-value pairs, Map methods, traversal, hashing, HashMap, LinkedHashMap and TreeMap.</p><span class="tr">الـ Map: علاقة key ← value، دوال الحفظ والبحث واللف، الـ hashing، وأنواع HashMap و LinkedHashMap و TreeMap في Java.</span></div>
@@ -2851,6 +3062,7 @@ list.addAll(1, List.of("X", "Y"));   // [A, X, Y, B, C, D]</pre>
         <button data-f="5" aria-pressed="false">Stack</button>
         <button data-f="6" aria-pressed="false">Queue</button>
         <button data-f="7" aria-pressed="false">Map</button>
+        <button data-f="8" aria-pressed="false">Set</button>
       </div>
       <p class="score" id="qScore">Score: 0 / 0</p>
       <button class="btn ghost" id="qReset" type="button">Reset answers</button>
@@ -2874,6 +3086,7 @@ list.addAll(1, List.of("X", "Y"));   // [A, X, Y, B, C, D]</pre>
         <button data-f="5" aria-pressed="false">Stack</button>
         <button data-f="6" aria-pressed="false">Queue</button>
         <button data-f="7" aria-pressed="false">Map</button>
+        <button data-f="8" aria-pressed="false">Set</button>
       </div>
       <div class="dg-ctl"><label>Type <select id="eType"></select></label><span class="muted">Showing <b id="eShown"></b></span><button class="btn ghost" type="button" id="eOpen">Open all answers</button><button class="btn ghost" type="button" id="eClose">Close all</button></div>
       <div id="eList"></div>
@@ -3120,6 +3333,8 @@ public int pop() {
         <tr><td>Linked List</td><td>O(n)</td><td>O(n)</td><td>O(1) when node known / at head</td></tr>
         <tr><td>Stack</td><td>top only</td><td>—</td><td>push/pop O(1)</td></tr>
         <tr><td>Queue</td><td>front only</td><td>O(n)</td><td>enqueue/dequeue O(1)</td></tr>
+        <tr><td>HashSet / LinkedHashSet</td><td>by value O(1) avg</td><td>contains O(1) avg</td><td>add/remove O(1) avg</td></tr>
+        <tr><td>TreeSet</td><td>by value O(log n)</td><td>contains O(log n)</td><td>add/remove O(log n)</td></tr>
         <tr><td>HashMap / LinkedHashMap</td><td>by key O(1) avg</td><td>containsValue O(n)</td><td>put/remove O(1) avg</td></tr>
         <tr><td>TreeMap</td><td>by key O(log n)</td><td>containsValue O(n)</td><td>put/remove O(log n)</td></tr>
       </table></div>
@@ -3169,6 +3384,15 @@ public int pop() {
         <li>Java: Queue is an interface; Queue&lt;Integer&gt; q = new ArrayDeque&lt;&gt;();<span class="tr">ArrayDeque هو الأفضل.</span></li>
         <li>offer / poll / peek return false / null / null instead of throwing<span class="tr">النسخة الآمنة.</span></li>
         <li>No random access; search O(n); uses: printer, message queue, call center, keyboard buffer<span class="tr">العيوب والاستخدامات.</span></li>
+      </ul>
+    </div>
+    <div class="block"><h3>Set</h3>
+      <ul>
+        <li>Set is an interface; use HashSet / LinkedHashSet / TreeSet; no duplicates, no index<span class="tr">الـ Set مش كلاس، ومفيش index.</span></li>
+        <li>HashSet: no order, 1 null, O(1) avg · LinkedHashSet: insertion order, 1 null, O(1) avg · TreeSet: sorted, NO null, O(log n)<span class="tr">الفرق بين التلاتة.</span></li>
+        <li>Duplicates: hashCode + equals in hash sets, compareTo in TreeSet; add duplicate returns false (ignored)<span class="tr">add بترجّع false للمكرر.</span></li>
+        <li>addAll = union · retainAll = intersection · removeAll = difference — all modify the receiver; copy first to keep the original<span class="tr">العمليات التلاتة بتعدّل الـ set.</span></li>
+        <li>remove(x) returns boolean · contains(x) returns boolean · new TreeSet&lt;&gt;(list) sorts a copy; the list stays unchanged<span class="tr">remove/contains boolean، والنسخ ما بيغيّرش الأصل.</span></li>
       </ul>
     </div>
     <div class="block"><h3>Map</h3>
@@ -3691,6 +3915,56 @@ public int pop() {
   [7,"A LinkedHashMap has accessOrder = true. After put(\"A\",1), put(\"B\",2), put(\"C\",3), then get(\"A\"), what does keySet() print?",["[A, B, C]", "[B, C, A]", "[C, B, A]", "[A, C, B]"],1,"get(\"A\") نقل A لآخر الطابور."],
   [7,"A TreeMap gets put(30,\"x\"), put(10,\"y\"), put(20,\"z\"). What does keySet() print?",["[30, 10, 20]", "[10, 20, 30]", "[30, 20, 10]", "[20, 10, 30]"],1,"TreeMap بيرتّب الـ keys تصاعديًا."],
   [7,"Which statement is correct when keys C, A, B are inserted in that order?",["LinkedHashMap prints [C, A, B]; TreeMap prints [A, B, C]; HashMap has no guaranteed order", "All three print [A, B, C]", "HashMap always prints [C, A, B]", "TreeMap prints [C, A, B]"],0,"LinkedHashMap بالإدخال، TreeMap بالترتيب، HashMap بدون ضمان."],
+   [8,"A Set in Java stores…",["elements in indexed positions with duplicates allowed","only distinct elements with no duplicates","key-value pairs","only sorted primitive arrays"],1,"الـ Set بيخزن عناصر من غير تكرار."],
+   [8,"True or False: A Set allows duplicate elements.",["True","False"],1,"الـ Set بيرفض التكرار."],
+   [8,"Which of the following is NOT a concrete Set class?",["HashSet","LinkedHashSet","TreeSet","Set"],3,"Set interface مش كلاس."],
+   [8,"Which Set implementation keeps insertion order?",["HashSet","LinkedHashSet","TreeSet","ArrayList"],1,"LinkedHashSet بيحفظ ترتيب الإدخال."],
+   [8,"Which Set implementation keeps elements sorted?",["HashSet","LinkedHashSet","TreeSet","ArrayDeque"],2,"TreeSet مرتّب تصاعديًا."],
+   [8,"Which Set implementation gives no guaranteed order?",["HashSet","LinkedHashSet","TreeSet","PriorityQueue"],0,"HashSet بدون ترتيب مضمون."],
+   [8,"Which Set throws NullPointerException when you add null?",["HashSet","LinkedHashSet","TreeSet","All of them"],2,"TreeSet بيعتمد على المقارنة فمش بيقبل null."],
+   [8,"In TreeSet, duplicates are detected using…",["hashCode() only","equals() only","compareTo() (or a Comparator)","== on references"],2,"TreeSet بيقارن بالـ compareTo."],
+   [8,"In HashSet and LinkedHashSet, duplicates are detected using…",["compareTo()","hashCode() and equals()","length()","toString()"],1,"الـ hash sets بتستخدم hashCode و equals."],
+   [8,"What is the average time complexity of add / remove / contains in HashSet?",["O(1) average","O(log n)","O(n)","O(n²)"],0,"HashMap/HashSet متوسط O(1)."],
+   [8,"What is the time complexity of add / remove / contains in TreeSet?",["O(1)","O(log n)","O(n)","O(n log n)"],1,"شجرة Red-Black متوازنة → O(log n)."],
+   [8,"Which method adds an element and returns true only if it was actually added?",["put(x)","push(x)","add(x)","insert(x)"],2,"Set.add بترجّع true لو اتضاف."],
+   [8,"What does set.add(5) return when 5 already exists in the set?",["true","false","5","It throws an exception"],1,"المكرر بيتجاهل و add بترجّع false."],
+   [8,"What happens when you add a duplicate element to a Set?",["It replaces the old element","It throws IllegalArgumentException","It is ignored and add returns false","It adds a second copy"],2,"التكرار بيتجاهل بهدوء."],
+   [8,"What does remove(x) on a Set return?",["The removed element","The new size","boolean: true if removed","void"],2,"Set.remove بترجّع boolean لأن مفيش index."],
+   [8,"What does contains(x) return on a Set?",["int index","boolean","the element itself","void"],1,"contains بترجّع boolean."],
+   [8,"size() on a Set returns…",["the capacity of the hash table","the number of unique elements stored","the number of buckets","the last element"],1,"size = عدد العناصر الفريدة."],
+   [8,"How do you read an element at position i of a Set?",["set.get(i)","set[i]","You cannot: Set has no index; iterate or convert to a List","set.peek(i)"],2,"مفيش get ولا index في الـ Set."],
+   [8,"Which Set operation computes the union of a and b into a?",["a.retainAll(b)","a.addAll(b)","a.removeAll(b)","a.containsAll(b)"],1,"addAll = union."],
+   [8,"Which Set operation keeps only the elements common to a and b?",["a.addAll(b)","a.retainAll(b)","a.removeAll(b)","a.clear()"],1,"retainAll = intersection."],
+   [8,"Which Set operation removes from a every element that exists in b?",["a.addAll(b)","a.retainAll(b)","a.removeAll(b)","a.clone(b)"],2,"removeAll = difference."],
+   [8,"What does a.addAll(b) modify?",["Only b","Only a","Both a and b","Neither; it returns a new set"],1,"addAll بتعدّل الـ set اللي اتنادت عليها."],
+   [8,"To compute the union of a and b WITHOUT changing a or b, what should you do?",["Call a.addAll(b) directly","Copy a first: Set&lt;T&gt; u = new LinkedHashSet&lt;&gt;(a); u.addAll(b);","Call b.removeAll(a)","Use a.containsAll(b)"],1,"انسخي الأول وبعدين addAll."],
+   [8,"What does new TreeSet&lt;&gt;(a) return?",["The same set a","A sorted copy of a; a is unchanged","An empty TreeSet","A HashSet"],1,"constructor النسخ بيرتّب في set جديدة."],
+   [8,"Which Set implementation uses a Red-Black tree internally?",["HashSet","LinkedHashSet","TreeSet","HashMap"],2,"TreeSet شجرة Red-Black."],
+   [8,"Which Set implementation uses a hash table plus a linked list internally?",["HashSet","LinkedHashSet","TreeSet","LinkedList"],1,"LinkedHashSet hash table + linked list."],
+   [8,"What does this print: nums = {50,20,50,10,40} added to a LinkedHashSet?",["[50, 20, 50, 10, 40]","[50, 20, 10, 40]","[10, 20, 40, 50]","[40, 10, 20, 50]"],1,"LinkedHashSet يحذف التكرار ويحافظ على ترتيب أول ظهور."],
+   [8,"What does this print: nums = {50,20,50,10,40} added to a TreeSet?",["[50, 20, 10, 40]","[10, 20, 40, 50]","[50, 20, 50, 10, 40]","[20, 10, 40, 50]"],1,"TreeSet يرتّب تصاعديًا ويحذف التكرار."],
+   [8,"What is the size after adding {50,20,50,10,40} to a HashSet?",["5","4","3","0"],1,"العنصر 50 المكرر بيتجاهل → 4 عناصر."],
+   [8,"What does this print: Set&lt;String&gt; t = new TreeSet&lt;&gt;(List.of(\"pear\",\"apple\",\"fig\")); t.remove(\"apple\"); t.add(\"kiwi\"); t.add(\"fig\"); System.out.println(t);",["[apple, fig, kiwi, pear]","[fig, kiwi, pear]","[pear, fig, kiwi]","[fig, pear, kiwi]"],1,"بعد الحذف والإضافة الترتيب أبجدي: fig, kiwi, pear."],
+   [8,"In the previous TreeSet trace, what does t.size() return?",["4","3","2","5"],1,"3 عناصر: fig و kiwi و pear."],
+   [8,"In the same TreeSet trace, what does t.contains(\"apple\") return?",["true","false","null","throws exception"],1,"apple اتشال فبترجّع false."],
+   [8,"What does new LinkedHashSet&lt;&gt;(list) print when list = [4, 2, 4, 1, 2]?",["[4, 2, 4, 1, 2]","[4, 2, 1]","[1, 2, 4]","[2, 4, 1]"],1,"LinkedHashSet يشيل التكرار ويحافظ على أول ظهور."],
+   [8,"After new TreeSet&lt;&gt;(list) is built from the 5-element ArrayList [4,2,4,1,2], what is list.size()?",["3","4","5","0"],2,"الـ Set الجديدة مش بتغيّر الـ list الأصلية."],
+   [8,"What does new TreeSet&lt;&gt;(list) print for list = [4, 2, 4, 1, 2]?",["[4, 2, 1]","[1, 2, 4]","[4, 2, 4, 1, 2]","[2, 4, 1]"],1,"TreeSet يرتّب العناصر الفريدة."],
+   [8,"a = [Java, C, Python], b = [Go, C, Java]. What does u = new LinkedHashSet&lt;&gt;(a); u.addAll(b); print?",["[Java, C, Python, Go]","[Go, C, Java]","[C, Java]","[Java, Python, Go]"],0,"الاتحاد: عناصر a بالترتيب ثم الجديد من b."],
+   [8,"For the same a and b, what does in = new LinkedHashSet&lt;&gt;(a); in.retainAll(b); print?",["[Java, C]","[Go]","[Java, C, Python, Go]","[C]"],0,"التقاطع: المشترك بترتيب a."],
+   [8,"For the same a and b, what does d = new LinkedHashSet&lt;&gt;(b); d.removeAll(a); print?",["[Java, C]","[Go]","[Go, C]","[Python, Go]"],1,"الفرق b − a هو Go فقط."],
+   [8,"Which Set is the best choice when order does not matter and speed is the top priority?",["TreeSet","LinkedHashSet","HashSet","ArrayList"],2,"HashSet أسرع واحد بدون ترتيب."],
+   [8,"Which Set is the best choice when elements must always be sorted?",["HashSet","TreeSet","LinkedHashSet","ArrayDeque"],1,"TreeSet مسؤول عن الترتيب الدائم."],
+   [8,"Which Set is the best choice to remove duplicates while preserving first-appearance order?",["HashSet","TreeSet","LinkedHashSet","HashMap"],2,"LinkedHashSet يحفظ ترتيب الإدخال."],
+   [8,"True or False: If you add the same element twice to a Set, the second add throws an exception.",["True","False"],1,"مفيش exception؛ الـ add الثانية بترجّع false."],
+   [8,"For a custom Student class stored in a HashSet, duplicates are decided by…",["the object's memory address only","the Student class's hashCode() and equals()","compareTo() only","the insertion order"],1,"HashSet بيعتمد على hashCode و equals في الكلاس."],
+   [8,"Which statement about null in Set implementations is correct?",["HashSet and LinkedHashSet allow one null; TreeSet allows none","All three allow unlimited nulls","Only TreeSet allows null","No Set allows null"],0,"HashSet/LinkedHashSet يسمحوا بـ null واحد، TreeSet لأ."],
+   [8,"Which of these is NOT a Set operation/method?",["add(x)","contains(x)","get(index)","remove(x)"],2,"مفيش get(index) في الـ Set."],
+   [8,"What does this print: Set&lt;Integer&gt; h = new HashSet&lt;&gt;(); h.add(3); h.add(1); h.add(2); System.out.println(h.size());",["1","2","3","0"],2,"تلات عناصر مختلفة → size 3."],
+   [8,"In a TreeSet built from \"pear\", \"apple\", \"fig\", which element comes first when iterating?",["pear","apple","fig","It depends on the hash code"],1,"TreeSet يرتّب أبجديًا: apple الأول."],
+   [8,"How do you iterate over the elements of a Set?",["for (int i = 0; i &lt; s.size(); i++) s.get(i)","Enhanced for loop or an Iterator","s[0], s[1], ...","s.keys()"],1,"الـ Set بيتلف عليه بـ for-each أو Iterator."],
+   [8,"Which statement about the Set interface is correct?",["You can create it with new Set&lt;&gt;()","It can be instantiated only with new HashSet&lt;&gt;()","It cannot be instantiated directly; use HashSet, LinkedHashSet or TreeSet","It stores key-value pairs"],2,"Set interface مش بتتعمل مباشرة."],
+   [8,"Which declaration is valid for a Set of integers?",["Set&lt;int&gt; s = new HashSet&lt;&gt;();","Set&lt;Integer&gt; s = new HashSet&lt;&gt;();","Set s = new Set&lt;&gt;();","Set&lt;Integer&gt; s = new Set&lt;&gt;();"],1,"generics بتحتاج wrapper Integer مش int."],
   ];
   const list=document.getElementById('qList'), score=document.getElementById('qScore');
   let filter='all', done={};
@@ -3984,6 +4258,7 @@ public int pop() {
     [5,'Stack',[['LIFO','Last In, First Out'],['push','Add an item to the top'],['pop','Remove and return the top item'],['peek','Return the top without removing it'],['top = -1','Array stack is empty'],['Stack Overflow','Push on a full stack'],['Stack Underflow','Pop on an empty stack'],['EmptyStackException','Thrown by java.util.Stack pop on empty']]],
     [6,"Queue",[["FIFO","First In, First Out — the first element added is the first removed"], ["Rear","The endpoint where elements are inserted (enqueue)"], ["Front","The endpoint where elements are removed (dequeue)"], ["Circular queue","Uses modulo wrapping to reuse freed cells in a fixed array"], ["False overflow","A full-looking queue even though free cells exist at the beginning"], ["Linked-list queue","Dynamic queue using front/rear node references, no fixed capacity"], ["offer(e)","Adds at the rear; returns false if it fails (no exception)"], ["poll()","Removes and returns the front; returns null if the queue is empty"]]],
     [7,"Map",[["Key","Unique identifier used to retrieve a value (e.g. Student ID)"], ["Value","Data associated with a key; duplicates are allowed"], ["Entry","One key-value pair stored in the map"], ["HashMap","Hash table; no order guarantee; one null key allowed"], ["LinkedHashMap","Hash table + doubly linked list; remembers insertion or access order"], ["TreeMap","Red-Black tree; keys sorted; null key throws NullPointerException"], ["hashCode()","Calculates the bucket index — tells the Map where to look"], ["entrySet()","View returning both keys and values; best for traversal"]]],
+    [8,"Set",[["HashSet","Hash table; no guaranteed order; one null allowed; O(1) average"], ["LinkedHashSet","Hash table + doubly linked list; insertion order; one null allowed; O(1) average"], ["TreeSet","Red-Black tree; sorted; no null allowed; O(log n)"], ["add(x)","Adds x; returns true if added, false if duplicate"], ["contains(x)","Checks whether an element exists; returns boolean"], ["addAll(b)","Union: adds every element of b into a (modifies a)"], ["retainAll(b)","Intersection: keeps only the elements also in b (modifies a)"], ["removeAll(b)","Difference: removes from a every element found in b (modifies a)"]]],
   ];
   const mBox=document.getElementById('mList');
   const L='ABCDEFGH';
@@ -4105,6 +4380,20 @@ public int pop() {
   [7,"Tracing","Trace LinkedHashMap in insertion order and in access order, and TreeMap ordering.","<pre class=\"cli\">// Insertion order\nLinkedHashMap: put C, A, B  → keySet() = [C, A, B]\n\n// Access order = true\nput A, B, C → [A, B, C]\nget(\"A\")    → [B, C, A]\n\n// TreeMap\nput 30, 10, 20 → keySet() = [10, 20, 30]</pre>LinkedHashMap keeps insertion order by default; with access order, get(\"A\") moves A to the end. TreeMap always keeps keys sorted in natural order.","الفرق بين ترتيب الأنواع الثلاثة."],
   [7,"Tracing","Trace: Map&lt;Integer,String&gt; m = new HashMap&lt;&gt;(); m.put(101,\"Mona\"); m.put(102,\"Ahmed\"); m.put(101,\"Salma\"); m.put(103,null); println(m.get(101)); println(m.get(103)); println(m.containsKey(103)); println(m.containsValue(\"Ahmed\")); println(m.size());","<pre class=\"cli\">Salma\nnull\ntrue\ntrue\n3</pre>put(101,\"Salma\") replaced Mona for key 101. Key 103 exists with a null value, so get(103) prints null but containsKey(103) prints true. containsValue(\"Ahmed\") is true. There are 3 entries: 101, 102, 103.","فخ get = null مع containsKey."],
   [7,"Write code","Write a Java snippet that maps student IDs to names, replaces one, checks a key, removes an entry, and prints all entries with entrySet().","<pre class=\"cli\">Map&lt;Integer, String&gt; students = new HashMap&lt;&gt;();\nstudents.put(101, \"Mona\");\nstudents.put(102, \"Ahmed\");\nstudents.put(101, \"Salma\");          // replaces Mona, returns \"Mona\"\nSystem.out.println(students.get(101));          // Salma\nSystem.out.println(students.containsKey(103));  // false\nstudents.remove(102);\nfor (Map.Entry&lt;Integer, String&gt; e : students.entrySet())\n    System.out.println(e.getKey() + \" = \" + e.getValue());\n// 101 = Salma</pre>Use entrySet() whenever you need both key and value; it is faster than keySet() + get().","مثال كود كامل."],
+   [8,"Definition","Define a Set and explain how it prevents duplicates.","<b>Set:</b> a collection of distinct elements with no duplicates and no positional index. On add(x), the Set checks whether an equal element already exists — using hashCode() + equals() in HashSet/LinkedHashSet and compareTo() in TreeSet — and ignores the duplicate while returning false.","التعريف + إزاي بيكشف التكرار + add بترجّع false."],
+   [8,"Compare","Compare List, Set and Map.","<b>List:</b> individual elements, duplicates allowed, indexed. <b>Set:</b> distinct elements, no duplicates, no index; order depends on the implementation. <b>Map:</b> key-value pairs, keys unique, values may repeat. All are interfaces; Set is created via HashSet, LinkedHashSet or TreeSet.","المقارنة من الجدول."],
+   [8,"Compare","Compare HashSet, LinkedHashSet and TreeSet.","<b>HashSet:</b> no guaranteed order, one null, O(1) average, hash table, duplicates by hashCode+equals. <b>LinkedHashSet:</b> insertion order, one null, O(1) average, hash table + doubly linked list. <b>TreeSet:</b> sorted, no null (NullPointerException), O(log n), Red-Black tree, duplicates by compareTo.","الجدول كامل: الترتيب وnull والسرعة والهيكل."],
+   [8,"Explain","Explain the constructors of HashSet / LinkedHashSet and why TreeSet has no capacity constructor.","HashSet and LinkedHashSet provide default (capacity 16, load factor 0.75), capacity, capacity + load factor, and copy-from-Collection constructors. On exceeding capacity × load factor the set resizes. TreeSet uses a Red-Black tree, not a hash table, so it only has default, Comparator and Collection constructors.","الثلاثة + النسخ + سبب اختلاف TreeSet."],
+   [8,"List","List the core Set methods and what each returns.","add(x) → true if added, false if duplicate; remove(x) → boolean; contains(x) → boolean; size() → int; isEmpty() → boolean; clear() → void. Traversal uses for-each or Iterator. There is no get(i) or set(i, x).","الجدول: كل method وبترجّع إيه."],
+   [8,"Explain","Explain union, intersection and difference using addAll, retainAll and removeAll.","a.addAll(b) = union (a gets every element of b); a.retainAll(b) = intersection (a keeps only common elements); a.removeAll(b) = difference (a loses everything in b). All modify a and return boolean. To leave a unchanged, copy first: new LinkedHashSet&lt;&gt;(a).","الثلاث عمليات + إنهم بيعدّلوا a + الحل بالنسخ."],
+   [8,"Explain","How does HashSet detect duplicates and what are the roles of hashCode() and equals()?","HashSet computes the element's hashCode() to locate its bucket, then uses equals() to compare only the elements in that bucket. If an equal element exists, add() ignores the new one and returns false. Equal objects must have equal hash codes.","hashCode بيلاقي الـ bucket و equals بيقارن جواه."],
+   [8,"Explain","Why does TreeSet reject null while HashSet allows it?","TreeSet maintains sorted order and compares every new element with existing ones via compareTo() (or a Comparator); null cannot be compared and throws NullPointerException. HashSet uses hashCode(), so one null element can be stored in bucket 0; LinkedHashSet also allows one null.","TreeSet محتاج مقارنة وnull مش بيتقارن."],
+   [8,"Tracing","Trace: add {50, 20, 50, 10, 40} into LinkedHashSet, TreeSet and HashSet; print the sets and the HashSet size.","<pre class=\"cli\">LinkedHashSet → [50, 20, 10, 40]\nTreeSet      → [10, 20, 40, 50]\nHashSet size → 4</pre>The duplicate 50 is ignored; LinkedHashSet keeps first-appearance order, TreeSet sorts ascending, HashSet has no guaranteed order.","27: التكرار بيتجاهل والترتيب حسب الكلاس."],
+   [8,"Tracing","Trace union, intersection and difference for a = [Java, C, Python] and b = [Go, C, Java].","<pre class=\"cli\">u = new LinkedHashSet&lt;&gt;(a); u.addAll(b);     // [Java, C, Python, Go]\nin = new LinkedHashSet&lt;&gt;(a); in.retainAll(b);  // [Java, C]\nd = new LinkedHashSet&lt;&gt;(b); d.removeAll(a);  // [Go]</pre>Copying first keeps a and b unchanged. Union lists a's items first then new items from b; intersection keeps a's order; difference b − a is only Go.","28: الاتحاد والتقاطع والفرق مع نسخ الأول."],
+   [8,"Tracing","Trace building a LinkedHashSet and a TreeSet from ArrayList [4, 2, 4, 1, 2] and print list.size().","<pre class=\"cli\">s = new LinkedHashSet&lt;&gt;(list) → [4, 2, 1]\nt = new TreeSet&lt;&gt;(list)      → [1, 2, 4]\nlist.size()                → 5</pre>The Set constructor drops duplicates, but the original list is unchanged.","29: إزالة التكرار من غير تغيير الـ list."],
+   [8,"Tracing","Trace: TreeSet from [pear, apple, fig], remove apple, add kiwi, add fig again; print the set, size and contains apple.","<pre class=\"cli\">[fig, kiwi, pear] 3 false</pre>Start sorted [apple, fig, pear]; remove apple → [fig, pear]; add kiwi → [fig, kiwi, pear]; adding fig again is ignored (duplicate); contains(\"apple\") is false.","30: الحذف والإضافة والترتيب الأبجدي."],
+   [8,"Write code","Write Java code to remove duplicates from an ArrayList while keeping first-appearance order.","<pre class=\"cli\">Set&lt;Integer&gt; s = new LinkedHashSet&lt;&gt;(list);\nSystem.out.println(s);</pre>LinkedHashSet removes duplicates and keeps insertion order. HashSet also removes duplicates but loses order; TreeSet sorts the elements.","LinkedHashSet بيشيل التكرار ويحافظ على أول ظهور."],
+   [8,"Write code","Write Java code to print the unique names sorted and the names common to two ArrayLists a and b.","<pre class=\"cli\">Set&lt;String&gt; sorted = new TreeSet&lt;&gt;(a);\nSystem.out.println(sorted);\n\nSet&lt;String&gt; common = new LinkedHashSet&lt;&gt;(a);\ncommon.retainAll(new HashSet&lt;&gt;(b));\nSystem.out.println(common);</pre>TreeSet removes duplicates and sorts; constructing a HashSet of b makes the retainAll membership checks O(1) average.","TreeSet للترتيب و retainAll للتقاطع."],
   ];
   const eList=document.getElementById('eList'),types=[...new Set(ES.map(e=>e[1]))];
   document.getElementById('eCount').textContent=ES.length;
@@ -4166,4 +4455,15 @@ public int pop() {
 
 
 
+<script>
+(function(){
+  /* keep the selected section tab visible in the horizontally scrolling tab bar */
+  const nav=document.querySelector('nav.tabs .wrap');
+  if(!nav) return;
+  function center(b){ if(!b) return; const target=b.offsetLeft-(nav.clientWidth-b.offsetWidth)/2; try{nav.scrollTo({left:Math.max(0,target),behavior:'smooth'});}catch(e){} }
+  nav.addEventListener('click',e=>{ const b=e.target.closest('button'); if(b) setTimeout(()=>center(b),0); });
+  let rt; addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>center(nav.querySelector('button[aria-selected="true"]')),150);});
+  setTimeout(()=>center(nav.querySelector('button[aria-selected="true"]')),60);
+})();
+</script>
 </html>

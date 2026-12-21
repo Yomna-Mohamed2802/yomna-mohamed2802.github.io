@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Linear Algebra</title>
-<meta name="site-version" content="la-2026-12-14-r6">
+<meta name="site-version" content="la-2026-12-21-r7">
 <script>
 (function(){
   /* auto-update: if the server has a newer version than this cached copy, reload once */
   try{
-    var cur='la-2026-12-14-r6';
+    var cur='la-2026-12-21-r7';
     fetch(location.pathname+'?nocache='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():'';}).then(function(t){
       var m=t.match(/name="site-version" content="([^"]+)"/);
       if(m&&m[1]!==cur&&!sessionStorage.getItem('reloaded-'+m[1])){sessionStorage.setItem('reloaded-'+m[1],'1');location.reload();}
@@ -652,6 +652,70 @@ details.ans .tr{border:0!important;padding:0!important}
 @media (max-width:640px){.art.doodle{height:72px;width:96px}}
 .card .art.doodle{position:absolute;right:12px;bottom:12px;top:auto;transform:none!important;height:84px;width:112px}
 /*/ART*/
+</style>
+<style id="subject-style">
+/* subject restyle (Human Rights look, own colour identity) */
+:root{--hero1:#171043;--hero2:#3b2a9e;--g1:#1b1250;--g2:#3b2a9e;--g3:#5b3fc4;}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--hero1:#100b2e;--hero2:#372378;--g1:#1a1247;--g2:#35227a;--g3:#4f36b3;}}
+:root[data-theme="dark"]{--hero1:#100b2e;--hero2:#372378;--g1:#1a1247;--g2:#35227a;--g3:#4f36b3;}
+body{background:linear-gradient(180deg,color-mix(in srgb,var(--c8) 9%,var(--bg)) 0,var(--bg) 460px) no-repeat!important;background-color:var(--bg)!important}
+header.top{background:linear-gradient(120deg,var(--hero1),var(--hero2) 72%)!important;border-bottom:0!important;border-radius:0 0 22px 22px!important;margin-bottom:6px;box-shadow:0 10px 28px color-mix(in srgb,var(--g1) 22%,transparent)!important}
+header.top h1{color:#fff!important}
+header.top .subtitle{color:rgba(255,255,255,.94)!important;font-weight:700!important;font-size:clamp(1.1rem,3vw,1.4rem)!important}
+header.top .byline{color:rgba(255,255,255,.82)!important}
+header.top .hub-back{color:#fff!important;background:rgba(255,255,255,.12)!important;border:1px solid rgba(255,255,255,.28)!important;border-radius:99px!important;padding:4px 12px!important}
+header.top .hub-back:hover{background:rgba(255,255,255,.22)!important;color:#fff!important}
+header.top .theme-btn{background:rgba(255,255,255,.12)!important;border-color:rgba(255,255,255,.42)!important;color:#fff!important;box-shadow:none!important}
+header.top .theme-btn .ti{color:#fff!important}
+header.top::after{background:linear-gradient(90deg,var(--g3),var(--c8),var(--g2))!important;height:4px}
+nav.tabs{background:color-mix(in srgb,var(--panel) 94%,var(--c8))!important;border-bottom:1px solid var(--line)!important}
+nav.tabs .wrap{align-items:center;gap:4px;padding-block:8px;scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--g3) 45%,transparent) transparent}
+nav.tabs .wrap::-webkit-scrollbar{height:6px}
+nav.tabs .wrap::-webkit-scrollbar-thumb{background:color-mix(in srgb,var(--g3) 40%,transparent);border-radius:99px}
+nav.tabs .wrap::-webkit-scrollbar-track{background:transparent}
+nav.tabs button{border-bottom:0!important;border-radius:999px!important;padding:.5rem .9rem!important;min-height:36px}
+nav.tabs button:hover{background:color-mix(in srgb,var(--c8) 10%,transparent)!important;color:var(--fg)!important}
+nav.tabs button[aria-selected="true"],nav.tabs button[aria-selected="true"]:hover{background:linear-gradient(135deg,var(--g1),var(--g3))!important;color:#fff!important;border-bottom-color:transparent!important;box-shadow:0 4px 12px color-mix(in srgb,var(--g3) 30%,transparent)!important}
+nav.tabs button i{background:var(--k)!important}
+nav.tabs button[aria-selected="true"] i{background:#fff!important}
+.chap-head{--k:#eef7ff;background:linear-gradient(125deg,var(--g1),var(--g3))!important;border:0!important;border-radius:14px!important;padding:22px 24px!important;box-shadow:0 10px 24px color-mix(in srgb,var(--g2) 24%,transparent)!important}
+.chap-head h2{color:#fff!important}
+.chap-head p{color:rgba(255,255,255,.92)!important}
+.chap-head .tr{color:rgba(255,255,255,.9)!important;border:0!important}
+.chap-head small{color:rgba(255,255,255,.86)!important}
+.chap-head:has(.doodle){padding-right:190px!important}
+.mm-root{background:linear-gradient(135deg,var(--g1),var(--g3))!important;box-shadow:0 6px 16px color-mix(in srgb,var(--g2) 30%,transparent)!important;color:#fff!important}
+.dg-tag{background:linear-gradient(135deg,var(--g1),var(--g3))!important;color:#fff!important}
+.btn{background:linear-gradient(135deg,var(--g1),var(--g3))!important;border-color:transparent!important;color:#fff!important}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:transparent!important;color:var(--c7)!important;border-color:color-mix(in srgb,var(--c8) 45%,var(--line))!important}
+.btn.ghost:hover{background:color-mix(in srgb,var(--c8) 10%,transparent)!important}
+.studied[aria-pressed="true"]{background:linear-gradient(135deg,var(--g1),var(--g3))!important;border-color:transparent!important;color:#fff!important}
+.toc-prog i{background:linear-gradient(90deg,var(--g3),var(--c8))!important}
+.toc li a.cur{color:var(--c7)!important;border-left-color:var(--g3)!important}
+.filters button[aria-pressed="true"]{background:linear-gradient(135deg,var(--g1),var(--g3))!important;color:#fff!important;border-color:transparent!important}
+.seg button[aria-pressed="true"]{background:linear-gradient(135deg,var(--g1),var(--g3))!important;color:#fff!important}
+.mm{--k:color-mix(in srgb,var(--accent) 52%,#fff)!important}
+.mmg-reset{background:#26222b!important;color:#d9d6dd!important;border-color:#3a3540!important}
+.ios-term{background:#0d1117!important;color:#e6edf3!important;border-radius:6px!important}
+.view code{overflow-wrap:anywhere}
+/* dark-mode repairs for legacy !important theme rules */
+@media (prefers-color-scheme:dark){
+:root:not([data-theme="light"]) .btn:not(.ghost),:root:not([data-theme="light"]) .filters button[aria-pressed="true"],:root:not([data-theme="light"]) .seg button[aria-pressed="true"],:root:not([data-theme="light"]) .mm-root{color:#fff!important}
+:root:not([data-theme="light"]) .chap-head{background:linear-gradient(125deg,var(--g1),var(--g3))!important;border:0!important;border-radius:14px!important;box-shadow:0 10px 24px color-mix(in srgb,var(--g2) 24%,transparent)!important}
+:root:not([data-theme="light"]) .chap-head p{color:rgba(255,255,255,.92)!important}
+:root:not([data-theme="light"]) .chap-head .tr{color:rgba(255,255,255,.9)!important}
+:root:not([data-theme="light"]) .chap-head small{color:rgba(255,255,255,.86)!important}
+:root:not([data-theme="light"]) .block>h3{color:color-mix(in srgb,var(--k) 75%,var(--fg))}
+}
+:root[data-theme="dark"] .btn:not(.ghost),:root[data-theme="dark"] .filters button[aria-pressed="true"],:root[data-theme="dark"] .seg button[aria-pressed="true"],:root[data-theme="dark"] .mm-root{color:#fff!important}
+:root[data-theme="dark"] .chap-head{background:linear-gradient(125deg,var(--g1),var(--g3))!important;border:0!important;border-radius:14px!important;box-shadow:0 10px 24px color-mix(in srgb,var(--g2) 24%,transparent)!important}
+:root[data-theme="dark"] .chap-head p{color:rgba(255,255,255,.92)!important}
+:root[data-theme="dark"] .chap-head .tr{color:rgba(255,255,255,.9)!important}
+:root[data-theme="dark"] .chap-head small{color:rgba(255,255,255,.86)!important}
+:root[data-theme="dark"] .block>h3{color:color-mix(in srgb,var(--k) 75%,var(--fg))}
+
+@media (max-width:640px){.chap-head{padding:18px!important}.chap-head:has(.doodle){padding-right:88px!important}.chap-head .art.doodle{height:64px;width:76px;max-width:76px}}
 </style>
 
 <header class="top"><div class="wrap">
@@ -3747,4 +3811,15 @@ orthonormal basis: coordinates = ⟨v, uᵢ⟩     Gram–Schmidt: subtract proj
 
 
 
+<script>
+(function(){
+  /* keep the selected section tab visible in the horizontally scrolling tab bar */
+  const nav=document.querySelector('nav.tabs .wrap');
+  if(!nav) return;
+  function center(b){ if(!b) return; const target=b.offsetLeft-(nav.clientWidth-b.offsetWidth)/2; try{nav.scrollTo({left:Math.max(0,target),behavior:'smooth'});}catch(e){} }
+  nav.addEventListener('click',e=>{ const b=e.target.closest('button'); if(b) setTimeout(()=>center(b),0); });
+  let rt; addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>center(nav.querySelector('button[aria-selected="true"]')),150);});
+  setTimeout(()=>center(nav.querySelector('button[aria-selected="true"]')),60);
+})();
+</script>
 </html>
