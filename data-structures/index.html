@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Data Structures in Java</title>
-<meta name="site-version" content="ds-2026-12-21-r14">
+<meta name="site-version" content="ds-2026-12-21-r15">
 <script>
 (function(){
   /* auto-update: if the server has a newer version than this cached copy, reload once */
   try{
-    var cur='ds-2026-12-21-r14';
+    var cur='ds-2026-12-21-r15';
     fetch(location.pathname+'?nocache='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():'';}).then(function(t){
       var m=t.match(/name="site-version" content="([^"]+)"/);
       if(m&&m[1]!==cur&&!sessionStorage.getItem('reloaded-'+m[1])){sessionStorage.setItem('reloaded-'+m[1],'1');location.reload();}
@@ -1481,6 +1481,50 @@ html[data-study-theme="aurora"] body{background:radial-gradient(60% 36% at 50% 0
 :root[data-study-theme="rose"] .notes-actions .notes-danger{color:var(--bad)!important;border-color:color-mix(in srgb,var(--bad) 50%,var(--fg))!important}
 
 </style>
+<style id="round3-style">
+/* ---------- round 3: section questions at chapter end + study reminder ---------- */
+.block.section-qa{border:1px solid color-mix(in srgb,var(--accent,var(--k)) 45%,var(--line));background:linear-gradient(180deg,color-mix(in srgb,var(--accent,var(--k)) 7%,var(--panel)),var(--panel));box-shadow:0 6px 22px color-mix(in srgb,var(--g1,var(--k)) 10%,transparent)}
+.block.section-qa>h3{color:var(--k)}
+.block.section-qa .qa-list{margin-top:.4rem}
+.block.section-qa .iq{margin-top:1rem;padding-top:.8rem;border-top:1px dashed var(--line)}
+.block.section-qa .iq h4{margin:0 0 .25rem;font:800 1rem/1.4 var(--f-display);color:var(--k)}
+.qb{border-top:1px solid var(--line);padding:.6rem 0;min-width:0}
+.qb:first-child{border-top:0}
+.qb>p{margin:.1rem 0 .35rem;font-weight:600}
+.qb.imp{background:color-mix(in srgb,var(--accent,var(--k)) 6%,transparent);border:1px solid color-mix(in srgb,var(--accent,var(--k)) 30%,var(--line));border-radius:8px;padding:.6rem .75rem;margin:.5rem 0}
+.qb details.ans{margin:.3rem 0 .2rem}
+.qb details.ans summary,.block.section-qa details.ans summary{cursor:pointer;font-weight:700;color:var(--k)}
+.qb .solbody,.block.section-qa .solbody{padding:.45rem .1rem .2rem;min-width:0}
+.qb .solbody p,.block.section-qa .solbody p{margin:.4rem 0}
+.qa-pre{font:0.84rem/1.6 var(--f-mono,ui-monospace,monospace);background:var(--code,var(--bg));border:1px solid var(--line);border-radius:6px;padding:.65rem .85rem;margin:.45rem 0;overflow-x:auto;white-space:pre-wrap;overflow-wrap:anywhere;direction:ltr;text-align:left;max-width:100%}
+.section-qa.flash,.qa-flash.flash{animation:qaflash 1.7s ease-out}
+@keyframes qaflash{0%{box-shadow:0 0 0 4px color-mix(in srgb,var(--k) 65%,transparent)}100%{box-shadow:0 0 0 0 transparent}}
+.studied-row .studied{white-space:nowrap}
+
+/* reminder card */
+#studyReminder{position:fixed;left:50%;bottom:calc(76px + env(safe-area-inset-bottom,0px));width:min(430px,calc(100vw - 24px));z-index:72;visibility:hidden;opacity:0;pointer-events:none;transform:translate(-50%,14px);transition:opacity .22s ease,transform .22s ease,visibility 0s linear .22s}
+#studyReminder.show{visibility:visible;opacity:1;pointer-events:auto;transform:translate(-50%,0);transition:opacity .22s ease,transform .22s ease,visibility 0s}
+#studyReminder .sr-card{display:flex;flex-direction:column;gap:.55rem;background:var(--panel);color:var(--fg);border:1px solid color-mix(in srgb,var(--k,var(--accent)) 55%,var(--line));border-left:5px solid var(--k,var(--accent));border-radius:12px;padding:.7rem .85rem;box-shadow:0 14px 40px rgba(0,0,0,.32);direction:rtl;text-align:right;font-family:var(--f-ar,var(--f-body))}
+#studyReminder .sr-txt{display:flex;flex-direction:column;gap:.18rem;min-width:0}
+#studyReminder .sr-title{font:800 .95rem/1.45 var(--f-ar,var(--f-display));color:var(--fg)}
+#studyReminder .sr-body{font:500 .84rem/1.65 var(--f-ar,var(--f-body));color:var(--muted)}
+#studyReminder .sr-actions{display:flex;gap:.5rem;align-items:center;justify-content:space-between;flex-wrap:wrap}
+#studyReminder .sr-cta{all:unset;cursor:pointer;font:700 .82rem/1 var(--f-ar,var(--f-body));color:#fff;background:var(--k,var(--accent));padding:.55rem .85rem;border-radius:99px;box-shadow:0 4px 14px color-mix(in srgb,var(--k,var(--accent)) 35%,transparent)}
+#studyReminder .sr-cta:hover{filter:brightness(1.08)}
+#studyReminder .sr-close{all:unset;cursor:pointer;flex:0 0 auto;font:700 .9rem/1 var(--f-body);color:var(--muted);padding:.45rem .55rem;border-radius:99px;border:1px solid var(--line)}
+#studyReminder .sr-close:hover{color:var(--fg);border-color:var(--k,var(--accent))}
+#studyReminder button:focus-visible{outline:2px solid var(--c3,var(--k,var(--accent)));outline-offset:2px}
+html.study-reminder-open .totop{opacity:0!important;pointer-events:none!important}
+@media (prefers-reduced-motion:reduce){#studyReminder{transition:none!important}.section-qa.flash,.qa-flash.flash{animation:none!important}}
+@media (max-width:480px){
+  .studied-row{gap:.5rem}
+  .studied-row>span{min-width:0;flex:1 1 150px}
+  #studyReminder{bottom:calc(72px + env(safe-area-inset-bottom,0px))}
+  #studyReminder .sr-title{font-size:.9rem}
+  #studyReminder .sr-body{font-size:.8rem}
+}
+</style>
+
 
 <header class="top"><div class="wrap">
   <a class="hub-back" href="../">← All subjects</a>
@@ -1665,6 +1709,23 @@ System.out.println("Average = " + average);    // O(1)
     <details><summary>List the operations on data structures.</summary><p>Traversing, insertion, deletion, searching, sorting, destruction (one line + example each).<span class="tr">الست عمليات.</span></p></details>
     <details><summary>What is Big-O? Give the complexity of access, search, insertion in an array.</summary><p>An upper bound on time/space growth as n grows. Access O(1), linear search O(n), binary search O(log n), insertion/deletion O(n).<span class="tr">التعريف + الجدول.</span></p></details>
   </div>
+
+  <div class="block section-qa" data-section-qa="v-ch1" id="secqa-v-ch1">
+    <h3>📝 أسئلة السيكشن — Chapter 1 · Introduction & Big-O</h3>
+    <p class="muted">أسئلة السيكشن الخاصة بالشابتر ده مع الحل خطوة بخطوة، وفي الآخر أسئلة مهمة للمراجعة السريعة. حلّي على ورقة الأول وبعدين افتحي الإجابة.<span class="tr">حلّي قبل ما تفتحي الحل.</span></p>
+    <div class="qa-list">
+<div class="qb"><p><b>Q1.</b> Which of the following best describes a <b>non-linear</b> data structure?<br>(A) Elements are stored in contiguous memory and accessed by index.<br>(B) Each element is connected to only one other element in sequential order.<br>(C) Elements are arranged hierarchically or in a network where one element can connect to many.<br>(D) Memory size is fixed at compile time.</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p><b>Answer: (C).</b> Non-linear structures (trees, graphs) arrange data hierarchically or as a network; one node can have many neighbours. (A) and (B) describe arrays and linked lists (linear), and (D) is about fixed-size arrays.</p></div></details></div>
+<div class="qb"><p><b>Q2.</b> Why does the statement <code>ArrayList&lt;int&gt; list = new ArrayList&lt;&gt;();</code> fail to compile in Java?</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p><b>Answer:</b> Java generics work only with <b>reference (object/wrapper) types</b>, not primitive types. Use <code>ArrayList&lt;Integer&gt; list = new ArrayList&lt;&gt;();</code>. Autoboxing then converts <code>int</code> values to <code>Integer</code> automatically.</p></div></details></div>
+<div class="qb"><p><b>Q3.</b> What is the worst-case time complexity of inserting an element at <b>index 0</b> of a Java <code>ArrayList</code> containing <code>n</code> elements?</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p><b>Answer: O(n).</b> To free index 0, the list must shift all <code>n</code> existing elements one position to the right. Appending at the end is usually O(1) amortized.</p></div></details></div>
+<div class="qb"><p><b>Q4.</b> Classify: Array, Stack, Queue, Singly Linked List, Binary Tree, Graph.</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p><b>Answer:</b> Linear → Array, Stack, Queue, Singly Linked List (elements form one sequence). Non-linear → Binary Tree, Graph (hierarchical/network relationships).</p></div></details></div>
+    </div>
+    <div class="iq">
+      <h4>⭐ أسئلة مهمة (Important questions)</h4>
+      <p class="muted">أسئلة متكررة في الامتحانات — جرّبي تحلّيها لوحدك الأول وبعدين افتحي الإجابة.</p>
+<div class="qb imp"><p><b>Imp 1.</b> What are the two costs we measure when analysing an algorithm?</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p><b>Time complexity</b> (how running time grows with input size) and <b>space complexity</b> (how extra memory grows with input size). We keep the dominant term and drop constants.</p></div></details></div><div class="qb imp"><p><b>Imp 2.</b> Order these growth rates from slowest to fastest: n², log n, 2ⁿ, n, 1, n log n.</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p>1 &lt; log n &lt; n &lt; n log n &lt; n² &lt; 2ⁿ.</p></div></details></div><div class="qb imp"><p><b>Imp 3.</b> What is an ADT? Give an example.</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p>An <b>Abstract Data Type</b> defines <i>what</i> operations exist and their behaviour, not <i>how</i> they are implemented. Example: Stack ADT (push, pop, peek) can be implemented with an array or a linked list.</p></div></details></div><div class="qb imp"><p><b>Imp 4.</b> Why do we need data structures?</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p>To store and organize data so operations (search, insert, delete, traverse) are efficient. The right structure can turn an O(n) search into O(1) or O(log n), saving time and memory.</p></div></details></div>
+    </div>
+  </div>
+
 </section>
 
 <!-- ================= CH2 ARRAYS ================= -->
@@ -1812,6 +1873,39 @@ arr.append(200); arr.append(300);</pre>
     <details><summary>What is the difference between capacity and count in the Array class?</summary><p>Capacity = items.length, number of slots, fixed. Count = number of stored elements; next free slot is items[count].<span class="tr">الـ capacity عدد الخانات، والـ count المليان منها.</span></p></details>
     <details><summary>Write insertElement and deleteAtIndex for the Array class.</summary><p>See the code above: insert shifts right from the end, delete shifts left starting at index and decrements count.<span class="tr">اكتبي الكود من فوق.</span></p></details>
   </div>
+
+  <div class="block section-qa" data-section-qa="v-ch2" id="secqa-v-ch2">
+    <h3>📝 أسئلة السيكشن — Chapter 2 · Arrays & the custom Array class</h3>
+    <p class="muted">أسئلة السيكشن الخاصة بالشابتر ده مع الحل خطوة بخطوة، وفي الآخر أسئلة مهمة للمراجعة السريعة. حلّي على ورقة الأول وبعدين افتحي الإجابة.<span class="tr">حلّي قبل ما تفتحي الحل.</span></p>
+    <div class="qa-list">
+<div class="qb"><p><b>Q1.</b> Trace the custom <code>Array</code> class (lecture version, where <code>insertElement</code> resizes):<br><pre class="qa-pre">Array arr = new Array(5);
+arr.append(10);
+arr.append(50);
+arr.append(60);
+arr.insertElement(1000, 1);
+arr.deleteAtIndex(2);
+arr.traverse();</pre></p><details class="ans"><summary>Show answer</summary><div class="solbody"><p><b>Output:</b></p><pre class="qa-pre">10 1000 60</pre><p><b>Steps:</b> capacity = 5, count = 0 → append 10, 50, 60 gives <code>[10, 50, 60, 0, 0]</code>, count = 3. <code>insertElement(1000, 1)</code> creates a new array of length 6 and inserts 1000 at index 1 → <code>[10, 1000, 50, 60, 0, 0]</code>, count = 4, capacity = 6. <code>deleteAtIndex(2)</code> shifts 60 left and clears the trailing used slot → <code>[10, 1000, 60, 0, 0, 0]</code>, count = 3. <code>traverse()</code> prints only the first <code>count</code> elements.</p></div></details></div>
+<div class="qb"><p><b>Q2.</b> A custom <code>Array roster = new Array(4)</code> runs the following. What are the printed elements, capacity and count? (<code>insertElement</code> is the lecture resizing version.)<br><pre class="qa-pre">roster.append(12);
+roster.append(24);
+roster.append(36);
+roster.append(48);
+roster.insertElement(99, 1);
+roster.deleteAtIndex(2);
+roster.append(60);
+roster.traverse();
+System.out.println(&quot;Cap: &quot; + roster.getItems().length + &quot;, Count: &quot; + roster.getCount());</pre></p><details class="ans"><summary>Show answer</summary><div class="solbody"><p><b>Output:</b></p><pre class="qa-pre">12 99 36 48 60
+Cap: 5, Count: 5</pre><p><b>Steps:</b> the four appends fill capacity 4 → <code>[12, 24, 36, 48]</code>. <code>insertElement(99, 1)</code> resizes to length 5 → <code>[12, 99, 24, 36, 48]</code>, count = 5. <code>deleteAtIndex(2)</code> removes 24 by shifting left → <code>[12, 99, 36, 48, 0]</code>, count = 4 (capacity is still 5). <code>append(60)</code> finds the free slot at index 4 → <code>[12, 99, 36, 48, 60]</code>, count = 5. The array is now full again.</p></div></details></div>
+<div class="qb"><p><b>Q3.</b> What happens when you call <code>append(60)</code> on a full custom Array (count == items.length)?</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p>It does <b>not</b> resize; it prints <code>Array is Full - cannot append 60</code> and returns immediately, leaving <code>count</code> and the array unchanged.</p></div></details></div>
+<div class="qb"><p><b>Q4.</b> Give the time complexity of the Array operations: access by index, linear search, insert at the end (not full), insert at index 0, delete at index 0.</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p><b>Access O(1)</b> (address arithmetic), <b>linear search O(n)</b> (scan until found or end), <b>append O(1)</b> when not full, <b>insert at index 0 O(n)</b> (shift all elements right), <b>delete at index 0 O(n)</b> (shift all elements left).</p></div></details></div>
+<div class="qb"><p><b>Q5.</b> Why does <code>traverse()</code> loop only up to <code>count</code> and not <code>items.length</code>?</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p>Because slots from <code>count</code> to <code>items.length - 1</code> are unused/cleared (zeros). Looping to <code>items.length</code> would print extra zeros that are not real elements.</p></div></details></div>
+    </div>
+    <div class="iq">
+      <h4>⭐ أسئلة مهمة (Important questions)</h4>
+      <p class="muted">أسئلة متكررة في الامتحانات — جرّبي تحلّيها لوحدك الأول وبعدين افتحي الإجابة.</p>
+<div class="qb imp"><p><b>Imp 1.</b> What is the difference between <b>capacity</b> and <b>count</b> in the custom Array class?</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p><b>Capacity</b> = <code>items.length</code>, the number of slots created (fixed at construction unless insertElement resizes). <b>Count</b> = number of real elements currently stored; <code>isFull()</code> when count == capacity, <code>isEmpty()</code> when count == 0.</p></div></details></div><div class="qb imp"><p><b>Imp 2.</b> Why must <code>insertElement</code> (no-resize lab version) shift from the end, while <code>deleteAtIndex</code> shifts from the deleted index?</b></p><details class="ans"><summary>Show answer</summary><div class="solbody"><p>Insert shifts right from <code>i = count</code> down to <code>index + 1</code> so no value is overwritten before it moves. Delete shifts left from <code>index</code> up to <code>count - 2</code>, copying each next element over the previous one, then clears the last used slot.</p></div></details></div><div class="qb imp"><p><b>Imp 3.</b> State two advantages and two limitations of arrays.</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p>Advantages: O(1) random access by index; contiguous memory is cache-friendly and easy to manage. Limitations: fixed size (needs resizing/copying to grow); insertion/deletion in the middle costs O(n) due to shifting.</p></div></details></div><div class="qb imp"><p><b>Imp 4.</b> What is the bug if a delete loop is written as <code>for (int i = index; i &lt; count; i++) items[i] = items[i + 1];</code>?</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p>When <code>i = count - 1</code>, it reads <code>items[count]</code>, which is outside the used elements (or outside the array when full → <code>ArrayIndexOutOfBoundsException</code>). The loop must stop before <code>count - 1</code>.</p></div></details></div>
+    </div>
+  </div>
+
 </section>
 
 <!-- ================= CH3 ARRAYLIST ================= -->
@@ -1922,6 +2016,47 @@ area of Circle(2)   → 12.566370614359172</pre>
     <details><summary>Explain the three ArrayList constructors.</summary><p>ArrayList() capacity 10; ArrayList(int initialCapacity); ArrayList(Collection c).<span class="tr">التلات constructors.</span></p></details>
     <details><summary>Difference between set(i, x) and add(i, x); remove(index) and remove(object).</summary><p>set replaces (size same, returns old value); add inserts and shifts (size +1). remove(index) by position; remove(object) first match; for Integer use Integer.valueOf.<span class="tr">الفرق بين الاتنين.</span></p></details>
   </div>
+
+  <div class="block section-qa" data-section-qa="v-ch3" id="secqa-v-ch3">
+    <h3>📝 أسئلة السيكشن — Chapter 3 · ArrayList (sorting, searching & index operations)</h3>
+    <p class="muted">أسئلة السيكشن الخاصة بالشابتر ده مع الحل خطوة بخطوة، وفي الآخر أسئلة مهمة للمراجعة السريعة. حلّي على ورقة الأول وبعدين افتحي الإجابة.<span class="tr">حلّي قبل ما تفتحي الحل.</span></p>
+    <div class="qa-list">
+<div class="qb"><p><b>Q1.</b> Trace the output:<br><pre class="qa-pre">ArrayList&lt;Integer&gt; nums = new ArrayList&lt;&gt;(List.of(50, 20, 80, 10));
+Collections.sort(nums, Collections.reverseOrder());
+System.out.println(nums.get(1) + &quot; : &quot; + nums.indexOf(80));</pre></p><details class="ans"><summary>Show answer</summary><div class="solbody"><p><b>Output:</b> <code>50 : 0</code></p><p>Reverse sorting gives <code>[80, 50, 20, 10]</code>. <code>get(1)</code> = 50, and 80 is at index 0.</p></div></details></div>
+<div class="qb"><p><b>Q2.</b> Trace the output:<br><pre class="qa-pre">ArrayList&lt;String&gt; names = new ArrayList&lt;&gt;();
+names.add(&quot;Heartin&quot;);
+names.add(&quot;Sneha&quot;);
+names.add(1, &quot;Jacob&quot;);
+names.set(1, &quot;June&quot;);
+names.remove(0);
+System.out.println(names);</pre></p><details class="ans"><summary>Show answer</summary><div class="solbody"><p><b>Output:</b> <code>[June, Sneha]</code></p><p><code>add(1, "Jacob")</code> inserts and shifts → <code>[Heartin, Jacob, Sneha]</code>; <code>set(1, "June")</code> replaces → <code>[Heartin, June, Sneha]</code>; <code>remove(0)</code> removes Heartin and shifts left → <code>[June, Sneha]</code>.</p></div></details></div>
+<div class="qb"><p><b>Q3.</b> Trace the output:<br><pre class="qa-pre">ArrayList&lt;String&gt; list = new ArrayList&lt;&gt;(List.of(&quot;Apple&quot;, &quot;Banana&quot;, &quot;Cherry&quot;, &quot;Date&quot;));
+ArrayList&lt;String&gt; targets = new ArrayList&lt;&gt;(List.of(&quot;Banana&quot;, &quot;Date&quot;, &quot;Fig&quot;));
+list.retainAll(targets);
+System.out.println(list);</pre></p><details class="ans"><summary>Show answer</summary><div class="solbody"><p><b>Output:</b> <code>[Banana, Date]</code></p><p><code>retainAll</code> keeps only elements that also exist in <code>targets</code> (removes Apple and Cherry).</p></div></details></div>
+<div class="qb"><p><b>Q4.</b> Trace the output:<br><pre class="qa-pre">ArrayList&lt;String&gt; alpha = new ArrayList&lt;&gt;(List.of(&quot;X&quot;, &quot;Y&quot;, &quot;Z&quot;, &quot;Y&quot;));
+ArrayList&lt;String&gt; beta = new ArrayList&lt;&gt;(List.of(&quot;Y&quot;, &quot;W&quot;, &quot;Z&quot;));
+alpha.remove(&quot;Y&quot;);
+alpha.addAll(1, beta);
+alpha.retainAll(List.of(&quot;Y&quot;, &quot;Z&quot;, &quot;X&quot;));
+alpha.set(0, &quot;Q&quot;);
+System.out.println(alpha);</pre></p><details class="ans"><summary>Show answer</summary><div class="solbody"><p><b>Output:</b> <code>[Q, Y, Z, Z, Y]</code></p><p>Steps: <code>remove("Y")</code> removes only the first Y → <code>[X, Z, Y]</code>. <code>addAll(1, beta)</code> inserts beta at index 1 and shifts → <code>[X, Y, W, Z, Z, Y]</code>. <code>retainAll([Y, Z, X])</code> removes W → <code>[X, Y, Z, Z, Y]</code>. <code>set(0, "Q")</code> replaces X at index 0 → <code>[Q, Y, Z, Z, Y]</code>.</p></div></details></div>
+<div class="qb"><p><b>Q5.</b> Trace the output of Java's <code>LinkedList</code>:<br><pre class="qa-pre">LinkedList&lt;Integer&gt; nums = new LinkedList&lt;&gt;();
+for (int i = 1; i &lt;= 5; i++) nums.add(i * 5);
+nums.remove(2);
+nums.remove(Integer.valueOf(20));
+nums.add(1, 77);
+System.out.println(nums);</pre></p><details class="ans"><summary>Show answer</summary><div class="solbody"><p><b>Output:</b> <code>[5, 77, 10, 25]</code></p><p>The list starts <code>[5, 10, 15, 20, 25]</code>. <code>remove(2)</code> removes the element at <b>index</b> 2 (15) → <code>[5, 10, 20, 25]</code>. <code>remove(Integer.valueOf(20))</code> removes the <b>object/value</b> 20 → <code>[5, 10, 25]</code>. <code>add(1, 77)</code> inserts 77 at index 1 → <code>[5, 77, 10, 25]</code>.</p></div></details></div>
+<div class="qb"><p><b>Q6.</b> What is the difference between <code>list.remove(2)</code> and <code>list.remove(Integer.valueOf(2))</code> for an <code>ArrayList&lt;Integer&gt;</code>?</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p><code>remove(2)</code> calls <code>remove(int index)</code> and removes the element at index 2. <code>remove(Integer.valueOf(2))</code> calls <code>remove(Object o)</code> and removes the first occurrence of the <b>value</b> 2. This overload is a common exam trap.</p></div></details></div>
+    </div>
+    <div class="iq">
+      <h4>⭐ أسئلة مهمة (Important questions)</h4>
+      <p class="muted">أسئلة متكررة في الامتحانات — جرّبي تحلّيها لوحدك الأول وبعدين افتحي الإجابة.</p>
+<div class="qb imp"><p><b>Imp 1.</b> Compare Array, ArrayList and LinkedList.</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p><b>Array:</b> fixed size, O(1) index access, homogeneous, no built-in resizing. <b>ArrayList:</b> resizable array, O(1) index access, O(n) insert/delete in the middle, needs wrapper types for generics. <b>LinkedList:</b> doubly-linked nodes, O(1) insert/delete at ends or when node reference is known, O(n) index access.</p></div></details></div><div class="qb imp"><p><b>Imp 2.</b> What do <code>add(index, element)</code>, <code>set(index, element)</code>, <code>remove(index)</code> differ in?</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p><code>add(index, e)</code> inserts and shifts the rest right (size increases); <code>set(index, e)</code> replaces the existing element (size unchanged); <code>remove(index)</code> deletes and shifts left (size decreases). All index operations in the middle cost O(n).</p></div></details></div><div class="qb imp"><p><b>Imp 3.</b> What does <code>retainAll</code> do versus <code>removeAll</code>?</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p><code>retainAll(c)</code> keeps only elements also in <code>c</code> (intersection); <code>removeAll(c)</code> removes every element that appears in <code>c</code>.</p></div></details></div><div class="qb imp"><p><b>Imp 4.</b> How does <code>Collections.sort(nums, Collections.reverseOrder())</code> change the order of <code>[50, 20, 80, 10]</code>?</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p>It sorts in descending order → <code>[80, 50, 20, 10]</code>. After that <code>indexOf(80)</code> = 0 and <code>get(1)</code> = 50.</p></div></details></div>
+    </div>
+  </div>
+
 </section>
 
 <!-- ================= CH4 LINKED LIST ================= -->
@@ -2163,6 +2298,59 @@ list.getFirst();  // Kiwi     list.getLast(); // Orange    list.get(2); // Mango
     <details><summary>Explain the delete cases in a doubly linked list.</summary><p>Empty, one node, head, tail, middle, not found, with the link updates for each.<span class="tr">الحالات الست.</span></p></details>
     <details><summary>Compare ArrayList and LinkedList.</summary><p>ArrayList: O(1) get, contiguous, resize cost, front insert O(n). LinkedList: no index (O(n) access), O(1) insert/delete at ends or known node, extra pointer memory.<span class="tr">مقارنة الاتنين.</span></p></details>
   </div>
+
+  <div class="block section-qa" data-section-qa="v-ch4" id="secqa-v-ch4">
+    <h3>📝 أسئلة السيكشن — Chapter 4 · Singly & Doubly Linked Lists</h3>
+    <p class="muted">أسئلة السيكشن الخاصة بالشابتر ده مع الحل خطوة بخطوة، وفي الآخر أسئلة مهمة للمراجعة السريعة. حلّي على ورقة الأول وبعدين افتحي الإجابة.<span class="tr">حلّي قبل ما تفتحي الحل.</span></p>
+    <div class="qa-list">
+<div class="qb"><p><b>Q1.</b> Trace the output of this <code>SinglyLinkedList</code> (add appends, display prints <code>data -&gt; ... -&gt; null</code>):<br><pre class="qa-pre">SinglyLinkedList chainOne = new SinglyLinkedList();
+SinglyLinkedList chainTwo = new SinglyLinkedList();
+chainOne.add(7);
+chainOne.add(14);
+chainTwo.add(21);
+chainOne = chainTwo;
+chainOne.add(28);
+chainTwo.display();</pre></p><details class="ans"><summary>Show answer</summary><div class="solbody"><p><b>Output:</b> <code>21 -&gt; 28 -&gt; null</code></p><p>After <code>chainOne = chainTwo</code>, both variables point to the <b>same</b> list object. <code>chainOne.add(28)</code> appends to that shared list, so <code>chainTwo</code> now also contains 28. (The section options write this backwards as <code>null &lt;- 28 &lt;- 21</code>.)</p></div></details></div>
+<div class="qb"><p><b>Q2.</b> Trace the output:<br><pre class="qa-pre">Node head = new Node(1, new Node(2, new Node(3, null)));
+head = new Node(0, head);
+Node p = head;
+while (p != null) {
+    System.out.print(p.data + &quot; &quot;);
+    p = p.next;
+}</pre></p><details class="ans"><summary>Show answer</summary><div class="solbody"><p><b>Output:</b> <code>0 1 2 3</code></p><p><code>new Node(0, head)</code> makes 0 the new head and links it to the old head (1). Forward traversal prints 0, 1, 2, 3.</p></div></details></div>
+<div class="qb"><p><b>Q3.</b> What does the following reverse loop print, and why is it wrong?<br><pre class="qa-pre">Node head = new Node(1, new Node(2, new Node(3, null)));
+Node prev = null;
+Node cur = head;
+while (cur != null) {
+    cur.next = prev;
+    prev = cur;
+    cur = cur.next;
+}
+System.out.println(prev.data + &quot; &quot; + head.next);</pre></p><details class="ans"><summary>Show answer</summary><div class="solbody"><p><b>Output:</b> <code>1 null</code></p><p>Inside the loop, <code>cur.next = prev</code> sets the original head's next to <code>null</code> before <code>cur = cur.next</code> reads it. So the loop stops after the first node. The fix is to save <code>Node next = cur.next;</code> before reversing and then set <code>cur = next;</code>.</p></div></details></div>
+<div class="qb"><p><b>Q4.</b> Trace the output:<br><pre class="qa-pre">Node a = new Node(1, new Node(2, null));
+Node b = new Node(9, a.next);
+b.next.data = 9;
+System.out.println(a.next.data + &quot; &quot; + (b.next == a.next));</pre></p><details class="ans"><summary>Show answer</summary><div class="solbody"><p><b>Output:</b> <code>9 true</code></p><p><code>b.next</code> is not a copy: it references the same node object as <code>a.next</code>. Changing <code>b.next.data</code> to 9 also changes <code>a.next.data</code>, and the reference comparison <code>==</code> is true.</p></div></details></div>
+<div class="qb"><p><b>Q5.</b> What is printed?<br><pre class="qa-pre">SinglyLinkedList sll1 = new SinglyLinkedList();
+SinglyLinkedList sll2 = new SinglyLinkedList();
+sll1.add(11);
+sll2.add(22);
+sll1 = sll2;
+sll1.add(33);
+sll2.display();</pre></p><details class="ans"><summary>Show answer</summary><div class="solbody"><p><b>Output:</b> <code>22 -&gt; 33 -&gt; null</code></p><p>Assignment copies the reference, not the nodes. Both variables refer to the same list, so adding 33 through <code>sll1</code> also appears in <code>sll2</code>.</p></div></details></div>
+<div class="qb"><p><b>Q6.</b> A singly linked list keeps both <code>head</code> and <code>tail</code> pointers. Which operation is still O(n)?</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p><b>Deleting the last node.</b> Even with a <code>tail</code> pointer, you must walk from <code>head</code> to find the node <i>before</i> <code>tail</code> to update <code>tail</code> and set its <code>next</code> to null. Inserting at the end (tail), inserting at the front (head), and deleting the first node are O(1).</p></div></details></div>
+<div class="qb"><p><b>Q7.</b> You have only a <code>head</code> pointer to a singly linked list. Which operation is O(1)?</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p><b>Inserting a new node at the front</b> (new node becomes head). Inserting at the end, deleting the last node and deleting the last element all require walking the list, so they are O(n).</p></div></details></div>
+<div class="qb"><p><b>Q8.</b> In a custom doubly linked list, a developer removes a middle node <code>target</code> with:<br><pre class="qa-pre">target.prev.next = target.next;
+target.next.prev = target;</pre></p><details class="ans"><summary>Show answer</summary><div class="solbody"><p>Forward display skips <code>target</code>, but backward display still prints it. What is wrong?</p><p><b>Answer:</b> The second line must be <code>target.next.prev = target.prev;</code>. Setting it to <code>target</code> leaves the backward chain pointing into the removed node. (Also clear <code>target.prev = target.next = null</code> if desired.)</p></div></details></div>
+<div class="qb"><p><b>Q9.</b> How many references does each node in a doubly linked list contain? What does the <code>Node</code> constructor initialize them to?</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p><b>Two</b> references: <code>next</code> and <code>prev</code>. The constructor sets both to <code>null</code> (and stores <code>data</code>).</p></div></details></div>
+    </div>
+    <div class="iq">
+      <h4>⭐ أسئلة مهمة (Important questions)</h4>
+      <p class="muted">أسئلة متكررة في الامتحانات — جرّبي تحلّيها لوحدك الأول وبعدين افتحي الإجابة.</p>
+<div class="qb imp"><p><b>Imp 1.</b> Compare singly and doubly linked lists.</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p>Singly: one reference (<code>next</code>), less memory, forward traversal only, deleting a given node needs its predecessor. Doubly: two references (<code>next</code>, <code>prev</code>), more memory, traversal in both directions, deleting a known node is O(1) because <code>prev</code> is available.</p></div></details></div><div class="qb imp"><p><b>Imp 2.</b> Even with a <code>tail</code> pointer, why is deleting the last node in a singly linked list O(n)?</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p>You need the predecessor of <code>tail</code> to make it the new tail and set <code>next = null</code>. A singly linked list has no backward pointer, so you must traverse from <code>head</code> → O(n).</p></div></details></div><div class="qb imp"><p><b>Imp 3.</b> What is the output of the buggy reverse loop <code>cur.next = prev; prev = cur; cur = cur.next;</code>?</b></p><details class="ans"><summary>Show answer</summary><div class="solbody"><p>The first iteration overwrites <code>cur.next</code> with <code>null</code>, so <code>cur = cur.next</code> becomes null and the loop ends after one node. Output: <code>1 null</code> for the list 1→2→3.</p></div></details></div><div class="qb imp"><p><b>Imp 4.</b> What happens when two list variables are assigned (<code>sll1 = sll2</code>)?</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p>Both variables reference the same list object; no nodes are copied. A modification through one variable is visible through the other. To copy, create a new list and add the values/node data one by one.</p></div></details></div><div class="qb imp"><p><b>Imp 5.</b> When should you use a linked list instead of an array?</b></p><details class="ans"><summary>Show answer</summary><div class="solbody"><p>When the size changes frequently and you insert/delete at known positions (especially front) without O(n) shifting, and random access by index is not required.</p></div></details></div>
+    </div>
+  </div>
+
 </section>
 
 <!-- ================= CH5 STACK ================= -->
@@ -2301,6 +2489,50 @@ pop() on empty → Caught: Stack is empty — cannot pop</pre>
     <details><summary>Compare array-based and linked stacks.</summary><p>Use the table: how, push, pop, pros, cons.<span class="tr">الجدول.</span></p></details>
     <details><summary>Write push and pop for ArrayStack with overflow and underflow checks.</summary><p>See the ArrayStack code above.<span class="tr">الكود.</span></p></details>
   </div>
+
+  <div class="block section-qa" data-section-qa="v-ch5" id="secqa-v-ch5">
+    <h3>📝 أسئلة السيكشن — Chapter 5 · Stack (traces & bugs)</h3>
+    <p class="muted">أسئلة السيكشن الخاصة بالشابتر ده مع الحل خطوة بخطوة، وفي الآخر أسئلة مهمة للمراجعة السريعة. حلّي على ورقة الأول وبعدين افتحي الإجابة.<span class="tr">حلّي قبل ما تفتحي الحل.</span></p>
+    <div class="qa-list">
+<div class="qb"><p><b>Q1.</b> Trace the exact output:<br><pre class="qa-pre">Queue&lt;String&gt; q = new ArrayDeque&lt;&gt;(List.of(&quot;A&quot;, &quot;B&quot;, &quot;C&quot;));
+Stack&lt;String&gt; st = new Stack&lt;&gt;();
+st.push(q.poll());
+q.offer(q.peek());
+st.push(q.poll());
+System.out.println(q + &quot; | &quot; + st.pop() + &quot; &quot; + st.peek());</pre></p><details class="ans"><summary>Show answer</summary><div class="solbody"><p><b>Output:</b> <code>[C, B] | B A</code></p><p>Steps: <code>q.poll()</code> removes A → q=[B, C], st=[A]. <code>q.peek()</code>=B, <code>q.offer(B)</code> → q=[B, C, B]. <code>q.poll()</code> removes B → q=[C, B], st=[A, B]. <code>st.pop()</code>=B (st=[A]), then <code>st.peek()</code>=A.</p></div></details></div>
+<div class="qb"><p><b>Q2.</b> Trace the exact output:<br><pre class="qa-pre">Stack&lt;Integer&gt; s = new Stack&lt;&gt;();
+Queue&lt;Integer&gt; q = new ArrayDeque&lt;&gt;();
+for (int i = 1; i &lt;= 4; i++) { s.push(i * 10); }
+while (!s.isEmpty()) { q.offer(s.pop()); }
+q.offer(q.poll());
+System.out.println(q);</pre></p><details class="ans"><summary>Show answer</summary><div class="solbody"><p><b>Output:</b> <code>[30, 20, 10, 40]</code></p><p>Stack pushes 10, 20, 30, 40; popping gives 40, 30, 20, 10, which are offered to the queue in that order → q=[40, 30, 20, 10]. <code>q.offer(q.poll())</code> removes the front 40 and re-adds it at the rear → [30, 20, 10, 40].</p></div></details></div>
+<div class="qb"><p><b>Q3.</b> Trace the ArrayStack (capacity 2, fixed):<br><pre class="qa-pre">ArrayStack s = new ArrayStack(2);
+s.push(5);
+System.out.println(s.pop());
+System.out.println(s.pop());</pre></p><details class="ans"><summary>Show answer</summary><div class="solbody"><p><b>Output:</b></p><pre class="qa-pre">5
+Stack Underflow! The stack is empty.
+-1</pre><p><code>push</code> prints <code>Pushed: 5</code> too if shown. The first pop returns 5 and leaves the stack empty; the second pop finds <code>top == -1</code>, prints the underflow message and returns −1.</p></div></details></div>
+<div class="qb"><p><b>Q4.</b> A student writes a custom ArrayStack <code>display()</code> for <code>int[] stack</code> and <code>int top</code> (top = −1 when empty). After pushing 15, 25, 35 it prints <code>35 25</code> instead of <code>35 25 15</code>. Why?<br><pre class="qa-pre">for (int i = top; i &gt; 0; i--)
+    System.out.print(stack[i] + &quot; &quot;);</pre></p><details class="ans"><summary>Show answer</summary><div class="solbody"><p><b>Answer:</b> The condition <code>i &gt; 0</code> stops before index 0, where the bottom element 15 is stored. It must be <code>i &gt;= 0</code> (or <code>i &gt; -1</code>) to include index 0.</p></div></details></div>
+<div class="qb"><p><b>Q5.</b> An <code>ArrayStack</code> has capacity 2. Show the output of:<br><pre class="qa-pre">ArrayStack s = new ArrayStack(2);
+s.push(5);
+s.push(10);
+s.push(15);
+System.out.println(s.peek());
+s.pop();
+s.display();</pre></p><details class="ans"><summary>Show answer</summary><div class="solbody"><p><b>Output:</b></p><pre class="qa-pre">Pushed: 5
+Pushed: 10
+Stack Overflow! Cannot push 15
+10
+Stack (top to bottom): 5</pre><p>15 is rejected because the stack is full (<code>top == capacity - 1</code>). <code>peek()</code> = 10; <code>pop()</code> removes 10; display prints the remaining 5.</p></div></details></div>
+    </div>
+    <div class="iq">
+      <h4>⭐ أسئلة مهمة (Important questions)</h4>
+      <p class="muted">أسئلة متكررة في الامتحانات — جرّبي تحلّيها لوحدك الأول وبعدين افتحي الإجابة.</p>
+<div class="qb imp"><p><b>Imp 1.</b> Why is a stack called LIFO? Name three applications.</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p>Last In, First Out: the last element pushed is the first popped. Applications: undo/redo, function call stack/recursion, expression evaluation (balanced parentheses, postfix), browser back button, DFS.</p></div></details></div><div class="qb imp"><p><b>Imp 2.</b> What are stack overflow and stack underflow?</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p><b>Overflow:</b> pushing onto a full stack. <b>Underflow:</b> popping (or peeking) an empty stack. In the course ArrayStack both print a message; <code>pop()</code> returns −1 on underflow.</p></div></details></div><div class="qb imp"><p><b>Imp 3.</b> What is the initial value of <code>top</code> in an array-based stack and what does <code>stack[++top] = item</code> do?</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p><code>top = -1</code> means empty. <code>stack[++top] = item</code> increments top first (to 0 for the first push) and then stores the item. <code>pop()</code> returns <code>stack[top--]</code>: return the value then decrement.</p></div></details></div><div class="qb imp"><p><b>Imp 4.</b> What is the time complexity of push, pop and peek in an array/linked-list stack?</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p>All are <b>O(1)</b> because we only work at the top (end of array or head of linked list).</p></div></details></div><div class="qb imp"><p><b>Imp 5.</b> Why is <code>for (int i = top; i &gt; 0; i--)</code> wrong for displaying a stack?</b></p><details class="ans"><summary>Show answer</summary><div class="solbody"><p>It skips index 0, the bottom element. Use <code>i &gt;= 0</code>. Also display from top down means starting at <code>top</code> and decreasing.</p></div></details></div>
+    </div>
+  </div>
+
 </section>
 <!-- ================= CH6 QUEUE ================= -->
 <section class="view" id="v-ch6" style="--k:var(--c8)" hidden>
@@ -2695,6 +2927,41 @@ System.out.println("Poll on empty queue: " + ql.poll()); // null</pre>
     <details><summary>Compare Java's Queue interface with its two implementing classes ArrayDeque and LinkedList.</summary><p>Queue is an interface (cannot instantiate); ArrayDeque is a resizable circular array implementation of Deque, usually faster and more memory-efficient; LinkedList is a doubly linked node implementation that implements List and Deque, O(1) at both ends but more memory and slower cache behavior. Both use the same Queue methods.<span class="tr">المقارنة + Polymorphism.</span></p></details>
     <details><summary>Explain the two sets of built-in Queue methods and when to use each.</summary><p>Throwing set: add(e), remove(), element() throw exceptions on failure (e.g. NoSuchElementException on empty). Special-value set: offer(e) returns false if it cannot insert, poll() returns null if empty, peek() returns null if empty. Best practice: use offer/poll/peek.<span class="tr">الفرق بين المجموعتين.</span></p></details>
   </div>
+
+  <div class="block section-qa" data-section-qa="v-ch6" id="secqa-v-ch6">
+    <h3>📝 أسئلة السيكشن — Chapter 6 · Queue (circular ArrayQueue, LinkedQueue & bugs)</h3>
+    <p class="muted">أسئلة السيكشن الخاصة بالشابتر ده مع الحل خطوة بخطوة، وفي الآخر أسئلة مهمة للمراجعة السريعة. حلّي على ورقة الأول وبعدين افتحي الإجابة.<span class="tr">حلّي قبل ما تفتحي الحل.</span></p>
+    <div class="qa-list">
+<div class="qb"><p><b>Q1.</b> Trace the ArrayQueue output:<br><pre class="qa-pre">ArrayQueue q = new ArrayQueue(4);
+q.enqueue(5); q.enqueue(10); q.enqueue(15);
+q.enqueue(q.dequeue() + q.peek());
+q.dequeue();
+q.enqueue(25);
+q.display();</pre></p><details class="ans"><summary>Show answer</summary><div class="solbody"><p><b>Output:</b> <code>15 15 25</code></p><p>Start q=[5, 10, 15]. <code>q.dequeue()</code> removes 5; <code>q.peek()</code>=10; value 5+10=15 is enqueued → [10, 15, 15]. <code>q.dequeue()</code> removes 10 → [15, 15]; enqueue 25 → [15, 15, 25]; display prints front to rear: <code>15 15 25</code>.</p></div></details></div>
+<div class="qb"><p><b>Q2.</b> Trace the circular ArrayQueue (capacity 4):<br><pre class="qa-pre">ArrayQueue ring = new ArrayQueue(4);
+ring.enqueue(1); ring.enqueue(2); ring.enqueue(3); ring.enqueue(4);
+ring.enqueue(5);
+System.out.println(&quot;D1: &quot; + ring.dequeue());
+System.out.println(&quot;D2: &quot; + ring.dequeue());
+ring.enqueue(6); ring.enqueue(7); ring.enqueue(8);
+System.out.println(&quot;Full? &quot; + ring.isFull());
+System.out.println(&quot;Peek: &quot; + ring.peek());
+ring.display();</pre></p><details class="ans"><summary>Show answer</summary><div class="solbody"><p><b>Output:</b></p><pre class="qa-pre">D1: 1
+D2: 2
+Full? true
+Peek: 3
+Display: 3 4 6 7</pre><p>Capacity 4 holds 4 elements; enqueue(5) is rejected (full). After dequeuing 1 and 2, enqueue(6) wraps to slot 0 and enqueue(7) fills slot 1, so the queue is full again and 8 is rejected. Order from front index 2: 3, 4, 6, 7 → the queue is full and peek = 3.</p></div></details></div>
+<div class="qb"><p><b>Q3.</b> A LinkedQueue has front and rear references. After enqueuing 400, dequeuing 400 (queue becomes empty), then enqueuing 850, <code>display()</code> prints nothing although <code>size()</code> returns 1. What is the bug in <code>dequeue()</code>?</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p><b>Answer:</b> When the last node was removed, <code>front</code> became null but <code>dequeue()</code> forgot to set <code>rear = null</code>. The next enqueue(850) attached the new node to the old detached rear while <code>front</code> stayed null, so display starting from <code>front</code> prints nothing. Fix: when the queue becomes empty set both <code>front = null</code> and <code>rear = null</code> (and reset/keep count = 0).</p></div></details></div>
+<div class="qb"><p><b>Q4.</b> Why does a circular queue use <code>rear = (rear + 1) % capacity</code> and <code>front = (front + 1) % capacity</code>?</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p>To wrap indices around to the beginning of the array so freed slots can be reused. Without the modulo (linear queue), front moves forward and slots are wasted → <b>false overflow</b> even when the array has space at the beginning.</p></div></details></div>
+<div class="qb"><p><b>Q5.</b> Write the initial field values of the ArrayQueue constructor and the conditions for isEmpty / isFull.</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p><code>front = 0</code>, <code>rear = -1</code>, <code>count = 0</code>, array of size capacity. <code>isEmpty() → count == 0</code>; <code>isFull() → count == capacity</code>. enqueue increments rear modulo capacity then count++; dequeue saves queue[front], advances front modulo capacity, then count−−.</p></div></details></div>
+    </div>
+    <div class="iq">
+      <h4>⭐ أسئلة مهمة (Important questions)</h4>
+      <p class="muted">أسئلة متكررة في الامتحانات — جرّبي تحلّيها لوحدك الأول وبعدين افتحي الإجابة.</p>
+<div class="qb imp"><p><b>Imp 1.</b> Why is a queue called FIFO? Give two applications.</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p>First In, First Out: the first enqueued is the first dequeued (insert at rear, remove from front). Applications: printer spooling, process scheduling, BFS, keyboard buffer.</p></div></details></div><div class="qb imp"><p><b>Imp 2.</b> What is the difference between enqueue/dequeue and push/pop?</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p>Queue enqueues at the <b>rear</b> and dequeues from the <b>front</b>; Stack pushes and pops at the <b>same end</b> (top).</p></div></details></div><div class="qb imp"><p><b>Imp 3.</b> Why is LinkedQueue enqueue O(1) and what must be updated when the queue becomes empty after dequeue?</b></p><details class="ans"><summary>Show answer</summary><div class="solbody"><p>O(1) because we keep a <code>rear</code> pointer and attach the new node after it without walking. When removing the last node, set both <code>front = null</code> and <code>rear = null</code>; otherwise the next enqueue links onto a detached node.</p></div></details></div><div class="qb imp"><p><b>Imp 4.</b> What is false overflow in a linear array queue?</b></p><details class="ans"><summary>Show answer</summary><div class="solbody"><p>After several dequeues, <code>rear</code> reaches the end of the array and the queue reports full even though empty slots exist before <code>front</code>. A circular array solves it using modulo arithmetic.</p></div></details></div><div class="qb imp"><p><b>Imp 5.</b> Trace: enqueue 1,2,3 into ArrayQueue(3), dequeue once, enqueue 4 and print.</p></p><details class="ans"><summary>Show answer</summary><div class="solbody"><p>After 1,2,3 the queue is full. Dequeue removes 1 → [2, 3]. Enqueue 4 → [2, 3, 4] (front is index 1, rear wraps to index 0). Display: <code>2 3 4</code>.</p></div></details></div>
+    </div>
+  </div>
+
 </section>
 
 <!-- ================= CH8 SET ================= -->
@@ -2856,6 +3123,40 @@ System.out.println(l.size()); // 4</pre>
     <details><summary>Trace: build three sets from {50, 20, 50, 10, 40} and from the comparing ArrayList {4, 2, 4, 1, 2}.</summary><p>From the int array: LinkedHashSet [50, 20, 10, 40], TreeSet [10, 20, 40, 50], size 4. From the ArrayList [4, 2, 4, 1, 2]: LinkedHashSet [4, 2, 1], TreeSet [1, 2, 4], original list size 5. The Set drops duplicates; the source list is unchanged.<span class="tr">مقارنة بين trace 27 و trace 29: نفس فكرة إزالة التكرار بدون تغيير الأصل.</span></p></details>
     <details><summary>Write code: given an ArrayList of names, print the unique names sorted, and the names that appear in both of two lists.</summary><p>Sorted unique: <code>Set&lt;String&gt; s = new TreeSet&lt;&gt;(names); System.out.println(s);</code>. Common names: <code>Set&lt;String&gt; common = new LinkedHashSet&lt;&gt;(a); common.retainAll(new HashSet&lt;&gt;(b));</code> — HashSet for the argument gives O(1) contains checks.<span class="tr">TreeSet للترتيب، retainAll للتقاطع.</span></p></details>
   </div>
+
+  <div class="block section-qa" data-section-qa="v-set" id="secqa-v-set">
+    <h3>📝 أسئلة السيكشن — Chapter · Set (HashSet vs LinkedHashSet vs TreeSet)</h3>
+    <p class="muted">أسئلة السيكشن الخاصة بالشابتر ده مع الحل خطوة بخطوة، وفي الآخر أسئلة مهمة للمراجعة السريعة. حلّي على ورقة الأول وبعدين افتحي الإجابة.<span class="tr">حلّي قبل ما تفتحي الحل.</span></p>
+    <div class="qa-list">
+<div class="qb"><p><b>Q1.</b> Trace the output:<br><pre class="qa-pre">ArrayList&lt;String&gt; cohortA = new ArrayList&lt;&gt;(List.of(&quot;Nadia&quot;, &quot;Tariq&quot;, &quot;Nadia&quot;, &quot;Salma&quot;));
+ArrayList&lt;String&gt; cohortB = new ArrayList&lt;&gt;(List.of(&quot;Tariq&quot;, &quot;Zayd&quot;));
+cohortA.remove(&quot;Nadia&quot;);
+cohortA.removeAll(cohortB);
+cohortA.add(1, &quot;Farah&quot;);
+System.out.println(cohortA);
+
+Set&lt;Integer&gt; codes = new TreeSet&lt;&gt;();
+codes.add(80); codes.add(25); codes.add(80); codes.add(40);
+System.out.println(codes.size() + &quot; -&gt; &quot; + codes);</pre></p><details class="ans"><summary>Show answer</summary><div class="solbody"><p><b>Output:</b></p><pre class="qa-pre">[Nadia, Farah, Salma]
+3 -&gt; [25, 40, 80]</pre><p><b>cohortA:</b> remove("Nadia") removes only the first occurrence → [Tariq, Nadia, Salma]; removeAll(cohortB) removes Tariq → [Nadia, Salma]; add(1, "Farah") inserts at index 1 → [Nadia, Farah, Salma].<br><b>codes:</b> TreeSet rejects the duplicate 80 and keeps elements sorted in natural order → size 3, <code>[25, 40, 80]</code>.</p></div></details></div>
+<div class="qb"><p><b>Q2.</b> Complete the missing lines in the LinkedHashSet so it prints <code>[Mona, Kareem, Layla]</code> then <code>[Mona, Layla]</code>:<br><pre class="qa-pre">Set&lt;String&gt; guests = new LinkedHashSet&lt;&gt;();
+guests.add(__);
+guests.add(__);
+// GAP 1: guests.______
+System.out.println(guests);
+// GAP 2: guests.______
+System.out.println(guests);</pre></p><details class="ans"><summary>Show answer</summary><div class="solbody"><p><b>Answer:</b> Add "Mona", "Kareem", <b>GAP 1</b> <code>guests.add("Layla");</code> <b>GAP 2</b> <code>guests.remove("Kareem");</code></p><p>LinkedHashSet keeps insertion order. <code>Set</code> has no <code>remove(int index)</code>; it removes by object. <code>offer</code> belongs to Queue, not Set.</p></div></details></div>
+<div class="qb"><p><b>Q3.</b> A backend service uses <code>Set&lt;String&gt; activeTickets</code> and executes <code>activeTickets.add(null)</code>. It throws <code>NullPointerException</code> even though null was not in the set. Which implementation is it using, and why?</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p><b>TreeSet.</b> TreeSet stores elements sorted using comparisons; inserting <code>null</code> calls <code>compareTo</code>/comparator and throws NPE immediately. HashSet and LinkedHashSet allow one null element (they use hashing, not comparison).</p></div></details></div>
+<div class="qb"><p><b>Q4.</b> Two <code>SensorReading</code> objects with identical <code>sensorId</code> and <code>timestamp</code> are added to a <code>HashSet&lt;SensorReading&gt;</code>, yet <code>set.size()</code> is 2. What is the most likely cause?</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p><code>SensorReading</code> overrides <code>equals()</code> (to compare sensorId and timestamp) but does <b>not</b> override <code>hashCode()</code>. Equal objects then get different hash codes and land in different buckets, so HashSet treats them as distinct. Fix: override <code>hashCode()</code> using the same fields whenever you override <code>equals()</code>.</p></div></details></div>
+<div class="qb"><p><b>Q5.</b> Compare HashSet, LinkedHashSet and TreeSet: ordering, null, and complexity.</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p><b>HashSet:</b> no order guarantee, O(1) average add/contains/remove, allows one null. <b>LinkedHashSet:</b> preserves insertion order, O(1) average, allows one null (a bit more memory for links). <b>TreeSet:</b> sorted (natural or Comparator), O(log n), does not allow null, implements SortedSet/NavigableSet.</p></div></details></div>
+    </div>
+    <div class="iq">
+      <h4>⭐ أسئلة مهمة (Important questions)</h4>
+      <p class="muted">أسئلة متكررة في الامتحانات — جرّبي تحلّيها لوحدك الأول وبعدين افتحي الإجابة.</p>
+<div class="qb imp"><p><b>Imp 1.</b> What is the main rule of a Set? Does adding a duplicate throw an error?</b></p><details class="ans"><summary>Show answer</summary><div class="solbody"><p>A Set contains no duplicate elements. <code>add()</code> on a duplicate is ignored and returns <code>false</code> (no exception).</p></div></details></div><div class="qb imp"><p><b>Imp 2.</b> What is the equals/hashCode contract, and why must both be overridden together?</b></p><details class="ans"><summary>Show answer</summary><div class="solbody"><p>If two objects are equal according to <code>equals()</code>, they must return the same <code>hashCode()</code>. HashSet/HashMap use hashCode to find the bucket first, then equals to compare inside the bucket. Overriding only equals breaks duplicate detection.</p></div></details></div><div class="qb imp"><p><b>Imp 3.</b> Why does <code>Set&lt;Integer&gt; s = new TreeSet&lt;&gt;(); s.add(80); s.add(80);</code> have size 1?</b></p><details class="ans"><summary>Show answer</summary><div class="solbody"><p>TreeSet is a Set: the second 80 is a duplicate (compareTo returns 0), so it is ignored. Also results are sorted → [80].</p></div></details></div><div class="qb imp"><p><b>Imp 4.</b> How do you remove an element from a Set: <code>remove(1)</code> or <code>remove("Kareem")</code>?</b></p><details class="ans"><summary>Show answer</summary><div class="solbody"><p><code>remove(Object o)</code> — by value. Set has no index concept, so <code>remove(1)</code> would try to remove the Integer object 1, not position 1.</p></div></details></div><div class="qb imp"><p><b>Imp 5.</b> Give a real situation where you would choose TreeSet over HashSet.</b></p><details class="ans"><summary>Show answer</summary><div class="solbody"><p>When you need the data kept sorted automatically (e.g., leaderboard scores, ordered ticket IDs, next higher/lower queries with NavigableSet). If you only need fast membership tests, use HashSet; if you need insertion order, use LinkedHashSet.</p></div></details></div>
+    </div>
+  </div>
+
 </section>
 
 <!-- ================= CH7 MAP ================= -->
@@ -3150,6 +3451,30 @@ System.out.println(scores.containsKey(20)); // true</pre>
     <details><summary>Compare HashMap, LinkedHashMap and TreeMap.</summary><p>Use the comparison table: order (none / insertion or access / sorted), null key (one / one / not allowed), null values (multiple in all), structure (hash table / hash table + doubly linked list / Red-Black tree), get-put-remove (O(1) average / O(1) average / O(log n)), and when to use each.<span class="tr">جدول المقارنة كامل.</span></p></details>
     <details><summary>Explain LinkedHashMap access order and its use in an LRU cache.</summary><p>With accessOrder = true, e.g. <code>new LinkedHashMap&lt;&gt;(16, 0.75f, true)</code>, every get() moves the accessed entry to the end of the doubly linked list; newly inserted entries also go to the end. So the least recently used entry is at the front and the most recently used at the end — ideal for browser history and LRU cache.<span class="tr">الـ access order واستخدامه في الـ LRU.</span></p></details>
   </div>
+
+  <div class="block section-qa" data-section-qa="v-ch7" id="secqa-v-ch7">
+    <h3>📝 أسئلة السيكشن — Chapter 7 · Map (HashMap, LinkedHashMap, TreeMap)</h3>
+    <p class="muted">أسئلة السيكشن الخاصة بالشابتر ده مع الحل خطوة بخطوة، وفي الآخر أسئلة مهمة للمراجعة السريعة. حلّي على ورقة الأول وبعدين افتحي الإجابة.<span class="tr">حلّي قبل ما تفتحي الحل.</span></p>
+    <div class="qa-list">
+<div class="qb"><p><b>Q1.</b> Trace the output:<br><pre class="qa-pre">Map&lt;String, Integer&gt; m = new HashMap&lt;&gt;();
+m.put(&quot;A&quot;, 1); m.put(&quot;B&quot;, 2); m.put(&quot;A&quot;, 3);
+System.out.println(m.size() + &quot; &quot; + m.get(&quot;A&quot;) + &quot; &quot; + m.containsKey(&quot;C&quot;));</pre></p><details class="ans"><summary>Show answer</summary><div class="solbody"><p><b>Output:</b> <code>2 3 false</code></p><p>Putting the same key "A" again replaces its value (1 → 3); size counts unique keys (2). Key "C" is not present, so containsKey returns false.</p></div></details></div>
+<div class="qb"><p><b>Q2.</b> Trace the keys and values printed:<br><pre class="qa-pre">TreeMap&lt;Integer, String&gt; t = new TreeMap&lt;&gt;();
+t.put(30, &quot;C&quot;); t.put(10, &quot;A&quot;); t.put(20, &quot;B&quot;); t.put(10, &quot;Z&quot;);
+System.out.println(t.keySet() + &quot; &quot; + t.values());</pre></p><details class="ans"><summary>Show answer</summary><div class="solbody"><p><b>Output:</b> <code>[10, 20, 30] [Z, B, C]</code></p><p>TreeMap sorts keys in natural ascending order. Key 10 is inserted again with new value "Z", replacing "A". keySet/values follow the sorted key order.</p></div></details></div>
+<div class="qb"><p><b>Q3.</b> Compare HashMap, LinkedHashMap and TreeMap (order, null keys, complexity).</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p><b>HashMap:</b> no order, allows one null key, O(1) average get/put. <b>LinkedHashMap:</b> insertion order (or access order when constructed with <code>new LinkedHashMap&lt;&gt;(16, 0.75f, true)</code>), allows one null key, O(1) average. <b>TreeMap:</b> sorted by natural order/comparator, no null key (NPE), O(log n) get/put, implements SortedMap/NavigableMap.</p></div></details></div>
+<div class="qb"><p><b>Q4.</b> Write two ways to iterate over a Map and print every key with its value.</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p>Using <code>entrySet()</code>:</p><pre class="qa-pre">for (Map.Entry&lt;K, V&gt; e : map.entrySet())
+    System.out.println(e.getKey() + &quot; = &quot; + e.getValue());</pre><p>Or using <code>keySet()</code>:</p><pre class="qa-pre">for (K key : map.keySet())
+    System.out.println(key + &quot; = &quot; + map.get(key));</pre><p><code>entrySet()</code> is usually faster because it avoids a second lookup for each key. Values alone can be visited with <code>map.values()</code>.</p></div></details></div>
+<div class="qb"><p><b>Q5.</b> A class is used as a HashMap key, and after inserting it the key object's field used in <code>hashCode()</code> is changed. What goes wrong?</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p>The key's hash changes, so <code>get()</code>/<code>remove()</code> look in a different bucket and cannot find the entry (appears "lost"). Keys should be immutable, or at least their equals/hashCode fields must not change while in the map. Also equal keys must have equal hash codes.</p></div></details></div>
+    </div>
+    <div class="iq">
+      <h4>⭐ أسئلة مهمة (Important questions)</h4>
+      <p class="muted">أسئلة متكررة في الامتحانات — جرّبي تحلّيها لوحدك الأول وبعدين افتحي الإجابة.</p>
+<div class="qb imp"><p><b>Imp 1.</b> What is the difference between Map and Set/List? Does Map extend Collection?</b></p><details class="ans"><summary>Show answer</summary><div class="solbody"><p>List and Set store single elements and extend Collection. Map stores key→value pairs, keys are unique, and it does <b>not</b> extend Collection (it has keySet(), values(), entrySet() views instead).</p></div></details></div><div class="qb imp"><p><b>Imp 2.</b> What are capacity and load factor in HashMap, and when does resizing happen?</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p>Capacity = number of buckets (default 16); load factor = how full allowed before resizing (default 0.75). When size &gt; capacity × load factor, HashMap roughly doubles capacity and rehashes entries.</p></div></details></div><div class="qb imp"><p><b>Imp 3.</b> What is the difference between <code>keySet()</code>, <code>values()</code> and <code>entrySet()</code>?</b></p><details class="ans"><summary>Show answer</summary><div class="solbody"><p><code>keySet()</code> returns a Set of keys, <code>values()</code> returns a Collection of values (duplicates possible), <code>entrySet()</code> returns a Set of Map.Entry key-value pairs — best for iterating both key and value together.</p></div></details></div><div class="qb imp"><p><b>Imp 4.</b> How does LinkedHashMap's access-order mode work?</b></p><details class="ans"><summary>Show answer</summary><div class="solbody"><p>With <code>new LinkedHashMap&lt;&gt;(16, 0.75f, true)</code>, calling <code>get</code>/<code>put</code> moves the accessed entry to the end (most recently used last). This is the base of simple LRU caches (remove eldest first).</p></div></details></div><div class="qb imp"><p><b>Imp 5.</b> Why is TReeMap not allowing a null key, while HashMap does?</b></p><details class="ans"><summary>Show answer</summary><div class="solbody"><p>TreeMap compares keys with compareTo/comparator to keep them sorted; null cannot be compared → NullPointerException. HashMap uses hashCode and handles a null key specially in bucket 0.</p></div></details></div>
+    </div>
+  </div>
+
 </section>
 
 <!-- ================= CODE LAB ================= -->
@@ -5233,19 +5558,98 @@ public int pop() {
 </script>
 <script>
 (function(){
-  /* ---------- sidebar contents, studied progress, back to top ---------- */
+  /* ---------- sidebar contents, studied progress, study reminder, back to top ---------- */
   const KEY='studied:'+(location.pathname.split('/').filter(Boolean)[0]||'site');try{if(!localStorage.getItem(KEY)&&localStorage.getItem('netStudied'))localStorage.setItem(KEY,localStorage.getItem('netStudied'));}catch(e){}let done={};
   try{done=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){}
   const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(done));}catch(e){}};
+  const reduce=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
   let n=0;
+
+  /* ---------- study reminder card ---------- */
+  let rem=null,remTimer=null;
+  function hideReminder(){
+    if(remTimer){clearTimeout(remTimer);remTimer=null;}
+    if(rem){rem.classList.remove('show');rem._target=null;}
+    document.documentElement.classList.remove('study-reminder-open');
+  }
+  function remEl(){
+    if(rem)return rem;
+    rem=document.createElement('div');rem.id='studyReminder';rem.className='study-reminder';
+    rem.setAttribute('role','status');rem.setAttribute('aria-live','polite');
+    document.body.appendChild(rem);return rem;
+  }
+  function findQA(sec){
+    if(!sec)return null;
+    let qa=sec.querySelector('.section-qa');
+    if(qa)return qa;
+    qa=document.querySelector('.section-qa');
+    if(qa)return qa;
+    return document.getElementById('v-bank')||null;
+  }
+  function scrollToQA(sec,important){
+    const qa=findQA(sec);if(!qa)return;
+    const isQA=qa.classList.contains('section-qa');
+    let target=important&&qa.querySelector('.iq')?qa.querySelector('.iq'):qa;
+    if(!isQA){target=important&&qa.querySelector('.iq')?qa.querySelector('.iq'):(qa.querySelector('.block')||qa);}
+    const view=qa.closest('section.view')||qa;
+    const run=()=>{
+      target.scrollIntoView({behavior:reduce()?'auto':'smooth',block:'start'});
+      if(isQA||target.classList.contains('iq')){
+        target.classList.remove('flash');void target.offsetWidth;target.classList.add('flash');
+      }
+    };
+    if(view&&view.hidden){
+      const id=view.id.replace(/^v-/,'');
+      const tab=document.querySelector('nav.tabs button[data-v="'+id+'"]');
+      if(tab){tab.click();setTimeout(run,60);return;}
+    }
+    run();
+  }
+  function chapterDone(sec){
+    if(!sec)return false;
+    const btns=[...sec.querySelectorAll('.studied-row .studied')];
+    return btns.length>0&&btns.every(b=>!!done[b.dataset.key]);
+  }
+  function showReminder(sec,kind){
+    const el=remEl(),qa=findQA(sec),bank=qa&&!qa.classList.contains('section-qa');
+    const hasIQ=qa&&qa.querySelector('.iq');
+    let title,body,cta,important=false;
+    if(kind==='complete'){title='🎉 خلّصت الفصل كله!';body='قبل الامتحان: راجعي الأسئلة المهمة والأسئلة المحلولة في آخر الفصل عشان تثبّتي المعلومة.';cta=hasIQ?'راجعي الأسئلة المهمة':'راجعي الأسئلة';important=!!hasIQ;}
+    else if(kind==='complete-qa'){title='🎉 برافو! خلّصت الفصل والأسئلة!';body='آخر خطوة: راجعي الأسئلة المهمة ⭐ قبل ما تقفلي الفصل.';cta=hasIQ?'راجعي الأسئلة المهمة':'راجعي الأسئلة';important=!!hasIQ;}
+    else if(kind==='qa-done'){title='🎉 برافو! خلّصت أسئلة السيكشن';body='لو لسه فاضل وقت، راجعي الأسئلة المهمة ⭐ عشان تثبتي المعلومة أكتر.';cta='راجعي الأسئلة المهمة';important=true;}
+    else if(bank){title='📌 فكّرت تحلّي الأسئلة؟';body='قبل ما تكملي الفصل ده، ياريت تحلّي أسئلة بنك الأسئلة عشان تثبّتي المعلومة.';cta='افتحي بنك الأسئلة';}
+    else{title='📌 فكّرت تحلّي الأسئلة؟';body='قبل ما تكملي الفصل ده، حلّي أسئلة السيكشن اللي في آخره عشان تثبّتي المعلومة.';cta='حلّي أسئلة السيكشن ↓';}
+    el.innerHTML='<div class="sr-card"><div class="sr-txt"><b class="sr-title">'+title+'</b><span class="sr-body">'+body+'</span></div><div class="sr-actions"><button type="button" class="sr-cta">'+cta+'</button><button type="button" class="sr-close" aria-label="إغلاق التذكير">✕</button></div></div>';
+    el._target={sec:sec,important:important};
+    el.querySelector('.sr-cta').addEventListener('click',()=>{const t=el._target;hideReminder();if(t)scrollToQA(t.sec,t.important);});
+    el.querySelector('.sr-close').addEventListener('click',hideReminder);
+    el.classList.add('show');
+    document.documentElement.classList.add('study-reminder-open');
+    clearTimeout(remTimer);
+    remTimer=setTimeout(hideReminder,9000);
+  }
+
   document.querySelectorAll('section.view .block > h3').forEach(h=>{
     const b=h.parentElement;if(!b.id)b.id='s'+(++n);
-    const key=b.closest('section').id+'|'+h.textContent.trim();
+    const sec=b.closest('section');
+    const key=sec.id+'|'+h.textContent.trim();
+    const isQA=b.classList.contains('section-qa');
     const t=document.createElement('span');t.className='h3t';while(h.firstChild)t.appendChild(h.firstChild);h.appendChild(t);
     const btn=document.createElement('button');btn.type='button';btn.className='studied';btn.dataset.key=key;
     const paint=()=>{btn.setAttribute('aria-pressed',!!done[key]);btn.textContent=done[key]?'✓ Studied':'☐ Mark as studied';h.classList.toggle('isdone',!!done[key]);};
-    btn.addEventListener('click',()=>{if(done[key])delete done[key];else done[key]=1;save();paint();build();toast(done[key]?'✓ Marked as studied · اتعلّم إنه اتذاكر':'Unmarked · اتشال من المذاكر');});
-    const row=document.createElement('div');row.className='studied-row';row.innerHTML='<span>Finished this part?<span class="tr">خلصتي الجزء ده؟</span></span>';row.appendChild(btn);b.appendChild(row);const badge=document.createElement('span');badge.className='h3done';badge.textContent='✓ Studied';h.appendChild(badge);paint();
+    btn.addEventListener('click',()=>{
+      if(done[key])delete done[key];else done[key]=1;
+      save();paint();build();
+      if(!done[key]){hideReminder();toast('Unmarked · اتشال من المذاكرة');return;}
+      toast(isQA?'🎉 أسئلة السيكشن اتذاكرت':'✓ Marked as studied · اتعلّم إنه اتذاكر');
+      const all=chapterDone(sec);
+      if(all)showReminder(sec,isQA?'complete-qa':'complete');
+      else if(isQA)showReminder(sec,'qa-done');
+      else showReminder(sec,'normal');
+    });
+    const row=document.createElement('div');row.className='studied-row';
+    row.innerHTML=(isQA?'<span>Finished these questions?<span class="tr">خلصتي الأسئلة دي؟</span></span>':'<span>Finished this part?<span class="tr">خلصتي الجزء ده؟</span></span>');
+    row.appendChild(btn);b.appendChild(row);const badge=document.createElement('span');badge.className='h3done';badge.textContent='✓ Studied';h.appendChild(badge);paint();
   });
   function toast(t){let el=document.getElementById('toast');if(!el){el=document.createElement('div');el.id='toast';el.className='toast';el.setAttribute('role','status');document.body.appendChild(el);}el.textContent=t;el.classList.add('show');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('show'),1800);}
   const toc=document.getElementById('toc');let obs;
@@ -5263,13 +5667,14 @@ public int pop() {
     obs=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting)toc.querySelectorAll('.toc-in a').forEach(a=>a.classList.toggle('cur',a.dataset.id===en.target.id));});},{rootMargin:'-80px 0px -70% 0px'});
     hs.forEach(h=>obs.observe(h.parentElement));
   }
-  document.querySelectorAll('nav.tabs button').forEach(b=>b.addEventListener('click',()=>setTimeout(build,0)));
+  document.querySelectorAll('nav.tabs button').forEach(b=>b.addEventListener('click',()=>{hideReminder();setTimeout(build,0)}));
   build();
   const top=document.createElement('button');top.type='button';top.className='totop';top.textContent='↑ Top';
   top.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));document.body.appendChild(top);
   addEventListener('scroll',()=>top.classList.toggle('show',scrollY>700),{passive:true});
 })();
 </script>
+
 
 
 

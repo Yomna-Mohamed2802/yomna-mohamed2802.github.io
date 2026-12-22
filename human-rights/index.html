@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Human Rights &amp; Computing Ethics</title>
-<meta name="site-version" content="hr-2026-12-21-r5">
+<meta name="site-version" content="hr-2026-12-21-r6">
 <script>
 (function(){
   /* auto-update: if the server has a newer version than this cached copy, reload once */
   try{
-    var cur='hr-2026-12-21-r5';
+    var cur='hr-2026-12-21-r6';
     fetch(location.pathname+'?nocache='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():'';}).then(function(t){
       var m=t.match(/name="site-version" content="([^"]+)"/);
       if(m&&m[1]!==cur&&!sessionStorage.getItem('reloaded-'+m[1])){sessionStorage.setItem('reloaded-'+m[1],'1');location.reload();}
@@ -1508,6 +1508,50 @@ html[data-study-theme="aurora"] body{background:radial-gradient(60% 36% at 50% 0
 :root[data-study-theme="rose"] .notes-actions .notes-danger{color:var(--bad)!important;border-color:color-mix(in srgb,var(--bad) 50%,var(--fg))!important}
 
 </style>
+<style id="round3-style">
+/* ---------- round 3: section questions at chapter end + study reminder ---------- */
+.block.section-qa{border:1px solid color-mix(in srgb,var(--accent,var(--k)) 45%,var(--line));background:linear-gradient(180deg,color-mix(in srgb,var(--accent,var(--k)) 7%,var(--panel)),var(--panel));box-shadow:0 6px 22px color-mix(in srgb,var(--g1,var(--k)) 10%,transparent)}
+.block.section-qa>h3{color:var(--k)}
+.block.section-qa .qa-list{margin-top:.4rem}
+.block.section-qa .iq{margin-top:1rem;padding-top:.8rem;border-top:1px dashed var(--line)}
+.block.section-qa .iq h4{margin:0 0 .25rem;font:800 1rem/1.4 var(--f-display);color:var(--k)}
+.qb{border-top:1px solid var(--line);padding:.6rem 0;min-width:0}
+.qb:first-child{border-top:0}
+.qb>p{margin:.1rem 0 .35rem;font-weight:600}
+.qb.imp{background:color-mix(in srgb,var(--accent,var(--k)) 6%,transparent);border:1px solid color-mix(in srgb,var(--accent,var(--k)) 30%,var(--line));border-radius:8px;padding:.6rem .75rem;margin:.5rem 0}
+.qb details.ans{margin:.3rem 0 .2rem}
+.qb details.ans summary,.block.section-qa details.ans summary{cursor:pointer;font-weight:700;color:var(--k)}
+.qb .solbody,.block.section-qa .solbody{padding:.45rem .1rem .2rem;min-width:0}
+.qb .solbody p,.block.section-qa .solbody p{margin:.4rem 0}
+.qa-pre{font:0.84rem/1.6 var(--f-mono,ui-monospace,monospace);background:var(--code,var(--bg));border:1px solid var(--line);border-radius:6px;padding:.65rem .85rem;margin:.45rem 0;overflow-x:auto;white-space:pre-wrap;overflow-wrap:anywhere;direction:ltr;text-align:left;max-width:100%}
+.section-qa.flash,.qa-flash.flash{animation:qaflash 1.7s ease-out}
+@keyframes qaflash{0%{box-shadow:0 0 0 4px color-mix(in srgb,var(--k) 65%,transparent)}100%{box-shadow:0 0 0 0 transparent}}
+.studied-row .studied{white-space:nowrap}
+
+/* reminder card */
+#studyReminder{position:fixed;left:50%;bottom:calc(76px + env(safe-area-inset-bottom,0px));width:min(430px,calc(100vw - 24px));z-index:72;visibility:hidden;opacity:0;pointer-events:none;transform:translate(-50%,14px);transition:opacity .22s ease,transform .22s ease,visibility 0s linear .22s}
+#studyReminder.show{visibility:visible;opacity:1;pointer-events:auto;transform:translate(-50%,0);transition:opacity .22s ease,transform .22s ease,visibility 0s}
+#studyReminder .sr-card{display:flex;flex-direction:column;gap:.55rem;background:var(--panel);color:var(--fg);border:1px solid color-mix(in srgb,var(--k,var(--accent)) 55%,var(--line));border-left:5px solid var(--k,var(--accent));border-radius:12px;padding:.7rem .85rem;box-shadow:0 14px 40px rgba(0,0,0,.32);direction:rtl;text-align:right;font-family:var(--f-ar,var(--f-body))}
+#studyReminder .sr-txt{display:flex;flex-direction:column;gap:.18rem;min-width:0}
+#studyReminder .sr-title{font:800 .95rem/1.45 var(--f-ar,var(--f-display));color:var(--fg)}
+#studyReminder .sr-body{font:500 .84rem/1.65 var(--f-ar,var(--f-body));color:var(--muted)}
+#studyReminder .sr-actions{display:flex;gap:.5rem;align-items:center;justify-content:space-between;flex-wrap:wrap}
+#studyReminder .sr-cta{all:unset;cursor:pointer;font:700 .82rem/1 var(--f-ar,var(--f-body));color:#fff;background:var(--k,var(--accent));padding:.55rem .85rem;border-radius:99px;box-shadow:0 4px 14px color-mix(in srgb,var(--k,var(--accent)) 35%,transparent)}
+#studyReminder .sr-cta:hover{filter:brightness(1.08)}
+#studyReminder .sr-close{all:unset;cursor:pointer;flex:0 0 auto;font:700 .9rem/1 var(--f-body);color:var(--muted);padding:.45rem .55rem;border-radius:99px;border:1px solid var(--line)}
+#studyReminder .sr-close:hover{color:var(--fg);border-color:var(--k,var(--accent))}
+#studyReminder button:focus-visible{outline:2px solid var(--c3,var(--k,var(--accent)));outline-offset:2px}
+html.study-reminder-open .totop{opacity:0!important;pointer-events:none!important}
+@media (prefers-reduced-motion:reduce){#studyReminder{transition:none!important}.section-qa.flash,.qa-flash.flash{animation:none!important}}
+@media (max-width:480px){
+  .studied-row{gap:.5rem}
+  .studied-row>span{min-width:0;flex:1 1 150px}
+  #studyReminder{bottom:calc(72px + env(safe-area-inset-bottom,0px))}
+  #studyReminder .sr-title{font-size:.9rem}
+  #studyReminder .sr-body{font-size:.8rem}
+}
+</style>
+
 
 </head>
 <body>
@@ -3333,19 +3377,98 @@ Privacy → Excessive data collection → Minimize data → Collection controls 
 </script>
 <script>
 (function(){
-  /* ---------- sidebar contents, studied progress, back to top ---------- */
+  /* ---------- sidebar contents, studied progress, study reminder, back to top ---------- */
   const KEY='studied:'+(location.pathname.split('/').filter(Boolean)[0]||'site');try{if(!localStorage.getItem(KEY)&&localStorage.getItem('netStudied'))localStorage.setItem(KEY,localStorage.getItem('netStudied'));}catch(e){}let done={};
   try{done=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){}
   const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(done));}catch(e){}};
+  const reduce=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
   let n=0;
+
+  /* ---------- study reminder card ---------- */
+  let rem=null,remTimer=null;
+  function hideReminder(){
+    if(remTimer){clearTimeout(remTimer);remTimer=null;}
+    if(rem){rem.classList.remove('show');rem._target=null;}
+    document.documentElement.classList.remove('study-reminder-open');
+  }
+  function remEl(){
+    if(rem)return rem;
+    rem=document.createElement('div');rem.id='studyReminder';rem.className='study-reminder';
+    rem.setAttribute('role','status');rem.setAttribute('aria-live','polite');
+    document.body.appendChild(rem);return rem;
+  }
+  function findQA(sec){
+    if(!sec)return null;
+    let qa=sec.querySelector('.section-qa');
+    if(qa)return qa;
+    qa=document.querySelector('.section-qa');
+    if(qa)return qa;
+    return document.getElementById('v-bank')||null;
+  }
+  function scrollToQA(sec,important){
+    const qa=findQA(sec);if(!qa)return;
+    const isQA=qa.classList.contains('section-qa');
+    let target=important&&qa.querySelector('.iq')?qa.querySelector('.iq'):qa;
+    if(!isQA){target=important&&qa.querySelector('.iq')?qa.querySelector('.iq'):(qa.querySelector('.block')||qa);}
+    const view=qa.closest('section.view')||qa;
+    const run=()=>{
+      target.scrollIntoView({behavior:reduce()?'auto':'smooth',block:'start'});
+      if(isQA||target.classList.contains('iq')){
+        target.classList.remove('flash');void target.offsetWidth;target.classList.add('flash');
+      }
+    };
+    if(view&&view.hidden){
+      const id=view.id.replace(/^v-/,'');
+      const tab=document.querySelector('nav.tabs button[data-v="'+id+'"]');
+      if(tab){tab.click();setTimeout(run,60);return;}
+    }
+    run();
+  }
+  function chapterDone(sec){
+    if(!sec)return false;
+    const btns=[...sec.querySelectorAll('.studied-row .studied')];
+    return btns.length>0&&btns.every(b=>!!done[b.dataset.key]);
+  }
+  function showReminder(sec,kind){
+    const el=remEl(),qa=findQA(sec),bank=qa&&!qa.classList.contains('section-qa');
+    const hasIQ=qa&&qa.querySelector('.iq');
+    let title,body,cta,important=false;
+    if(kind==='complete'){title='🎉 خلّصت الفصل كله!';body='قبل الامتحان: راجعي الأسئلة المهمة والأسئلة المحلولة في آخر الفصل عشان تثبّتي المعلومة.';cta=hasIQ?'راجعي الأسئلة المهمة':'راجعي الأسئلة';important=!!hasIQ;}
+    else if(kind==='complete-qa'){title='🎉 برافو! خلّصت الفصل والأسئلة!';body='آخر خطوة: راجعي الأسئلة المهمة ⭐ قبل ما تقفلي الفصل.';cta=hasIQ?'راجعي الأسئلة المهمة':'راجعي الأسئلة';important=!!hasIQ;}
+    else if(kind==='qa-done'){title='🎉 برافو! خلّصت أسئلة السيكشن';body='لو لسه فاضل وقت، راجعي الأسئلة المهمة ⭐ عشان تثبتي المعلومة أكتر.';cta='راجعي الأسئلة المهمة';important=true;}
+    else if(bank){title='📌 فكّرت تحلّي الأسئلة؟';body='قبل ما تكملي الفصل ده، ياريت تحلّي أسئلة بنك الأسئلة عشان تثبّتي المعلومة.';cta='افتحي بنك الأسئلة';}
+    else{title='📌 فكّرت تحلّي الأسئلة؟';body='قبل ما تكملي الفصل ده، حلّي أسئلة السيكشن اللي في آخره عشان تثبّتي المعلومة.';cta='حلّي أسئلة السيكشن ↓';}
+    el.innerHTML='<div class="sr-card"><div class="sr-txt"><b class="sr-title">'+title+'</b><span class="sr-body">'+body+'</span></div><div class="sr-actions"><button type="button" class="sr-cta">'+cta+'</button><button type="button" class="sr-close" aria-label="إغلاق التذكير">✕</button></div></div>';
+    el._target={sec:sec,important:important};
+    el.querySelector('.sr-cta').addEventListener('click',()=>{const t=el._target;hideReminder();if(t)scrollToQA(t.sec,t.important);});
+    el.querySelector('.sr-close').addEventListener('click',hideReminder);
+    el.classList.add('show');
+    document.documentElement.classList.add('study-reminder-open');
+    clearTimeout(remTimer);
+    remTimer=setTimeout(hideReminder,9000);
+  }
+
   document.querySelectorAll('section.view .block > h3').forEach(h=>{
     const b=h.parentElement;if(!b.id)b.id='s'+(++n);
-    const key=b.closest('section').id+'|'+h.textContent.trim();
+    const sec=b.closest('section');
+    const key=sec.id+'|'+h.textContent.trim();
+    const isQA=b.classList.contains('section-qa');
     const t=document.createElement('span');t.className='h3t';while(h.firstChild)t.appendChild(h.firstChild);h.appendChild(t);
     const btn=document.createElement('button');btn.type='button';btn.className='studied';btn.dataset.key=key;
     const paint=()=>{btn.setAttribute('aria-pressed',!!done[key]);btn.textContent=done[key]?'✓ Studied':'☐ Mark as studied';h.classList.toggle('isdone',!!done[key]);};
-    btn.addEventListener('click',()=>{if(done[key])delete done[key];else done[key]=1;save();paint();build();toast(done[key]?'✓ Marked as studied · اتعلّم إنه اتذاكر':'Unmarked · اتشال من المذاكر');});
-    const row=document.createElement('div');row.className='studied-row';row.innerHTML='<span>Finished this part?<span class="tr">خلصتي الجزء ده؟</span></span>';row.appendChild(btn);b.appendChild(row);const badge=document.createElement('span');badge.className='h3done';badge.textContent='✓ Studied';h.appendChild(badge);paint();
+    btn.addEventListener('click',()=>{
+      if(done[key])delete done[key];else done[key]=1;
+      save();paint();build();
+      if(!done[key]){hideReminder();toast('Unmarked · اتشال من المذاكرة');return;}
+      toast(isQA?'🎉 أسئلة السيكشن اتذاكرت':'✓ Marked as studied · اتعلّم إنه اتذاكر');
+      const all=chapterDone(sec);
+      if(all)showReminder(sec,isQA?'complete-qa':'complete');
+      else if(isQA)showReminder(sec,'qa-done');
+      else showReminder(sec,'normal');
+    });
+    const row=document.createElement('div');row.className='studied-row';
+    row.innerHTML=(isQA?'<span>Finished these questions?<span class="tr">خلصتي الأسئلة دي؟</span></span>':'<span>Finished this part?<span class="tr">خلصتي الجزء ده؟</span></span>');
+    row.appendChild(btn);b.appendChild(row);const badge=document.createElement('span');badge.className='h3done';badge.textContent='✓ Studied';h.appendChild(badge);paint();
   });
   function toast(t){let el=document.getElementById('toast');if(!el){el=document.createElement('div');el.id='toast';el.className='toast';el.setAttribute('role','status');document.body.appendChild(el);}el.textContent=t;el.classList.add('show');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('show'),1800);}
   const toc=document.getElementById('toc');let obs;
@@ -3363,13 +3486,14 @@ Privacy → Excessive data collection → Minimize data → Collection controls 
     obs=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting)toc.querySelectorAll('.toc-in a').forEach(a=>a.classList.toggle('cur',a.dataset.id===en.target.id));});},{rootMargin:'-80px 0px -70% 0px'});
     hs.forEach(h=>obs.observe(h.parentElement));
   }
-  document.querySelectorAll('nav.tabs button').forEach(b=>b.addEventListener('click',()=>setTimeout(build,0)));
+  document.querySelectorAll('nav.tabs button').forEach(b=>b.addEventListener('click',()=>{hideReminder();setTimeout(build,0)}));
   build();
   const top=document.createElement('button');top.type='button';top.className='totop';top.textContent='↑ Top';
   top.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));document.body.appendChild(top);
   addEventListener('scroll',()=>top.classList.toggle('show',scrollY>700),{passive:true});
 })();
 </script>
+
 <script>
 (function(){
   /* keep the selected section tab visible in the horizontally scrolling tab bar */

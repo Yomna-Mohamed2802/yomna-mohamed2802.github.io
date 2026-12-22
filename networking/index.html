@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ملخص أم سميحة لتجنب الفضيحة</title>
-<meta name="site-version" content="2026-12-21-r45">
+<meta name="site-version" content="2026-12-21-r46">
 <script>
 (function(){
   /* auto-update: if the server has a newer version than this cached copy, reload once */
   try{
-    var cur='2026-12-21-r45';
+    var cur='2026-12-21-r46';
     fetch(location.pathname+'?nocache='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():'';}).then(function(t){
       var m=t.match(/name="site-version" content="([^"]+)"/);
       if(m&&m[1]!==cur&&!sessionStorage.getItem('reloaded-'+m[1])){sessionStorage.setItem('reloaded-'+m[1],'1');location.reload();}
@@ -1471,6 +1471,50 @@ html[data-study-theme="aurora"] body{background:radial-gradient(60% 36% at 50% 0
 :root[data-study-theme="rose"] .notes-actions .notes-danger{color:var(--bad)!important;border-color:color-mix(in srgb,var(--bad) 50%,var(--fg))!important}
 
 </style>
+<style id="round3-style">
+/* ---------- round 3: section questions at chapter end + study reminder ---------- */
+.block.section-qa{border:1px solid color-mix(in srgb,var(--accent,var(--k)) 45%,var(--line));background:linear-gradient(180deg,color-mix(in srgb,var(--accent,var(--k)) 7%,var(--panel)),var(--panel));box-shadow:0 6px 22px color-mix(in srgb,var(--g1,var(--k)) 10%,transparent)}
+.block.section-qa>h3{color:var(--k)}
+.block.section-qa .qa-list{margin-top:.4rem}
+.block.section-qa .iq{margin-top:1rem;padding-top:.8rem;border-top:1px dashed var(--line)}
+.block.section-qa .iq h4{margin:0 0 .25rem;font:800 1rem/1.4 var(--f-display);color:var(--k)}
+.qb{border-top:1px solid var(--line);padding:.6rem 0;min-width:0}
+.qb:first-child{border-top:0}
+.qb>p{margin:.1rem 0 .35rem;font-weight:600}
+.qb.imp{background:color-mix(in srgb,var(--accent,var(--k)) 6%,transparent);border:1px solid color-mix(in srgb,var(--accent,var(--k)) 30%,var(--line));border-radius:8px;padding:.6rem .75rem;margin:.5rem 0}
+.qb details.ans{margin:.3rem 0 .2rem}
+.qb details.ans summary,.block.section-qa details.ans summary{cursor:pointer;font-weight:700;color:var(--k)}
+.qb .solbody,.block.section-qa .solbody{padding:.45rem .1rem .2rem;min-width:0}
+.qb .solbody p,.block.section-qa .solbody p{margin:.4rem 0}
+.qa-pre{font:0.84rem/1.6 var(--f-mono,ui-monospace,monospace);background:var(--code,var(--bg));border:1px solid var(--line);border-radius:6px;padding:.65rem .85rem;margin:.45rem 0;overflow-x:auto;white-space:pre-wrap;overflow-wrap:anywhere;direction:ltr;text-align:left;max-width:100%}
+.section-qa.flash,.qa-flash.flash{animation:qaflash 1.7s ease-out}
+@keyframes qaflash{0%{box-shadow:0 0 0 4px color-mix(in srgb,var(--k) 65%,transparent)}100%{box-shadow:0 0 0 0 transparent}}
+.studied-row .studied{white-space:nowrap}
+
+/* reminder card */
+#studyReminder{position:fixed;left:50%;bottom:calc(76px + env(safe-area-inset-bottom,0px));width:min(430px,calc(100vw - 24px));z-index:72;visibility:hidden;opacity:0;pointer-events:none;transform:translate(-50%,14px);transition:opacity .22s ease,transform .22s ease,visibility 0s linear .22s}
+#studyReminder.show{visibility:visible;opacity:1;pointer-events:auto;transform:translate(-50%,0);transition:opacity .22s ease,transform .22s ease,visibility 0s}
+#studyReminder .sr-card{display:flex;flex-direction:column;gap:.55rem;background:var(--panel);color:var(--fg);border:1px solid color-mix(in srgb,var(--k,var(--accent)) 55%,var(--line));border-left:5px solid var(--k,var(--accent));border-radius:12px;padding:.7rem .85rem;box-shadow:0 14px 40px rgba(0,0,0,.32);direction:rtl;text-align:right;font-family:var(--f-ar,var(--f-body))}
+#studyReminder .sr-txt{display:flex;flex-direction:column;gap:.18rem;min-width:0}
+#studyReminder .sr-title{font:800 .95rem/1.45 var(--f-ar,var(--f-display));color:var(--fg)}
+#studyReminder .sr-body{font:500 .84rem/1.65 var(--f-ar,var(--f-body));color:var(--muted)}
+#studyReminder .sr-actions{display:flex;gap:.5rem;align-items:center;justify-content:space-between;flex-wrap:wrap}
+#studyReminder .sr-cta{all:unset;cursor:pointer;font:700 .82rem/1 var(--f-ar,var(--f-body));color:#fff;background:var(--k,var(--accent));padding:.55rem .85rem;border-radius:99px;box-shadow:0 4px 14px color-mix(in srgb,var(--k,var(--accent)) 35%,transparent)}
+#studyReminder .sr-cta:hover{filter:brightness(1.08)}
+#studyReminder .sr-close{all:unset;cursor:pointer;flex:0 0 auto;font:700 .9rem/1 var(--f-body);color:var(--muted);padding:.45rem .55rem;border-radius:99px;border:1px solid var(--line)}
+#studyReminder .sr-close:hover{color:var(--fg);border-color:var(--k,var(--accent))}
+#studyReminder button:focus-visible{outline:2px solid var(--c3,var(--k,var(--accent)));outline-offset:2px}
+html.study-reminder-open .totop{opacity:0!important;pointer-events:none!important}
+@media (prefers-reduced-motion:reduce){#studyReminder{transition:none!important}.section-qa.flash,.qa-flash.flash{animation:none!important}}
+@media (max-width:480px){
+  .studied-row{gap:.5rem}
+  .studied-row>span{min-width:0;flex:1 1 150px}
+  #studyReminder{bottom:calc(72px + env(safe-area-inset-bottom,0px))}
+  #studyReminder .sr-title{font-size:.9rem}
+  #studyReminder .sr-body{font-size:.8rem}
+}
+</style>
+
 
 <header class="top"><div class="wrap">
   <a class="hub-back" href="../">← All subjects</a>
@@ -1686,6 +1730,27 @@ PC&gt; <b>ping 192.168.1.11</b>
 Reply from 192.168.1.11: bytes=32 time&lt;1ms TTL=128   (x4)</pre>
     </div></details>
     <div class="watchrow"><span class="wl">فيديو بالعربي يشرح الحل</span><div class="wbtns"><a class="watch" href="https://www.youtube.com/watch?v=_ifRgCb8o60" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span>الفرق بين Hub و Switch و Router عمليًا<small>11:57</small></span></a><a class="watch" href="https://www.youtube.com/watch?v=zjmHvjHscz0" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span>مقدمة Packet Tracer وبناء شبكة<small>19:58</small></span></a></div></div>
+  </div>
+
+
+  <div class="block section-qa" data-section-qa="v-ch1" id="secqa-v-ch1">
+    <h3>📝 أسئلة السيكشن — Chapter 1 · Networking Fundamentals</h3>
+    <p class="muted">أسئلة السيكشن الخاصة بالشابتر ده (اختيار من متعدد + صح وغلط + أسئلة مقالية) مع الإجابة والشرح، وفي الآخر أسئلة مهمة للمراجعة السريعة. حلّي الأول وبعدين افتحي الإجابة.<span class="tr">حلّي قبل ما تفتحي الحل.</span></p>
+    <div class="qa-list">
+<div class="qb"><p><b>Q1.</b> What is a computer network? What are the main benefits of networking?</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p>A computer network is a set of devices (nodes) connected by communication links so they can exchange data and share resources. Benefits: <b>resource sharing</b> (printers, files, Internet), <b>communication</b> (email, video, chat), <b>centralized data</b> management and backup, <b>cost reduction</b>, and increased productivity.</p></div></details></div>
+<div class="qb"><p><b>Q2.</b> What are the main components of a network? Give an example of each.</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p><b>End devices (hosts):</b> computers, laptops, phones, printers — the devices that send/receive data. <b>Intermediary devices:</b> switches, routers, wireless access points, firewalls — they forward and control traffic. <b>Network media:</b> copper cable, fiber optic, wireless (radio waves). <b>Services:</b> web, email, file sharing, DNS; <b>protocols</b> are the rules that govern communication.</p></div></details></div>
+<div class="qb"><p><b>Q3.</b> Explain the four characteristics of a network.</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p><b>Fault tolerance:</b> the network keeps working (or recovers quickly) when a link/device fails, e.g. by using redundant paths. <b>Scalability:</b> it can grow to add users, nodes and new services without losing performance. <b>Quality of Service (QoS):</b> giving priority to important traffic (voice/video) so it arrives with acceptable delay and jitter. <b>Security:</b> protecting data and devices (authentication, encryption, firewalls).</p></div></details></div>
+<div class="qb"><p><b>Q4.</b> Compare Star, Bus, Ring and Mesh topologies. Which is most common in LANs today?</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p><b>Star:</b> all devices connect to a central switch/hub; easy to add/remove devices and one cable failure affects only one device, but the central device is a single point of failure. <b>Bus:</b> all devices share one backbone cable with terminators; cheap but a break kills the whole network. <b>Ring:</b> each device connects to two neighbours in a closed loop; a break can disrupt the ring. <b>Mesh:</b> every device connects to many others; very fault tolerant but expensive and hard to manage. The <b>star topology</b> (with a switch as the center) is the most common in modern LANs.</p></div></details></div>
+<div class="qb"><p><b>Q5.</b> Compare LAN, MAN and WAN. Give an example of each.</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p><b>LAN</b> (Local Area Network): covers a room, building or campus (e.g., school lab); owned by one organization, high speed, low error rate, uses Ehternet/UTP or Wi-Fi. <b>MAN</b> (Metropolitan Area Network): covers a city (e.g., a city-wide cable TV or bank branches network). <b>WAN</b> (Wide Area Network): covers countries or the whole world (e.g., the Internet, company branch links); usually uses links leased from service providers and has higher cost and delay.</p></div></details></div>
+<div class="qb"><p><b>Q6.</b> Compare peer-to-peer and client–server networks.</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p><b>Peer-to-peer:</b> all devices are equal and can share resources directly; cheap, easy to set up, no central administration, but less secure and hard to scale. <b>Client–server:</b> dedicated servers provide services (files, web, email, authentication) to clients; centralized management and better security/scalability, but the server is a single point of failure and costs more.</p></div></details></div>
+<div class="qb"><p><b>Q7.</b> What is a protocol? What are its three elements? Why do we need protocols?</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p>A protocol is a set of rules that governs how data is exchanged between devices. Its elements are <b>syntax</b> (format/structure of data), <b>semantics</b> (meaning and how to handle each field), and <b>timing</b> (when to send and how fast). Without shared protocols, devices from different vendors could not understand each other.</p></div></details></div>
+<div class="qb"><p><b>Q8.</b> Compare a switch and a router (and a hub).</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p><b>Hub</b> (Layer 1): repeats bits out of all ports — one collision domain, inefficient. <b>Switch</b> (Layer 2): connects devices in the same LAN and forwards frames based on the <b>destination MAC address</b>, only to the intended port; each port is its own collision domain. <b>Router</b> (Layer 3): connects different networks (e.g., LAN to Internet) and forwards packets based on the <b>destination IP address</b>, choosing the best path.</p></div></details></div>
+    </div>
+    <div class="iq">
+      <h4>⭐ أسئلة مهمة (Important questions)</h4>
+      <p class="muted">أسئلة متكررة في الامتحانات — جرّبي تحلّيها لوحدك الأول وبعدين افتحي الإجابة.</p>
+<div class="qb imp"><p><b>Imp 1.</b> Define network, node and communication link.</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p>A <b>network</b> is a set of devices connected by communication links to exchange data and share resources. Each connected device is a <b>node</b> (host or networking device), and the <b>communication link</b> is the medium carrying the data (copper, fiber, wireless).</p></div></details></div><div class="qb imp"><p><b>Imp 2.</b> List the four network characteristics and one sentence for each.</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p><b>Fault tolerance</b> (keeps working when a component fails), <b>scalability</b> (grows easily without degrading performance), <b>QoS</b> (manages delay/loss priorities for important traffic), <b>security</b> (protects data and devices from unauthorized access).</p></div></details></div><div class="qb imp"><p><b>Imp 3.</b> Which topology is most common in LANs and why?</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p><b>Star topology</b> with a central switch: easy to add/remove devices, a faulty cable affects only one host, and it is easy to troubleshoot. The central switch is a single point of failure, which is reduced by redundant design.</p></div></details></div><div class="qb imp"><p><b>Imp 4.</b> Difference between LAN and WAN?</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p><b>LAN</b> covers a small area (room/building/campus), is owned by one organization, high speed and low cost. <b>WAN</b> covers a large geographic area (city/country/global) and usually uses links leased from a service provider, lower speed and higher cost.</p></div></details></div><div class="qb imp"><p><b>Imp 5.</b> Explain the difference between bandwidth and throughput.</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p><b>Bandwidth</b> is the theoretical maximum capacity of a link (e.g., 1 Gbps). <b>Throughput</b> is the actual data transferred in a given time, which is lower than bandwidth because of overhead, congestion and errors.</p></div></details></div>
+    </div>
   </div>
 
 </section>
@@ -2022,6 +2087,29 @@ Server service: HTTP (Port 80)</pre>
     <div class="watchrow"><span class="wl">فيديو بالعربي يشرح الحل</span><div class="wbtns"><a class="watch" href="https://www.youtube.com/watch?v=pmfcdmHHYe4" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span>Encapsulation و Decapsulation<small>1:52</small></span></a><a class="watch" href="https://www.youtube.com/watch?v=61kRxdZ5p-o" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span>شرح OSI والسبع طبقات<small>20:11</small></span></a></div></div>
   </div>
 
+
+  <div class="block section-qa" data-section-qa="v-ch2" id="secqa-v-ch2">
+    <h3>📝 أسئلة السيكشن — Chapter 2 · The OSI Model</h3>
+    <p class="muted">أسئلة السيكشن الخاصة بالشابتر ده (اختيار من متعدد + صح وغلط + أسئلة مقالية) مع الإجابة والشرح، وفي الآخر أسئلة مهمة للمراجعة السريعة. حلّي الأول وبعدين افتحي الإجابة.<span class="tr">حلّي قبل ما تفتحي الحل.</span></p>
+    <div class="qa-list">
+<div class="qb"><p><b>Q1.</b> Why was the OSI model created? Why is a layered model useful?</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p>Early networks used proprietary vendor solutions and could not work together. ISO created the <b>OSI (Open Systems Interconnection)</b> model as a 7-layer reference to standardize network communication. Layering splits complex communication into independent pieces, so each layer can be designed and changed without affecting the others (interoperability, easier troubleshooting and learning).</p></div></details></div>
+<div class="qb"><p><b>Q2.</b> List the 7 OSI layers from top to bottom. What is a mnemonic?</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p><b>7 Application, 6 Presentation, 5 Session, 4 Transport, 3 Network, 2 Data Link, 1 Physical</b> (or bottom-up: Physical, Data Link, Network, Transport, Session, Presentation, Application). Mnemonics: “All People Seem To Need Data Processing” (top-down) or “Please Do Not Throw Sausage Pizza Away” (bottom-up).</p></div></details></div>
+<div class="qb"><p><b>Q3.</b> Give the main function of each OSI layer.</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p><b>7 Application:</b> interface between the user/applications and network services (HTTP, FTP, SMTP, DNS). <b>6 Presentation:</b> translation/format (ASCII ↔ EBCDIC, JPEG), encryption, compression. <b>5 Session:</b> opens, manages and closes sessions/dialogues (login to logout). <b>4 Transport:</b> process-to-process delivery with ports; segmentation/reassembly (segments for TCP, datagrams for UDP); flow and error control. <b>3 Network:</b> logical addressing (IP addresses) and path selection/routing (packets). <b>2 Data Link:</b> frames, MAC/physical addressing, access to media and hop-to-hop delivery (LLC + MAC sublayers). <b>1 Physical:</b> raw bits over the medium (cables, voltages, pins, signals).</p></div></details></div>
+<div class="qb"><p><b>Q4.</b> What are the PDU names and the devices/protocols at each OSI layer?</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p>7 Application → Data; 6 Presentation → Data; 5 Session → Data; 4 Transport → <b>Segment</b> (TCP) / Datagram (UDP); 3 Network → <b>Packet</b>; 2 Data Link → <b>Frame</b>; 1 Physical → <b>Bits</b>. Devices/protocols: Application: HTTP, FTP, SMTP, DNS; Presentation: SSL/TLS, JPEG, MPEG; Session: NetBIOS, RPC; Transport: TCP/UDP; Network: IP, ICMP, routers; Data Link: Ethernet, switches, bridges, NIC; Physical: hubs, repeaters, modems, cables.</p></div></details></div>
+<div class="qb"><p><b>Q5.</b> Explain encapsulation and de-encapsulation.</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p><b>Encapsulation</b> happens at the sender as data goes <b>down</b> the stack: each layer adds its own header (and a trailer at the data link layer). Application data → Transport adds port numbers (segment) → Network adds source/destination IP (packet) → Data Link adds MAC addresses + FCS trailer (frame) → Physical converts to bits. <b>De-encapsulation</b> is the reverse at the receiver: each layer removes its header as data goes <b>up</b>, until the application receives the data.</p></div></details></div>
+<div class="qb"><p><b>Q6.</b> Compare the OSI model and the TCP/IP model.</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p>OSI is a 7-layer reference/theoretical model; TCP/IP is a practical 4-layer model used by the Internet. TCP/IP layers: <b>Application</b> (= OSI 5 + 6 + 7), <b>Transport</b> (= OSI 4), <b>Internet</b> (= OSI 3), <b>Network Access</b> (= OSI 1 + 2). OSI was developed first by ISO; TCP/IP was developed by DARPA/US DoD and is the one actually implemented.</p></div></details></div>
+<div class="qb"><p><b>Q7.</b> What are unicast, multicast, broadcast and anycast?</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p><b>Unicast:</b> one sender to one specific receiver (e.g., browsing a website). <b>Multicast:</b> one sender to a specific group of receivers (e.g., video streaming to subscribers). <b>Broadcast:</b> one sender to all devices on the network (e.g., ARP request). <b>Anycast:</b> one sender to the nearest member of a group of servers (used by DNS root servers / CDNs).</p></div></details></div>
+<div class="qb"><p><b>Q8.</b> What is a collision domain and a broadcast domain? Which devices separate them?</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p>A <b>collision domain</b> is a segment where two devices sending at the same time can collide; a <b>hub</b> keeps all ports in one collision domain, while each <b>switch</b> port is its own collision domain. A <b>broadcast domain</b> is the set of devices that receive a broadcast frame; switches forward broadcasts to all ports in the same VLAN, and <b>routers</b> (or VLANs/Layer 3 devices) separate broadcast domains.</p></div></details></div>
+<div class="qb"><p><b>Q9.</b> Compare circuit switching and packet switching (and message switching).</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p><b>Circuit switching</b> reserves a dedicated path for the whole call (like the old telephone network) — guaranteed bandwidth but inefficient use of the link. <b>Packet switching</b> splits data into packets that are sent independently and can take different routes (like the Internet) — efficient and flexible, but packets may arrive out of order or be lost. <b>Message switching</b> sends the whole message store-and-forward from node to node (no dedicated path, no splitting).</p></div></details></div>
+<div class="qb"><p><b>Q10.</b> At which OSI layer do these work: encryption, routing, flow control, MAC addressing, end-to-end reliable delivery, compression?</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p>Encryption/compression → <b>Presentation (6)</b>; routing/logical addressing → <b>Network (3)</b>; MAC addressing/framing → <b>Data Link (2)</b>; end-to-end reliable delivery + flow control + segmentation → <b>Transport (4)</b>; session establishment → <b>Session (5)</b>; raw bit transmission → <b>Physical (1)</b>.</p></div></details></div>
+    </div>
+    <div class="iq">
+      <h4>⭐ أسئلة مهمة (Important questions)</h4>
+      <p class="muted">أسئلة متكررة في الامتحانات — جرّبي تحلّيها لوحدك الأول وبعدين افتحي الإجابة.</p>
+<div class="qb imp"><p><b>Imp 1.</b> Name the 7 layers of OSI in order.</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p>Application, Presentation, Session, Transport, Network, Data Link, Physical (top to bottom).</p></div></details></div><div class="qb imp"><p><b>Imp 2.</b> What are the PDUs of Transport, Network, Data Link and Physical?</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p>Transport → segment (TCP) / datagram (UDP); Network → packet; Data Link → frame; Physical → bits.</p></div></details></div><div class="qb imp"><p><b>Imp 3.</b> Which OSI layer does: encryption, routing, flow control, MAC addressing?</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p>Encryption → Presentation; routing → Network; flow control → Transport; MAC addressing → Data Link.</p></div></details></div><div class="qb imp"><p><b>Imp 4.</b> Compare TCP and UDP.</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p><b>TCP</b> is connection-oriented (3-way handshake), reliable (ACKs, retransmission, sequencing), has flow control and is slower. <b>UDP</b> is connectionless, unreliable (best-effort, no ordering), no flow control, small header and faster — used for VoIP, streaming, DNS, games.</p></div></details></div><div class="qb imp"><p><b>Imp 5.</b> How do the 7 OSI layers map to the 4 TCP/IP layers?</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p>Application (OSI 5+6+7: Session, Presentation, Application), Transport (OSI 4), Internet (OSI 3), Network Access (OSI 1+2).</p></div></details></div>
+    </div>
+  </div>
+
 </section>
 
 <!-- ================= CH3 ================= -->
@@ -2220,6 +2308,42 @@ PC&gt; <b>ping 192.168.1.20</b>    (same subnet: success)
 PC&gt; <b>ping 192.168.1.70</b>    (other subnet: fails without a router)</pre>
     </div></details>
     <div class="watchrow"><span class="wl">فيديو بالعربي يشرح الحل</span><div class="wbtns"><a class="watch" href="https://www.youtube.com/watch?v=LCTZ1kJvC70" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span>الـ Subnetting خطوة بخطوة (جزء 1)<small>21:35</small></span></a><a class="watch" href="https://www.youtube.com/watch?v=ClXJcwg_JCk" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span>أمثلة Subnetting على Class C و B<small>20:21</small></span></a></div></div>
+  </div>
+
+
+  <div class="block section-qa" data-section-qa="v-ch3" id="secqa-v-ch3">
+    <h3>📝 أسئلة السيكشن — Chapter 3 · TCP/IP & IPv4 Addressing (Subnetting)</h3>
+    <p class="muted">أسئلة السيكشن الخاصة بالشابتر ده (اختيار من متعدد + صح وغلط + أسئلة مقالية) مع الإجابة والشرح، وفي الآخر أسئلة مهمة للمراجعة السريعة. حلّي الأول وبعدين افتحي الإجابة.<span class="tr">حلّي قبل ما تفتحي الحل.</span></p>
+    <div class="qa-list">
+<div class="qb"><p><b>MCQ 1.</b> How many usable hosts does a /27 subnet provide?<br>(a) 32<br>(b) 62<br>(c) 30<br>(d) 28</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p><b>Answer: (c) 30.</b></p><p>A /27 leaves 32 − 27 = 5 host bits → 2⁵ = 32 addresses. Subtract the network and broadcast addresses: 32 − 2 = <b>30 usable hosts</b>.</p></div></details></div>
+<div class="qb"><p><b>MCQ 2.</b> What is the smallest subnet mask that supports 60 hosts?<br>(a) /25<br>(b) /27<br>(c) /28<br>(d) /26</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p><b>Answer: (d) /26.</b></p><p>We need at least 60 hosts: the mask must give 2ʰ − 2 ≥ 60. /26 gives 2⁶ − 2 = <b>62 ≥ 60</b>, while /27 gives only 30. (/25 also works but is larger than necessary.)</p></div></details></div>
+<div class="qb"><p><b>MCQ 3.</b> Which address is a valid host address in 192.168.1.64/26?<br>(a) 192.168.1.65<br>(b) 192.168.1.63<br>(c) 192.168.1.64<br>(d) 192.168.1.127</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p><b>Answer: (a) 192.168.1.65.</b></p><p>192.168.1.64/26 is the block 192.168.1.64 – 192.168.1.127 (size 64). The network address is .64 and the broadcast is .127, so usable hosts are <b>.65 – .126</b>.</p></div></details></div>
+<div class="qb"><p><b>MCQ 11.</b> When IPv4 addressing is manually configured on a web server, which property of the IPv4 configuration identifies the network and host portion for an IPv4 address?<br>(a) DNS server address<br>(b) Subnet mask<br>(c) Default gateway<br>(d) DHCP server address</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p><b>Answer: (b) Subnet mask.</b></p><p>The <b>subnet mask</b> separates the network bits from the host bits (combined with the address it gives the network address). DNS resolves names, the gateway forwards traffic outside the subnet, and DHCP assigns addresses automatically.</p></div></details></div>
+<div class="qb"><p><b>MCQ 14.</b> What is the wildcard mask of 255.255.255.192?<br>(a) 0.0.0.127<br>(b) 0.0.0.31<br>(c) 0.0.0.15<br>(d) 0.0.0.63</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p><b>Answer: (d) 0.0.0.63.</b></p><p>The wildcard mask is the inverse of the subnet mask: 255.255.255.255 − 255.255.255.192 = <b>0.0.0.63</b>.</p></div></details></div>
+<div class="qb"><p><b>Q6.</b> Given the address 172.16.37.45/27, find: the subnet mask, network address, broadcast address, first and last usable host, and number of usable hosts.</p><details class="ans"><summary>Show answer</summary><div class="solbody"><pre class="qa-pre">Mask /27  = 255.255.255.224
+Block size = 256 - 224 = 32
+Subnets: .0, .32, .64, .96 ...
+37 falls in the .32 block -&gt; network 172.16.37.32
+Broadcast = 172.16.37.63
+First usable = 172.16.37.33
+Last usable  = 172.16.37.62
+Usable hosts = 2^5 - 2 = 30</pre></div></details></div>
+<div class="qb"><p><b>Q7.</b> Subnet 192.168.1.0/24 into 4 equal subnets. Give the network, mask, and usable host range of each.</p><details class="ans"><summary>Show answer</summary><div class="solbody"><pre class="qa-pre">Need 4 subnets -&gt; borrow 2 bits (2^2 = 4)
+New prefix = /26 -&gt; mask 255.255.255.192 (block 64)
+
+1) 192.168.1.0/26    hosts .1   - .62   broadcast .63
+2) 192.168.1.64/26   hosts .65  - .126  broadcast .127
+3) 192.168.1.128/26  hosts .129 - .190  broadcast .191
+4) 192.168.1.192/26  hosts .193 - .254  broadcast .255</pre></div></details></div>
+<div class="qb"><p><b>Q8.</b> What is VLSM? Why is it better than fixed-length subnetting? Give an example.</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p><b>VLSM (Variable Length Subnet Mask)</b> lets different subnets use different prefix lengths so each subnet gets only the addresses it needs. Example: 192.168.1.0/24 for a 100-host LAN (need /25), a 50-host LAN (/26), and a 20-host LAN (/27). Fixed-length subnets would waste addresses. VLSM is the idea behind classless addressing (CIDR); assign the largest subnets first.</p></div></details></div>
+<div class="qb"><p><b>Q9.</b> What is the default class of 10.0.0.1, 172.16.5.1, 192.168.1.1? What are the private address ranges?</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p><b>10.x.x.x</b> → Class A (private 10.0.0.0/8); <b>172.16–172.31.x.x</b> → Class B (private 172.16.0.0/12); <b>192.168.x.x</b> → Class C (private 192.168.0.0/16). Private addresses are not routed on the Internet; they need NAT to access it. They are not unique worldwide.</p></div></details></div>
+<div class="qb"><p><b>Q10.</b> A PC with IP 192.168.10.50/26 wants to reach 192.168.10.80. Does it send the packet to its default gateway or directly to the destination? Explain.</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p>192.168.10.50/26 is in block 192.168.10.0 – 192.168.10.63. The destination 192.168.10.80 is in block 192.168.10.64 – 192.168.10.127. They are in <b>different subnets</b>, so the PC sends the packet to its <b>default gateway</b>. (If the destination were 192.168.10.60, it would be local and sent directly using ARP.)</p></div></details></div>
+    </div>
+    <div class="iq">
+      <h4>⭐ أسئلة مهمة (Important questions)</h4>
+      <p class="muted">أسئلة متكررة في الامتحانات — جرّبي تحلّيها لوحدك الأول وبعدين افتحي الإجابة.</p>
+<div class="qb imp"><p><b>Imp 1.</b> How many usable hosts in /24, /25, /26, /27, /28, /30?</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p>/24: 254 · /25: 126 · /26: 62 · /27: 30 · /28: 14 · /30: 2 (formula 2ʰ − 2).</p></div></details></div><div class="qb imp"><p><b>Imp 2.</b> What is the subnet mask of /26 and its block size?</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p>255.255.255.192; block size = 256 − 192 = 64 (subnets start at 0, 64, 128, 192).</p></div></details></div><div class="qb imp"><p><b>Imp 3.</b> Find the network, broadcast and usable range for 192.168.1.130/26.</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p>Block 128: network 192.168.1.128, broadcast 192.168.1.191, usable hosts .129 – .190 (62 hosts).</p></div></details></div><div class="qb imp"><p><b>Imp 4.</b> What is a wildcard mask? Give the wildcard mask of 255.255.255.240.</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p>It is the inverse of the subnet mask (255.255.255.255 − mask), used in ACLs/OSPF statements. For /28 (255.255.255.240) → 0.0.0.15.</p></div></details></div><div class="qb imp"><p><b>Imp 5.</b> What is the difference between a subnet mask and a default gateway?</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p>The subnet mask tells the host which part of the address is the network and which part is the host. The default gateway is the router IP the host sends traffic to when the destination is outside its subnet.</p></div></details></div><div class="qb imp"><p><b>Imp 6.</b> How do you convert 192.168.10.0/24 into 8 subnets?</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p>Borrow 3 bits → /27 (mask 255.255.255.224, block 32), giving 8 subnets: .0, .32, .64, .96, .128, .160, .192, .224, each with 30 usable hosts.</p></div></details></div>
+    </div>
   </div>
 
 </section>
@@ -2662,6 +2786,41 @@ VLAN 99 = NATIVE (no PCs)</pre>
     <div class="watchrow"><span class="wl">فيديو بالعربي يشرح الحل</span><div class="wbtns"><a class="watch" href="https://www.youtube.com/watch?v=OhHxc6QCwYw" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span>VLAN: Access و Trunk بمثال عملي<small>7:43</small></span></a><a class="watch" href="https://www.youtube.com/watch?v=QyQrUol9DHI" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span>VLAN من الصفر + Trunk و 802.1Q<small>16:05</small></span></a></div></div>
   </div>
 
+
+  <div class="block section-qa" data-section-qa="v-ch4" id="secqa-v-ch4">
+    <h3>📝 أسئلة السيكشن — Chapter 4 · Switching (VLANs, Trunks, STP)</h3>
+    <p class="muted">أسئلة السيكشن الخاصة بالشابتر ده (اختيار من متعدد + صح وغلط + أسئلة مقالية) مع الإجابة والشرح، وفي الآخر أسئلة مهمة للمراجعة السريعة. حلّي الأول وبعدين افتحي الإجابة.<span class="tr">حلّي قبل ما تفتحي الحل.</span></p>
+    <div class="qa-list">
+<div class="qb"><p><b>MCQ 4.</b> Which command or key combination allows a user to return to the previous level in the command hierarchy?<br>(a) end<br>(b) exit<br>(c) Ctrl-Z<br>(d) Ctrl-C</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p><b>Answer: (b) exit.</b></p><p><b>exit</b> moves back one level (e.g., from interface config mode to global config mode). <code>end</code> (or Ctrl-Z) returns directly to privileged EXEC mode.</p></div></details></div>
+<div class="qb"><p><b>MCQ 5.</b> In which VLAN are all switch ports by default?<br>(a) VLAN 0<br>(b) VLAN 1<br>(c) VLAN 99<br>(d) VLAN 1002</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p><b>Answer: (b) VLAN 1.</b></p><p>Every new switch port starts assigned to the default VLAN, <b>VLAN 1</b>, until you assign it to another VLAN.</p></div></details></div>
+<div class="qb"><p><b>MCQ 6.</b> Which command creates VLAN 10 in global configuration mode?<br>(a) interface vlan 10<br>(b) vlan 10<br>(c) switchport vlan 10<br>(d) create vlan 10</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p><b>Answer: (b) vlan 10.</b></p><p>In global config mode, <b><code>vlan 10</code></b> creates VLAN 10. Then on the port you assign it with <code>switchport access vlan 10</code>.</p></div></details></div>
+<div class="qb"><p><b>MCQ 7.</b> How is the STP root bridge selected?<br>(a) Highest MAC address<br>(b) Highest priority number<br>(c) Lowest bridge ID<br>(d) The fastest port</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p><b>Answer: (c) Lowest bridge ID.</b></p><p>The root bridge is the switch with the <b>lowest bridge ID</b> = priority + MAC address (default priority 32768; ties are broken by the lowest MAC).</p></div></details></div>
+<div class="qb"><p><b>MCQ 8.</b> What is the main purpose of Spanning Tree Protocol (STP)?<br>(a) Prevent Layer 2 switching loops<br>(b) Increase IP address capacity<br>(c) Assign VLAN IDs<br>(d) Encrypt trunk links</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p><b>Answer: (a) Prevent Layer 2 switching loops.</b></p><p>STP blocks redundant switch ports so there is exactly one active path between switches, preventing <b>Layer 2 loops</b> and broadcast storms.</p></div></details></div>
+<div class="qb"><p><b>MCQ 9.</b> What command is used to verify the condition of the switch interfaces, including the status of the interfaces and a configured IP address?<br>(a) ipconfig<br>(b) ping<br>(c) traceroute<br>(d) show ip interface brief</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p><b>Answer: (d) show ip interface brief.</b></p><p><b><code>show ip interface brief</code></b> prints a short table: interface, IP address, status (up/down) and protocol. <code>ipconfig</code> is for hosts, ping/traceroute test connectivity.</p></div></details></div>
+<div class="qb"><p><b>MCQ 10.</b> What command will prevent all unencrypted passwords from displaying in plain text in a configuration file?<br>(a) (config)# enable password secret<br>(b) (config)# enable secret Secret_Password<br>(c) (config-line)# password secret<br>(d) (config)# service password-encryption</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p><b>Answer: (d) (config)# service password-encryption.</b></p><p><b><code>service password-encryption</code></b> encrypts all plaintext passwords stored in the configuration (except the enable secret, which is already hashed). <code>enable secret</code> only protects privileged EXEC mode.</p></div></details></div>
+<div class="qb"><p><b>MCQ 20.</b> Which subinterface config is correct for VLAN 10 in router-on-a-stick?<br>(a) interface g0/0.10 → switchport access vlan 10<br>(b) interface vlan 10 → encapsulation dot1Q<br>(c) interface g0/0.10 → encapsulation dot1Q 10 → ip address ...<br>(d) interface g0/0 → vlan 10</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p><b>Answer: (c) interface g0/0.10 → encapsulation dot1Q 10 → ip address ....</b></p><p>Create the subinterface <code>interface g0/0.10</code>, tag it with <b><code>encapsulation dot1Q 10</code></b>, then assign <code>ip address ...</code>. Switchport commands belong on switches, not on router subinterfaces.</p></div></details></div>
+<div class="qb"><p><b>T/F 1.</b> Hosts in different VLANs can communicate without any Layer 3 device. <i>(True / False)</i></p><details class="ans"><summary>Show answer</summary><div class="solbody"><p><b>Answer: False.</b></p><p>Each VLAN is a separate broadcast domain. Hosts in different VLANs need a <b>Layer 3 device</b> (router or Layer 3 switch) to route between them.</p></div></details></div>
+<div class="qb"><p><b>T/F 2.</b> A trunk link can carry traffic for multiple VLANs. <i>(True / False)</i></p><details class="ans"><summary>Show answer</summary><div class="solbody"><p><b>Answer: True.</b></p><p>A trunk carries frames from several VLANs on the same link, tagging each frame with its VLAN ID using <b>802.1Q</b>.</p></div></details></div>
+<div class="qb"><p><b>T/F 3.</b> If you delete a VLAN, the ports assigned to it keep working in VLAN 1. <i>(True / False)</i></p><details class="ans"><summary>Show answer</summary><div class="solbody"><p><b>Answer: False.</b></p><p>The ports remain assigned to the deleted VLAN and become <b>inactive</b>; they do not automatically return to VLAN 1. You must reassign them manually.</p></div></details></div>
+<div class="qb"><p><b>T/F 4.</b> VLAN 1 and VLANs 1002–1005 can be deleted. <i>(True / False)</i></p><details class="ans"><summary>Show answer</summary><div class="solbody"><p><b>Answer: False.</b></p><p>VLAN 1 is the default VLAN and VLANs 1002–1005 are reserved (defaults in the curriculum) — they <b>cannot be deleted</b>.</p></div></details></div>
+<div class="qb"><p><b>T/F 5.</b> Spanning Tree Protocol prevents Layer 2 loops. <i>(True / False)</i></p><details class="ans"><summary>Show answer</summary><div class="solbody"><p><b>Answer: True.</b></p><p>STP's main job is to block redundant links and prevent Layer 2 loops and broadcast storms.</p></div></details></div>
+<div class="qb"><p><b>Q12.</b> What is a VLAN? Give two reasons to use VLANs.</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p>A <b>VLAN (Virtual LAN)</b> is a logical grouping of switch ports into a separate broadcast domain, independent of physical location. Reasons: <b>security</b> (separate departments, e.g. HR vs students), <b>reduce broadcast traffic</b> (smaller broadcast domains), logical grouping by function, and easier performance/management. Traffic between VLANs needs a router or Layer 3 switch.</p></div></details></div>
+<div class="qb"><p><b>Q13.</b> What is the difference between an access port and a trunk port?</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p><b>Access port:</b> belongs to one VLAN and carries untagged frames for end devices (PCs, printers). <b>Trunk port:</b> carries traffic for multiple VLANs between switches (or switch → router in router-on-a-stick) and tags frames with <b>802.1Q</b> VLAN IDs (native VLAN frames are untagged).</p></div></details></div>
+<div class="qb"><p><b>Q14.</b> What is the router-on-a-stick design? How many physical interfaces?</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p>One physical router interface (e.g., g0/0) is connected to a switch trunk port and split into subinterfaces (g0/0.10, g0/0.20 …). Each subinterface is configured with <code>encapsulation dot1Q &lt;vlan-id&gt;</code> and an IP address that acts as the default gateway for that VLAN. Only <b>one physical router interface</b> is needed, but it can be a bottleneck for inter-VLAN traffic.</p></div></details></div>
+<div class="qb"><p><b>Q15.</b> Describe the STP port states and what a root port, designated port and blocked port are.</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p>STP has several states/roles: in classic STP: <b>Blocking → Listening → Learning → Forwarding</b> (or Disabled). The <b>root port (RP)</b> is the port on a non-root switch with the lowest cost to the root bridge. <b>Designated ports (DP)</b> forward traffic for each segment (one per segment). All other ports are <b>non-designated</b> and blocked to break the loop. One root bridge is elected per spanning tree (lowest bridge ID).</p></div></details></div>
+<div class="qb"><p><b>Q16.</b> How does a switch learn MAC addresses? What is a MAC address table?</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p>The switch builds a <b>MAC address table</b> (just like our Map chapter) mapping MAC address → port. When a frame arrives, it <b>learns</b> the source MAC on the incoming port. Then it <b>forwards</b> the frame only out the port toward the destination MAC (if known); if the destination is unknown or broadcast, it <b>floods</b> it out all ports in the same VLAN (except the incoming one). Entries age out after a time.</p></div></details></div>
+    </div>
+    <div class="iq">
+      <h4>⭐ أسئلة مهمة (Important questions)</h4>
+      <p class="muted">أسئلة متكررة في الامتحانات — جرّبي تحلّيها لوحدك الأول وبعدين افتحي الإجابة.</p>
+<div class="qb imp"><p><b>Imp 1.</b> What is the default VLAN? Can VLAN 1 be deleted?</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p>VLAN 1 is the default VLAN for all ports and cannot be deleted (VLANs 1002–1005 are reserved too).</p></div></details></div><div class="qb imp"><p><b>Imp 2.</b> Write the commands to create VLAN 20, name it, and put port f0/5 in it.</p><details class="ans"><summary>Show answer</summary><div class="solbody"><pre class="qa-pre">SW(config)# vlan 20
+SW(config-vlan)# name Sales
+SW(config)# interface f0/5
+SW(config-if)# switchport mode access
+SW(config-if)# switchport access vlan 20</pre></div></details></div><div class="qb imp"><p><b>Imp 3.</b> How do hosts in VLAN 10 reach hosts in VLAN 20?</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p>Through a Layer 3 device (router or L3 switch). A router-on-a-stick uses subinterfaces with <code>encapsulation dot1Q 10/20</code> and IP addresses as gateways; an L3 switch uses SVIs (<code>interface vlan 10</code>) and <code>ip routing</code>.</p></div></details></div><div class="qb imp"><p><b>Imp 4.</b> Which STP switch becomes the root bridge?</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p>The switch with the lowest bridge ID (priority + MAC address); default priority 32768, lowest MAC breaks ties.</p></div></details></div><div class="qb imp"><p><b>Imp 5.</b> How does a trunk carry multiple VLANs? What is the native VLAN?</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p>Each frame gets an 802.1Q tag with its VLAN ID. The native VLAN (VLAN 1 by default) is the only VLAN whose frames are sent untagged on the trunk; both ends of the trunk must agree on the native VLAN.</p></div></details></div><div class="qb imp"><p><b>Imp 6.</b> What happens to ports assigned to a VLAN that is deleted?</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p>They become inactive until you reassign them to an existing VLAN; they do not switch back to VLAN 1 automatically.</p></div></details></div>
+    </div>
+  </div>
+
 </section>
 
 <!-- ================= CH5 ================= -->
@@ -3052,6 +3211,39 @@ PC1&gt; <b>ping 40.0.0.10</b></pre>
     <div class="watchrow"><span class="wl">فيديو بالعربي يشرح الحل</span><div class="wbtns"><a class="watch" href="https://www.youtube.com/watch?v=qgIqlbV8nwg" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span>Static Routing عملي على Packet Tracer<small>12:31</small></span></a><a class="watch" href="https://www.youtube.com/watch?v=ej_i7zqf2cM" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span>Packet Tracer: Static و Default Routes<small>29:18</small></span></a><a class="watch" href="https://www.youtube.com/watch?v=Vf8nSvcCyZQ" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span>RIP خطوة بخطوة<small>20:52</small></span></a><a class="watch" href="https://www.youtube.com/watch?v=7n5ZrDwqNcU" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span>OSPF بالتفصيل<small>19:23</small></span></a></div></div>
   </div>
 
+
+  <div class="block section-qa" data-section-qa="v-ch5" id="secqa-v-ch5">
+    <h3>📝 أسئلة السيكشن — Chapter 5 · Routing (Static, Default, RIP, OSPF)</h3>
+    <p class="muted">أسئلة السيكشن الخاصة بالشابتر ده (اختيار من متعدد + صح وغلط + أسئلة مقالية) مع الإجابة والشرح، وفي الآخر أسئلة مهمة للمراجعة السريعة. حلّي الأول وبعدين افتحي الإجابة.<span class="tr">حلّي قبل ما تفتحي الحل.</span></p>
+    <div class="qa-list">
+<div class="qb"><p><b>MCQ 12.</b> What is the purpose of a default gateway on a PC?<br>(a) To translate IPv4 into a MAC address permanently<br>(b) To send traffic to destinations outside the local subnet<br>(c) To assign the PC a hostname<br>(d) To block broadcast traffic</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p><b>Answer: (b) To send traffic to destinations outside the local subnet.</b></p><p>The default gateway sends traffic whose destination is <b>outside the local subnet</b> to the router. Traffic inside the same subnet is delivered directly using ARP to find the MAC address.</p></div></details></div>
+<div class="qb"><p><b>MCQ 13.</b> What does the code C mean in show ip route?<br>(a) Static<br>(b) OSPF<br>(c) Directly connected<br>(d) Candidate default</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p><b>Answer: (c) Directly connected.</b></p><p>In the routing table: <b>C = connected</b> (directly attached network), S = static, O = OSPF, L = local, S* = candidate default.</p></div></details></div>
+<div class="qb"><p><b>MCQ 15.</b> What is the OSPF metric?<br>(a) Hop count<br>(b) Delay only<br>(c) Cost, based on bandwidth<br>(d) Load</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p><b>Answer: (c) Cost, based on bandwidth.</b></p><p>OSPF uses <b>cost</b>, calculated from the reference bandwidth divided by the interface bandwidth. Lower cost = better path. (RIP uses hop count.)</p></div></details></div>
+<div class="qb"><p><b>MCQ 19.</b> Which command configures a default route?<br>(a) ip route 0.0.0.0 0.0.0.0 10.0.0.2<br>(b) default-route 10.0.0.2<br>(c) ip default 10.0.0.2<br>(d) ip route 255.255.255.255 0.0.0.0 10.0.0.2</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p><b>Answer: (a) ip route 0.0.0.0 0.0.0.0 10.0.0.2.</b></p><p>A default route is a static route to <b>0.0.0.0 0.0.0.0</b> followed by the next-hop address: <code>ip route 0.0.0.0 0.0.0.0 10.0.0.2</code>.</p></div></details></div>
+<div class="qb"><p><b>T/F 6.</b> Static routes automatically adapt when the topology changes. <i>(True / False)</i></p><details class="ans"><summary>Show answer</summary><div class="solbody"><p><b>Answer: False.</b></p><p>Static routes are written manually and do not change themselves. <b>Dynamic routing</b> protocols adapt to topology changes.</p></div></details></div>
+<div class="qb"><p><b>T/F 7.</b> RIPv1 supports VLSM. <i>(True / False)</i></p><details class="ans"><summary>Show answer</summary><div class="solbody"><p><b>Answer: False.</b></p><p>RIPv1 is classful and does not send subnet masks in its updates, so it does not support VLSM. <b>RIPv2</b> supports VLSM (sends the mask).</p></div></details></div>
+<div class="qb"><p><b>T/F 8.</b> OSPF uses areas, and area 0 is the backbone. <i>(True / False)</i></p><details class="ans"><summary>Show answer</summary><div class="solbody"><p><b>Answer: True.</b></p><p>OSPF is hierarchical: <b>Area 0</b> is the backbone area, and every other area must connect to it.</p></div></details></div>
+<div class="qb"><p><b>T/F 9.</b> The default route 0.0.0.0/0 matches every destination. <i>(True / False)</i></p><details class="ans"><summary>Show answer</summary><div class="solbody"><p><b>Answer: True.</b></p><p>0.0.0.0/0 matches every destination address, so it is used when no more specific route matches.</p></div></details></div>
+<div class="qb"><p><b>Q10.</b> What is the difference between static routing and dynamic routing?</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p><b>Static routing:</b> routes are configured manually by the administrator; they do not adapt automatically, are good for small/stable networks and have low overhead. <b>Dynamic routing:</b> a routing protocol (RIP, OSPF, EIGRP) exchanges routing information between routers and automatically updates the routing table when the topology changes.</p></div></details></div>
+<div class="qb"><p><b>Q11.</b> Compare RIP and OSPF: metric, algorithm, updates, VLSM and scalability.</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p><b>RIP:</b> distance-vector protocol, metric = <b>hop count</b> (max 15 hops = unreachable), sends the whole routing table every 30 s, slow convergence; RIPv1 is classful (no VLSM), RIPv2 supports VLSM and multicast updates. <b>OSPF:</b> link-state protocol, metric = <b>cost based on bandwidth</b>, builds the SPF tree (Dijkstra), supports VLSM/CIDR, uses areas with Area 0 as backbone, faster convergence and scales better.</p></div></details></div>
+<div class="qb"><p><b>Q12.</b> Write the commands to configure a default route and a static route on a router.</p><details class="ans"><summary>Show answer</summary><div class="solbody"><pre class="qa-pre">R1(config)# ip route 0.0.0.0 0.0.0.0 10.0.0.2      // default route
+R1(config)# ip route 192.168.20.0 255.255.255.0 10.0.0.2   // static route
+R1(config)# ip route 192.168.20.0 255.255.255.0 GigabitEthernet0/0 10.0.0.2  // exit interface + next hop</pre></div></details></div>
+<div class="qb"><p><b>Q13.</b> What is the longest-prefix-match rule?</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p>When several routes match a destination, the router chooses the route with the <b>most specific (longest) prefix</b>. For example, for 10.1.1.5, a /24 route beats a /16 route, which beats a /0 default route. Administrative distance is only used between routes with the same prefix length from different sources.</p></div></details></div>
+<div class="qb"><p><b>Q14.</b> Make a network diagram: PC in 192.168.1.0/24 → router R1 (LAN 192.168.1.1) → link 10.0.0.0/30 (R1 .2, R2 .1) → LAN 192.168.2.0/24 (R2 .1). What routes does R1 need to reach 192.168.2.0/24, and what does R2 need to reach 192.168.1.0/24?</p><details class="ans"><summary>Show answer</summary><div class="solbody"><pre class="qa-pre">On R1: ip route 192.168.2.0 255.255.255.0 10.0.0.1
+On R2: ip route 192.168.1.0 255.255.255.0 10.0.0.2
+
+Each router already knows its directly connected networks (C code in show ip route).
+For a default path to the Internet, each router could use: ip route 0.0.0.0 0.0.0.0 &lt;next-hop&gt;.</pre></div></details></div>
+<div class="qb"><p><b>Q15.</b> What are the routing table codes C, L, S, O and S*?</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p><b>C</b> = directly connected network, <b>L</b> = local interface address (/32), <b>S</b> = static route, <b>O</b> = OSPF learned route, <b>S*</b> = candidate default (static default route).</p></div></details></div>
+    </div>
+    <div class="iq">
+      <h4>⭐ أسئلة مهمة (Important questions)</h4>
+      <p class="muted">أسئلة متكررة في الامتحانات — جرّبي تحلّيها لوحدك الأول وبعدين افتحي الإجابة.</p>
+<div class="qb imp"><p><b>Imp 1.</b> What is a default route and how is it written?</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p>A default route 0.0.0.0/0 matches every destination when no more specific route exists: <code>ip route 0.0.0.0 0.0.0.0 &lt;next-hop&gt;</code>.</p></div></details></div><div class="qb imp"><p><b>Imp 2.</b> What does C mean in show ip route? What are S, O, L, S*?</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p>C = connected (directly attached), S = static, O = OSPF, L = local (/32 interface address), S* = candidate default.</p></div></details></div><div class="qb imp"><p><b>Imp 3.</b> What is the OSPF metric and what is Area 0?</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p>Cost based on bandwidth (reference bandwidth ÷ interface bandwidth). Area 0 is the OSPF backbone area; all other areas must connect to it.</p></div></details></div><div class="qb imp"><p><b>Imp 4.</b> Why doesn't RIPv1 support VLSM? Which version does?</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p>RIPv1 is classful and does not include the subnet mask in updates, so all interfaces in a network must have the same mask. RIPv2 sends the mask and supports VLSM/CIDR.</p></div></details></div><div class="qb imp"><p><b>Imp 5.</b> What is the administrative distance of a directly connected network, a static route, RIP and OSPF?</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p>Connected = 0, static = 1, OSPF = 110, RIP = 120. The lower the administrative distance, the more trusted the route source.</p></div></details></div><div class="qb imp"><p><b>Imp 6.</b> What is the difference between a routing table and a forwarding table?</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p>The routing table is the control-plane list of all known routes (from connected, static and dynamic sources) used to choose the best route. The forwarding table is the compact result used per packet to forward traffic quickly out an interface.</p></div></details></div>
+    </div>
+  </div>
+
 </section>
 
 <!-- ================= CH6 ================= -->
@@ -3401,6 +3593,32 @@ PC1&gt; <b>ping 2001:db8:acad:2::10</b></pre>
     <div class="watchrow"><span class="wl">فيديو بالعربي يشرح الحل</span><div class="wbtns"><a class="watch" href="https://www.youtube.com/watch?v=CVlCPwgWxqA" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span>IPv6 عملي على Cisco + SLAAC<small>10:28</small></span></a><a class="watch" href="https://www.youtube.com/watch?v=roH2MRE36mg" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span>DHCPv6: SLAAC و Stateless و Stateful<small>46:29</small></span></a></div></div>
   </div>
 
+
+  <div class="block section-qa" data-section-qa="v-ch6" id="secqa-v-ch6">
+    <h3>📝 أسئلة السيكشن — Chapter 6 · IPv6 Addressing</h3>
+    <p class="muted">أسئلة السيكشن الخاصة بالشابتر ده (اختيار من متعدد + صح وغلط + أسئلة مقالية) مع الإجابة والشرح، وفي الآخر أسئلة مهمة للمراجعة السريعة. حلّي الأول وبعدين افتحي الإجابة.<span class="tr">حلّي قبل ما تفتحي الحل.</span></p>
+    <div class="qa-list">
+<div class="qb"><p><b>MCQ 16.</b> How long is an IPv6 address?<br>(a) 32 bits<br>(b) 64 bits<br>(c) 128 bits<br>(d) 256 bits</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p><b>Answer: (c) 128 bits.</b></p><p>An IPv6 address is <b>128 bits</b>, written as 8 groups of 4 hex digits (16 bits each).</p></div></details></div>
+<div class="qb"><p><b>MCQ 17.</b> What is the most compressed form of 2001:0db8:0000:0000:0000:ff00:0042:8329?<br>(a) 2001:db8::ff00:42:8329<br>(b) 2001:db8:0:0:0:ff00:42:8329<br>(c) 2001:db8::ff00::8329<br>(d) 2001:db8:8:ff:42:8329</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p><b>Answer: (a) 2001:db8::ff00:42:8329.</b></p><p>Rule 1: remove leading zeros in each group (0db8→db8, 0042→42). Rule 2: replace the longest run of all-zero groups with <code>::</code> only once → <b>2001:db8::ff00:42:8329</b>. Option (c) has two “::” (invalid), (d) has the wrong groups.</p></div></details></div>
+<div class="qb"><p><b>MCQ 18.</b> Which command enables IPv6 routing on a router?<br>(a) ipv6 routing<br>(b) ipv6 enable<br>(c) ipv6 unicast-routing<br>(d) ip routing ipv6</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p><b>Answer: (c) ipv6 unicast-routing.</b></p><p>In global configuration mode, <b><code>ipv6 unicast-routing</code></b> enables IPv6 routing on the router. <code>ipv6 enable</code> only enables IPv6 on one interface.</p></div></details></div>
+<div class="qb"><p><b>Q4.</b> Why was IPv6 created? Give four improvements over IPv4.</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p>IPv4 has only 32 bits (~4.3 billion addresses) and they are exhausted. IPv6 uses <b>128 bits</b> and adds: huge address space, simpler header (faster processing), <b>built-in autoconfiguration</b> (SLAAC, no DHCP required), no broadcast (multicast instead), built-in IPsec, and better support for mobility/QoS.</p></div></details></div>
+<div class="qb"><p><b>Q5.</b> What are the three types of IPv6 addresses? Explain each.</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p><b>Unicast</b> (one-to-one, one interface): <b>GUA</b> (Global Unicast Address, starts with 2000::/3, routable on the Internet), <b>LLA</b> (Link-Local Address, fe80::/10, valid only on the local link, required on every interface), <b>ULA</b> (Unique Local, fc00::/7, private-like), and loopback (::1). <b>Multicast</b> (ff00::/8, one-to-many): e.g. all-nodes ff02::1, all-routers ff02::2, solicited-node. <b>Anycast</b> (one-to-nearest): the same address is assigned to multiple devices; traffic goes to the closest one. IPv6 has <b>no broadcast</b>.</p></div></details></div>
+<div class="qb"><p><b>Q6.</b> Write the rules for compressing an IPv6 address (and give an example).</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p><b>Rule 1:</b> omit leading zeros in each hextet (0db8 → db8; 0000 → 0). <b>Rule 2:</b> replace the longest (or only) run of consecutive all-zero hextets with <code>::</code> — it can be used <b>only once</b> in an address (otherwise the address becomes ambiguous). Example: 2001:0db8:0000:0000:0000:ff00:0042:8329 → <b>2001:db8::ff00:42:8329</b>.</p></div></details></div>
+<div class="qb"><p><b>Q7.</b> What is the prefix length of a typical IPv6 subnet? What is SLAAC and how does it work?</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p>A typical IPv6 LAN uses a <b>/64</b> prefix (the last 64 bits are the interface ID). <b>SLAAC (Stateless Address Autoconfiguration):</b> the host creates its own address without a DHCP server. It learns the /64 prefix from a Router Advertisement (RA) sent by the local router and builds the interface ID itself (EUI-64 from the MAC address or a random value), then performs duplicate address detection (DAD). By default the router also advertises itself as the default gateway in the RA.</p></div></details></div>
+<div class="qb"><p><b>Q8.</b> How do you configure IPv6 on a Cisco router interface? What enables routing?</p><details class="ans"><summary>Show answer</summary><div class="solbody"><pre class="qa-pre">R1(config)# ipv6 unicast-routing          // enable IPv6 routing globally
+R1(config)# interface gigabitEthernet0/0
+R1(config-if)# ipv6 address 2001:db8:acad:1::1/64
+R1(config-if)# ipv6 address fe80::1 link-local
+R1(config-if)# no shutdown</pre></div></details></div>
+<div class="qb"><p><b>Q9.</b> Compare DHCPv6 (stateless vs stateful) and SLAAC. What are the M and O flags in Router Advertisements?</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p><b>SLAAC</b> is stateless: the host builds its own address; no server tracks assignments. <b>Stateless DHCPv6:</b> the host gets its address by SLAAC, but asks a DHCPv6 server for extra info (DNS, domain). <b>Stateful DHCPv6:</b> a DHCPv6 server assigns and tracks the full address (like IPv4 DHCP). In the RA: <b>M = 1</b> tells hosts to use stateful DHCPv6 for addresses; <b>O = 1</b> tells hosts to get other config (DNS etc.) from a stateless DHCPv6 server.</p></div></details></div>
+    </div>
+    <div class="iq">
+      <h4>⭐ أسئلة مهمة (Important questions)</h4>
+      <p class="muted">أسئلة متكررة في الامتحانات — جرّبي تحلّيها لوحدك الأول وبعدين افتحي الإجابة.</p>
+<div class="qb imp"><p><b>Imp 1.</b> How many bits is an IPv6 address? How many hextets? How many bits per hextet?</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p>128 bits = 8 hextets of 16 bits each, written in hexadecimal.</p></div></details></div><div class="qb imp"><p><b>Imp 2.</b> Compress 2001:0db8:0000:0000:0000:ff00:0042:8329.</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p>2001:db8::ff00:42:8329 (leading zeros removed; the three zero hextets replaced by one ::).</p></div></details></div><div class="qb imp"><p><b>Imp 3.</b> What command enables IPv6 routing on a Cisco router?</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p><code>ipv6 unicast-routing</code> in global configuration mode.</p></div></details></div><div class="qb imp"><p><b>Imp 4.</b> What is the difference between a GUA and a LLA?</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p>A <b>GUA</b> (2000::/3) is globally routable on the Internet. A <b>LLA</b> (fe80::/10) is valid only on the local link and is used for neighbour discovery and as next hop; every IPv6 interface has one.</p></div></details></div><div class="qb imp"><p><b>Imp 5.</b> What is the prefix length of the all-nodes multicast and all-routers multicast addresses?</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p>All-nodes: ff02::1; all-routers: ff02::2 (link-local multicast, ff02::/16 scope).</p></div></details></div><div class="qb imp"><p><b>Imp 6.</b> Does IPv6 use broadcast?</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p>No. IPv6 has unicast, multicast and anycast only; broadcast is replaced by multicast groups such as ff02::1 (all nodes).</p></div></details></div>
+    </div>
+  </div>
+
 </section>
 
 <script>
@@ -3692,6 +3910,27 @@ SSID: Yomna-WLAN   Channel 6   WPA2-Personal/AES</pre>
       </table></div>
     </div></details>
     <div class="watchrow"><span class="wl">فيديو بالعربي يشرح الحل</span><div class="wbtns"><a class="watch" href="https://www.youtube.com/watch?v=PHO1BMIH6Uc" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span>Packet Tracer: Basic WLAN on the WLC<small>47:53</small></span></a><a class="watch" href="https://www.youtube.com/watch?v=b4ErAk1TB2Q" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span>Wireless LAN و APs و WLC<small>36:57</small></span></a></div></div>
+  </div>
+
+
+  <div class="block section-qa" data-section-qa="v-ch7" id="secqa-v-ch7">
+    <h3>📝 أسئلة السيكشن — Chapter 7 · Fundamental Wireless Technologies</h3>
+    <p class="muted">أسئلة السيكشن الخاصة بالشابتر ده (اختيار من متعدد + صح وغلط + أسئلة مقالية) مع الإجابة والشرح، وفي الآخر أسئلة مهمة للمراجعة السريعة. حلّي الأول وبعدين افتحي الإجابة.<span class="tr">حلّي قبل ما تفتحي الحل.</span></p>
+    <div class="qa-list">
+<div class="qb"><p><b>Q1.</b> What are the WLAN frequency bands and the main 802.11 standards?</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p>WLANs use the <b>2.4 GHz</b> and <b>5 GHz</b> bands (plus the newer <b>6 GHz</b> band for Wi-Fi 6E/7). Standards: <b>802.11b/g/n</b> (2.4 GHz; n can also use 5 GHz), <b>802.11a/ac</b> (5 GHz), <b>802.11ax (Wi-Fi 6/6E)</b>, Wi-Fi 7 (802.11be). Lower frequencies travel farther and penetrate walls better; higher frequencies support more data at shorter range. All devices in a cell share the medium (half-duplex), using <b>CSMA/CA</b> to avoid collisions.</p></div></details></div>
+<div class="qb"><p><b>Q2.</b> Compare autonomous (fat) APs, lightweight APs, and the WLC architecture.</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p><b>Autonomous (fat/standalone) AP:</b> each AP is configured and managed independently (SSID, security, firmware) — good for small offices/home but not scalable. <b>Lightweight AP + WLC (split-MAC):</b> the AP handles real-time radio work and the <b>Wireless LAN Controller (WLC)</b> centrally manages configuration, security, roaming and firmware. Lightweight APs use <b>CAPWAP</b> to communicate with the WLC. Better for medium/large enterprise networks.</p></div></details></div>
+<div class="qb"><p><b>Q3.</b> What are BSS, ESS, IBSS and a repeater? What is an SSID and a BSSID?</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p><b>BSS (Basic Service Set):</b> one AP serving its wireless clients (the basic building block). <b>ESS (Extended Service Set):</b> multiple BSSs (APs) connected to the same distribution system/SSID so users can roam. <b>IBSS (Independent BSS / ad hoc):</b> devices communicate directly without an AP. <b>Repeater:</b> an AP that extends coverage by retransmitting the signal (adds latency and reduces throughput). <b>SSID</b> is the network name (up to 32 characters); <b>BSSID</b> is the MAC address of the AP (identifies the specific BSS).</p></div></details></div>
+<div class="qb"><p><b>Q4.</b> What is CSMA/CA and why is it used in wireless instead of CSMA/CD?</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p><b>CSMA/CA (Collision Avoidance):</b> before sending, a station senses the medium; if busy it waits. If idle it waits a random backoff then sends; the receiver must send an <b>ACK</b> to confirm delivery (if no ACK, it retransmits). Wireless uses CA because a station cannot reliably detect collisions while transmitting (hidden node problem, own signal hides others), so it avoids collisions instead of detecting them.</p></div></details></div>
+<div class="qb"><p><b>Q5.</b> What is the hidden node problem and how is RTS/CTS used?</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p>Two stations that cannot hear each other (both can hear the AP) may transmit at the same time and collide at the AP — the <b>hidden node problem</b>. Optional <b>RTS/CTS</b>: the sender sends a short Request to Send, the AP replies Clear to Send, which reserves the medium (others hear the CTS and stay silent) before the data is sent. It reduces collisions at the cost of extra overhead.</p></div></details></div>
+<div class="qb"><p><b>Q6.</b> Explain the components of WLAN infrastructure: AP, antennas, WLC, PoE.</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p><b>AP:</b> bridges wireless clients to the wired network. <b>Antenna:</b> omnidirectional (360° coverage, open offices) or directional (focused beam, longer distance). <b>WLC:</b> central management device for lightweight APs. <b>PoE (Power over Ethernet):</b> supplies power to APs over the Ethernet cable so they need no separate power outlet. WLANs are half-duplex shared media; each BSS uses a channel and overlapping channels cause interference.</p></div></details></div>
+<div class="qb"><p><b>Q7.</b> Compare WEP, WPA, WPA2 and WPA3. What is the difference between WPA2-Personal and WPA2-Enterprise?</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p><b>WEP:</b> old and trivially cracked (weak IVs) — deprecated. <b>WPA:</b> temporary fix using TKIP (per-packet keys) — also deprecated. <b>WPA2:</b> uses strong <b>AES-CCMP</b>. <b>WPA3:</b> newest, stronger handshake (SAE) and forward secrecy. <b>WPA2-Personal (PSK):</b> one shared passphrase for everyone — home/small offices. <b>WPA2-Enterprise (802.1X/EAP):</b> each user authenticates with individual credentials through an authentication server (RADIUS) — better for organizations.</p></div></details></div>
+<div class="qb"><p><b>Q8.</b> How do you secure a WLAN beyond encryption? Name three extra practices.</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p>1) <b>Hide/extend SSID and use strong WPA2/WPA3 passwords</b>; 2) <b>MAC address filtering</b> (weak alone, easy to spoof); 3) <b>802.1X authentication</b> with a RADIUS server; also: change default AP admin credentials, disable WPS, use firewalls/guest VLANs, keep firmware updated, control coverage and use a WLC/IPS.</p></div></details></div>
+    </div>
+    <div class="iq">
+      <h4>⭐ أسئلة مهمة (Important questions)</h4>
+      <p class="muted">أسئلة متكررة في الامتحانات — جرّبي تحلّيها لوحدك الأول وبعدين افتحي الإجابة.</p>
+<div class="qb imp"><p><b>Imp 1.</b> What are the main WLAN frequency bands? What are the 802.11 standards?</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p>2.4 GHz, 5 GHz and 6 GHz (Wi-Fi 6E/7). Standards: 802.11b/g/n (2.4 GHz), a/ac (5 GHz), ax (Wi-Fi 6/6E), be (Wi-Fi 7).</p></div></details></div><div class="qb imp"><p><b>Imp 2.</b> Compare an autonomous AP with a lightweight AP + WLC.</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p>Autonomous AP: each AP configured independently — small networks only. Lightweight AP: radio only; the WLC centrally manages configuration/security/firmware via CAPWAP — scalable enterprise solution.</p></div></details></div><div class="qb imp"><p><b>Imp 3.</b> What are BSS, ESS and IBSS?</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p>BSS = one AP with its clients; ESS = multiple BSSs connected under one SSID (roaming); IBSS = ad hoc, devices talk directly without an AP.</p></div></details></div><div class="qb imp"><p><b>Imp 4.</b> Why is WEP insecure? What replaced it?</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p>WEP uses weak initialization vectors and static keys that are easy to crack. It was replaced by WPA (TKIP), then WPA2 (AES-CCMP), now WPA3 (SAE).</p></div></details></div><div class="qb imp"><p><b>Imp 5.</b> What is the difference between WPA2-Personal and WPA2-Enterprise?</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p>Personal (PSK): one shared passphrase for all users. Enterprise (802.1X): each user has individual credentials verified by a RADIUS server (EAP).</p></div></details></div><div class="qb imp"><p><b>Imp 6.</b> Why does wireless use CSMA/CA instead of CSMA/CD?</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p>Wireless stations cannot reliably detect collisions while transmitting (signal strength varies, hidden nodes), so they avoid collisions using a random backoff and ACK frames.</p></div></details></div><div class="qb imp"><p><b>Imp 7.</b> What is PoE and why is it useful for APs?</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p>Power over Ethernet delivers electrical power over the same Ethernet cable as data, so APs can be installed on ceilings/walls without a nearby power outlet.</p></div></details></div>
+    </div>
   </div>
 
 </section>
@@ -6697,19 +6936,98 @@ SSID: Yomna-WLAN   Channel 6   WPA2-Personal/AES</pre>
 </script>
 <script>
 (function(){
-  /* ---------- sidebar contents, studied progress, back to top ---------- */
+  /* ---------- sidebar contents, studied progress, study reminder, back to top ---------- */
   const KEY='studied:'+(location.pathname.split('/').filter(Boolean)[0]||'site');try{if(!localStorage.getItem(KEY)&&localStorage.getItem('netStudied'))localStorage.setItem(KEY,localStorage.getItem('netStudied'));}catch(e){}let done={};
   try{done=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){}
   const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(done));}catch(e){}};
+  const reduce=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
   let n=0;
+
+  /* ---------- study reminder card ---------- */
+  let rem=null,remTimer=null;
+  function hideReminder(){
+    if(remTimer){clearTimeout(remTimer);remTimer=null;}
+    if(rem){rem.classList.remove('show');rem._target=null;}
+    document.documentElement.classList.remove('study-reminder-open');
+  }
+  function remEl(){
+    if(rem)return rem;
+    rem=document.createElement('div');rem.id='studyReminder';rem.className='study-reminder';
+    rem.setAttribute('role','status');rem.setAttribute('aria-live','polite');
+    document.body.appendChild(rem);return rem;
+  }
+  function findQA(sec){
+    if(!sec)return null;
+    let qa=sec.querySelector('.section-qa');
+    if(qa)return qa;
+    qa=document.querySelector('.section-qa');
+    if(qa)return qa;
+    return document.getElementById('v-bank')||null;
+  }
+  function scrollToQA(sec,important){
+    const qa=findQA(sec);if(!qa)return;
+    const isQA=qa.classList.contains('section-qa');
+    let target=important&&qa.querySelector('.iq')?qa.querySelector('.iq'):qa;
+    if(!isQA){target=important&&qa.querySelector('.iq')?qa.querySelector('.iq'):(qa.querySelector('.block')||qa);}
+    const view=qa.closest('section.view')||qa;
+    const run=()=>{
+      target.scrollIntoView({behavior:reduce()?'auto':'smooth',block:'start'});
+      if(isQA||target.classList.contains('iq')){
+        target.classList.remove('flash');void target.offsetWidth;target.classList.add('flash');
+      }
+    };
+    if(view&&view.hidden){
+      const id=view.id.replace(/^v-/,'');
+      const tab=document.querySelector('nav.tabs button[data-v="'+id+'"]');
+      if(tab){tab.click();setTimeout(run,60);return;}
+    }
+    run();
+  }
+  function chapterDone(sec){
+    if(!sec)return false;
+    const btns=[...sec.querySelectorAll('.studied-row .studied')];
+    return btns.length>0&&btns.every(b=>!!done[b.dataset.key]);
+  }
+  function showReminder(sec,kind){
+    const el=remEl(),qa=findQA(sec),bank=qa&&!qa.classList.contains('section-qa');
+    const hasIQ=qa&&qa.querySelector('.iq');
+    let title,body,cta,important=false;
+    if(kind==='complete'){title='🎉 خلّصت الفصل كله!';body='قبل الامتحان: راجعي الأسئلة المهمة والأسئلة المحلولة في آخر الفصل عشان تثبّتي المعلومة.';cta=hasIQ?'راجعي الأسئلة المهمة':'راجعي الأسئلة';important=!!hasIQ;}
+    else if(kind==='complete-qa'){title='🎉 برافو! خلّصت الفصل والأسئلة!';body='آخر خطوة: راجعي الأسئلة المهمة ⭐ قبل ما تقفلي الفصل.';cta=hasIQ?'راجعي الأسئلة المهمة':'راجعي الأسئلة';important=!!hasIQ;}
+    else if(kind==='qa-done'){title='🎉 برافو! خلّصت أسئلة السيكشن';body='لو لسه فاضل وقت، راجعي الأسئلة المهمة ⭐ عشان تثبتي المعلومة أكتر.';cta='راجعي الأسئلة المهمة';important=true;}
+    else if(bank){title='📌 فكّرت تحلّي الأسئلة؟';body='قبل ما تكملي الفصل ده، ياريت تحلّي أسئلة بنك الأسئلة عشان تثبّتي المعلومة.';cta='افتحي بنك الأسئلة';}
+    else{title='📌 فكّرت تحلّي الأسئلة؟';body='قبل ما تكملي الفصل ده، حلّي أسئلة السيكشن اللي في آخره عشان تثبّتي المعلومة.';cta='حلّي أسئلة السيكشن ↓';}
+    el.innerHTML='<div class="sr-card"><div class="sr-txt"><b class="sr-title">'+title+'</b><span class="sr-body">'+body+'</span></div><div class="sr-actions"><button type="button" class="sr-cta">'+cta+'</button><button type="button" class="sr-close" aria-label="إغلاق التذكير">✕</button></div></div>';
+    el._target={sec:sec,important:important};
+    el.querySelector('.sr-cta').addEventListener('click',()=>{const t=el._target;hideReminder();if(t)scrollToQA(t.sec,t.important);});
+    el.querySelector('.sr-close').addEventListener('click',hideReminder);
+    el.classList.add('show');
+    document.documentElement.classList.add('study-reminder-open');
+    clearTimeout(remTimer);
+    remTimer=setTimeout(hideReminder,9000);
+  }
+
   document.querySelectorAll('section.view .block > h3').forEach(h=>{
     const b=h.parentElement;if(!b.id)b.id='s'+(++n);
-    const key=b.closest('section').id+'|'+h.textContent.trim();
+    const sec=b.closest('section');
+    const key=sec.id+'|'+h.textContent.trim();
+    const isQA=b.classList.contains('section-qa');
     const t=document.createElement('span');t.className='h3t';while(h.firstChild)t.appendChild(h.firstChild);h.appendChild(t);
     const btn=document.createElement('button');btn.type='button';btn.className='studied';btn.dataset.key=key;
     const paint=()=>{btn.setAttribute('aria-pressed',!!done[key]);btn.textContent=done[key]?'✓ Studied':'☐ Mark as studied';h.classList.toggle('isdone',!!done[key]);};
-    btn.addEventListener('click',()=>{if(done[key])delete done[key];else done[key]=1;save();paint();build();toast(done[key]?'✓ Marked as studied · اتعلّم إنه اتذاكر':'Unmarked · اتشال من المذاكر');});
-    const row=document.createElement('div');row.className='studied-row';row.innerHTML='<span>Finished this part?<span class="tr">خلصتي الجزء ده؟</span></span>';row.appendChild(btn);b.appendChild(row);const badge=document.createElement('span');badge.className='h3done';badge.textContent='✓ Studied';h.appendChild(badge);paint();
+    btn.addEventListener('click',()=>{
+      if(done[key])delete done[key];else done[key]=1;
+      save();paint();build();
+      if(!done[key]){hideReminder();toast('Unmarked · اتشال من المذاكرة');return;}
+      toast(isQA?'🎉 أسئلة السيكشن اتذاكرت':'✓ Marked as studied · اتعلّم إنه اتذاكر');
+      const all=chapterDone(sec);
+      if(all)showReminder(sec,isQA?'complete-qa':'complete');
+      else if(isQA)showReminder(sec,'qa-done');
+      else showReminder(sec,'normal');
+    });
+    const row=document.createElement('div');row.className='studied-row';
+    row.innerHTML=(isQA?'<span>Finished these questions?<span class="tr">خلصتي الأسئلة دي؟</span></span>':'<span>Finished this part?<span class="tr">خلصتي الجزء ده؟</span></span>');
+    row.appendChild(btn);b.appendChild(row);const badge=document.createElement('span');badge.className='h3done';badge.textContent='✓ Studied';h.appendChild(badge);paint();
   });
   function toast(t){let el=document.getElementById('toast');if(!el){el=document.createElement('div');el.id='toast';el.className='toast';el.setAttribute('role','status');document.body.appendChild(el);}el.textContent=t;el.classList.add('show');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('show'),1800);}
   const toc=document.getElementById('toc');let obs;
@@ -6727,13 +7045,14 @@ SSID: Yomna-WLAN   Channel 6   WPA2-Personal/AES</pre>
     obs=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting)toc.querySelectorAll('.toc-in a').forEach(a=>a.classList.toggle('cur',a.dataset.id===en.target.id));});},{rootMargin:'-80px 0px -70% 0px'});
     hs.forEach(h=>obs.observe(h.parentElement));
   }
-  document.querySelectorAll('nav.tabs button').forEach(b=>b.addEventListener('click',()=>setTimeout(build,0)));
+  document.querySelectorAll('nav.tabs button').forEach(b=>b.addEventListener('click',()=>{hideReminder();setTimeout(build,0)}));
   build();
   const top=document.createElement('button');top.type='button';top.className='totop';top.textContent='↑ Top';
   top.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));document.body.appendChild(top);
   addEventListener('scroll',()=>top.classList.toggle('show',scrollY>700),{passive:true});
 })();
 </script>
+
 
 
 

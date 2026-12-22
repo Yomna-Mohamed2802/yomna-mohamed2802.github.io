@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>English: AI Curriculum (Units 6–8)</title>
-<meta name="site-version" content="en-2026-12-21-r6">
+<title>English: AI Curriculum (Units 6–10)</title>
+<meta name="site-version" content="en-2026-12-21-r7">
 <script>
 (function(){
   /* auto-update: if the server has a newer version than this cached copy, reload once */
   try{
-    var cur='en-2026-12-21-r6';
+    var cur='en-2026-12-21-r7';
     fetch(location.pathname+'?nocache='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():'';}).then(function(t){
       var m=t.match(/name="site-version" content="([^"]+)"/);
       if(m&&m[1]!==cur&&!sessionStorage.getItem('reloaded-'+m[1])){sessionStorage.setItem('reloaded-'+m[1],'1');location.reload();}
@@ -1480,10 +1480,54 @@ html[data-study-theme="aurora"] body{background:radial-gradient(60% 36% at 50% 0
 :root[data-study-theme="rose"] .notes-actions .notes-danger{color:var(--bad)!important;border-color:color-mix(in srgb,var(--bad) 50%,var(--fg))!important}
 
 </style>
+<style id="round3-style">
+/* ---------- round 3: section questions at chapter end + study reminder ---------- */
+.block.section-qa{border:1px solid color-mix(in srgb,var(--accent,var(--k)) 45%,var(--line));background:linear-gradient(180deg,color-mix(in srgb,var(--accent,var(--k)) 7%,var(--panel)),var(--panel));box-shadow:0 6px 22px color-mix(in srgb,var(--g1,var(--k)) 10%,transparent)}
+.block.section-qa>h3{color:var(--k)}
+.block.section-qa .qa-list{margin-top:.4rem}
+.block.section-qa .iq{margin-top:1rem;padding-top:.8rem;border-top:1px dashed var(--line)}
+.block.section-qa .iq h4{margin:0 0 .25rem;font:800 1rem/1.4 var(--f-display);color:var(--k)}
+.qb{border-top:1px solid var(--line);padding:.6rem 0;min-width:0}
+.qb:first-child{border-top:0}
+.qb>p{margin:.1rem 0 .35rem;font-weight:600}
+.qb.imp{background:color-mix(in srgb,var(--accent,var(--k)) 6%,transparent);border:1px solid color-mix(in srgb,var(--accent,var(--k)) 30%,var(--line));border-radius:8px;padding:.6rem .75rem;margin:.5rem 0}
+.qb details.ans{margin:.3rem 0 .2rem}
+.qb details.ans summary,.block.section-qa details.ans summary{cursor:pointer;font-weight:700;color:var(--k)}
+.qb .solbody,.block.section-qa .solbody{padding:.45rem .1rem .2rem;min-width:0}
+.qb .solbody p,.block.section-qa .solbody p{margin:.4rem 0}
+.qa-pre{font:0.84rem/1.6 var(--f-mono,ui-monospace,monospace);background:var(--code,var(--bg));border:1px solid var(--line);border-radius:6px;padding:.65rem .85rem;margin:.45rem 0;overflow-x:auto;white-space:pre-wrap;overflow-wrap:anywhere;direction:ltr;text-align:left;max-width:100%}
+.section-qa.flash,.qa-flash.flash{animation:qaflash 1.7s ease-out}
+@keyframes qaflash{0%{box-shadow:0 0 0 4px color-mix(in srgb,var(--k) 65%,transparent)}100%{box-shadow:0 0 0 0 transparent}}
+.studied-row .studied{white-space:nowrap}
+
+/* reminder card */
+#studyReminder{position:fixed;left:50%;bottom:calc(76px + env(safe-area-inset-bottom,0px));width:min(430px,calc(100vw - 24px));z-index:72;visibility:hidden;opacity:0;pointer-events:none;transform:translate(-50%,14px);transition:opacity .22s ease,transform .22s ease,visibility 0s linear .22s}
+#studyReminder.show{visibility:visible;opacity:1;pointer-events:auto;transform:translate(-50%,0);transition:opacity .22s ease,transform .22s ease,visibility 0s}
+#studyReminder .sr-card{display:flex;flex-direction:column;gap:.55rem;background:var(--panel);color:var(--fg);border:1px solid color-mix(in srgb,var(--k,var(--accent)) 55%,var(--line));border-left:5px solid var(--k,var(--accent));border-radius:12px;padding:.7rem .85rem;box-shadow:0 14px 40px rgba(0,0,0,.32);direction:rtl;text-align:right;font-family:var(--f-ar,var(--f-body))}
+#studyReminder .sr-txt{display:flex;flex-direction:column;gap:.18rem;min-width:0}
+#studyReminder .sr-title{font:800 .95rem/1.45 var(--f-ar,var(--f-display));color:var(--fg)}
+#studyReminder .sr-body{font:500 .84rem/1.65 var(--f-ar,var(--f-body));color:var(--muted)}
+#studyReminder .sr-actions{display:flex;gap:.5rem;align-items:center;justify-content:space-between;flex-wrap:wrap}
+#studyReminder .sr-cta{all:unset;cursor:pointer;font:700 .82rem/1 var(--f-ar,var(--f-body));color:#fff;background:var(--k,var(--accent));padding:.55rem .85rem;border-radius:99px;box-shadow:0 4px 14px color-mix(in srgb,var(--k,var(--accent)) 35%,transparent)}
+#studyReminder .sr-cta:hover{filter:brightness(1.08)}
+#studyReminder .sr-close{all:unset;cursor:pointer;flex:0 0 auto;font:700 .9rem/1 var(--f-body);color:var(--muted);padding:.45rem .55rem;border-radius:99px;border:1px solid var(--line)}
+#studyReminder .sr-close:hover{color:var(--fg);border-color:var(--k,var(--accent))}
+#studyReminder button:focus-visible{outline:2px solid var(--c3,var(--k,var(--accent)));outline-offset:2px}
+html.study-reminder-open .totop{opacity:0!important;pointer-events:none!important}
+@media (prefers-reduced-motion:reduce){#studyReminder{transition:none!important}.section-qa.flash,.qa-flash.flash{animation:none!important}}
+@media (max-width:480px){
+  .studied-row{gap:.5rem}
+  .studied-row>span{min-width:0;flex:1 1 150px}
+  #studyReminder{bottom:calc(72px + env(safe-area-inset-bottom,0px))}
+  #studyReminder .sr-title{font-size:.9rem}
+  #studyReminder .sr-body{font-size:.8rem}
+}
+</style>
+
 
 <header class="top"><div class="wrap">
   <a class="hub-back" href="../">← All subjects</a>
-  <h1>English: AI Curriculum (Units 6–8)</h1>
+  <h1>English: AI Curriculum (Units 6–10)</h1>
   <p class="ar subtitle">ملخص أم سميحة لتجنب الفضيحة</p>
   <p class="byline">made by Yomna</p>
   <button class="theme-btn" type="button" id="themeBtn" aria-label="Switch light or dark mode"><span class="ti" aria-hidden="true">☀</span><span class="tl">Light mode</span></button>
@@ -1504,6 +1548,8 @@ html[data-study-theme="aurora"] body{background:radial-gradient(60% 36% at 50% 0
   <button role="tab" data-v="ch1" style="--k:var(--c1)"><i></i>Unit 6 · Robotics</button>
   <button role="tab" data-v="ch2" style="--k:var(--c2)"><i></i>Unit 7 · Ethics</button>
   <button role="tab" data-v="ch3" style="--k:var(--c3)"><i></i>Unit 8 · Data</button>
+  <button role="tab" data-v="ch4" style="--k:var(--c4)"><i></i>Unit 9 · Everyday AI</button>
+  <button role="tab" data-v="ch5" style="--k:var(--lab)"><i></i>Unit 10 · Future AI</button>
   <button role="tab" data-v="lab" style="--k:var(--c7)"><i></i>Exam Practice</button>
   <button role="tab" data-v="quiz" style="--k:var(--c5)"><i></i>Quiz</button>
   <button role="tab" data-v="review" style="--k:var(--c6)"><i></i>Night Before</button>
@@ -1629,11 +1675,18 @@ Fill:  1 For example / Therefore (robots are used to reduce human labor)   2 Fir
     <details class="ans"><summary>Model essay (about 170 words)</summary><p>Robotics is a branch of artificial intelligence that designs machines which can sense, think and act. Automation means using technology to do repetitive tasks without human help. Both are changing the way people work.</p><p>Today, robots are used in many places. For example, cars are assembled by industrial robots, houses are cleaned by service robots, and some operations are performed by medical robots. As a result, work is done faster and with more precision, and dangerous jobs are given to machines instead of people.</p><p>However, automation also creates problems. Some workers lose their jobs, so they must learn new skills. Companies should also think about safety and ethics, because robots can make mistakes if their sensors fail.</p><p>In conclusion, robots will not replace humans completely. Humans and robots have to collaborate: robots can do repetitive tasks, while people control, maintain and improve them.</p><span class="tr">لاحظي: are used، are assembled، is done (passive) و must، should، have to (modals) وروابط For example، As a result، However، In conclusion.</span></details>
   </div>
 
-  <div class="block essay">
-    <h3>Expected questions</h3>
+  <div class="block essay section-qa" data-section-qa="v-ch1" id="secqa-v-ch1">
+    <h3>Expected questions — أسئلة السيكشن</h3>
     <details><summary>Change into the passive: "Scientists designed the robot for medical use."</summary><p>The robot was designed (by scientists) for medical use.<span class="tr">ماضي → was + V3.</span></p></details>
     <details><summary>What is the difference between "mustn't" and "don't have to"?</summary><p>mustn't = it is not allowed (prohibition). don't have to = it is not necessary.<span class="tr">ممنوع ضد مش ضروري.</span></p></details>
     <details><summary>Give the term: "a mechanical part that produces movement".</summary><p>actuator<span class="tr">actuator.</span></p></details>
+    <div class="iq">
+      <h4>⭐ أسئلة مهمة (Important questions)</h4>
+      <p class="muted">أسئلة متكررة في الامتحانات — جرّبي تحلّيها قبل ما تفتحي الإجابة.</p>
+<div class="qb imp"><p><b>Imp 1.</b> Change into the passive: “Engineers test the robot every day.” / “The robot <u>broke</u> the old record.”</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p>“The robot <b>is tested</b> (by engineers) every day.” (present passive: am/is/are + V3) / “The old record <b>was broken</b> (by the robot).” (past passive: was/were + V3)</p></div></details></div>
+<div class="qb imp"><p><b>Imp 2.</b> Complete with <b>must / mustn't / don't have to</b>:<br>(1) You ___ touch the robot while it is moving. (prohibition)<br>(2) You ___ control it every second; it works automatically. (not necessary)<br>(3) Technicians ___ wear safety glasses. (obligation)</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p>(1) <b>mustn't</b> (not allowed) (2) <b>don't have to</b> (not necessary) (3) <b>must</b> (strong obligation)</p></div></details></div>
+<div class="qb imp"><p><b>Imp 3.</b> Give the accurate term: (1) a mechanical part that produces movement (2) a device that measures or detects signals (3) regular care and repair (4) working together to achieve a goal</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p>(1) <b>actuator</b> (2) <b>sensor</b> (3) <b>maintenance</b> (4) <b>collaboration</b></p></div></details></div>
+    </div>
   </div>
 </section>
 
@@ -1744,11 +1797,18 @@ Fill:  1 I think   2 because   3 Unless (the box gives "if": "If governments don
     <details class="ans"><summary>Model essay (about 170 words)</summary><p>In my opinion, ethical AI is one of the most important goals for the future, because AI is now used to make decisions that affect people's lives.</p><p>First, AI must be fair. If a system learns from biased data, it will make unfair decisions. For example, a hiring algorithm might reject good applicants only because of their gender or background.</p><p>Second, privacy should be protected. Facial recognition can be used to follow people without their consent. If companies collect data without permission, people will lose trust in technology.</p><p>Third, someone must be accountable. When a self-driving car causes an accident, users need to know who is responsible. That's why human oversight and clear regulations are needed.</p><p>In conclusion, we should not stop AI, but it must be designed and used responsibly. If developers follow ethical rules, AI will be safer, fairer and more useful for everyone.</p><span class="tr">لاحظي: If … will (First conditional) و must be designed، should be protected، can be used (passive with modals).</span></details>
   </div>
 
-  <div class="block essay">
-    <h3>Expected questions</h3>
+  <div class="block essay section-qa" data-section-qa="v-ch2" id="secqa-v-ch2">
+    <h3>Expected questions — أسئلة السيكشن</h3>
     <details><summary>Complete: If developers ____ (follow) ethical rules, AI ____ (help) everyone.</summary><p>follow … will help<span class="tr">مضارع بعد If، و will في النتيجة.</span></p></details>
     <details><summary>Rewrite in the passive: "Companies should protect user information."</summary><p>User information should be protected by companies.<span class="tr">should be + V3.</span></p></details>
     <details><summary>Give the term: "permission or agreement".</summary><p>consent</p></details>
+    <div class="iq">
+      <h4>⭐ أسئلة مهمة (Important questions)</h4>
+      <p class="muted">أسئلة متكررة في الامتحانات — جرّبي تحلّيها قبل ما تفتحي الإجابة.</p>
+<div class="qb imp"><p><b>Imp 1.</b> Complete the first conditional: “If AI ___ (use) biased data, it ___ (make) unfair decisions.” / “If companies ___ (not test) their systems, users ___ (lose) trust.”</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p>“If AI <b>uses</b> biased data, it <b>will make</b> unfair decisions.” / “If companies <b>don't test</b> their systems, users <b>will lose</b> trust.” (If + present simple, will + base verb)</p></div></details></div>
+<div class="qb imp"><p><b>Imp 2.</b> Rewrite in the passive with a modal: (1) “Governments must protect personal data.” (2) “Developers should check AI for bias.” (3) “Companies might misuse user information.”</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p>(1) Personal data <b>must be protected</b> (by governments). (2) AI <b>should be checked</b> for bias (by developers). (3) User information <b>might be misused</b> (by companies). (modal + be + V3)</p></div></details></div>
+<div class="qb imp"><p><b>Imp 3.</b> Give the accurate term: (1) unfair judgment or preference (2) clarity or openness (3) being responsible for outcomes (4) permission or approval (5) monitoring or supervision</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p>(1) <b>bias</b> (2) <b>transparency</b> (3) <b>accountability</b> (4) <b>consent</b> (5) <b>oversight</b></p></div></details></div>
+    </div>
   </div>
 </section>
 
@@ -1860,17 +1920,328 @@ Fill:  1 because   2 therefore   3 after that   4 Since   5 as a result</pre></d
     <details class="ans"><summary>Model essay (about 170 words)</summary><p>Data science is the process of collecting, organizing and analyzing information to make useful decisions. Today, it is the fuel of artificial intelligence, because AI learns from examples, not only from commands.</p><p>The process has four steps. First, a lot of raw data is collected from different sources. Then the data is cleaned, so mistakes and irrelevant items are removed. After that, it is analyzed to find patterns. Finally, models use these patterns to make predictions.</p><p>There are many examples in daily life. A weather app has been analyzing years of climate data to predict tomorrow's temperature, and streaming services recommend movies based on our viewing history.</p><p>Data brings many benefits: faster decisions and higher accuracy. However, there are a few challenges. If the data is biased or dirty, the results will be wrong, and personal data can be misused.</p><p>In conclusion, data shapes how AI thinks, so it must be collected and used responsibly.</p><span class="tr">لاحظي الروابط First، Then، After that، Finally والـ quantifiers ‏a lot of، a few، many والـ present perfect continuous ‏has been analyzing.</span></details>
   </div>
 
-  <div class="block essay">
-    <h3>Expected questions</h3>
+  <div class="block essay section-qa" data-section-qa="v-ch3" id="secqa-v-ch3">
+    <h3>Expected questions — أسئلة السيكشن</h3>
     <details><summary>Choose: There isn't (much / many) noise in the cleaned dataset.</summary><p>much (noise is uncountable)<span class="tr">noise مش بيتعد.</span></p></details>
     <details><summary>Rewrite: "Scientists began testing algorithms last year." (present perfect continuous)</summary><p>Scientists have been testing algorithms for a year.<span class="tr">have been + ing + for.</span></p></details>
     <details><summary>Give the term: "a group of collected data".</summary><p>dataset</p></details>
+    <div class="iq">
+      <h4>⭐ أسئلة مهمة (Important questions)</h4>
+      <p class="muted">أسئلة متكررة في الامتحانات — جرّبي تحلّيها قبل ما تفتحي الإجابة.</p>
+<div class="qb imp"><p><b>Imp 1.</b> Choose the correct quantifier: (1) There isn't (much / many) noise in the cleaned dataset. (2) We collected (much / a few) samples from (a little / a lot of) sensors. (3) AI has access to (a lot of / much) global data.</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p>(1) <b>much</b> (noise is uncountable) (2) <b>a few</b> samples (countable plural) … <b>a lot of</b> sensors (both) (3) <b>a lot of</b> (both; with uncountable “data” in affirmative sentences we prefer a lot of)</p></div></details></div>
+<div class="qb imp"><p><b>Imp 2.</b> Rewrite with the present perfect continuous: (1) “Scientists started testing algorithms last year.” (2) “She began cleaning the data an hour ago.”</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p>(1) Scientists <b>have been testing</b> algorithms <b>for a year</b>. (2) She <b>has been cleaning</b> the data <b>for an hour</b>. (have/has been + V-ing + for + period)</p></div></details></div>
+<div class="qb imp"><p><b>Imp 3.</b> Give the accurate term: (1) a group of collected data (2) a repeated trend or structure (3) the level of correctness (4) a picture or chart of data</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p>(1) <b>dataset</b> (2) <b>pattern</b> (3) <b>accuracy</b> (4) <b>visualization</b></p></div></details></div>
+    </div>
   </div>
+</section>
+
+<section class="view" id="v-ch4" style="--k:var(--c4)" hidden>
+  <div class="chap-head"><svg class="doodle art" viewBox="0 0 160 120" role="img" aria-label="smart home and phone"><rect class="f" x="24" y="48" width="66" height="54" rx="6"/><path class="s" d="M16 52L57 16l41 36"/><rect class="s" x="42" y="68" width="18" height="34" rx="2"/><rect class="s" x="76" y="62" width="2" height="2"/><rect class="f" x="112" y="26" width="30" height="54" rx="6"/><circle class="s" cx="127" cy="70" r="4"/><circle class="s" cx="127" cy="42" r="7"/><path class="s" d="M60 36q8-8 16 0M56 30q12-12 24 0"/></svg><small>Unit 9</small><h2>AI in Everyday Life</h2><p>Reading: Living smarter with AI. Grammar: the future with will / be going to, and comparatives and superlatives. Vocabulary of smart technologies and daily AI.</p><span class="tr">القطعة عن الـ AI في حياتنا اليومية، والجرامر: المستقبل بـ will و be going to، والمقارنة والتفضيل، وكلمات الأجهزة الذكية.</span></div>
+  <div class="mm" data-map></div>
+
+  <div class="block">
+    <h3>9.1 Reading: Living Smarter with Artificial Intelligence</h3>
+    <ul>
+      <li>AI is no longer limited to research labs — it has become part of our <b>daily lives</b>. Every time we use a <b>voice assistant</b>, unlock a phone with <b>facial recognition</b>, or ask a <b>smart speaker</b> to play music, we are interacting with AI.<span class="tr">الـ AI مش بس في المعامل، بقى في يومنا: المساعد الصوتي، بصمة الوش، والسماعة الذكية.</span></li>
+      <li>Smart technologies use AI to <b>collect and analyze data</b> from the environment or from users. A <b>smart thermostat</b> learns your temperature preferences and adjusts automatically. A <b>smartwatch</b> monitors your heartbeat and sleeping patterns. A <b>smart home system</b> controls lighting, doors and appliances through voice or mobile commands.<span class="tr">التكنولوجيا الذكية بتجمع وتحلل الداتا: الترموستات بيتعلم حرارتك، والساعة بتراقب النبض والنوم، والبيت الذكي بيتحكم في النور والأبواب والأجهزة.</span></li>
+      <li><b>Benefits:</b> AI in everyday life saves <b>time</b>, increases <b>comfort</b>, and helps people make better <b>decisions</b>.<span class="tr">المميزات: وقت أقل، راحة أكتر، وقرارات أحسن.</span></li>
+      <li><b>Risks:</b> it raises issues about <b>privacy, security and dependence</b>. Smart devices collect personal data, and if it is not managed properly, this information can be <b>shared or hacked</b>.<span class="tr">المخاطر: الخصوصية والأمان والاعتماد الزائد على الأجهزة؛ الداتا الشخصية ممكن تتشارك أو تتخترق.</span></li>
+      <li>The challenge is to use AI <b>responsibly</b> — making life easier without losing control of our <b>privacy and independence</b>.<span class="tr">التحدي: نستخدمه بمسؤولية من غير ما نخسر خصوصيتنا واستقلاليتنا.</span></li>
+    </ul>
+    <details class="ans"><summary>Comprehension questions with model answers</summary><ol>
+      <li><b>How do smart technologies use AI?</b> They collect and analyze data from the environment or from users to learn and respond automatically.</li>
+      <li><b>Give three examples of AI in everyday life.</b> A smart thermostat that learns your temperature preferences, a smartwatch that monitors heartbeat and sleep, and a smart home system that controls lighting, doors and appliances.</li>
+      <li><b>What are the benefits of smart technologies?</b> They save time, increase comfort and help people make better decisions.</li>
+      <li><b>What are some risks of using them?</b> Privacy and security problems (personal data can be shared or hacked) and dependence on smart devices.</li>
+      <li><b>What does "responsible use" of AI mean?</b> Using smart technologies to make life easier without losing control of our privacy and independence, and managing personal data properly.</li>
+    </ol><span class="tr">الإجابات من القطعة. ركّزي على collect and analyze وsaves time وprivacy/security/dependence.</span></details>
+  </div>
+
+  <div class="block">
+    <h3>9.2 Grammar: The Future with "Will" and "Be Going To"</h3>
+    <div class="tw"><table>
+      <tr><th>Form</th><th>Use</th><th>Example</th><th class="ar">بالعربي</th></tr>
+      <tr><td><b>will + base verb</b></td><td>predictions and opinions about the future; spontaneous decisions</td><td>Smart homes will become common everywhere.</td><td class="ar">تنبؤ أو رأي عن المستقبل</td></tr>
+      <tr><td><b>am / is / are going to + base verb</b></td><td>plans and intentions decided before speaking; predictions based on present evidence</td><td>I'm going to buy a smart speaker next month.</td><td class="ar">نية أو خطة متحددة مقدمًا</td></tr>
+    </table></div>
+    <ul>
+      <li>After <b>will</b> and <b>be going to</b> the verb is always in the <b>base form</b> (no "to", no -s, no -ed): Robots <b>will help</b> doctors. ✗ will to help / will helps.<span class="tr">بعد will أو going to الفعل مصدر من غير to ومن غير s.</span></li>
+      <li><b>Be</b> agrees with the subject: I <b>am</b> going to / He, she, it <b>is</b> going to / We, they, you <b>are</b> going to.<span class="tr">be بتتفق مع الفاعل.</span></li>
+      <li>Time expressions: <b>in the future, next month, soon, in 2030, tomorrow</b>.<span class="tr">كلمات زمن المستقبل.</span></li>
+      <li>Negative: <b>won't</b> (will not) / <b>isn't going to</b>. Question: <b>Will</b> smart homes save energy? / <b>Are</b> you going to buy a smartwatch?<span class="tr">النفي والسؤال.</span></li>
+    </ul>
+    <details class="ans"><summary>Book practices 1–3 (answers)</summary><pre class="cli">P1: 1 will drive            (prediction about the future)
+    2 am going to upgrade   (a plan / intention)
+    3 will control          (prediction)
+    4 will depend           (prediction)
+    5 are going to learn    (a plan / intention)
+P2: 1 will   2 am going to   3 will   4 will   5 is going to
+P3: 1 People are going to use AI in healthcare.
+    2 Communication will change (because of AI).   [Experts predict that AI will change communication.]
+    3 I am going to learn how to use a smart assistant.</pre><span class="tr">في P3 الجملة 2: الفاعل الجديد هو Communication، فمفيش "people" تاني. وفي P2 الجملة 5: الشركة عندها خطة → is going to release.</span></details>
+    <div class="note"><b>أهم فرق في الامتحان:</b> <b>will</b> = تنبؤ / رأي / قرار لحظي (I think smart homes will save energy). <b>am/is/are going to</b> = نية أو خطة متحددة قبل الكلام (I'm going to install a smart lock) أو توقع فيه دليل واضح.</div>
+  </div>
+
+  <div class="block">
+    <h3>9.3 Grammar: Comparatives and Superlatives</h3>
+    <div class="tw"><table>
+      <tr><th>Adjective type</th><th>Comparative (2 things)</th><th>Superlative (3 or more)</th><th class="ar">مثال</th></tr>
+      <tr><td>Short (1 syllable)</td><td>adj + <b>-er</b> + than</td><td><b>the</b> + adj + <b>-est</b></td><td class="ar">smart → smarter than → the smartest</td></tr>
+      <tr><td>Short ending in -e</td><td>+ <b>-r</b></td><td><b>the</b> + adj + <b>-st</b></td><td class="ar">safe → safer → the safest</td></tr>
+      <tr><td>Short (CVC) double consonant</td><td>double last letter + er</td><td>the + double last letter + est</td><td class="ar">big → bigger → the biggest</td></tr>
+      <tr><td>Ending in -y</td><td>y → <b>i</b> + er</td><td>the + y → <b>i</b> + est</td><td class="ar">easy → easier → the easiest</td></tr>
+      <tr><td>Long (2+ syllables)</td><td><b>more</b> + adj + than</td><td><b>the most</b> + adj</td><td class="ar">useful → more useful → the most useful</td></tr>
+      <tr><td>Irregular</td><td colspan="2">good → better → the best · bad → worse → the worst · many/much → more → the most · little → less → the least</td><td class="ar">شواذ</td></tr>
+    </table></div>
+    <ul>
+      <li>Use <b>than</b> after a comparative: Smartwatches are more useful <b>than</b> regular watches.<span class="tr">than بعد المقارنة.</span></li>
+      <li>Use <b>the</b> before a superlative: The smart home hub is <b>the most helpful</b> device in the house.<span class="tr">the قبل التفضيل.</span></li>
+      <li>Equality: <b>as + adjective + as</b> / not <b>as … as</b>. Voice assistants are not as expensive as a new laptop.<span class="tr">as … as للمساواة.</span></li>
+    </ul>
+    <details class="ans"><summary>Book practices 4–5 (answers)</summary><pre class="cli">P4: 1 more useful      2 more expensive    3 more popular
+    4 the most helpful  5 safer
+P5: 1 Smartphones are faster than AI devices.
+    2 Google Assistant is better than Alexa.
+    3 Smart speakers are more useful than smart TVs.</pre><span class="tr">في P4 الجملة 3: بنقارن سنويًا مع becoming → more popular (مش the most). والجملة 4 فيها "in the house" → تفضيل: the most helpful.</span></details>
+    <div class="note"><b>غلطات بتتسأل:</b> ‎"more faster" و"most usefulest" غلط. استخدمي إما -er/-est للكلمة القصيرة أو more/most للطويلة، مش الاتنين مع بعض. و"gooder / bestest" غلط → better / the best.</div>
+  </div>
+
+  <div class="block">
+    <h3>9.4 Vocabulary of Smart Technologies and Daily AI</h3>
+    <div class="tw"><table>
+      <tr><th>Word</th><th>Meaning</th><th>Example</th><th class="ar">بالعربي</th></tr>
+      <tr><td><b>smart device</b></td><td>device with AI capabilities that can learn from your habits</td><td>A smart device can learn from your habits.</td><td class="ar">جهاز ذكي</td></tr>
+      <tr><td><b>automation</b></td><td>performing tasks without human input</td><td>Automation saves time and energy.</td><td class="ar">أتمتة</td></tr>
+      <tr><td><b>sensor</b></td><td>component that detects signals</td><td>The sensor measures temperature and light.</td><td class="ar">حسّاس</td></tr>
+      <tr><td><b>voice assistant</b></td><td>AI program responding to speech</td><td>Siri is a voice assistant.</td><td class="ar">مساعد صوتي</td></tr>
+      <tr><td><b>smart home</b></td><td>connected home with AI systems</td><td>My smart home adjusts lights automatically.</td><td class="ar">بيت ذكي</td></tr>
+      <tr><td><b>app</b></td><td>software for a specific purpose</td><td>I control my smart TV using a mobile app.</td><td class="ar">تطبيق</td></tr>
+      <tr><td><b>wearable</b></td><td>technology worn on the body</td><td>Wearables can track health data.</td><td class="ar">جهاز يُلبس</td></tr>
+      <tr><td><b>connectivity</b></td><td>ability to connect devices</td><td>Good connectivity ensures smooth operation.</td><td class="ar">قدرة الاتصال</td></tr>
+      <tr><td><b>convenience</b></td><td>state of being easy or comfortable</td><td>Smart systems add convenience to life.</td><td class="ar">راحة / سهولة</td></tr>
+      <tr><td><b>privacy</b></td><td>right to keep information secure</td><td>Privacy is an important concern in smart homes.</td><td class="ar">خصوصية</td></tr>
+    </table></div>
+    <h4>Word formation</h4>
+    <div class="tw"><table>
+      <tr><th>Base</th><th>Noun</th><th>Verb</th><th>Adjective</th></tr>
+      <tr><td>connect</td><td>connection</td><td>connect</td><td>connected</td></tr>
+      <tr><td>automate</td><td>automation</td><td>automate</td><td>automatic</td></tr>
+      <tr><td>secure</td><td>security</td><td>secure</td><td>secure</td></tr>
+      <tr><td>convenient</td><td>convenience</td><td>—</td><td>convenient</td></tr>
+    </table></div>
+    <details class="ans"><summary>Book practices 6–8 (answers)</summary><pre class="cli">P6: 1 Wearable – b (device worn on the body)
+    2 Automation – f (performing tasks automatically)
+    3 Privacy – d (right to keep personal information private)
+    4 Connectivity – c (links between devices or networks)
+    5 App – e (software for specific tasks)
+    6 Sensor – a (detects information like light or heat)
+P7: 1 Wearables   2 automation   3 app   4 Connectivity   5 privacy
+P8: 1 security   2 convenience   3 automatically   4 connected</pre><span class="tr">في P8: بعد "Good" اسم → security، وبعد "increase" اسم → convenience، وبعد الفعل "turn off" حال → automatically، وبعد "stay" صفة → connected.</span></details>
+  </div>
+
+  <div class="block">
+    <h3>9.5 Functional expressions</h3>
+    <div class="tw"><table>
+      <tr><th>Function</th><th>Expression</th><th>Example</th></tr>
+      <tr><td>Making predictions</td><td>In the future, AI will…</td><td>In the future, AI will manage most homes.</td></tr>
+      <tr><td>Expressing opinions</td><td>I think… / In my opinion…</td><td>I think smart devices make life easier.</td></tr>
+      <tr><td>Giving advantages / disadvantages</td><td>One advantage is… / However,…</td><td>One advantage is comfort; however, privacy can be a problem.</td></tr>
+      <tr><td>Comparing</td><td>More than… / Less than…</td><td>Smart devices use more energy than traditional ones.</td></tr>
+      <tr><td>Expressing possibility</td><td>It may / might…</td><td>It might help people save time.</td></tr>
+    </table></div>
+    <details class="ans"><summary>Book practices 1–2 (answers)</summary><pre class="cli">P1: 1 I think smart devices… → b. make people's lives easier.
+    2 One advantage is… → e. save energy and time.
+    3 However,… → c. cause some privacy risks.
+    4 In the future, AI will… → a. control entire cities.
+    5 It might… → d. learn our daily routines.
+P2: 1 In the future   2 I think   3 One advantage is … however   4 I think   5 It might
+Sample pair dialogue:
+  A: Do you use smart devices at home?  B: Yes, I think they make life easier.
+  A: One advantage is saving time.  B: However, they can collect personal data.
+  A: In the future, AI will manage most homes.  B: It might, but we must protect our privacy.</pre><span class="tr">في P1 الجملة 5: It might + مصدر → learn our daily routines. وفي P2 ركّزي على الفاصلة قبل however.</span></details>
+  </div>
+
+  <div class="block">
+    <h3>9.6 Writing: How Smart Technologies Are Changing Everyday Life</h3>
+    <p>Plan: Introduction (overview of smart technologies) → two or three examples → benefits and risks → short conclusion. Use <b>will</b>, <b>comparatives</b> and the functional expressions.<span class="tr">الخطة: مقدمة، أمثلة، مميزات ومخاطر، وخاتمة. استخدمي will والمقارنة والتعابير الوظيفية.</span></p>
+    <details class="ans"><summary>Model essay (about 170 words)</summary><p>Smart technologies are changing our daily lives faster than ever. Today, AI is no longer limited to research labs; it is inside our phones, homes and watches.</p><p>There are many examples around us. A smart thermostat learns your temperature preferences and adjusts automatically, and a smartwatch monitors your heartbeat and sleeping patterns. In addition, a smart home system controls lighting, doors and appliances through voice or mobile commands. In the future, smart devices will connect more things and will make our homes more efficient than traditional ones.</p><p>One advantage is comfort: smart systems save time and help people make better decisions. However, these benefits come with risks. Smart devices collect personal data, and if it is not managed properly, this information can be shared or hacked. Moreover, people may become too dependent on machines.</p><p>In conclusion, AI in everyday life is useful, but it might become a problem if we do not protect our privacy. The best choice is to use smart technologies responsibly without losing control of our privacy and independence.</p><span class="tr">لاحظي: will connect / will make (will)، more efficient than / better (comparatives)، One advantage is، However، It might، In conclusion.</span></details>
+  </div>
+
+  <div class="block section-qa" data-section-qa="v-ch4" id="secqa-v-ch4">
+    <h3>📝 أسئلة السيكشن — Unit 9 · AI in Everyday Life</h3>
+    <p class="muted">أسئلة الوحدة دي مع الإجابات النموذجية والأسئلة المهمة للمراجعة السريعة. حلّي على ورقة الأول وبعدين افتحي الإجابة.<span class="tr">حلّي قبل ما تفتحي الحل.</span></p>
+    <div class="qa-list">
+<div class="qb"><p><b>Q1.</b> What is AI in everyday life? Give three examples.</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p>It is artificial intelligence built into the devices we use daily. Examples: a <b>voice assistant</b>, <b>facial recognition</b> that unlocks a phone, a <b>smart speaker</b> that plays music, a <b>smart thermostat</b>, a <b>smartwatch</b> and a <b>smart home system</b>.</p></div></details></div>
+<div class="qb"><p><b>Q2.</b> How does a smart thermostat use AI? How is this similar to a smartwatch?</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p>The thermostat uses AI to <b>collect and analyze data</b>, learn your temperature preferences and adjust <b>automatically</b>. A smartwatch works in the same way: it monitors your heartbeat and sleeping patterns and learns from your habits.</p></div></details></div>
+<div class="qb"><p><b>Q3.</b> Explain the difference between <b>will</b> and <b>be going to</b> with examples.</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p><b>will + base verb</b> is used for predictions, opinions and decisions made at the moment of speaking: “Smart homes <b>will</b> become common everywhere.” <b>am/is/are going to + base verb</b> is used for plans and intentions decided before speaking (or predictions with present evidence): “I<b>'m going to</b> buy a smart speaker next month.”</p></div></details></div>
+<div class="qb"><p><b>Q4.</b> Complete with <b>will</b> or <b>be going to</b>:<br>(1) In the future, most cars ___ (drive) themselves.<br>(2) I ___ (upgrade) my phone to a new AI model; I have already saved the money.</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p>(1) <b>will drive</b> (a prediction about the future). (2) <b>am going to upgrade</b> (an intention/plan decided before speaking).</p></div></details></div>
+<div class="qb"><p><b>Q5.</b> Correct the mistakes:<br>(1) Smartwatches are more useful <u>that</u> regular watches.<br>(2) The smart home hub is the <u>helpfulest</u> device in the house.</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p>(1) … more useful <b>than</b> regular watches. (2) … <b>the most helpful</b> device in the house. Long adjectives take <i>more / the most</i>, not -er/-est, and comparatives are followed by <i>than</i>.</p></div></details></div>
+<div class="qb"><p><b>Q6.</b> Give the accurate term:<br>(1) technology worn on the body<br>(2) the right to keep personal information secure<br>(3) links between devices or networks<br>(4) performing tasks without human input</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p>(1) <b>wearable</b> (2) <b>privacy</b> (3) <b>connectivity</b> (4) <b>automation</b></p></div></details></div>
+<div class="qb"><p><b>Q7.</b> Rewrite using a comparative: “Alexa is good. Google Assistant is better.” / “Smart TVs are useful. Smart speakers are more useful.”</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p>Google Assistant is <b>better than</b> Alexa. Smart speakers are <b>more useful than</b> smart TVs.</p></div></details></div>
+<div class="qb"><p><b>Q8.</b> Why is “responsible use” of AI important in everyday life?</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p>Because smart devices collect <b>personal data</b>; if it is not managed properly, it can be <b>shared or hacked</b>, and people may become too <b>dependent</b> on machines. Responsible use means enjoying the convenience without losing control of our <b>privacy and independence</b>.</p></div></details></div>
+    </div>
+    <div class="iq">
+      <h4>⭐ أسئلة مهمة (Important questions)</h4>
+      <p class="muted">أسئلة متكررة في الامتحانات — جرّبي تحلّيها لوحدك الأول وبعدين افتحي الإجابة.</p>
+<div class="qb imp"><p><b>Imp 1.</b> What are two benefits and two risks of smart devices?</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p><b>Benefits:</b> they save time, increase comfort and help people make better decisions. <b>Risks:</b> privacy and security problems (personal data can be shared or hacked) and dependence on machines.</p></div></details></div><div class="qb imp"><p><b>Imp 2.</b> Complete: Smart devices use more energy ___ traditional ones. / Good ___ (connect) ensures smooth operation.</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p><b>than</b> / <b>connectivity</b> (noun after “Good”).</p></div></details></div><div class="qb imp"><p><b>Imp 3.</b> Write the comparative and superlative of: <b>useful</b>, <b>safe</b>, <b>good</b>.</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p>useful → more useful → the most useful; safe → safer → the safest; good → better → the best.</p></div></details></div><div class="qb imp"><p><b>Imp 4.</b> Give the term: “a device with AI capabilities that can learn from your habits” / “software for a specific purpose”.</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p><b>smart device</b> / <b>app</b></p></div></details></div><div class="qb imp"><p><b>Imp 5.</b> Put in order: (a) However, privacy can be a problem. (b) One advantage is comfort. → What is the function of “However”?</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p>One advantage is comfort. However, privacy can be a problem. “However” introduces a <b>contrast</b> (a disadvantage after an advantage).</p></div></details></div>
+    </div>
+  </div>
+
+</section>
+
+<section class="view" id="v-ch5" style="--k:var(--lab)" hidden>
+  <div class="chap-head"><svg class="doodle art" viewBox="0 0 160 120" role="img" aria-label="rocket and future city"><path class="f" d="M80 8c18 14 26 36 22 62l-12 10H70L58 70C54 44 62 22 80 8z"/><circle class="s" cx="80" cy="44" r="10"/><path class="s" d="M58 70L40 92l18-4M102 70l18 22-18-4"/><path class="s" d="M72 82l8 26 8-26"/><rect class="f" x="14" y="96" width="16" height="16" rx="2"/><rect class="f" x="36" y="104" width="14" height="8" rx="2"/><rect class="f" x="112" y="98" width="16" height="14" rx="2"/><rect class="f" x="134" y="106" width="14" height="6" rx="2"/></svg><small>Unit 10</small><h2>The Future of Artificial Intelligence</h2><p>Reading: Imagining tomorrow. Grammar: the future continuous and the future perfect, and the second conditional. Vocabulary of future AI and technology.</p><span class="tr">القطعة عن مستقبل الـ AI، والجرامر: المستقبل المستمر والمستقبل التام، والشرط الثاني، وكلمات مستقبل التكنولوجيا.</span></div>
+  <div class="mm" data-map></div>
+
+  <div class="block">
+    <h3>10.1 Reading: Imagining Tomorrow – The Future of Artificial Intelligence</h3>
+    <ul>
+      <li>AI is transforming the world faster than any previous technology. In the coming decades, AI will likely become more <b>powerful, creative and integrated</b> into human life. It will drive <b>innovation</b> in medicine, education, agriculture and environmental protection.<span class="tr">الـ AI بيغيّر العالم أسرع من أي تكنولوجيا قبله: هيبقى أقوى وأكتر إبداعًا ومندمج في حياتنا، وهيدفع الابتكار في الطب والتعليم والزراعة وحماية البيئة.</span></li>
+      <li><b>General AI</b> = machines that can <b>think and learn like humans</b>. Scientists believe it may one day exist; such systems could solve global problems such as <b>disease and climate change</b>.<span class="tr">الـ General AI: آلات تفكر وتتعلم زي البشر، وممكن تحل مشاكل عالمية زي الأمراض وتغير المناخ.</span></li>
+      <li>Progress brings new challenges: how to ensure AI remains <b>ethical, safe and under human control</b>.<span class="tr">التحدي: نضمن إنه أخلاقي وآمن وتحت سيطرة البشر.</span></li>
+      <li>Future AI will change how we work and communicate. Many jobs will <b>disappear</b>, while new ones will <b>emerge</b> in programming, data science and <b>AI ethics</b>.<span class="tr">الوظايف هتتغير: وظايف تختفي وجديدة تظهر في البرمجة وعلوم البيانات وأخلاقيات الـ AI.</span></li>
+      <li>The greatest question is not what AI can do, but what humans <b>should</b> do with it. The future depends on choices we make today — choices that combine <b>innovation with responsibility</b>.<span class="tr">أهم سؤال مش "الـ AI يقدر يعمل إيه؟" لكن "إحنا المفروض نعمل بيه إيه؟" والمستقبل بيعتمد على اختياراتنا النهارده: ابتكار + مسؤولية.</span></li>
+    </ul>
+    <details class="ans"><summary>Comprehension questions with model answers</summary><ol>
+      <li><b>What kinds of changes will AI bring in the future?</b> It will become more powerful, creative and integrated into human life; it will drive innovation in medicine, education, agriculture and environmental protection, and it will change how we work and communicate.</li>
+      <li><b>What is General AI?</b> Machines that can think and learn like humans; it may exist one day and could solve global problems such as disease and climate change.</li>
+      <li><b>What benefits might future AI offer to society?</b> It could solve global problems (disease, climate change), drive innovation in many fields, and create new jobs in programming, data science and AI ethics.</li>
+      <li><b>What risks or challenges might it create?</b> AI must remain ethical, safe and under human control; many jobs will disappear; misuse or loss of control could be dangerous.</li>
+      <li><b>What choices must humans make about AI?</b> Choices that combine innovation with responsibility — using AI ethically and keeping it under human control.</li>
+    </ol><span class="tr">الإجابات من القطعة: innovation with responsibility هي الجملة المفتاحية.</span></details>
+  </div>
+
+  <div class="block">
+    <h3>10.2 Grammar: Future Continuous and Future Perfect</h3>
+    <div class="tw"><table>
+      <tr><th>Ten se</th><th>Form</th><th>Use</th><th>Example</th><th class="ar">بالعربي</th></tr>
+      <tr><td><b>Future Continuous</b></td><td>will + be + V-ing</td><td>an action in progress at a specific future time</td><td>In 2035, most vehicles will be driving themselves.</td><td class="ar">حاجة شغالة/جارية في وقت مستقبلي</td></tr>
+      <tr><td><b>Future Perfect</b></td><td>will + have + V3</td><td>an action completed before a specific future time</td><td>By 2050, AI will have changed the way we live.</td><td class="ar">حاجة هتكون خلصت قبل وقت مستقبلي</td></tr>
+    </table></div>
+    <ul>
+      <li><b>Future continuous</b> markers: <b>in 2030, at this time tomorrow, still, soon</b>. <b>Future perfect</b> markers: <b>by 2050, by next year, by the time, before</b>.<span class="tr">in 2030 → مستمر. by 2050 → تام (خلص).</span></li>
+      <li>Negative: <b>won't be + V-ing</b> / <b>won't have + V3</b>. Question: <b>Will</b> AI <b>be driving</b> cars? / <b>Will</b> scientists <b>have developed</b> it?<span class="tr">النفي والسؤال.</span></li>
+      <li>Future perfect is often used with <b>by</b> + future time: By next year, our team will have completed the project.<span class="tr">by + وقت مستقبلي مع التام.</span></li>
+    </ul>
+    <details class="ans"><summary>Book practices 1–3 (answers)</summary><pre class="cli">P1: 1 will be working        2 will have developed    3 will be analyzing
+    4 will have created      5 will be using
+P2: 1 will have learned     2 will be working       3 will have completed
+    4 will be testing       5 will be controlling
+P3: 1 By 2050, scientists will have finished developing human-like AI.
+    2 In 2035, people will still be discussing AI ethics.
+    3 By next year, robots will have worked with doctors.</pre><span class="tr">في P3 الجملة 2: in 2035 + still → مستقبل مستمر. الجملة 3: by next year → مستقبل تام.</span></details>
+    <div class="note"><b>قاعدة سريعة:</b> شفتي <b>by</b> + وقت مستقبلي → <b>will have + V3</b>. شفتي <b>in</b> + سنة مستقبلية أو <b>still</b> → <b>will be + V-ing</b>.</div>
+  </div>
+
+  <div class="block">
+    <h3>10.3 Grammar: The Second Conditional</h3>
+    <div class="tw"><table>
+      <tr><th>Form</th><th>Use</th><th>Example</th><th class="ar">بالعربي</th></tr>
+      <tr><td><b>If + past simple, would + base verb</b></td><td>unreal or hypothetical present / future situations</td><td>If AI could feel emotions, it would understand humans better.</td><td class="ar">موقف متخيل أو مش حقيقي دلوقتي</td></tr>
+    </table></div>
+    <ul>
+      <li>Use the past form after <b>If</b> but the meaning is <b>present/future imaginary</b>: “If I <b>had</b> enough knowledge, I <b>would build</b> a humanoid robot.”<span class="tr">بعد If ماضي، بس المعنى خيالي/افتراضي دلوقتي أو في المستقبل.</span></li>
+      <li>With <b>be</b>, use <b>were</b> for all persons (formal): If AI <b>were</b> more advanced… / If I <b>were</b> a scientist…<span class="tr">مع be نستخدم were لكل الضمائر (رسمي).</span></li>
+      <li><b>Never</b> use will/would in the if-clause: ✗ If AI <s>would have</s> emotions… ✓ If AI <b>had</b> emotions, it <b>would</b> understand humans.<span class="tr">ممنوع will/would بعد If.</span></li>
+      <li><b>would</b> can be replaced by <b>could</b> (ability) or <b>might</b> (possibility). Negative: <b>wouldn't</b> + base verb.<span class="tr">could / might بدل would.</span></li>
+    </ul>
+    <details class="ans"><summary>Book practices 4–6 (answers)</summary><pre class="cli">P4: 1 would learn     2 would show      3 would create
+    4 would use       5 would help
+P5: 1 controlled … would    2 had … would    3 might … was/were
+    4 didn't test … would   5 developed … would
+P6 (model answers):
+    1 If AI could dream, it would create new ideas.
+    2 If AI helped, humans would travel through time.
+    3 If we could predict every outcome, mistakes would not happen.</pre><span class="tr">في P5 الجملة 3: was/were مع data (uncountable/mفرد) — والأفضل were. الجملة 4: didn't test بعد If.</span></details>
+    <div class="note"><b>مقارنة سريعة:</b> First conditional = حقيقي ممكن (If AI becomes powerful, it will need control). Second conditional = خيالي/غير حقيقي (If AI could feel emotions, it would understand humans).</div>
+  </div>
+
+  <div class="block">
+    <h3>10.4 Vocabulary of Future AI and Technology</h3>
+    <div class="tw"><table>
+      <tr><th>Word</th><th>Meaning</th><th>Example</th><th class="ar">بالعربي</th></tr>
+      <tr><td><b>innovation</b></td><td>creation of new ideas or methods</td><td>Innovation drives AI progress.</td><td class="ar">ابتكار</td></tr>
+      <tr><td><b>automation</b></td><td>process of making systems self-operating</td><td>Automation will replace routine work.</td><td class="ar">أتمتة</td></tr>
+      <tr><td><b>breakthrough</b></td><td>major discovery or development</td><td>The new AI model was a scientific breakthrough.</td><td class="ar">اختراق علمي</td></tr>
+      <tr><td><b>prediction</b></td><td>statement about the future</td><td>AI makes accurate weather predictions.</td><td class="ar">توقّع</td></tr>
+      <tr><td><b>ethics</b></td><td>moral principles guiding action</td><td>Ethics will remain essential in AI use.</td><td class="ar">أخلاقيات</td></tr>
+      <tr><td><b>consciousness</b></td><td>awareness or self-knowledge</td><td>Some scientists explore AI consciousness.</td><td class="ar">وعي / إدراك ذاتي</td></tr>
+      <tr><td><b>sustainability</b></td><td>ability to continue without harm</td><td>AI can promote environmental sustainability.</td><td class="ar">استدامة</td></tr>
+      <tr><td><b>transformation</b></td><td>complete change or improvement</td><td>AI will bring social transformation.</td><td class="ar">تحوّل كامل</td></tr>
+      <tr><td><b>progress</b></td><td>forward movement or improvement</td><td>Rapid progress has made AI more accessible.</td><td class="ar">تقدّم</td></tr>
+      <tr><td><b>humanity</b></td><td>human qualities, compassion and reason</td><td>The goal is to use AI to serve humanity.</td><td class="ar">الإنسانية</td></tr>
+    </table></div>
+    <h4>Word formation</h4>
+    <div class="tw"><table>
+      <tr><th>Base</th><th>Noun</th><th>Verb</th><th>Adjective</th></tr>
+      <tr><td>innovate</td><td>innovation</td><td>innovate</td><td>innovative</td></tr>
+      <tr><td>sustain</td><td>sustainability</td><td>sustain</td><td>sustainable</td></tr>
+      <tr><td>transform</td><td>transformation</td><td>transform</td><td>transformative</td></tr>
+      <tr><td>progress</td><td>progress</td><td>progress</td><td>progressive</td></tr>
+    </table></div>
+    <details class="ans"><summary>Book practices 7–9 (answers)</summary><pre class="cli">P7: 1 Innovation – c (new and creative idea)
+    2 Automation – f (self-running process)
+    3 Sustainability – d (ability to continue responsibly)
+    4 Breakthrough – b (major discovery or advance)
+    5 Humanity – e (human qualities or compassion)
+    6 Consciousness – a (self-awareness or perception)
+P8: 1 breakthrough   2 ethics   3 sustainability   4 innovation   5 consciousness
+P9: 1 The most innovative AI projects improve healthcare and learning.
+    2 AI should support sustainable development, not harm the planet.
+    3 Technology must progress with human values.
+    4 Transformative research is needed to make AI safer.</pre><span class="tr">في P9: بعد "The most" صفة → innovative، وقبل "development" صفة → sustainable، وبعد "must" فعل مصدر → progress، وقبل "research" صفة → Transformative.</span></details>
+  </div>
+
+  <div class="block">
+    <h3>10.5 Functional expressions</h3>
+    <div class="tw"><table>
+      <tr><th>Function</th><th>Expression</th><th>Example</th></tr>
+      <tr><td>Predicting the future</td><td>In the future… / By 2050…</td><td>By 2050, most communication will be AI-based.</td></tr>
+      <tr><td>Hypothesizing</td><td>If… would… / Imagine if…</td><td>Imagine if robots could feel emotions.</td></tr>
+      <tr><td>Expressing opinions</td><td>I believe that… / In my view…</td><td>I believe that AI will improve medicine.</td></tr>
+      <tr><td>Expressing caution</td><td>We should be careful… / It's important to…</td><td>We should be careful about giving AI too much control.</td></tr>
+      <tr><td>Speculating</td><td>It might / could…</td><td>AI might become part of every decision we make.</td></tr>
+    </table></div>
+    <details class="ans"><summary>Book practices 1–2 (answers)</summary><pre class="cli">P1: 1 In my view,… → e. AI will improve global living standards.
+    2 If AI could think like humans,… → d. humans and machines would work together.
+    3 By 2050,… → b. AI will change most careers.
+    4 We should be careful… → c. about privacy and control.
+    5 It might… → a. become part of human consciousness.
+P2: 1 In the future   2 If   3 If   4 I believe   5 It might
+    ("We should be careful" fits before a warning: We should be careful if AI gets too much control.)</pre><span class="tr">في P1 الجملة 5: It might + مصدر → become part of human consciousness.</span></details>
+  </div>
+
+  <div class="block">
+    <h3>10.6 Writing: My Vision of AI in the Next 50 Years</h3>
+    <p>Plan: Introduction → future possibilities and predictions → benefits and challenges → conclusion. Use the <b>future continuous</b>, the <b>future perfect</b>, the <b>second conditional</b> and functional expressions.<span class="tr">الخطة: مقدمة، توقعات، مميزات وتحديات، وخاتمة. استخدمي المستقبل المستمر والتام والشرط الثاني.</span></p>
+    <details class="ans"><summary>Model essay (about 190 words)</summary><p>By 2075, artificial intelligence will have changed almost every part of our lives. I believe that AI will become more powerful, creative and integrated into human life.</p><p>In the coming decades, AI will be driving innovation in medicine, education, agriculture and environmental protection. In hospitals, robots will be helping doctors perform safer surgeries, and in classrooms, AI tutors will be explaining difficult lessons in a personal way. By 2050, scientists will have developed smarter models that can analyze huge amounts of data and predict problems before they happen.</p><p>One advantage is that General AI might solve global problems such as disease and climate change. However, this progress brings risks. Many jobs will disappear, while new ones will emerge in programming, data science and AI ethics. If AI became too powerful and were not under human control, it could be dangerous.</p><p>In conclusion, the future of AI depends on the choices we make today. We should be careful and combine innovation with responsibility, so that AI serves humanity.</p><span class="tr">لاحظي: will have changed (future perfect)، will be driving / will be helping (future continuous)، If AI became … were … could (second conditional)، I believe، One advantage is، However، We should be careful.</span></details>
+  </div>
+
+  <div class="block section-qa" data-section-qa="v-ch5" id="secqa-v-ch5">
+    <h3>📝 أسئلة السيكشن — Unit 10 · The Future of Artificial Intelligence</h3>
+    <p class="muted">أسئلة الوحدة دي مع الإجابات النموذجية والأسئلة المهمة للمراجعة السريعة. حلّي على ورقة الأول وبعدين افتحي الإجابة.<span class="tr">حلّي قبل ما تفتحي الحل.</span></p>
+    <div class="qa-list">
+<div class="qb"><p><b>Q1.</b> What kinds of changes will AI bring in the future?</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p>AI will become more <b>powerful, creative and integrated</b> into human life. It will drive <b>innovation</b> in medicine, education, agriculture and environmental protection, and it will change the way we <b>work and communicate</b> (some jobs will disappear and new ones will emerge in programming, data science and AI ethics).</p></div></details></div>
+<div class="qb"><p><b>Q2.</b> What is General AI and what could it do?</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p><b>General AI</b> is machines that can <b>think and learn like humans</b>. It may one day exist, and such systems could solve global problems such as <b>disease and climate change</b>.</p></div></details></div>
+<div class="qb"><p><b>Q3.</b> Explain the difference between the future continuous and the future perfect, with examples.</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p><b>Future continuous</b> = will + be + V-ing: an action <b>in progress</b> at a specific future time — “In 2035, most vehicles <b>will be driving</b> themselves.” <b>Future perfect</b> = will + have + V3: an action <b>completed before</b> a future time — “By 2050, AI <b>will have changed</b> the way we live.”</p></div></details></div>
+<div class="qb"><p><b>Q4.</b> Complete:<br>(1) By 2040, scientists ___ (develop) more advanced neural networks.<br>(2) In 2030, most people ___ (work) with AI assistants.</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p>(1) <b>will have developed</b> (by + future time → completed). (2) <b>will be working</b> (in 2030 → in progress at that time).</p></div></details></div>
+<div class="qb"><p><b>Q5.</b> Second conditional: “If AI ___ (can) feel emotions, it ___ (understand) humans better.” Then correct: “If robots <u>would have</u> emotions, they would show empathy.”</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p>If AI <b>could</b> feel emotions, it <b>would understand</b> humans better. In the second conditional, never use <i>would</i> in the if-clause: If robots <b>had</b> emotions, they would show empathy.</p></div></details></div>
+<div class="qb"><p><b>Q6.</b> Correct the mistake: “By 2060, machines <u>will learned</u> to understand emotions.”</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p>By 2060, machines <b>will have learned</b> to understand emotions. (Future perfect = will + have + V3, and “by 2060” signals a completed action.)</p></div></details></div>
+<div class="qb"><p><b>Q7.</b> Give the accurate term:<br>(1) a major discovery or development<br>(2) the ability to continue without harm<br>(3) awareness or self-knowledge<br>(4) a complete change or improvement</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p>(1) <b>breakthrough</b> (2) <b>sustainability</b> (3) <b>consciousness</b> (4) <b>transformation</b></p></div></details></div>
+<div class="qb"><p><b>Q8.</b> Why is the future of AI “a human choice”?</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p>Because the future depends on the choices we make today: AI must remain <b>ethical, safe and under human control</b>, and we must combine <b>innovation with responsibility</b>. The real question is not what AI can do, but what humans <b>should</b> do with it.</p></div></details></div>
+    </div>
+    <div class="iq">
+      <h4>⭐ أسئلة مهمة (Important questions)</h4>
+      <p class="muted">أسئلة متكررة في الامتحانات — جرّبي تحلّيها لوحدك الأول وبعدين افتحي الإجابة.</p>
+<div class="qb imp"><p><b>Imp 1.</b> What are the main risks and challenges of future AI?</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p>Many jobs will disappear; AI may be misused or become too powerful; it must remain <b>ethical, safe and under human control</b>; data privacy and responsibility are at stake; new skills are needed for new jobs in programming, data science and AI ethics.</p></div></details></div><div class="qb imp"><p><b>Imp 2.</b> Complete: By 2050, AI ___ (change) the way we live. / In 2035, most vehicles ___ (drive) themselves.</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p><b>will have changed</b> / <b>will be driving</b></p></div></details></div><div class="qb imp"><p><b>Imp 3.</b> Put into the second conditional: “AI can feel emotions. It understands humans better.”</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p>If AI <b>could</b> feel emotions, it <b>would understand</b> humans better.</p></div></details></div><div class="qb imp"><p><b>Imp 4.</b> Give the terms: “creation of new ideas or methods” / “moral principles guiding action” / “human qualities, compassion and reason”.</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p><b>innovation</b> / <b>ethics</b> / <b>humanity</b></p></div></details></div><div class="qb imp"><p><b>Imp 5.</b> Choose: If governments ___ (regulate / regulated) AI, companies ___ (use / would use) data more carefully.</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p><b>regulated</b> … <b>would use</b> (second conditional: If + past simple, would + base verb).</p></div></details></div>
+    </div>
+  </div>
+
 </section>
 
 <!-- ================= EXAM PRACTICE ================= -->
 <section class="view" id="v-lab" style="--k:var(--c7)" hidden>
-  <div class="chap-head"><svg class="doodle art" viewBox="0 0 160 120" role="img" aria-label="exam paper out of 20"><rect class="f" x="30" y="8" width="100" height="104" rx="6"/><text class="t" x="44" y="30">Q1 ……</text><text class="t" x="44" y="50">Q2 ……</text><text class="t" x="44" y="70">Q3 ……</text><text class="t" x="44" y="90">Q4 ……</text><circle class="s" cx="118" cy="98" r="16"/><text class="t" x="118" y="102" text-anchor="middle">20</text></svg><small>Practice · same format as the question bank</small><h2>Exam Practice</h2><p>One mock exam per unit, 20 marks each: choose the best answer, give the accurate term, complete from the box, and grammar.</p><span class="tr">امتحان تجريبي لكل وحدة من 20 درجة، بنفس شكل الـ Question bank بالظبط. حلّي على ورقة وبعدين افتحي الإجابة.</span></div>
+  <div class="chap-head"><svg class="doodle art" viewBox="0 0 160 120" role="img" aria-label="exam paper out of 20"><rect class="f" x="30" y="8" width="100" height="104" rx="6"/><text class="t" x="44" y="30">Q1 ……</text><text class="t" x="44" y="50">Q2 ……</text><text class="t" x="44" y="70">Q3 ……</text><text class="t" x="44" y="90">Q4 ……</text><circle class="s" cx="118" cy="98" r="16"/><text class="t" x="118" y="102" text-anchor="middle">20</text></svg><small>Practice · same format as the question bank</small><h2>Exam Practice</h2><p>One mock exam per unit (Units 6–10), 20 marks each: choose the best answer, give the accurate term, complete from the box, and grammar.</p><span class="tr">امتحان تجريبي لكل وحدة من 20 درجة، بنفس شكل الـ Question bank بالظبط. حلّي على ورقة وبعدين افتحي الإجابة.</span></div>
 
   <div class="block">
     <h3>How the exam is built</h3>
@@ -1977,6 +2348,70 @@ Q2: 1 dataset   2 algorithm   3 variable   4 visualization   5 accuracy
 Q3: 1 dataset   2 accuracy   3 prediction   4 pattern   5 analysis
 Q4: 1 much   2 a few   3 some   4 have been collecting   5 since</pre><span class="tr">noise مش بيتعد → much. mistakes بيتعد → a few. since + بداية (last month).</span></details>
   </div>
+
+  <div class="block">
+    <h3>Mock exam: Unit 9 (AI in Everyday Life)</h3>
+<pre class="cli">Q1 Choose the best answer:
+ 1. Smart technologies use AI to ____ data from the environment or users.  a) delete  b) collect and analyze  c) hide  d) sell
+ 2. A smart ____ learns your temperature preferences and adjusts automatically.  a) thermostat  b) speaker  c) watch  d) TV
+ 3. A smartwatch monitors your heartbeat and ____ patterns.  a) sleeping  b) weather  c) driving  d) shopping
+ 4. AI in everyday life saves time, increases comfort and helps people make better ____.  a) decisions  b) noise  c) accidents  d) prices
+ 5. The challenge is to use AI responsibly without losing control of our ____ and independence.  a) privacy  b) battery  c) music  d) homework
+Q2 Give the accurate term:
+ 1. A device worn on the body.
+ 2. Software for a specific purpose.
+ 3. Links between devices or networks.
+ 4. A connected home with AI systems.
+ 5. AI program responding to speech.
+Q3 Complete using the box:  [ privacy · sensor · automation · convenience · smart device ]
+ 1. A ____ can learn from your habits.
+ 2. ____ saves time and energy.
+ 3. The ____ measures temperature and light.
+ 4. Smart systems add ____ to life.
+ 5. ____ is an important concern in smart homes.
+Q4 Grammar – choose:
+ 1. In the future, most cars (will drive / are driving) themselves.
+ 2. I (will / am going to) upgrade my phone next month; I have already saved the money.
+ 3. Smartwatches are (more useful / the most useful) than regular watches.
+ 4. The smart home hub is (more helpful / the most helpful) device in the house.
+ 5. Cloud storage is (safer / safe) than saving data on USB drives.</pre>
+    <details class="ans"><summary>Show answers</summary><pre class="cli">Q1: 1 b   2 a   3 a   4 a   5 a
+Q2: 1 wearable   2 app   3 connectivity   4 smart home   5 voice assistant
+Q3: 1 smart device   2 Automation   3 sensor   4 convenience   5 Privacy
+Q4: 1 will drive   2 am going to   3 more useful   4 the most helpful   5 safer</pre><span class="tr">Q4: "I have already saved the money" = خطة متحددة → am going to. "than" → comparative، و"in the house" → superlative.</span></details>
+  </div>
+
+  <div class="block">
+    <h3>Mock exam: Unit 10 (The Future of Artificial Intelligence)</h3>
+<pre class="cli">Q1 Choose the best answer:
+ 1. In the coming decades, AI will likely become more powerful, creative and ____ into human life.  a) integrated  b) separated  c) removed  d) hidden
+ 2. General AI refers to machines that can think and learn like ____.  a) humans  b) calculators  c) cars  d) printers
+ 3. Future AI may solve global problems such as disease and ____.  a) climate change  b) traffic lights  c) homework  d) television
+ 4. Many jobs will disappear, while new ones will emerge in programming, data science and AI ____.  a) ethics  b) fashion  c) sports  d) music
+ 5. The future of AI depends on choices that combine innovation with ____.  a) responsibility  b) electricity  c) entertainment  d) speed
+Q2 Give the accurate term:
+ 1. A major discovery or development.
+ 2. Moral principles guiding action.
+ 3. Ability to continue without harm.
+ 4. Complete change or improvement.
+ 5. Human qualities, compassion and reason.
+Q3 Complete using the box:  [ innovation · consciousness · prediction · progress · automation ]
+ 1. AI makes accurate weather ____.
+ 2. ____ drives AI progress.
+ 3. Some scientists explore AI ____ (awareness or self-knowledge).
+ 4. ____ will replace routine work.
+ 5. Rapid ____ has made AI more accessible.
+Q4 Grammar – choose:
+ 1. By 2050, AI (will change / will have changed) the way we live.
+ 2. In 2035, most vehicles (will be driving / will have driven) themselves.
+ 3. If AI (could / can) feel emotions, it (will / would) understand humans better.
+ 4. If governments (didn't regulate / don't regulate) AI, companies (would use / will use) data carelessly.
+ 5. By next year, our team (will complete / will have completed) the smart city project.</pre>
+    <details class="ans"><summary>Show answers</summary><pre class="cli">Q1: 1 a   2 a   3 a   4 a   5 a
+Q2: 1 breakthrough   2 ethics   3 sustainability   4 transformation   5 humanity
+Q3: 1 prediction   2 Innovation   3 consciousness   4 Automation   5 progress
+Q4: 1 will have changed   2 will be driving   3 could … would   4 didn't regulate … would use   5 will have completed</pre><span class="tr">Q4: by → future perfect (will have + V3)، in 2035 → future continuous (will be + V-ing)، وIf في الشرط الثاني ياخد الماضي والنتيجة would.</span></details>
+  </div>
 </section>
 
 <section class="view" id="v-quiz" style="--k:var(--c5)" hidden>
@@ -1990,6 +2425,8 @@ Q4: 1 much   2 a few   3 some   4 have been collecting   5 since</pre><span clas
         <button data-f="1" aria-pressed="false">Unit 6</button>
         <button data-f="2" aria-pressed="false">Unit 7</button>
         <button data-f="3" aria-pressed="false">Unit 8</button>
+        <button data-f="4" aria-pressed="false">Unit 9</button>
+        <button data-f="5" aria-pressed="false">Unit 10</button>
       </div>
       <p class="score" id="qScore">Score: 0 / 0</p>
       <button class="btn ghost" id="qReset" type="button">Reset answers</button>
@@ -2009,6 +2446,8 @@ Q4: 1 much   2 a few   3 some   4 have been collecting   5 since</pre><span clas
         <button data-f="1" aria-pressed="false">Unit 6</button>
         <button data-f="2" aria-pressed="false">Unit 7</button>
         <button data-f="3" aria-pressed="false">Unit 8</button>
+        <button data-f="4" aria-pressed="false">Unit 9</button>
+        <button data-f="5" aria-pressed="false">Unit 10</button>
       </div>
       <div class="dg-ctl"><label>Type <select id="eType"></select></label><span class="muted">Showing <b id="eShown"></b></span><button class="btn ghost" type="button" id="eOpen">Open all answers</button><button class="btn ghost" type="button" id="eClose">Close all</button></div>
       <div id="eList"></div>
@@ -2017,7 +2456,7 @@ Q4: 1 much   2 a few   3 some   4 have been collecting   5 since</pre><span clas
 </section>
 <!-- ================= NIGHT BEFORE ================= -->
 <section class="view" id="v-review" style="--k:var(--c6)" hidden>
-  <div class="chap-head"><svg class="doodle art" viewBox="0 0 160 120" role="img" aria-label="night before: moon and open book"><path class="f" d="M108 14a26 26 0 1 0 20 42a22 22 0 1 1-20-42z"/><path class="d" d="M40 20l2 5 5 2-5 2-2 5-2-5-5-2 5-2z M62 36l1.5 3.5 3.5 1.5-3.5 1.5-1.5 3.5-1.5-3.5-3.5-1.5 3.5-1.5z"/><path class="f" d="M24 82q28-10 56 0v26q-28-10-56 0z"/><path class="f" d="M80 82q28-10 56 0v26q-28-10-56 0z"/><path class="s" d="M34 88q18-6 36 0M34 96q18-6 36 0M90 88q18-6 36 0M90 96q18-6 36 0"/></svg><small>Last look</small><h2>Night Before the Exam</h2><p>All grammar rules and all vocabulary of units 6, 7 and 8 on one page.</p><span class="tr">كل الجرامر وكل الكلمات في صفحة واحدة.</span></div>
+  <div class="chap-head"><svg class="doodle art" viewBox="0 0 160 120" role="img" aria-label="night before: moon and open book"><path class="f" d="M108 14a26 26 0 1 0 20 42a22 22 0 1 1-20-42z"/><path class="d" d="M40 20l2 5 5 2-5 2-2 5-2-5-5-2 5-2z M62 36l1.5 3.5 3.5 1.5-3.5 1.5-1.5 3.5-1.5-3.5-3.5-1.5 3.5-1.5z"/><path class="f" d="M24 82q28-10 56 0v26q-28-10-56 0z"/><path class="f" d="M80 82q28-10 56 0v26q-28-10-56 0z"/><path class="s" d="M34 88q18-6 36 0M34 96q18-6 36 0M90 88q18-6 36 0M90 96q18-6 36 0"/></svg><small>Last look</small><h2>Night Before the Exam</h2><p>All grammar rules and all vocabulary of units 6–10 on one page.</p><span class="tr">كل الجرامر وكل الكلمات للوحدات 6–10 في صفحة واحدة. في الجرامر جدول واحد، وتحتيه جدول كلمات الوحدات 9 و10.</span></div>
   <div class="block">
     <h3>Grammar in one table</h3>
     <div class="tw"><table>
@@ -2029,6 +2468,11 @@ Q4: 1 much   2 a few   3 some   4 have been collecting   5 since</pre><span clas
       <tr><td>7</td><td>Passive with modals</td><td>modal + be + V3</td><td>Data should be protected.</td></tr>
       <tr><td>8</td><td>Quantifiers</td><td>many/a few + countable; much/a little + uncountable; a lot of + both; some (+) / any (− ?)</td><td>There isn't much noise. There are a few mistakes.</td></tr>
       <tr><td>8</td><td>Present perfect continuous</td><td>have/has + been + V-ing (+ for / since)</td><td>Scientists have been collecting data for years.</td></tr>
+      <tr><td>9</td><td>Future (will / going to)</td><td>will + base verb; am/is/are going to + base verb</td><td>Smart homes will become common. I'm going to buy a smart speaker.</td></tr>
+      <tr><td>9</td><td>Comparatives &amp; superlatives</td><td>short + er + than / the + short + est; more + long adj + than / the most + long adj</td><td>more useful than; the most helpful device</td></tr>
+      <tr><td>10</td><td>Future continuous</td><td>will be + V-ing</td><td>In 2035, most vehicles will be driving themselves.</td></tr>
+      <tr><td>10</td><td>Future perfect</td><td>will have + V3</td><td>By 2050, AI will have changed the way we live.</td></tr>
+      <tr><td>10</td><td>Second conditional</td><td>If + past simple, would + base verb</td><td>If AI could feel emotions, it would understand humans better.</td></tr>
     </table></div>
   </div>
   <div class="block">
@@ -2046,6 +2490,19 @@ Q4: 1 much   2 a few   3 some   4 have been collecting   5 since</pre><span clas
       <tr><td>program – coded instructions</td><td>regulation – official rule</td><td>accuracy – level of correctness</td></tr>
       <tr><td>robot – senses and acts</td><td>misuse – wrong use</td><td>clean data – error-free data</td></tr>
     </table></div>
+    <div class="tw"><table>
+      <tr><th>Unit 9 — Everyday AI</th><th>Unit 10 — Future AI</th></tr>
+      <tr><td>smart device – device with AI that learns from habits</td><td>innovation – creation of new ideas or methods</td></tr>
+      <tr><td>automation – tasks without human input</td><td>automation – self-operating systems</td></tr>
+      <tr><td>sensor – detects signals</td><td>breakthrough – major discovery or development</td></tr>
+      <tr><td>voice assistant – AI that responds to speech</td><td>prediction – statement about the future</td></tr>
+      <tr><td>smart home – connected home with AI</td><td>ethics – moral principles guiding action</td></tr>
+      <tr><td>app – software for a specific purpose</td><td>consciousness – awareness or self-knowledge</td></tr>
+      <tr><td>wearable – technology worn on the body</td><td>sustainability – ability to continue without harm</td></tr>
+      <tr><td>connectivity – links between devices/networks</td><td>transformation – complete change or improvement</td></tr>
+      <tr><td>convenience – being easy or comfortable</td><td>progress – forward movement or improvement</td></tr>
+      <tr><td>privacy – right to keep information secure</td><td>humanity – human qualities, compassion and reason</td></tr>
+    </table></div>
   </div>
   <div class="block">
     <h3>Reading facts to remember</h3>
@@ -2053,9 +2510,11 @@ Q4: 1 much   2 a few   3 some   4 have been collecting   5 since</pre><span clas
       <li>Robot = senses, thinks, acts. Four types: industrial, service, medical, exploration. First industrial robot: 1959.<span class="tr">الروبوت وأنواعه.</span></li>
       <li>AI ethics values: fairness, transparency, accountability, privacy. Examples: biased hiring algorithm, facial recognition without consent.<span class="tr">القيم والأمثلة.</span></li>
       <li>AI data process: collection → cleaning → analysis → prediction. Examples: weather app, streaming recommendations.<span class="tr">الأربع خطوات.</span></li>
+      <li>AI in everyday life: voice assistants, facial recognition, smart speakers, smart thermostats, smartwatches (heartbeat + sleep), smart home systems. Benefits: time, comfort, better decisions. Risks: privacy, security, dependence.<span class="tr">AI يوميًا: أمثلة، مميزات، ومخاطر.</span></li>
+      <li>Future AI: more powerful, creative and integrated; drives innovation in medicine, education, agriculture and environmental protection. General AI = thinks and learns like humans; could solve disease and climate change. Choice = innovation with responsibility; new jobs in programming, data science and AI ethics.<span class="tr">مستقبل الـ AI: General AI والفرص والتحديات.</span></li>
     </ul>
   </div>
-  <div class="note"><b>آخر نصيحة:</b> في Give the term اكتبي الكلمة بالظبط ومن غير غلط إملائي (accountability، maintenance، visualization). وفي الصندوق شوفي نوع الكلمة المطلوبة قبل ما تختاري.</div>
+  <div class="note"><b>آخر نصيحة:</b> في Give the term اكتبي الكلمة بالظبط ومن غير غلط إملائي (accountability، maintenance، visualization، connectivity، convenience، breakthrough، consciousness، sustainability). وفي الصندوق شوفي نوع الكلمة المطلوبة قبل ما تختاري. وافتكري: by + وقت مستقبلي → will have + V3، وin + سنة مستقبلية → will be + V-ing.</div>
 </section>
 
 </main>
@@ -2358,13 +2817,114 @@ Q4: 1 much   2 a few   3 some   4 have been collecting   5 since</pre><span clas
    [3,"The team ____ a new method for cleaning data.",["has been developing","have been developing","has been develop","is develop"],0,"مفرد → has."],
    [3,"Researchers ____ on improving prediction accuracy.",["have been working","has been working","have been work","are worked"],0,"جمع → have."],
    [3,"We have ____ clean data, but we still need more.",["a little","a few","many","few"],0,"data uncountable."],
-   [3,"AI has access to ____ global data.",["a lot of","few","many","a few"],0,"data uncountable وكتير."]
+   [3,"AI has access to ____ global data.",["a lot of","few","many","a few"],0,"data uncountable وكتير."],
+   [4, "AI is no longer limited to ____.", ["research labs", "schools", "banks", "houses"], 0, "القطعة: AI has become part of our daily lives."],
+   [4, "When we use a voice assistant or unlock a phone with facial recognition, we are interacting with ____.", ["AI", "a printer", "a battery", "paper"], 0, "دي أمثلة على AI في حياتنا اليومية."],
+   [4, "Smart technologies use AI to ____ data from the environment or from users.", ["delete", "collect and analyze", "hide", "sell"], 1, "القطعة: collect and analyze data."],
+   [4, "A smart thermostat learns your temperature preferences and adjusts ____.", ["automatically", "slowly", "manually", "never"], 0, "بيتظبط أوتوماتيك."],
+   [4, "A smartwatch monitors your heartbeat and ____ patterns.", ["sleeping", "driving", "shopping", "cooking"], 0, "الساعة بتراقب النبض والنوم."],
+   [4, "A smart home system controls lighting, doors and appliances through voice or ____ commands.", ["mobile", "written", "secret", "old"], 0, "بالأوامر الصوتية أو من الموبايل."],
+   [4, "AI in everyday life saves time, increases comfort and helps people make better ____.", ["decisions", "noise", "accidents", "prices"], 0, "القطعة: make better decisions."],
+   [4, "Smart devices collect ____ data.", ["personal", "public", "empty", "random"], 0, "بتجمع داتا شخصية."],
+   [4, "If personal data is not managed properly, it can be shared or ____.", ["hacked", "deleted", "printed", "sold"], 0, "القطعة: can be shared or hacked."],
+   [4, "The challenge is to use AI responsibly without losing control of our privacy and ____.", ["independence", "battery", "music", "time"], 0, "من غير ما نخسر الخصوصية والاستقلالية."],
+   [4, "In the future, most cars ____ drive themselves.", ["will", "are going to", "were", "have"], 0, "تنبؤ عن المستقبل → will."],
+   [4, "I ____ upgrade my phone to a new AI model. (a plan I decided before speaking)", ["will", "am going to", "was", "have"], 1, "نية متحددة مقدمًا → am going to."],
+   [4, "Smart devices ____ control many home functions.", ["will", "are going", "did", "have"], 0, "تنبؤ → will + مصدر."],
+   [4, "People ____ depend more on virtual assistants.", ["will", "are going", "were", "do"], 0, "تنبؤ → will depend."],
+   [4, "We ____ learn how to use AI responsibly. (a plan)", ["will", "are going to", "was", "were"], 1, "خطة → are going to learn."],
+   [4, "I think smart homes ____ save energy automatically.", ["will", "are going to be", "did", "were"], 0, "بعد I think → will للتنبؤ."],
+   [4, "I ____ install a smart lock on my door. (an intention)", ["will", "am going to", "was", "did"], 1, "نية → am going to install."],
+   [4, "Experts predict that AI ____ change communication.", ["will", "is going to", "was", "did"], 0, "بعد predict → will."],
+   [4, "Which form expresses a plan or intention decided before speaking?", ["will", "be going to", "past simple", "present continuous"], 1, "be going to للخطة/النية."],
+   [4, "Which form is used for predictions and opinions about the future?", ["will", "was", "were", "did"], 0, "will للتنبؤ والرأي."],
+   [4, "Smartwatches are ____ (useful) than regular watches.", ["useful", "more useful", "most useful", "the most useful"], 1, "صفة طويلة → more useful + than."],
+   [4, "A robot vacuum is ____ (expensive) than a normal one.", ["expensive", "more expensive", "most expensive", "the most expensive"], 1, "more expensive + than."],
+   [4, "Voice assistants are becoming ____ (popular) every year.", ["popular", "more popular", "the most popular", "most popular"], 1, "بنقارن مع becoming → more popular."],
+   [4, "The smart home hub is ____ (helpful) device in the house.", ["helpful", "more helpful", "the most helpful", "most helpful"], 2, "تفضيل مع in the house → the most helpful."],
+   [4, "Cloud storage is ____ (safe) than saving data on USB drives.", ["safe", "safer", "safest", "the safest"], 1, "صفحة قصيرة → safer + than."],
+   [4, "Smartphones are ____ than traditional phones.", ["smart", "smarter", "smartest", "the smartest"], 1, "comparative: smarter + than."],
+   [4, "Which is the correct superlative of 'good'?", ["the best", "the goodest", "the most good", "better"], 0, "good → better → the best."],
+   [4, "'Alexa is good. Google Assistant is better.' Google Assistant is ____ Alexa.", ["better than", "more good than", "best than", "as better as"], 0, "better + than."],
+   [4, "Smart speakers are ____ than smart TVs.", ["useful", "more useful", "the most useful", "most useful"], 1, "comparative: more useful than."],
+   [4, "The correct comparative of 'big' is ____.", ["biger", "bigger", "more big", "biggest"], 1, "CVC → نضاعف الحرف: bigger."],
+   [4, "A ____ is a device with AI capabilities that can learn from your habits.", ["smart device", "sensor", "app", "wearable"], 0, "smart device = جهاز ذكي."],
+   [4, "____ means performing tasks without human input.", ["Automation", "Privacy", "Connectivity", "Convenience"], 0, "automation = أتمتة."],
+   [4, "A ____ is a component that detects signals (temperature, light).", ["sensor", "app", "wearable", "voice assistant"], 0, "sensor = حسّاس."],
+   [4, "Siri is an example of a ____.", ["voice assistant", "sensor", "smart home", "wearable"], 0, "مساعد صوتي."],
+   [4, "A ____ is a connected home with AI systems.", ["smart home", "smart TV", "smart device", "mobile app"], 0, "smart home = بيت ذكي."],
+   [4, "I control my smart TV using a mobile ____.", ["app", "sensor", "privacy", "automation"], 0, "app = تطبيق."],
+   [4, "____ is technology worn on the body.", ["Wearable", "Connectivity", "Automation", "Privacy"], 0, "wearable = جهاز يُلبس."],
+   [4, "Good ____ ensures devices connect smoothly.", ["connectivity", "privacy", "convenience", "automation"], 0, "connectivity = قدرة الاتصال."],
+   [4, "Smart systems add ____ to life.", ["convenience", "privacy", "security", "automation"], 0, "convenience = راحة/سهولة."],
+   [4, "____ is the right to keep personal information secure.", ["Privacy", "Connectivity", "Automation", "Convenience"], 0, "privacy = خصوصية."],
+   [4, "Good ____ ensures safety from hackers. (secure)", ["security", "secure", "securely", "securitys"], 0, "بعد Good اسم → security."],
+   [4, "Smart systems increase ____ for users. (convenient)", ["convenience", "convenient", "conveniently", "conveniences"], 0, "بعد increase اسم → convenience."],
+   [4, "The lights turn off ____ when you leave. (automatic)", ["automatically", "automatic", "automation", "automate"], 0, "بعد الفعل حال → automatically."],
+   [4, "Devices must stay ____ for proper control. (connect)", ["connected", "connection", "connect", "connecting"], 0, "بعد stay صفة → connected."],
+   [4, "Smart devices are ____ to each other. (connect)", ["connected", "connection", "connect", "connects"], 0, "صفة → connected."],
+   [4, "____ the future, AI will help us make better decisions.", ["In", "On", "At", "By"], 0, "In the future."],
+   [4, "One advantage is comfort; ____, privacy can be a problem.", ["however", "because", "so", "and"], 0, "however = في المقابل/لكن."],
+   [4, "It ____ help people save time.", ["might", "must", "should", "will have"], 0, "It might = ممكن."],
+   [4, "In my ____, smart devices make life easier.", ["opinion", "view", "idea", "thought"], 0, "In my opinion = في رأيي (تعبير ثابت)."],
+   [4, "Smart devices use more energy ____ traditional ones.", ["than", "that", "as", "to"], 0, "comparative + than."],
+   [5, "AI is transforming the world ____ than any previous technology.", ["faster", "slowly", "quickly", "more slow"], 0, "faster than = أسرع من."],
+   [5, "In the coming decades, AI will likely become more powerful, creative and ____ into human life.", ["integrated", "separated", "removed", "hidden"], 0, "integrated = مندمج."],
+   [5, "AI will drive innovation in medicine, education, agriculture and ____ protection.", ["environmental", "personal", "national", "social"], 0, "القطعة: environmental protection."],
+   [5, "General AI refers to machines that can think and learn like ____.", ["humans", "calculators", "cars", "printers"], 0, "الـ General AI يشبه تفكير الإنسان."],
+   [5, "General AI could solve global problems such as disease and ____.", ["climate change", "homework", "television", "traffic lights"], 0, "القطعة: disease and climate change."],
+   [5, "AI progress brings challenges: how to keep AI ethical, safe and under ____ control.", ["human", "machine", "automatic", "remote"], 0, "under human control = تحت سيطرة البشر."],
+   [5, "Many jobs will disappear, while new ones will ____ in programming and data science.", ["emerge", "vanish", "stop", "hide"], 0, "emerge = تظهر/تنشأ."],
+   [5, "The greatest question may not be what AI can do, but what humans ____ do with it.", ["should", "will", "did", "were"], 0, "what humans should do."],
+   [5, "The future of AI depends on choices that combine innovation with ____.", ["responsibility", "electricity", "entertainment", "speed"], 0, "innovation + responsibility."],
+   [5, "Future AI will change the way we work and ____.", ["communicate", "sleep", "eat", "drive"], 0, "work and communicate."],
+   [5, "In 2035, most vehicles ____ driving themselves.", ["will be", "will have", "are", "have been"], 0, "will be + V-ing (future continuous)."],
+   [5, "By 2050, AI ____ changed the way we live.", ["will have", "will be", "has", "is"], 0, "will have + V3 (future perfect)."],
+   [5, "In ten years, robots ____ working alongside humans.", ["will be", "will have", "have", "are"], 0, "فعل جاري في وقت مستقبلي → will be working."],
+   [5, "By 2040, scientists ____ developed more advanced neural networks.", ["will have", "will be", "have", "are"], 0, "by 2040 → will have developed."],
+   [5, "In 2040, AI systems ____ analyzing more data than ever before.", ["will be", "will have", "have", "are"], 0, "in 2040 → will be analyzing."],
+   [5, "By next decade, we ____ created better ways to manage AI ethics.", ["will have", "will be", "have", "are"], 0, "by → future perfect."],
+   [5, "In the future, people ____ using AI to solve global challenges.", ["will be", "will have", "are", "have"], 0, "in the future + action in progress → will be using."],
+   [5, "By 2060, machines ____ learned to understand emotions.", ["will have", "will be", "have", "are"], 0, "by 2060 → future perfect."],
+   [5, "In 2030, most people ____ working with AI assistants.", ["will be", "will have", "are", "have"], 0, "in 2030 → future continuous."],
+   [5, "The future perfect has the form ____.", ["will have + V3", "will be + V-ing", "would + base verb", "have been + V-ing"], 0, "will have + التصريف الثالث."],
+   [5, "The future continuous has the form ____.", ["will be + V-ing", "will have + V3", "would + base verb", "has been + V-ing"], 0, "will be + الفعل ing."],
+   [5, "By next year, our team (will complete / will have completed) the smart city project.", ["will complete", "will have completed"], 1, "by next year → future perfect."],
+   [5, "AI companies (will be testing / will have tested) safer systems soon.", ["will be testing", "will have tested"], 0, "soon + action in progress → will be testing."],
+   [5, "By 2050, scientists ____ (finish) developing human-like AI.", ["will finish", "will have finished", "will be finishing", "finish"], 1, "by → will have finished."],
+   [5, "In 2035, people ____ (still discuss) AI ethics.", ["will still discuss", "will still be discussing", "will have still discussed", "still discuss"], 1, "in 2035 + still → future continuous."],
+   [5, "If AI ____ emotions, it would understand humans better.", ["could feel", "can feel", "will feel", "feels"], 0, "second conditional → could + مصدر."],
+   [5, "If AI replaced all teachers, students ____ differently.", ["would learn", "will learn", "learn", "learned"], 0, "would + مصدر."],
+   [5, "If robots had emotions, they ____ empathy.", ["would show", "will show", "show", "showed"], 0, "would show."],
+   [5, "If I could design an AI invention, I ____ one for the environment.", ["would create", "will create", "create", "created"], 0, "would create."],
+   [5, "If governments didn't regulate AI, companies ____ data carelessly.", ["would use", "will use", "use", "used"], 0, "would use."],
+   [5, "If AI could predict the future, it ____ avoid crises.", ["would help", "will help", "helps", "helped"], 0, "would help."],
+   [5, "If humans ____ AI, it would be safer.", ["controlled", "control", "will control", "would control"], 0, "بعد If → past simple (controlled)."],
+   [5, "If I ____ enough knowledge, I would build a humanoid robot.", ["had", "have", "will have", "would have"], 0, "second conditional → had."],
+   [5, "AI might make mistakes if data ____ biased.", ["was / were", "is", "will be", "would be"], 0, "بعد If في الثاني → past (was/were)."],
+   [5, "If we didn't test AI systems, accidents ____ happen.", ["would", "will", "can", "do"], 0, "would happen."],
+   [5, "If scientists developed emotional AI, society ____ change.", ["would", "will", "can", "does"], 0, "would change."],
+   [5, "The second conditional describes ____ situations.", ["imaginary / unreal", "real past", "general facts", "daily routines"], 0, "مواقف خيالية/غير حقيقية."],
+   [5, "Which sentence is correct for an imaginary situation?", ["If AI were safe, humans would trust it.", "If AI would be safe, humans trust it.", "If AI is safe, humans would trust it.", "If AI will be safe, humans would trust it."], 0, "If + past, would + مصدر."],
+   [5, "If I ____ (be) a scientist, I would study AI ethics.", ["were", "was being", "will be", "am"], 0, "مع be نستخدم were."],
+   [5, "'If robots had feelings, they would show empathy.' This is a ____ conditional.", ["second", "first", "zero", "third"], 0, "نوع الشرط الثاني (خيالي)."],
+   [5, "____ is the creation of new ideas or methods.", ["Innovation", "Automation", "Sustainability", "Humanity"], 0, "innovation = ابتكار."],
+   [5, "A ____ is a major discovery or development.", ["breakthrough", "prediction", "transformation", "consciousness"], 0, "breakthrough = اختراق علمي."],
+   [5, "AI makes accurate weather ____.", ["predictions", "ethics", "humanity", "sustainability"], 0, "weather predictions = توقعات الطقس."],
+   [5, "____ are moral principles guiding action.", ["Ethics", "Progress", "Automation", "Prediction"], 0, "ethics = أخلاقيات."],
+   [5, "____ is awareness or self-knowledge.", ["Consciousness", "Sustainability", "Innovation", "Humanity"], 0, "consciousness = وعي."],
+   [5, "____ is the ability to continue without harm.", ["Sustainability", "Transformation", "Innovation", "Consciousness"], 0, "sustainability = استدامة."],
+   [5, "AI will bring social ____ (a complete change).", ["transformation", "prediction", "automation", "humanity"], 0, "transformation = تحوّل كامل."],
+   [5, "Rapid ____ has made AI more accessible.", ["progress", "ethics", "breakthrough", "consciousness"], 0, "progress = تقدّم."],
+   [5, "The goal is to use AI to serve ____.", ["humanity", "automation", "prediction", "innovation"], 0, "تخدم الإنسانية."],
+   [5, "The most ____ AI projects improve healthcare and learning. (innovate)", ["innovative", "innovation", "innovate", "innovatively"], 0, "بعد The most صفة → innovative."],
+   [5, "AI should support ____ development, not harm the planet. (sustain)", ["sustainable", "sustainability", "sustain", "sustained"], 0, "قبل development صفة → sustainable."]
   ];
   const list=document.getElementById('qList'), score=document.getElementById('qScore');
   let filter='all', done={};
   function render(){
     const items=Q.map((q,i)=>({q,i})).filter(o=>filter==='all'||String(o.q[0])===filter);
-    list.innerHTML=items.map(({q,i},n)=>'<div class="q" data-i="'+i+'"><p>'+(n+1)+'. <span class="pill">'+({"1": "Unit 6", "2": "Unit 7", "3": "Unit 8"}[q[0]]||'Ch'+q[0])+'</span> <span class="pill">'+(/^True or False/.test(q[1])?'True/False':/____/.test(q[1])?'Fill in':/^What is printed/.test(q[1])?'Output':'MCQ')+'</span> '+q[1]+'</p><div class="opts">'+
+    list.innerHTML=items.map(({q,i},n)=>'<div class="q" data-i="'+i+'"><p>'+(n+1)+'. <span class="pill">'+({"1": "Unit 6", "2": "Unit 7", "3": "Unit 8", "4": "Unit 9", "5": "Unit 10"}[q[0]]||'Ch'+q[0])+'</span> <span class="pill">'+(/^True or False/.test(q[1])?'True/False':/____/.test(q[1])?'Fill in':/^What is printed/.test(q[1])?'Output':'MCQ')+'</span> '+q[1]+'</p><div class="opts">'+
       q[2].map((o,j)=>'<button type="button" data-j="'+j+'">'+o+'</button>').join('')+'</div><div class="why note" hidden></div></div>').join('');
     list.querySelectorAll('.q').forEach(el=>{const i=+el.dataset.i; if(done[i]!==undefined) mark(el,i,done[i])});
     upd();
@@ -2426,7 +2986,10 @@ Q4: 1 much   2 a few   3 some   4 have been collecting   5 since</pre><span clas
     [1,"Unit 6 vocabulary",[["Sensor","Device that measures or detects signals"],["Actuator","Mechanical part that causes movement"],["Controller","Device that manages a robot's functions"],["Precision","Accuracy or exactness"],["Maintenance","Regular care and repair"],["Collaboration","Working together to achieve a goal"]]],
     [2,"Unit 7 vocabulary",[["Bias","Unfair judgment or preference"],["Transparency","Clarity or openness"],["Accountability","Being responsible for outcomes"],["Oversight","Monitoring or supervision"],["Consent","Permission or approval"],["Regulation","Official control or law"]]],
     [3,"Unit 8 vocabulary",[["Dataset","Group of collected data"],["Algorithm","Step-by-step procedure"],["Variable","Factor that changes results"],["Visualization","Picture or chart of data"],["Accuracy","Level of correctness"],["Pattern","Repeated trend or structure"]]],
-    [3,"Grammar forms",[["Present passive","am/is/are + V3"],["Past passive","was/were + V3"],["Modal passive","modal + be + V3"],["First conditional","If + present, will + verb"],["Present perfect continuous","have/has + been + V-ing"],["Uncountable nouns","much / a little"]]]
+    [3,"Grammar forms",[["Present passive","am/is/are + V3"],["Past passive","was/were + V3"],["Modal passive","modal + be + V3"],["First conditional","If + present, will + verb"],["Present perfect continuous","have/has + been + V-ing"],["Uncountable nouns","much / a little"]]],
+    [4, "Unit 9 vocabulary", [["Smart device", "Device with AI capabilities that learns from habits"], ["Automation", "Performing tasks without human input"], ["Voice assistant", "AI program responding to speech"], ["Wearable", "Technology worn on the body"], ["Connectivity", "Links between devices or networks"], ["Privacy", "Right to keep personal information secure"]]],
+    [5, "Unit 10 vocabulary", [["Innovation", "Creation of new ideas or methods"], ["Breakthrough", "Major discovery or development"], ["Consciousness", "Awareness or self-knowledge"], ["Sustainability", "Ability to continue without harm"], ["Transformation", "Complete change or improvement"], ["Humanity", "Human qualities, compassion and reason"]]],
+    [5, "Grammar forms (Units 9–10)", [["Future continuous", "will be + V-ing"], ["Future perfect", "will have + V3"], ["Second conditional", "If + past simple, would + verb"], ["Future plan", "am/is/are going to + verb"], ["Comparative", "adjective + er / more + adjective + than"], ["Superlative", "the + adjective + est / the most + adjective"]]]
   ];
   const mBox=document.getElementById('mList');
   const L='ABCDEFGH';
@@ -2434,7 +2997,7 @@ Q4: 1 much   2 a few   3 some   4 have been collecting   5 since</pre><span clas
     const order=pairs.map((_,i)=>i).sort((a,b)=>((a*5+3)%8)-((b*5+3)%8));
     const right='<ol class="mB" type="A">'+order.map(i=>`<li>${pairs[i][1]}</li>`).join('')+'</ol>';
     const left=pairs.map((p,i)=>`<label class="mrow"><span class="mA">${i+1}. ${p[0]}</span><select data-ans="${L[order.indexOf(i)]}" aria-label="Answer for ${p[0]}"><option value="">—</option>${[...L].map(c=>`<option>${c}</option>`).join('')}</select><span class="mres"></span></label>`).join('');
-    return `<div class="mset" data-ch="${ch}"><h4><span class="pill">Ch${ch}</span> <span class="pill">Matching</span> ${title}</h4><p class="muted">Match each term in column A with the right description in column B.<span class="tr">وصّلي كل كلمة في العمود A بالتعريف الصح في العمود B.</span></p><div class="mgrid"><div>${left}</div><div>${right}</div></div><div class="dg-ctl"><button class="btn" type="button" data-mcheck>Check answers</button><button class="btn ghost" type="button" data-mshow>Show answers</button><span class="mscore"></span></div></div>`;
+    return `<div class="mset" data-ch="${ch}"><h4><span class="pill">${ch<=3?'Ch'+ch:'Unit '+(ch+5)}</span> <span class="pill">Matching</span> ${title}</h4><p class="muted">Match each term in column A with the right description in column B.<span class="tr">وصّلي كل كلمة في العمود A بالتعريف الصح في العمود B.</span></p><div class="mgrid"><div>${left}</div><div>${right}</div></div><div class="dg-ctl"><button class="btn" type="button" data-mcheck>Check answers</button><button class="btn ghost" type="button" data-mshow>Show answers</button><span class="mscore"></span></div></div>`;
   }).join('');
   mBox.addEventListener('click',e=>{
     const set=e.target.closest('.mset');if(!set)return;
@@ -2469,7 +3032,22 @@ Q4: 1 much   2 a few   3 some   4 have been collecting   5 since</pre><span clas
    [3,"Grammar","Choose and explain: (1) There isn't (much/many) noise. (2) There are (a few/a little) mistakes. (3) We need (some/any) more images.","(1) much – noise is uncountable. (2) a few – mistakes are countable. (3) some – positive sentence.","countable/uncountable."],
    [3,"Grammar","Rewrite using the present perfect continuous: (1) They started building the model in January. (2) Scientists began testing algorithms last year.","(1) They have been building the model since January. (2) Scientists have been testing algorithms for a year.","since/for."],
    [3,"Grammar","Fill in: (1) Researchers ___ (work) on improving prediction accuracy. (2) The team ___ (develop) a new method for cleaning data.","(1) have been working (2) has been developing.","have/has been + ing."],
-   [3,"Writing","Write a short essay (150–180 words): How data shapes artificial intelligence.","See the model essay in Unit 8 (definition, the four steps, two examples, benefits and challenges, conclusion).","المقال النموذجي."]
+   [3,"Writing","Write a short essay (150–180 words): How data shapes artificial intelligence.","See the model essay in Unit 8 (definition, the four steps, two examples, benefits and challenges, conclusion).","المقال النموذجي."],
+   [4, "Reading", "What is AI in everyday life? Give three examples.", "It is artificial intelligence built into the devices we use daily, for example voice assistants, facial recognition that unlocks a phone, and smart speakers that play music.", "القطعة: voice assistant / facial recognition / smart speaker."],
+   [4, "Reading", "How does a smart thermostat use AI?", "It collects and analyzes data, learns your temperature preferences and adjusts automatically.", "collect and analyze → learns preferences → adjusts automatically."],
+   [4, "Reading", "What are the benefits and risks of smart technologies?", "Benefits: they save time, increase comfort and help people make better decisions. Risks: privacy and security problems because personal data can be shared or hacked, and dependence on machines.", "مميزات: time/comfort/decisions. مخاطر: privacy/security + dependence."],
+   [4, "Grammar", "Complete with will or be going to: (1) In the future, most cars ___ (drive) themselves. (2) I ___ (buy) a smart speaker next month; I have already decided.", "(1) will drive (a prediction). (2) am going to buy (an intention decided before speaking).", "will للتنبؤ، وbe going to للنية."],
+   [4, "Grammar", "Write the comparative and superlative of: useful / safe / good.", "useful → more useful → the most useful; safe → safer → the safest; good → better → the best.", "صفة طويلة more/most، وقصيرة er/est، وشواذ good."],
+   [4, "Grammar", "Rewrite using a comparative: (1) Alexa is good. Google Assistant is better. (2) Smart TVs are useful. Smart speakers are more useful.", "(1) Google Assistant is better than Alexa. (2) Smart speakers are more useful than smart TVs.", "comparative + than."],
+   [4, "Grammar", "Complete with the correct word form: (1) Good ___ (secure) ensures safety. (2) The lights turn off ___ (automatic). (3) Devices must stay ___ (connect).", "(1) security (2) automatically (3) connected.", "اسم بعد Good، حال بعد الفعل، صفة بعد stay."],
+   [4, "Writing", "Write a short essay (150–180 words): How smart technologies are changing everyday life.", "See the model essay in Unit 9 (overview, two or three examples, benefits and risks, short conclusion; use will, comparatives and functional expressions).", "المقال النموذجي في 9.6."],
+   [5, "Reading", "What kinds of changes will AI bring in the future?", "It will become more powerful, creative and integrated into human life, drive innovation in medicine, education, agriculture and environmental protection, and change how we work and communicate.", "القطعة: powerful/creative/integrated + innovation + work/communicate."],
+   [5, "Reading", "What is General AI and what could it do?", "Machines that can think and learn like humans. It may one day exist and could solve global problems such as disease and climate change.", "think and learn like humans → disease and climate change."],
+   [5, "Reading", "What risks and choices do humans face with future AI?", "AI must remain ethical, safe and under human control; many jobs will disappear while new ones emerge. People must choose to combine innovation with responsibility.", "ethical/safe/under human control + innovation with responsibility."],
+   [5, "Grammar", "Complete: (1) In 2035, most vehicles ___ (drive) themselves. (2) By 2050, AI ___ (change) the way we live. (3) By next year, our team ___ (complete) the project.", "(1) will be driving (2) will have changed (3) will have completed.", "in + سنة → مستمر، by → تام."],
+   [5, "Grammar", "Second conditional: (1) If AI ___ (have) emotions, it ___ (understand) humans. (2) If governments ___ (not regulate) AI, companies would use data carelessly.", "(1) had … would understand (2) didn't regulate.", "If + ماضي، would + مصدر."],
+   [5, "Grammar", "Correct the mistake: 'If we would test AI systems, accidents would happen.'", "If we tested AI systems, accidents would not happen. (Never use would in the if-clause; the second conditional uses the past simple.)", "ممنوع would بعد If."],
+   [5, "Writing", "Write a short essay (180–200 words): My vision of AI in the next 50 years.", "See the model essay in Unit 10 (predictions, benefits and dangers, personal or social reflection, conclusion; use the future perfect, the second conditional and functional expressions).", "المقال النموذجي في 10.6."]
   ];
   const eList=document.getElementById('eList'),types=[...new Set(ES.map(e=>e[1]))];
   document.getElementById('eCount').textContent=ES.length;
@@ -2477,7 +3055,7 @@ Q4: 1 much   2 a few   3 some   4 have been collecting   5 since</pre><span clas
   let fc='all';
   function render(){
     const t=fT.value,items=ES.filter(e=>(fc==='all'||String(e[0])===fc)&&(!t||e[1]===t));
-    eList.innerHTML=items.map((e,i)=>`<div class="eq"><p><b>${i+1}.</b> <span class="pill">${{"1": "Unit 6", "2": "Unit 7", "3": "Unit 8"}[e[0]]||'Ch'+e[0]}</span> <span class="pill">${e[1]}</span> ${e[2]}</p><details><summary>Show model answer</summary><div class="ea">${e[3]}<span class="tr">${e[4]}</span></div></details></div>`).join('')||'<p class="muted">No questions.</p>';
+    eList.innerHTML=items.map((e,i)=>`<div class="eq"><p><b>${i+1}.</b> <span class="pill">${{"1": "Unit 6", "2": "Unit 7", "3": "Unit 8", "4": "Unit 9", "5": "Unit 10"}[e[0]]||'Ch'+e[0]}</span> <span class="pill">${e[1]}</span> ${e[2]}</p><details><summary>Show model answer</summary><div class="ea">${e[3]}<span class="tr">${e[4]}</span></div></details></div>`).join('')||'<p class="muted">No questions.</p>';
     document.getElementById('eShown').textContent=items.length;
   }
   document.getElementById('eFilters').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;fc=b.dataset.f;document.querySelectorAll('#eFilters button').forEach(x=>x.setAttribute('aria-pressed',x===b));render();});
@@ -2489,19 +3067,98 @@ Q4: 1 much   2 a few   3 some   4 have been collecting   5 since</pre><span clas
 </script>
 <script>
 (function(){
-  /* ---------- sidebar contents, studied progress, back to top ---------- */
+  /* ---------- sidebar contents, studied progress, study reminder, back to top ---------- */
   const KEY='studied:'+(location.pathname.split('/').filter(Boolean)[0]||'site');try{if(!localStorage.getItem(KEY)&&localStorage.getItem('netStudied'))localStorage.setItem(KEY,localStorage.getItem('netStudied'));}catch(e){}let done={};
   try{done=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){}
   const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(done));}catch(e){}};
+  const reduce=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
   let n=0;
+
+  /* ---------- study reminder card ---------- */
+  let rem=null,remTimer=null;
+  function hideReminder(){
+    if(remTimer){clearTimeout(remTimer);remTimer=null;}
+    if(rem){rem.classList.remove('show');rem._target=null;}
+    document.documentElement.classList.remove('study-reminder-open');
+  }
+  function remEl(){
+    if(rem)return rem;
+    rem=document.createElement('div');rem.id='studyReminder';rem.className='study-reminder';
+    rem.setAttribute('role','status');rem.setAttribute('aria-live','polite');
+    document.body.appendChild(rem);return rem;
+  }
+  function findQA(sec){
+    if(!sec)return null;
+    let qa=sec.querySelector('.section-qa');
+    if(qa)return qa;
+    qa=document.querySelector('.section-qa');
+    if(qa)return qa;
+    return document.getElementById('v-bank')||null;
+  }
+  function scrollToQA(sec,important){
+    const qa=findQA(sec);if(!qa)return;
+    const isQA=qa.classList.contains('section-qa');
+    let target=important&&qa.querySelector('.iq')?qa.querySelector('.iq'):qa;
+    if(!isQA){target=important&&qa.querySelector('.iq')?qa.querySelector('.iq'):(qa.querySelector('.block')||qa);}
+    const view=qa.closest('section.view')||qa;
+    const run=()=>{
+      target.scrollIntoView({behavior:reduce()?'auto':'smooth',block:'start'});
+      if(isQA||target.classList.contains('iq')){
+        target.classList.remove('flash');void target.offsetWidth;target.classList.add('flash');
+      }
+    };
+    if(view&&view.hidden){
+      const id=view.id.replace(/^v-/,'');
+      const tab=document.querySelector('nav.tabs button[data-v="'+id+'"]');
+      if(tab){tab.click();setTimeout(run,60);return;}
+    }
+    run();
+  }
+  function chapterDone(sec){
+    if(!sec)return false;
+    const btns=[...sec.querySelectorAll('.studied-row .studied')];
+    return btns.length>0&&btns.every(b=>!!done[b.dataset.key]);
+  }
+  function showReminder(sec,kind){
+    const el=remEl(),qa=findQA(sec),bank=qa&&!qa.classList.contains('section-qa');
+    const hasIQ=qa&&qa.querySelector('.iq');
+    let title,body,cta,important=false;
+    if(kind==='complete'){title='🎉 خلّصت الفصل كله!';body='قبل الامتحان: راجعي الأسئلة المهمة والأسئلة المحلولة في آخر الفصل عشان تثبّتي المعلومة.';cta=hasIQ?'راجعي الأسئلة المهمة':'راجعي الأسئلة';important=!!hasIQ;}
+    else if(kind==='complete-qa'){title='🎉 برافو! خلّصت الفصل والأسئلة!';body='آخر خطوة: راجعي الأسئلة المهمة ⭐ قبل ما تقفلي الفصل.';cta=hasIQ?'راجعي الأسئلة المهمة':'راجعي الأسئلة';important=!!hasIQ;}
+    else if(kind==='qa-done'){title='🎉 برافو! خلّصت أسئلة السيكشن';body='لو لسه فاضل وقت، راجعي الأسئلة المهمة ⭐ عشان تثبتي المعلومة أكتر.';cta='راجعي الأسئلة المهمة';important=true;}
+    else if(bank){title='📌 فكّرت تحلّي الأسئلة؟';body='قبل ما تكملي الفصل ده، ياريت تحلّي أسئلة بنك الأسئلة عشان تثبّتي المعلومة.';cta='افتحي بنك الأسئلة';}
+    else{title='📌 فكّرت تحلّي الأسئلة؟';body='قبل ما تكملي الفصل ده، حلّي أسئلة السيكشن اللي في آخره عشان تثبّتي المعلومة.';cta='حلّي أسئلة السيكشن ↓';}
+    el.innerHTML='<div class="sr-card"><div class="sr-txt"><b class="sr-title">'+title+'</b><span class="sr-body">'+body+'</span></div><div class="sr-actions"><button type="button" class="sr-cta">'+cta+'</button><button type="button" class="sr-close" aria-label="إغلاق التذكير">✕</button></div></div>';
+    el._target={sec:sec,important:important};
+    el.querySelector('.sr-cta').addEventListener('click',()=>{const t=el._target;hideReminder();if(t)scrollToQA(t.sec,t.important);});
+    el.querySelector('.sr-close').addEventListener('click',hideReminder);
+    el.classList.add('show');
+    document.documentElement.classList.add('study-reminder-open');
+    clearTimeout(remTimer);
+    remTimer=setTimeout(hideReminder,9000);
+  }
+
   document.querySelectorAll('section.view .block > h3').forEach(h=>{
     const b=h.parentElement;if(!b.id)b.id='s'+(++n);
-    const key=b.closest('section').id+'|'+h.textContent.trim();
+    const sec=b.closest('section');
+    const key=sec.id+'|'+h.textContent.trim();
+    const isQA=b.classList.contains('section-qa');
     const t=document.createElement('span');t.className='h3t';while(h.firstChild)t.appendChild(h.firstChild);h.appendChild(t);
     const btn=document.createElement('button');btn.type='button';btn.className='studied';btn.dataset.key=key;
     const paint=()=>{btn.setAttribute('aria-pressed',!!done[key]);btn.textContent=done[key]?'✓ Studied':'☐ Mark as studied';h.classList.toggle('isdone',!!done[key]);};
-    btn.addEventListener('click',()=>{if(done[key])delete done[key];else done[key]=1;save();paint();build();toast(done[key]?'✓ Marked as studied · اتعلّم إنه اتذاكر':'Unmarked · اتشال من المذاكر');});
-    const row=document.createElement('div');row.className='studied-row';row.innerHTML='<span>Finished this part?<span class="tr">خلصتي الجزء ده؟</span></span>';row.appendChild(btn);b.appendChild(row);const badge=document.createElement('span');badge.className='h3done';badge.textContent='✓ Studied';h.appendChild(badge);paint();
+    btn.addEventListener('click',()=>{
+      if(done[key])delete done[key];else done[key]=1;
+      save();paint();build();
+      if(!done[key]){hideReminder();toast('Unmarked · اتشال من المذاكرة');return;}
+      toast(isQA?'🎉 أسئلة السيكشن اتذاكرت':'✓ Marked as studied · اتعلّم إنه اتذاكر');
+      const all=chapterDone(sec);
+      if(all)showReminder(sec,isQA?'complete-qa':'complete');
+      else if(isQA)showReminder(sec,'qa-done');
+      else showReminder(sec,'normal');
+    });
+    const row=document.createElement('div');row.className='studied-row';
+    row.innerHTML=(isQA?'<span>Finished these questions?<span class="tr">خلصتي الأسئلة دي؟</span></span>':'<span>Finished this part?<span class="tr">خلصتي الجزء ده؟</span></span>');
+    row.appendChild(btn);b.appendChild(row);const badge=document.createElement('span');badge.className='h3done';badge.textContent='✓ Studied';h.appendChild(badge);paint();
   });
   function toast(t){let el=document.getElementById('toast');if(!el){el=document.createElement('div');el.id='toast';el.className='toast';el.setAttribute('role','status');document.body.appendChild(el);}el.textContent=t;el.classList.add('show');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('show'),1800);}
   const toc=document.getElementById('toc');let obs;
@@ -2519,13 +3176,14 @@ Q4: 1 much   2 a few   3 some   4 have been collecting   5 since</pre><span clas
     obs=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting)toc.querySelectorAll('.toc-in a').forEach(a=>a.classList.toggle('cur',a.dataset.id===en.target.id));});},{rootMargin:'-80px 0px -70% 0px'});
     hs.forEach(h=>obs.observe(h.parentElement));
   }
-  document.querySelectorAll('nav.tabs button').forEach(b=>b.addEventListener('click',()=>setTimeout(build,0)));
+  document.querySelectorAll('nav.tabs button').forEach(b=>b.addEventListener('click',()=>{hideReminder();setTimeout(build,0)}));
   build();
   const top=document.createElement('button');top.type='button';top.className='totop';top.textContent='↑ Top';
   top.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));document.body.appendChild(top);
   addEventListener('scroll',()=>top.classList.toggle('show',scrollY>700),{passive:true});
 })();
 </script>
+
 
 
 

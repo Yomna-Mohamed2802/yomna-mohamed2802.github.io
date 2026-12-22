@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ملخص أم سميحة لتجنب الفضيحة</title>
-<meta name="site-version" content="hub-2026-12-21-r21">
+<meta name="site-version" content="hub-2026-12-21-r22">
 <script>
 (function(){
   try{
-    var cur='hub-2026-12-21-r21';
+    var cur='hub-2026-12-21-r22';
     fetch(location.pathname+'?nocache='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():'';}).then(function(t){
       var m=t.match(/name="site-version" content="([^"]+)"/);
       if(m&&m[1]!==cur&&!sessionStorage.getItem('reloaded-'+m[1])){sessionStorage.setItem('reloaded-'+m[1],'1');location.reload();}
@@ -903,6 +903,50 @@ html[data-study-theme="aurora"] body{background:radial-gradient(60% 36% at 50% 0
 :root[data-study-theme="rose"] .notes-actions .notes-danger{color:var(--bad)!important;border-color:color-mix(in srgb,var(--bad) 50%,var(--fg))!important}
 
 </style>
+<style id="round3-style">
+/* ---------- round 3: section questions at chapter end + study reminder ---------- */
+.block.section-qa{border:1px solid color-mix(in srgb,var(--accent,var(--k)) 45%,var(--line));background:linear-gradient(180deg,color-mix(in srgb,var(--accent,var(--k)) 7%,var(--panel)),var(--panel));box-shadow:0 6px 22px color-mix(in srgb,var(--g1,var(--k)) 10%,transparent)}
+.block.section-qa>h3{color:var(--k)}
+.block.section-qa .qa-list{margin-top:.4rem}
+.block.section-qa .iq{margin-top:1rem;padding-top:.8rem;border-top:1px dashed var(--line)}
+.block.section-qa .iq h4{margin:0 0 .25rem;font:800 1rem/1.4 var(--f-display);color:var(--k)}
+.qb{border-top:1px solid var(--line);padding:.6rem 0;min-width:0}
+.qb:first-child{border-top:0}
+.qb>p{margin:.1rem 0 .35rem;font-weight:600}
+.qb.imp{background:color-mix(in srgb,var(--accent,var(--k)) 6%,transparent);border:1px solid color-mix(in srgb,var(--accent,var(--k)) 30%,var(--line));border-radius:8px;padding:.6rem .75rem;margin:.5rem 0}
+.qb details.ans{margin:.3rem 0 .2rem}
+.qb details.ans summary,.block.section-qa details.ans summary{cursor:pointer;font-weight:700;color:var(--k)}
+.qb .solbody,.block.section-qa .solbody{padding:.45rem .1rem .2rem;min-width:0}
+.qb .solbody p,.block.section-qa .solbody p{margin:.4rem 0}
+.qa-pre{font:0.84rem/1.6 var(--f-mono,ui-monospace,monospace);background:var(--code,var(--bg));border:1px solid var(--line);border-radius:6px;padding:.65rem .85rem;margin:.45rem 0;overflow-x:auto;white-space:pre-wrap;overflow-wrap:anywhere;direction:ltr;text-align:left;max-width:100%}
+.section-qa.flash,.qa-flash.flash{animation:qaflash 1.7s ease-out}
+@keyframes qaflash{0%{box-shadow:0 0 0 4px color-mix(in srgb,var(--k) 65%,transparent)}100%{box-shadow:0 0 0 0 transparent}}
+.studied-row .studied{white-space:nowrap}
+
+/* reminder card */
+#studyReminder{position:fixed;left:50%;bottom:calc(76px + env(safe-area-inset-bottom,0px));width:min(430px,calc(100vw - 24px));z-index:72;visibility:hidden;opacity:0;pointer-events:none;transform:translate(-50%,14px);transition:opacity .22s ease,transform .22s ease,visibility 0s linear .22s}
+#studyReminder.show{visibility:visible;opacity:1;pointer-events:auto;transform:translate(-50%,0);transition:opacity .22s ease,transform .22s ease,visibility 0s}
+#studyReminder .sr-card{display:flex;flex-direction:column;gap:.55rem;background:var(--panel);color:var(--fg);border:1px solid color-mix(in srgb,var(--k,var(--accent)) 55%,var(--line));border-left:5px solid var(--k,var(--accent));border-radius:12px;padding:.7rem .85rem;box-shadow:0 14px 40px rgba(0,0,0,.32);direction:rtl;text-align:right;font-family:var(--f-ar,var(--f-body))}
+#studyReminder .sr-txt{display:flex;flex-direction:column;gap:.18rem;min-width:0}
+#studyReminder .sr-title{font:800 .95rem/1.45 var(--f-ar,var(--f-display));color:var(--fg)}
+#studyReminder .sr-body{font:500 .84rem/1.65 var(--f-ar,var(--f-body));color:var(--muted)}
+#studyReminder .sr-actions{display:flex;gap:.5rem;align-items:center;justify-content:space-between;flex-wrap:wrap}
+#studyReminder .sr-cta{all:unset;cursor:pointer;font:700 .82rem/1 var(--f-ar,var(--f-body));color:#fff;background:var(--k,var(--accent));padding:.55rem .85rem;border-radius:99px;box-shadow:0 4px 14px color-mix(in srgb,var(--k,var(--accent)) 35%,transparent)}
+#studyReminder .sr-cta:hover{filter:brightness(1.08)}
+#studyReminder .sr-close{all:unset;cursor:pointer;flex:0 0 auto;font:700 .9rem/1 var(--f-body);color:var(--muted);padding:.45rem .55rem;border-radius:99px;border:1px solid var(--line)}
+#studyReminder .sr-close:hover{color:var(--fg);border-color:var(--k,var(--accent))}
+#studyReminder button:focus-visible{outline:2px solid var(--c3,var(--k,var(--accent)));outline-offset:2px}
+html.study-reminder-open .totop{opacity:0!important;pointer-events:none!important}
+@media (prefers-reduced-motion:reduce){#studyReminder{transition:none!important}.section-qa.flash,.qa-flash.flash{animation:none!important}}
+@media (max-width:480px){
+  .studied-row{gap:.5rem}
+  .studied-row>span{min-width:0;flex:1 1 150px}
+  #studyReminder{bottom:calc(72px + env(safe-area-inset-bottom,0px))}
+  #studyReminder .sr-title{font-size:.9rem}
+  #studyReminder .sr-body{font-size:.8rem}
+}
+</style>
+
 
 </head>
 <body>
@@ -950,9 +994,9 @@ html[data-study-theme="aurora"] body{background:radial-gradient(60% 36% at 50% 0
     <a class="card" href="english/" style="--k:var(--c5)"><svg class="doodle art" viewBox="0 0 160 120" role="img" aria-label="a robot"><rect class="f" x="56" y="10" width="48" height="36" rx="8"/><circle class="d" cx="70" cy="28" r="5"/><circle class="d" cx="90" cy="28" r="5"/><path class="s" d="M80 10V2M70 40h20"/><rect class="f" x="50" y="50" width="60" height="44" rx="6"/><path class="s" d="M50 60L26 80l-8-6M110 60l24 20 8-6"/><rect class="f" x="58" y="94" width="14" height="18" rx="3"/><rect class="f" x="88" y="94" width="14" height="18" rx="3"/></svg>
       <small>Subject 5</small>
       <h2>English: AI Curriculum</h2>
-      <span class="ar">الإنجليزي: الوحدات 6 و7 و8 (الروبوتات، والأخلاقيات، والبيانات)</span>
-      <div class="chips"><span>Passive voice</span><span>Modals</span><span>First conditional</span><span>Quantifiers</span></div>
-      <div class="stats">3 units · 152 MCQs · 3 mock exams · 22 written questions</div>
+      <span class="ar">الإنجليزي: الوحدات 6–10 (الروبوتات، والأخلاقيات، والبيانات، والـ AI في الحياة اليومية، ومستقبل الـ AI)</span>
+      <div class="chips"><span>Passive voice</span><span>Modals</span><span>Conditionals</span><span>Future forms</span><span>Comparatives</span></div>
+      <div class="stats">5 units · 253 MCQs · 5 mock exams · 37 written questions</div>
       <span class="go">Open English →</span>
     </a>
     <a class="card grad" href="human-rights/" style="--k:var(--c6)"><span class="done">✓ Completed · خلصت</span><svg class="doodle art" viewBox="0 0 160 120" role="img" aria-label="scales of justice next to a shield"><circle class="d" cx="64" cy="16" r="5"/><path class="s" d="M64 22v76M42 98h44"/><path class="s" d="M28 38h72"/><path class="s" d="M28 38L16 64h24zM100 38L88 64h24z"/><path class="f" d="M12 64h32c0 10-7 16-16 16S12 74 12 64zM84 64h32c0 10-7 16-16 16s-16-6-16-16z"/><path class="f" d="M128 56l18 6v16c0 11-8 17-18 22-10-5-18-11-18-22V62z"/><path class="s" d="M120 79l6 6 11-12"/></svg>

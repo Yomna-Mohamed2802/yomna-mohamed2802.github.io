@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Design &amp; Analysis of Algorithms</title>
-<meta name="site-version" content="algo-2026-12-21-r11">
+<meta name="site-version" content="algo-2026-12-21-r12">
 <script>
 (function(){
   /* auto-update: if the server has a newer version than this cached copy, reload once */
   try{
-    var cur='algo-2026-12-21-r11';
+    var cur='algo-2026-12-21-r12';
     fetch(location.pathname+'?nocache='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():'';}).then(function(t){
       var m=t.match(/name="site-version" content="([^"]+)"/);
       if(m&&m[1]!==cur&&!sessionStorage.getItem('reloaded-'+m[1])){sessionStorage.setItem('reloaded-'+m[1],'1');location.reload();}
@@ -1495,6 +1495,50 @@ html[data-study-theme="aurora"] body{background:radial-gradient(60% 36% at 50% 0
 :root[data-study-theme="rose"] .notes-actions .notes-danger{color:var(--bad)!important;border-color:color-mix(in srgb,var(--bad) 50%,var(--fg))!important}
 
 </style>
+<style id="round3-style">
+/* ---------- round 3: section questions at chapter end + study reminder ---------- */
+.block.section-qa{border:1px solid color-mix(in srgb,var(--accent,var(--k)) 45%,var(--line));background:linear-gradient(180deg,color-mix(in srgb,var(--accent,var(--k)) 7%,var(--panel)),var(--panel));box-shadow:0 6px 22px color-mix(in srgb,var(--g1,var(--k)) 10%,transparent)}
+.block.section-qa>h3{color:var(--k)}
+.block.section-qa .qa-list{margin-top:.4rem}
+.block.section-qa .iq{margin-top:1rem;padding-top:.8rem;border-top:1px dashed var(--line)}
+.block.section-qa .iq h4{margin:0 0 .25rem;font:800 1rem/1.4 var(--f-display);color:var(--k)}
+.qb{border-top:1px solid var(--line);padding:.6rem 0;min-width:0}
+.qb:first-child{border-top:0}
+.qb>p{margin:.1rem 0 .35rem;font-weight:600}
+.qb.imp{background:color-mix(in srgb,var(--accent,var(--k)) 6%,transparent);border:1px solid color-mix(in srgb,var(--accent,var(--k)) 30%,var(--line));border-radius:8px;padding:.6rem .75rem;margin:.5rem 0}
+.qb details.ans{margin:.3rem 0 .2rem}
+.qb details.ans summary,.block.section-qa details.ans summary{cursor:pointer;font-weight:700;color:var(--k)}
+.qb .solbody,.block.section-qa .solbody{padding:.45rem .1rem .2rem;min-width:0}
+.qb .solbody p,.block.section-qa .solbody p{margin:.4rem 0}
+.qa-pre{font:0.84rem/1.6 var(--f-mono,ui-monospace,monospace);background:var(--code,var(--bg));border:1px solid var(--line);border-radius:6px;padding:.65rem .85rem;margin:.45rem 0;overflow-x:auto;white-space:pre-wrap;overflow-wrap:anywhere;direction:ltr;text-align:left;max-width:100%}
+.section-qa.flash,.qa-flash.flash{animation:qaflash 1.7s ease-out}
+@keyframes qaflash{0%{box-shadow:0 0 0 4px color-mix(in srgb,var(--k) 65%,transparent)}100%{box-shadow:0 0 0 0 transparent}}
+.studied-row .studied{white-space:nowrap}
+
+/* reminder card */
+#studyReminder{position:fixed;left:50%;bottom:calc(76px + env(safe-area-inset-bottom,0px));width:min(430px,calc(100vw - 24px));z-index:72;visibility:hidden;opacity:0;pointer-events:none;transform:translate(-50%,14px);transition:opacity .22s ease,transform .22s ease,visibility 0s linear .22s}
+#studyReminder.show{visibility:visible;opacity:1;pointer-events:auto;transform:translate(-50%,0);transition:opacity .22s ease,transform .22s ease,visibility 0s}
+#studyReminder .sr-card{display:flex;flex-direction:column;gap:.55rem;background:var(--panel);color:var(--fg);border:1px solid color-mix(in srgb,var(--k,var(--accent)) 55%,var(--line));border-left:5px solid var(--k,var(--accent));border-radius:12px;padding:.7rem .85rem;box-shadow:0 14px 40px rgba(0,0,0,.32);direction:rtl;text-align:right;font-family:var(--f-ar,var(--f-body))}
+#studyReminder .sr-txt{display:flex;flex-direction:column;gap:.18rem;min-width:0}
+#studyReminder .sr-title{font:800 .95rem/1.45 var(--f-ar,var(--f-display));color:var(--fg)}
+#studyReminder .sr-body{font:500 .84rem/1.65 var(--f-ar,var(--f-body));color:var(--muted)}
+#studyReminder .sr-actions{display:flex;gap:.5rem;align-items:center;justify-content:space-between;flex-wrap:wrap}
+#studyReminder .sr-cta{all:unset;cursor:pointer;font:700 .82rem/1 var(--f-ar,var(--f-body));color:#fff;background:var(--k,var(--accent));padding:.55rem .85rem;border-radius:99px;box-shadow:0 4px 14px color-mix(in srgb,var(--k,var(--accent)) 35%,transparent)}
+#studyReminder .sr-cta:hover{filter:brightness(1.08)}
+#studyReminder .sr-close{all:unset;cursor:pointer;flex:0 0 auto;font:700 .9rem/1 var(--f-body);color:var(--muted);padding:.45rem .55rem;border-radius:99px;border:1px solid var(--line)}
+#studyReminder .sr-close:hover{color:var(--fg);border-color:var(--k,var(--accent))}
+#studyReminder button:focus-visible{outline:2px solid var(--c3,var(--k,var(--accent)));outline-offset:2px}
+html.study-reminder-open .totop{opacity:0!important;pointer-events:none!important}
+@media (prefers-reduced-motion:reduce){#studyReminder{transition:none!important}.section-qa.flash,.qa-flash.flash{animation:none!important}}
+@media (max-width:480px){
+  .studied-row{gap:.5rem}
+  .studied-row>span{min-width:0;flex:1 1 150px}
+  #studyReminder{bottom:calc(72px + env(safe-area-inset-bottom,0px))}
+  #studyReminder .sr-title{font-size:.9rem}
+  #studyReminder .sr-body{font-size:.8rem}
+}
+</style>
+
 
 <header class="top"><div class="wrap">
   <a class="hub-back" href="../">← All subjects</a>
@@ -1677,6 +1721,80 @@ Time Θ(n), extra space Θ(1)</pre>
     <details><summary>Give the best, worst and average case of sequential search.</summary><p>Best 1 comparison Θ(1); worst n comparisons Θ(n); average (n+1)/2 comparisons Θ(n).<span class="tr">الجدول.</span></p></details>
     <details><summary>Compute gcd(60, 24) using Euclid's algorithm.</summary><p>gcd(60,24) = gcd(24,12) = gcd(12,0) = 12.<span class="tr">بالباقي لحد ما يبقى صفر.</span></p></details>
   </div>
+
+  <div class="block section-qa" data-section-qa="v-ch1" id="secqa-v-ch1">
+    <h3>📝 أسئلة السيكشن — Chapter 1 · Introduction to Algorithms</h3>
+    <p class="muted">أسئلة السيكشن الخاصة بالشابتر ده مع الحل خطوة بخطوة، وفي الآخر أسئلة مهمة للمراجعة السريعة. حلّي على ورقة الأول وبعدين افتحي الإجابة.<span class="tr">حلّي قبل ما تفتحي الحل.</span></p>
+    <div class="qa-list">
+<div class="qb"><p><b>Q1 · Section 1.</b> What is an algorithm? When is an algorithm a good algorithm?</p><details class="ans"><summary>Show answer</summary><div class="solbody"><pre class="qa-pre">An algorithm is a set of instructions that solves a specific problem.
+
+An algorithm is good when it is:
+
+     Correct — it produces the right answer for every allowed input.
+     Efficient — it uses as little time and as little memory as possible.
+     Easy to implement — it can be written and understood without unnecessary difficulty.
+
+To judge how good an algorithm is we analyse it, and the analysis measures two things:
+
+     Time complexity — how the running time grows with the size of the input.
+     Space complexity — how the extra memory used grows with the size of the input.</pre></div></details></div>
+<div class="qb"><p><b>Q2 · Section 1.</b> Write an algorithm that decides whether a number N is prime, count its iterations, and trace it for N = 5.</p><details class="ans"><summary>Show answer</summary><div class="solbody"><pre class="qa-pre">Idea. Try every integer from 2 up to N − 1. If any of them divides N exactly, then N is not prime; if none does, N is prime.
+
+  Algorithm Prime1(N)
+  for i ← 2 to N-1 do
+      if N mod i = 0 then
+          return &quot;N is not prime&quot;
+  return &quot;N is prime&quot;
+
+Number of iterations. The loop runs for i = 2, 3, …, N − 1, which is (N − 1) − 2 + 1 = N − 2 iterations.
+
+Trace for N = 5 (N − 2 = 3 iterations):
+
+ i          N/i         N mod i        result
+ 2       5 / 2 = 2.5      1         not a divisor
+ 3       5 / 3 = 1.66     2         not a divisor
+ 4       5 / 4 = 1.25     1         not a divisor
+
+No divisor was found, so 5 is prime, after 3 = N − 2 iterations.</pre></div></details></div>
+<div class="qb"><p><b>Q3 · Section 1.</b> Improve the algorithm so that it stops at √N, and compare the running time of the two versions.</p><details class="ans"><summary>Show answer</summary><div class="solbody"><pre class="qa-pre">A number N cannot have a divisor larger than √N without also having one smaller than √N, so it is enough to test i = 2 … √N.
+
+  Algorithm Prime2(N)
+  for i ← 2 to √N do
+      if N mod i = 0 then
+          return &quot;N is not prime&quot;
+  return &quot;N is prime&quot;
+
+Number of iterations: from 2 to √N is √N − 1 iterations.
+
+Comparison of the running time (one iteration = 1 ms):
+
+     N     Prime1: N − 2          Prime2: √N − 1
+ 11             9 ms              √11 − 1 ≈ 2.31 ms
+ 101            99 ms             √101 − 1 ≈ 9 ms
+ 109         ≈ 115 days       √109 − 1 ≈ 1.6 minutes
+
+Conclusion. For N = 109 the second algorithm takes about a minute and a half while the first needs about 115 days, so
+improving the algorithm is far more valuable than making the machine faster.</pre></div></details></div>
+<div class="qb"><p><b>Q4 · Section 1.</b> Which operations are counted when we count the number of operations performed by a program?</p><details class="ans"><summary>Show answer</summary><div class="solbody"><pre class="qa-pre">Every one of the following counts as one operation:
+
+ Kind of operation   Example
+ Return              return x
+ Assignment          x←5
+ Arithmetic          x+5
+ Comparison          x &gt; 5 or x ≤ 5
+ Increment           i++
+ Decrement           i−−
+
+The total number of operations of an algorithm is written F(n), and it is this count that we compare when we say one algorithm
+is faster than another.</pre></div></details></div>
+    </div>
+    <div class="iq">
+      <h4>⭐ أسئلة مهمة (Important questions)</h4>
+      <p class="muted">أسئلة متكررة في الامتحانات — جرّبي تحلّيها لوحدك الأول وبعدين افتحي الإجابة.</p>
+<div class="qb imp"><p><b>Imp 1.</b> What are the five characteristics of a good algorithm?</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p><b>Finiteness</b> (terminates after a finite number of steps), <b>definiteness</b> (each step is clear and unambiguous), <b>input</b> (zero or more inputs), <b>output</b> (at least one result), <b>effectiveness</b> (each step is basic enough to be carried out).</p></div></details></div><div class="qb imp"><p><b>Imp 2.</b> Algorithm vs Program — what is the difference?</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p>An <b>algorithm</b> is the logical solution / set of steps, independent of any language. A <b>program</b> is the implementation of that algorithm in a programming language, so one algorithm can be written as many programs. A program may also fail because of language/syntax rules even when the algorithm is correct.</p></div></details></div><div class="qb imp"><p><b>Imp 3.</b> Why does the √N version of the prime test run faster than the N−1 version?</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p>If N has a divisor d &gt; √N, it also has the paired divisor N/d &lt; √N. So testing only d = 2 … ⌊√N⌋ is enough. The loop count drops from about N to about √N: Θ(N) becomes Θ(√N).</p></div></details></div><div class="qb imp"><p><b>Imp 4.</b> What are the three basic problem types and one example of each?</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p><b>Searching</b> (find a key in an array), <b>sorting</b> (arrange data in order), <b>optimization</b> (find the best solution, e.g. minimum-cost tour or maximum-sum subarray). Others: decision (yes/no) and counting problems.</p></div></details></div><div class="qb imp"><p><b>Imp 5.</b> When do we count time vs space complexity?</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p><b>Time complexity</b> counts how the number of basic operations grows with input size n. <b>Space complexity</b> counts how extra memory grows with n. We usually study the worst case and keep only the dominant term (asymptotic analysis).</p></div></details></div>
+    </div>
+  </div>
+
 </section>
 
 <!-- ================= CH2 ALGORITHM ANALYSIS ================= -->
@@ -1870,6 +1988,251 @@ total = (n−1) + (n−2) + … + 1 + 0 = n(n−1)/2 = Θ(n²)</pre><span class=
     <details><summary>Find T(n) and S(n) for factorial and Add_matrix using the frequency count method.</summary><p>Factorial: T(n) = 2n + 4, S(n) = 3. Add_matrix: T(n) = 2n² + 2n + 1, S(n) = 3n² + 3 (with the line-by-line counts).<span class="tr">الجدولين.</span></p></details>
     <details><summary>Give three algorithms for 1+2+…+n with their complexity.</summary><p>Loop O(n); nested loop with j ≤ i O(n²); formula n(n+1)/2 O(1).<span class="tr">A وB وC.</span></p></details>
   </div>
+
+  <div class="block section-qa" data-section-qa="v-ch2" id="secqa-v-ch2">
+    <h3>📝 أسئلة السيكشن — Chapter 2 · Algorithm Analysis (frequency count, Θ / O / Ω)</h3>
+    <p class="muted">أسئلة السيكشن الخاصة بالشابتر ده مع الحل خطوة بخطوة، وفي الآخر أسئلة مهمة للمراجعة السريعة. حلّي على ورقة الأول وبعدين افتحي الإجابة.<span class="tr">حلّي قبل ما تفتحي الحل.</span></p>
+    <div class="qa-list">
+<div class="qb"><p><b>Q1 · Section 2.</b> Find F(n) for an algorithm that adds two numbers, and for an algorithm that adds up an array.</p><details class="ans"><summary>Show answer</summary><div class="solbody"><pre class="qa-pre">(a) Adding two numbers.
+
+  Algorithm Sum(a, b)
+  s ← a + b        (1 arithmetic + 1 assignment = 2)
+  return s           (1 return = 1)
+
+F(n) = 2 + 1 = 3, a constant, so the algorithm is Θ(1).
+
+(b) Adding up the elements of an array A[0..n−1].
+
+ Statement            Cost of one execution   Times executed          Total
+ s←0                            1                    1                  1
+ for i ← 0 to n−1               2              n (plus setup)        2n + 2
+ s ← s + A[i]                   2                    n                 2n
+ return s                       1                    1                  1
+ Total                                                           F(n) = 4n + 4
+
+Dropping the constant factor and the lower term: F(n) = 4n + 4 = Θ(n).</pre></div></details></div>
+<div class="qb"><p><b>Q2 · Section 2.</b> Find F(n) for an algorithm that prints two arrays of size n, and for a loop whose counter doubles (i ← i × 2).</p><details class="ans"><summary>Show answer</summary><div class="solbody"><pre class="qa-pre">(a) Printing two arrays. The outer loop runs n times and the inner loop runs n times for each pass of the outer loop, so the
+print statement is executed n2 times:
+
+ Statement            Cost   Times executed           Total
+ for i ← 0 to n−1      2            n                2n + 2
+                                     2
+ for j ← 0 to n−1      2            n               2n2 + 2n
+ print A[i], B[j]      1            n2                   n2
+ Total                                        F(n) = 3n2 + 4n + 2
+
+So F(n) = Θ(n2). The two printed arrays cost the same order as printing one: the constant 2 is dropped.
+
+(b) A loop whose counter doubles.
+
+  Algorithm Double(n)
+  i ← 1
+  while i &lt; n do
+      i ← i * 2
+
+The value of i is 1, 2, 4, 8, …, 2k, so the loop stops when 2k ≥ n, that is after k = log2n iterations.
+
+ Statement            Cost   Times executed           Total
+ i←1                    1               1                1
+ while i &lt; n (test)     1        log2n + 1          log2n + 1
+ i←i*2                  1           log2n             log2n
+ Total                                         F(n) = 2 log2n + 2
+
+So F(n) = Θ(log n). Every time the input doubles, the loop runs only one extra time.</pre></div></details></div>
+<div class="qb"><p><b>Q3 · Section 2.</b> Define the asymptotic notations Θ, O and Ω.</p><details class="ans"><summary>Show answer</summary><div class="solbody"><pre class="qa-pre">Notation          Meaning                                       Formal definition
+                                                                     f(n) = O(g(n)) if there are constants c &gt; 0, n0 such that 0 ≤ f(n) ≤ c·g(n) for
+     O (big-Oh)        upper bound: f grows no faster than g
+                                                                     all n ≥ n0
+      Ω (big-                                                        f(n) = Ω(g(n)) if there are constants c &gt; 0, n0 such that 0 ≤ c·g(n) ≤ f(n) for
+                       lower bound: f grows no slower than g
+      Omega)                                                         all n ≥ n0
+                       tight bound: f and g grow at the same
+ Θ (big-Theta)                                                       f(n) = Θ(g(n)) if f(n) = O(g(n)) and f(n) = Ω(g(n))
+                       rate
+
+Examples. 3n + 5 = O(n), 3n + 5 = Ω(n), so 3n + 5 = Θ(n). Also 3n + 5 = O(n2) is true but it is not a tight bound. The order of
+growth from slowest to fastest is: 1 &lt; log n &lt; √n &lt; n &lt; n log n &lt; n2 &lt; n3 &lt; 2n &lt; n!.</pre></div></details></div>
+<div class="qb"><p><b>Q4 · Section 2.</b> Find the maximum element of A = [8, 3, 15, 6, 10], and its F(n).</p><details class="ans"><summary>Show answer</summary><div class="solbody"><pre class="qa-pre">Algorithm Max(A[0..n-1])
+  max ← A[0]
+  for i ← 1 to n-1 do
+      if A[i] &gt; max then
+          max ← A[i]
+  return max
+ i        A[i]    max before       A[i] &gt; max ?         max after
+ 1         3           8                  no               8
+ 2        15           8                  yes              15
+ 3         6           15                 no               15
+ 4        10           15                 no               15
+
+Maximum = 15.
+
+ Statement                  Cost   Times executed                   Total
+ max ← A[0]                  1                 1                     1
+ for i ← 1 to n−1            2             n−1                       2n
+ if A[i] &gt; max               1             n−1                      n−1
+ max ← A[i]                  1          n−1 (worst)                 n−1
+ return max                  1                 1                     1
+ Total                                                     F(n) = 4n (worst case)
+
+F(n) = Θ(n): the array is scanned once, so the time grows linearly.</pre></div></details></div>
+<div class="qb"><p><b>Q5 · Section 2.</b> Count how many even numbers are in A = [4, 7, 10, 3, 8, 5], and find F(n).</p><details class="ans"><summary>Show answer</summary><div class="solbody"><pre class="qa-pre">Algorithm CountEven(A[0..n-1])
+  count ← 0
+  for i ← 0 to n-1 do
+      if A[i] mod 2 = 0 then
+          count ← count + 1
+  return count
+      i          0     1      2    3       4       5
+     A[i]        4     7     10    3       8       5
+ even?           yes   no    yes   no     yes      no
+ count           1     1      2    2       3       3
+
+There are 3 even numbers (4, 10 and 8).
+
+Frequency count. count ← 0 costs 1; the loop header costs 2n + 2; the test A[i] mod 2 = 0 costs 2 operations per element
+
+(one mod and one comparison), so 2n; the body count ← count + 1 costs 2 operations and runs at most n times, so 2n; return
+costs 1. In the worst case
+
+                                             F(n) = 1 + (2n + 2) + 2n + 2n + 1 = 6n + 4 = Θ(n).</pre></div></details></div>
+<div class="qb"><p><b>Q6 · Section 2.</b> Decide whether A = [2, 4, 6, 8] is sorted in increasing order, and find F(n).</p><details class="ans"><summary>Show answer</summary><div class="solbody"><pre class="qa-pre">Algorithm IsSorted(A[0..n-1])
+  for i ← 0 to n-2 do
+      if A[i] &gt; A[i+1] then
+          return false
+  return true
+
+Trace. 2 &gt; 4? no. 4 &gt; 6? no. 6 &gt; 8? no. The loop finishes, so the answer is true: the array is sorted.
+
+Frequency count. The loop header costs 2(n − 1) + 2 = 2n; the comparison costs n − 1; the return inside the loop costs 0
+here because it never fires, and the final return costs 1. So
+
+                   F(n) = 2n + (n − 1) + 1 = 3n in the best case, and at most 4n in the worst case, so F(n) = Θ(n).</pre></div></details></div>
+<div class="qb"><p><b>Q7 · Section 2.</b> Reverse the array A = [2, 4, 6, 8, 10], and find F(n).</p><details class="ans"><summary>Show answer</summary><div class="solbody"><pre class="qa-pre">Algorithm Reverse(A[0..n-1])
+  for i ← 0 to n-1 do
+      temp ← A[i]
+      A[i] ← A[n-1-i]
+      A[n-1-i] ← temp
+  return A
+
+Trace. Swapping the two ends at i = 0, 1, 2, 3, 4 gives the same array reversed twice, so the result is:
+
+ i     swap         array after the swap
+ 0   A[0] ↔ A[4]          [10, 4, 6, 8, 2]
+ 1   A[1] ↔ A[3]          [10, 8, 6, 4, 2]
+ 2   A[2] ↔ A[2]          [10, 8, 6, 4, 2]
+ 3   A[3] ↔ A[1]          [10, 4, 6, 8, 2]
+ 4   A[4] ↔ A[0]          [2, 4, 6, 8, 10]
+
+Running the loop over the whole array reverses it twice and gives the original array back. The correct loop stops in the middle,
+at i = n/2 − 1:
+
+  for i ← 0 to (n/2)-1 do
+      swap A[i] with A[n-1-i]
+
+With this loop the result is [10, 8, 6, 4, 2], and each pass costs 3 operations (one temporary and two assignments), so
+
+                                              F(n) = (2 · n/2 + 2) + 3 · n/2 = 2.5n + 2 = Θ(n).
+  Corrected: the sheet loops over the whole array, which swaps every pair twice and returns the array unchanged. The loop must stop
+  at the middle.</pre></div></details></div>
+<div class="qb"><p><b>Q8 · Section 2.</b> Print the multiplication table of size n (example n = 3), and find F(n).</p><details class="ans"><summary>Show answer</summary><div class="solbody"><pre class="qa-pre">Algorithm Table(n)
+  for i ← 1 to n do
+      for j ← 1 to n do
+          print i * j
+       j=1    j=2    j=3
+ i=1    1     2       3
+ i=2    2     4       6
+ i=3    3     6       9
+
+The inner statement runs n2 times, so
+
+                                  F(n) = (2n + 2) + (2n2 + 2n) + 2n2 = 4n2 + 4n + 2 = Θ(n2).</pre></div></details></div>
+<div class="qb"><p><b>Q9 · Section 2.</b> Find the common elements of two arrays of sizes M and N, and find F(n).</p><details class="ans"><summary>Show answer</summary><div class="solbody"><pre class="qa-pre">Algorithm Common(A[0..M-1], B[0..N-1])
+  for i ← 0 to M-1 do
+      for j ← 0 to N-1 do
+          if A[i] = B[j] then
+              print A[i]
+
+The outer loop runs M times and the inner loop runs N times for each of them, so the test is performed M × N times:
+
+                             F(n) = (2M + 2) + (2MN + 2M) + MN + MN = 4MN + 4M + 2 = O(MN).
+
+If both arrays have the same size n this is Θ(n2), which is why this straightforward solution is slow for large inputs.</pre></div></details></div>
+<div class="qb"><p><b>Q10 · Section 2.</b> Search for the value 30 in A = [10, 20, 30, 40, 50] with linear search, and find F(n).</p><details class="ans"><summary>Show answer</summary><div class="solbody"><pre class="qa-pre">Algorithm LinearSearch(A[0..n-1], key)
+  for i ← 0 to n-1 do
+      if A[i] = key then
+          return i
+  return -1
+ i   A[i]    A[i] = 30 ?
+ 0   10          no
+ 1   20          no
+ 2   30     yes, return 2
+
+The value is found at index 2 after 3 comparisons. In the worst case the whole array is scanned, so the loop header costs 2n +
+2, the comparison costs n and the return costs 1:
+
+                                             F(n) = 3n + 3 in the worst case = Θ(n).</pre></div></details></div>
+<div class="qb"><p><b>Q1 · Section 6.</b> Prove that f(n) = 7n3 + 4n2 + 200 is O(n3).</p><details class="ans"><summary>Show answer</summary><div class="solbody"><pre class="qa-pre">We must find constants C and n0 with f(n) ≤ C·n3 for every n ≥ n0. Bound each term by a multiple of n3, using n ≤ n3, n2 ≤ n3
+and 1 ≤ n3 for n ≥ 1:
+
+ Term    Bound                        Constant
+ 7n3     7n3 ≤ 7n3                        7
+ 4n2     4n2 ≤ 4n3 (since n2 ≤ n3)        4
+ 200     200 ≤ 200n3 (since 1 ≤ n3)      200
+ Total   7n3 + 4n2 + 200 ≤ 247n3      C = 247
+
+So f(n) ≤ 247·g(n) for all n ≥ 1, which is the definition of f(n) = O(g(n)). Therefore 7n3 + 4n2 + 200 = O(n3).</pre></div></details></div>
+<div class="qb"><p><b>Q3 · Section 6.</b> Find the time complexity of the two code blocks.</p><details class="ans"><summary>Show answer</summary><div class="solbody"><pre class="qa-pre">Block 1.
+
+  count ← 0
+  for i ← 1 to 100 do
+      for k ← 1 to 100 do
+          for (j ← 2; j &lt; n; j ← j * 2) do
+              count ← i + k + j
+
+The two outer loops run a constant number of times (100 × 100), and the inner loop doubles j, so it runs log2n times. The total
+is 100 · 100 · log2n, and the constant 10 000 is dropped:
+
+                                                    Time complexity = O(log n).
+
+Block 2.
+
+  for i ← 1 to 10 do
+      for k ← 1 to n do
+          for (j ← 2; j &lt; n; j ← j * 2) do
+              A[i] ← i + k + j
+
+The outer loop is constant (10), the middle loop runs n times and the inner loop runs log2n times:
+
+                                          Time complexity = 10 · n · log2n = O(n log n).</pre></div></details></div>
+<div class="qb"><p><b>Q4 · Section 6.</b> Consider the algorithm below and answer the five questions about it.</p><details class="ans"><summary>Show answer</summary><div class="solbody"><pre class="qa-pre">Algorithm Enigma(A[0..n-1, 0..n-1])
+  // input: a matrix A of real numbers
+  for i ← 0 to n-2 do
+      for j ← i+1 to n-1 do
+          if A[i, j] ≠ A[j, i] then
+              return false
+  return true
+
+(a) What does the algorithm compute? It checks whether the matrix is symmetric: it compares every element above the
+main diagonal with its mirror image below the diagonal, and returns false at the first pair that differs.
+
+(b) What is the problem size? The problem size is n, the number of rows (and columns) of the matrix.
+
+(c) What is the basic operation? The comparison A[i, j] ≠ A[j, i].
+
+(d) How many times is the basic operation executed? For i = 0 the inner loop runs n − 1 times, for i = 1 it runs n − 2
+times, and so on down to 1:
+
+                                       (n−1) + (n−2) + … + 1 = Σi=0..n−2 (n−1−i) = n(n−1)/2.
+
+(e) What is the efficiency class? T(n) = n(n−1)/2 = (n2 − n)/2, so the efficiency class is Θ(n2). Only the upper triangle is
+examined, which halves the work, but the order of growth stays quadratic.</pre></div></details></div>
+    </div>
+    <div class="iq">
+      <h4>⭐ أسئلة مهمة (Important questions)</h4>
+      <p class="muted">أسئلة متكررة في الامتحانات — جرّبي تحلّيها لوحدك الأول وبعدين افتحي الإجابة.</p>
+<div class="qb imp"><p><b>Imp 1.</b> Explain the frequency count method in 3 steps.</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p>1) Count how many times each statement/operation is executed as a function of n. 2) Build T(n) as the sum of cost × frequency. 3) Drop constants and lower-order terms to get the asymptotic order (Big-O / Θ).</p></div></details></div><div class="qb imp"><p><b>Imp 2.</b> State the formal definitions of O, Ω and Θ.</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p><b>O(g):</b> f(n) ≤ c·g(n) for some c &gt; 0 and all n ≥ n₀ (upper bound).<br><b>Ω(g):</b> f(n) ≥ c·g(n) for some c &gt; 0 and all n ≥ n₀ (lower bound).<br><b>Θ(g):</b> c₁·g(n) ≤ f(n) ≤ c₂·g(n) for positive c₁, c₂ and all n ≥ n₀ (tight bound).</p></div></details></div><div class="qb imp"><p><b>Imp 3.</b> Why do we ignore constants and lower-order terms?</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p>Asymptotic analysis studies growth as n → ∞. A constant factor does not change the growth rate, and for large n the highest-order term dominates all lower-order terms (e.g., 3n² + 5n + 100 → Θ(n²)).</p></div></details></div><div class="qb imp"><p><b>Imp 4.</b> What are best, worst and average case? Which one do we use?</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p><b>Best:</b> minimum work over inputs of size n. <b>Worst:</b> maximum work. <b>Average:</b> expected work over all inputs (usually assuming uniform distribution). We normally use the <b>worst case</b> because it guarantees an upper bound on running time.</p></div></details></div><div class="qb imp"><p><b>Imp 5.</b> What is the order of growth? Order: n, 2ⁿ, log n, n², n log n, 1, n³.</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p>1 &lt; log n &lt; n &lt; n log n &lt; n² &lt; n³ &lt; 2ⁿ. (Polynomials beat exponential; logarithms beat every power.)</p></div></details></div><div class="qb imp"><p><b>Imp 6.</b> If T(n) = 3n² + 10n log n + 500, what is its Θ bound?</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p><b>Θ(n²)</b>: the n² term dominates n log n and the constant 500, and constant factor 3 is dropped.</p></div></details></div>
+    </div>
+  </div>
+
 </section>
 
 <!-- ================= CH3 MATHEMATICAL FOUNDATIONS ================= -->
@@ -1999,6 +2362,123 @@ Base: T(1) = 1 but c·1·log 1 = 0, so start the induction at n₀ = 2
     <details><summary>List the steps of the substitution (guess) method and apply them to T(n) = 2T(n/2) + n.</summary><p>Guess, assume for smaller, substitute, choose constants, verify base. Result c ≥ 1, n₀ = 2, Θ(n log n).<span class="tr">الخمس خطوات + الحل.</span></p></details>
     <details><summary>Draw three levels of the recursion tree of T(n) = 2T(n/2) + n and find the total.</summary><p>Level costs n, n, n; log n levels; total Θ(n log n).<span class="tr">الجدول.</span></p></details>
   </div>
+
+  <div class="block section-qa" data-section-qa="v-ch3" id="secqa-v-ch3">
+    <h3>📝 أسئلة السيكشن — Chapter 3 · Mathematical Foundations & Summations</h3>
+    <p class="muted">أسئلة السيكشن الخاصة بالشابتر ده مع الحل خطوة بخطوة، وفي الآخر أسئلة مهمة للمراجعة السريعة. حلّي على ورقة الأول وبعدين افتحي الإجابة.<span class="tr">حلّي قبل ما تفتحي الحل.</span></p>
+    <div class="qa-list">
+<div class="qb"><p><b>Q1 · Section 3.</b> State the summation formulas that are used to count the work of loops.</p><details class="ans"><summary>Show answer</summary><div class="solbody"><pre class="qa-pre">Sum                           Closed form             Order of growth
+ Σi=1..n 1                     n                       Θ(n)
+ Σi=1..n i = 1 + 2 + … + n     n(n + 1) / 2            Θ(n2)
+ Σi=1..n i2                    n(n + 1)(2n + 1) / 6    Θ(n3)
+ Σi=0..n−1 2i                  2n − 1                  Θ(2n)
+ Σi=0..k ai (geometric)        (ak+1 − 1) / (a − 1)    ak when a &gt; 1
+
+Two rules are used constantly: a sum of a constant taken n times is n · (that constant), and a sum of the numbers 1 to n is n(n
++ 1)/2.</pre></div></details></div>
+<div class="qb"><p><b>Q2 · Section 3.</b> Count the operations of a loop that adds the numbers from 1 to n, and give its order of growth.</p><details class="ans"><summary>Show answer</summary><div class="solbody"><pre class="qa-pre">Algorithm Sum(n)
+  s ← 0
+  for i ← 1 to n do
+      s ← s + i
+  return s
+
+The body runs n times, so the total is
+
+                          F(n) = 1 + (2n + 2) + 2n + 1 = 4n + 4, and the value returned is Σi=1..n i = n(n + 1)/2.
+
+Both the work and the answer grow like Θ(n2) if the sum is computed with the closed form, and the loop itself costs Θ(n).</pre></div></details></div>
+<div class="qb"><p><b>Q3 · Section 3.</b> Count the operations of a triangular (matrix) loop, whose inner loop runs i times.</p><details class="ans"><summary>Show answer</summary><div class="solbody"><pre class="qa-pre">Algorithm Triangle(n)
+  for i ← 1 to n do
+      for j ← 1 to i do
+          s ← s + 1
+
+The inner statement runs 1 + 2 + … + n times, so
+
+                                                      F(n) = Σi=1..n i = n(n + 1)/2 = Θ(n2).
+
+The exact count is (n2 + n)/2, half the work of a full n × n loop, but the order of growth is the same.</pre></div></details></div>
+<div class="qb"><p><b>Q4 · Section 3.</b> Count the operations of a loop that adds the squares from 1 to n.</p><details class="ans"><summary>Show answer</summary><div class="solbody"><pre class="qa-pre">Algorithm SumSquare(n)
+  s ← 0
+  for i ← 1 to n do
+      s ← s + i * i
+  return s
+
+The body runs n times and each pass performs one multiplication and one addition, so
+
+                                              F(n) = 1 + (2n + 2) + 3n + 1 = 5n + 4 = Θ(n),
+
+and the value returned is Σi=1..n i2 = n(n + 1)(2n + 1)/6 = Θ(n3).
+
+  The loop costs Θ(n) operations; the number it computes is of size Θ(n3). These are two different things, and the question asks for the
+  cost of the algorithm, not for the size of the answer.</pre></div></details></div>
+<div class="qb"><p><b>Q1 · Section 4.</b> Compute the following sums. (a) 1 + 2 + … + 70 (b) 1 + 3 + 5 + … + 99 (c) Σi=3..5 2 (d) Σi=0..n−1 n (e) Σi=0..n−1 Σj=0..n−1 i·j</p><details class="ans"><summary>Show answer</summary><div class="solbody"><pre class="qa-pre">(a) Σi=1..70 i = 70 · 71 / 2 = 2485.
+
+(b) The odd numbers 1, 3, …, 99 are 50 terms, and the sum of the first k odd numbers is k2, so the sum is 502 = 2500.
+
+(c) Σi=3..5 2 = 2 + 2 + 2 = 6 (three terms, because 5 − 3 + 1 = 3).
+
+(d) The summand n does not depend on i, so Σi=0..n−1 n = n · n = n2.
+
+(e) The two sums separate:
+
+                               Σi Σj i·j = (Σi=0..n−1 i) · (Σj=0..n−1 j) = [n(n−1)/2]2 = n2(n−1)2/4 = O(n4).</pre></div></details></div>
+<div class="qb"><p><b>Q2 · Section 4.</b> Find the order of growth of a program whose only statement is a single assignment.</p><details class="ans"><summary>Show answer</summary><div class="solbody"><pre class="qa-pre">Algorithm Nothing(n)
+  x ← 5
+
+T(n) = 1 for every n, so T(n) = O(1) = Θ(1). The running time does not depend on the input size.</pre></div></details></div>
+<div class="qb"><p><b>Q3 · Section 4.</b> Find the complexity of these three blocks.</p><details class="ans"><summary>Show answer</summary><div class="solbody"><pre class="qa-pre">Block 1.
+
+  for i ← 1 to n do
+      x ← x + 1
+
+The body runs n times, so the cost is O(n).
+
+Block 2.
+
+  for i ← 1 to n do
+      for j ← 1 to n do
+          x ← x + 1
+
+The inner statement runs n · n times, so the cost is O(n2).
+
+Block 3.
+
+  for i ← 1 to n do
+      i ← i * 3
+
+The counter takes the values 1, 3, 9, …, 3k, so the loop stops when 3k ≥ n, that is after log3n iterations. The cost is O(log3n),
+which is the same order as O(log n) because a change of base only changes the constant.</pre></div></details></div>
+<div class="qb"><p><b>Q2 · Section 6.</b> Compute the sums (a) Σi=0..n−1 Σj=0..n−1 1 (b) Σi=0..n−1 Σj=0..n−1 i (c) Σi=0..n−1 Σj=0..n−1 Σk=0..n−1 i</p><details class="ans"><summary>Show answer</summary><div class="solbody"><pre class="qa-pre">(a) The summand is 1 and each index takes n values:
+
+                                               Σi Σj 1 = Σi=1..n n = n · n = n2 = O(n2).
+
+(b) The summand i does not depend on j, so the inner sum gives n·i:
+
+                                 Σi=0..n−1 n·i = n · Σi=0..n−1 i = n · n(n−1)/2 = n2(n−1)/2 = O(n3).
+
+(c) Now there are three sums and the summand still does not depend on j or k:
+
+                                 Σi Σj Σk i = n · n · Σi=0..n−1 i = n2 · n(n−1)/2 = n3(n−1)/2 = O(n4).
+
+Each extra summation multiplies the answer by n, which is why the exponent grows by one each time.</pre></div></details></div>
+<div class="qb"><p><b>Q9 · Section 10.</b> Compute Σi=0..n−1 Σj=0..n−1 i and give its order of growth.</p><details class="ans"><summary>Show answer</summary><div class="solbody"><pre class="qa-pre">The summand i does not depend on j, so the inner sum counts i once for every value of j:
+
+                                                            Σj=0..n−1 i = i · n.
+
+Then the outer sum is
+
+                                 Σi=0..n−1 i·n = n · Σi=0..n−1 i = n · n(n−1)/2 = n2(n−1)/2 = O(n3).
+
+The two loops that produce this sum are nested, so the total number of iterations is n · n = n2, and each iteration adds the
+value i, whose sum is Θ(n2); the total work is therefore Θ(n3).</pre></div></details></div>
+    </div>
+    <div class="iq">
+      <h4>⭐ أسئلة مهمة (Important questions)</h4>
+      <p class="muted">أسئلة متكررة في الامتحانات — جرّبي تحلّيها لوحدك الأول وبعدين افتحي الإجابة.</p>
+<div class="qb imp"><p><b>Imp 1.</b> State the three core summation formulas.</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p>Σ<sub>i=1..n</sub> 1 = n<br>Σ<sub>i=1..n</sub> i = n(n+1)/2<br>Σ<sub>i=1..n</sub> i² = n(n+1)(2n+1)/6<br>Σ<sub>i=1..n</sub> 2<sup>i</sup> = 2<sup>n+1</sup> − 1</p></div></details></div><div class="qb imp"><p><b>Imp 2.</b> Prove by induction that Σ<sub>i=1..n</sub> i = n(n+1)/2.</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p><b>Base:</b> n = 1 → 1 = 1·2/2 ✓.<br><b>Step:</b> assume the formula holds for n. Then<br>Σ<sub>i=1..n+1</sub> i = n(n+1)/2 + (n+1) = (n+1)(n/2 + 1) = (n+1)(n+2)/2 ✓, which is the formula for n+1.</p></div></details></div><div class="qb imp"><p><b>Imp 3.</b> What is the substitution method for solving a recurrence?</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p>1) Guess the form of the solution (e.g., O(n log n)). 2) Assume it for smaller n. 3) Substitute T(n/k) in the recurrence. 4) Choose constants (c, n₀) to make the inequality hold and prove it by induction.</p></div></details></div><div class="qb imp"><p><b>Imp 4.</b> What are the three methods to solve recurrences?</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p><b>Substitution</b> (guess + prove by induction), <b>recursion tree</b> (draw levels, sum costs), and the <b>master method</b> (formula for T(n) = aT(n/b) + f(n)).</p></div></details></div><div class="qb imp"><p><b>Imp 5.</b> For a binary search tree, when is searching worst case and best case?</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p><b>Best:</b> the key is at the root → Θ(1). <b>Worst:</b> the tree degenerates into a chain (skewed) → Θ(n). <b>Average</b> on a balanced tree: about 2 ln n = Θ(log n).</p></div></details></div>
+    </div>
+  </div>
+
 </section>
 
 <!-- ================= CH4 BRUTE FORCE, D&C, BINARY SEARCH, MERGE SORT ================= -->
@@ -2165,6 +2645,157 @@ k: 1(R) 2(L) 2(R) 3(R) 4(L) 5(L) 6(R) 7(L) → [1 2 2 3 4 5 6 7]</pre><span clas
     <details><summary>Trace selection sort on an array and give its complexity.</summary><p>Each pass selects the minimum of the unsorted part and swaps it to the front; n(n−1)/2 comparisons → O(n²).<span class="tr">التتبع.</span></p></details>
     <details><summary>Trace merge sort on [7, 2, 9, 4, 1, 6] (book problem 11).</summary><p>q = 2: [7 2 9][4 1 6] → [7 2][9] | [4 1][6] → [2 7] → [2 7 9]; [1 4] → [1 4 6] → merge → [1 2 4 6 7 9]. T(n) = 2T(n/2) + n = Θ(n log n).<span class="tr">قسّمي لحد عنصر واحد وادمجي.</span></p></details>
   </div>
+
+  <div class="block section-qa" data-section-qa="v-ch4" id="secqa-v-ch4">
+    <h3>📝 أسئلة السيكشن — Chapter 4 · Divide & Conquer (binary search, merge sort, max subarray)</h3>
+    <p class="muted">أسئلة السيكشن الخاصة بالشابتر ده مع الحل خطوة بخطوة، وفي الآخر أسئلة مهمة للمراجعة السريعة. حلّي على ورقة الأول وبعدين افتحي الإجابة.<span class="tr">حلّي قبل ما تفتحي الحل.</span></p>
+    <div class="qa-list">
+<div class="qb"><p><b>Q1 · Section 5.</b> Apply binary search to A = [3, 6, 12, 17, 21, 26, 31, 39, 44, 52, 60] to find the value 39. Show every step, the number of iterations, and the recurrence.</p><details class="ans"><summary>Show answer</summary><div class="solbody"><pre class="qa-pre">Algorithm BinarySearch(A, key)
+  low ← 0 ; high ← n-1
+  while low ≤ high do
+      mid ← (low + high) / 2
+      if A[mid] = key then return mid
+      else if A[mid] &lt; key then low ← mid + 1
+      else high ← mid - 1
+  return -1
+ Step   low   high   mid   A[mid]   Comparison            Action
+   1     0     10     5      26        26 &lt; 39            low ← 6
+   2     6     10     8      44        44 &gt; 39            high ← 7
+   3     6     7      6      31        31 &lt; 39            low ← 7
+   4     7     7      7      39        39 = 39       found at index 7
+
+The value 39 is found at index 7 after 4 iterations.
+
+Recurrence. Each iteration halves the search range and does constant work, so
+
+                                             T(n) = T(n/2) + O(1) ⇒ T(n) = O(log n).
+
+For n = 11, log211 ≈ 3.46, and the search needed 4 steps, which agrees with the bound.</pre></div></details></div>
+<div class="qb"><p><b>Q2 · Section 5.</b> In the sorted array A = [1, 2, 2, 2, 2, 5, 7, 7, 9], find the first and the last occurrence of the value 2 using binary search, and give the complexity.</p><details class="ans"><summary>Show answer</summary><div class="solbody"><pre class="qa-pre">(a) First occurrence. When the value is found we remember the index and keep searching in the left half.
+
+ Step   low   high   mid   A[mid]   first              Action
+   1     0     8      4       2       4     A[mid] = 2, go left: high ← 3
+   2     0     3      1       2       1     A[mid] = 2, go left: high ← 0
+   3     0     0      0       1       1     A[mid] &lt; 2, go right: low ← 1
+   4     1     0      —      —        1            low &gt; high, stop
+
+First occurrence = index 1.
+
+(b) Last occurrence. When the value is found we remember the index and keep searching in the right half.
+
+ Step   low   high   mid   A[mid]   last               Action
+   1     0     8      4       2       4     A[mid] = 2, go right: low ← 5
+   2     5     8      6       7       4     A[mid] &gt; 2, go left: high ← 5
+   3     5     5      5       5       4     A[mid] &gt; 2, go left: high ← 4
+   4     5     4      —      —        4           low &gt; high, stop
+
+Last occurrence = index 4.
+
+Complexity. Each search is an ordinary binary search, and we run two of them one after the other:
+
+                                                 T(n) = 2·T(n/2) + O(1) = O(log n).
+
+The two searches are sequential, not nested, so the factor 2 is a constant and the order stays logarithmic. The alternative —
+finding one occurrence and then scanning left and right — would be O(n) in the worst case.</pre></div></details></div>
+<div class="qb"><p><b>Q3 · Section 5.</b> Apply merge sort to A = [29, 10, 14, 37, 13, 5, 22, 18]. Show the division steps, the merge steps, the final array, the recurrence and the complexity.</p><details class="ans"><summary>Show answer</summary><div class="solbody"><pre class="qa-pre">Division (top down, until every part has one element):
+
+  [29, 10, 14, 37, 13, 5, 22, 18]
+  [29, 10, 14, 37]            [13, 5, 22, 18]
+  [29, 10]   [14, 37]         [13, 5]    [22, 18]
+  [29] [10] [14] [37]         [13] [5]   [22] [18]
+
+Merging (bottom up):
+
+  [10, 29]   [14, 37]         [5, 13]    [18, 22]
+  [10, 14, 29, 37]            [5, 13, 18, 22]
+  [5, 10, 13, 14, 18, 22, 29, 37]
+
+Final array: [5, 10, 13, 14, 18, 22, 29, 37].
+
+Recurrence and complexity. The array is split into two halves (2T(n/2)) and merging the two sorted halves scans every
+element once (Θ(n)):
+
+                                                 T(n) = 2T(n/2) + Θ(n) = Θ(n log n)
+
+with the master method: a = 2, b = 2, nlog22 = n = f(n), which is case 2.</pre></div></details></div>
+<div class="qb"><p><b>Q4 · Section 5.</b> Find the error in the following analysis: T(n) = 2T(n/2) + n2 is claimed to be O(n log n).</p><details class="ans"><summary>Show answer</summary><div class="solbody"><pre class="qa-pre">The claim is wrong. With a = 2, b = 2 and f(n) = n2:
+
+                                                nlogba = nlog22 = n1 = n, and n &lt; n2.
+
+Since f(n) = n2 = Ω(n1+ε) with ε = 1, the master method gives its third case, so
+
+                                                              T(n) = Θ(n2).
+
+Where the mistake comes from. O(n log n) is the answer for T(n) = 2T(n/2) + n, where the cost of the merge is linear. Here
+the cost at the top is n2, and the root alone already costs more than n log n for large n, so the answer cannot be smaller than
+n2. Check with the recursion tree: level k costs 2k(n/2k)2 = n2/2k, and the sum is 2n2 − n.
+
+  Corrected: the sheet&#x27;s answer O(n log n) is replaced by Θ(n2).</pre></div></details></div>
+<div class="qb"><p><b>Q5 · Section 5.</b> Count the inversions of A = [3, 1, 4, 2, 5], once by brute force and once by divide and conquer.</p><details class="ans"><summary>Show answer</summary><div class="solbody"><pre class="qa-pre">An inversion is a pair of positions i &lt; j with A[i] &gt; A[j].
+
+(a) Brute force. Check every pair:
+
+ Pair    Values   Inversion?
+ (1,2)   3&gt;1          yes
+ (1,3)   3&lt;4          no
+ (1,4)   3&gt;2          yes
+ (1,5)   3&lt;5          no
+ (2,3)   1&lt;4          no
+ (2,4)   1&lt;2          no
+ (2,5)   1&lt;5          no
+ (3,4)   4&gt;2          yes
+ (3,5)   4&lt;5          no
+ (4,5)   2&lt;5          no
+
+Total inversions = 3, namely (3,1), (3,2) and (4,2).
+
+(b) Divide and conquer. Split into [3, 1] and [4, 2, 5]:
+
+   Left half [3, 1]: one inversion (3 &gt; 1).
+   Right half [4, 2, 5]: split again into [4] and [2, 5]; the cross pairs give 4 &gt; 2, so one inversion, and [2, 5] is sorted.
+   Cross pairs between the halves: 3 &gt; 2 gives one more inversion.
+
+Total = 1 + 1 + 1 = 3, the same answer.
+
+Complexity. Counting by brute force is Θ(n2). With divide and conquer the inversions are counted while merging, in the same
+way merge sort merges, so
+
+                                                     T(n) = 2T(n/2) + Θ(n) = Θ(n log n).</pre></div></details></div>
+<div class="qb"><p><b>Q6 · Section 5.</b> Find the maximum-sum contiguous subarray of A = [−2, 1, −3, 4, −1, 2, 1, −5, 4].</p><details class="ans"><summary>Show answer</summary><div class="solbody"><pre class="qa-pre">Split the array into a left half L = [−2, 1, −3, 4, −1] and a right half R = [2, 1, −5, 4], and take the best of three cases: the
+answer lies completely in L, completely in R, or crosses the middle.
+
+          Case                                Best subarray                             Sum
+     entirely in L                                    [4]                                4
+     entirely in R                                    [4]                                4
+ crossing the middle     [4, −1] on the left (sum 3) and [2, 1] on the right (sum 3)   3+3=6
+
+The crossing case gives the best result, so
+
+                                         maximum sum = 6, from the subarray [4, −1, 2, 1].
+
+Check by scanning. 4 − 1 = 3, + 2 = 5, + 1 = 6, and adding −5 would reduce it, so 6 is the best. The single element 4 also
+gives 4, and [4] at the end gives 4, so 6 is the maximum.
+
+Complexity. The three cases cost 2T(n/2) + Θ(n), so the algorithm is Θ(n log n); Kadane&#x27;s algorithm solves the same problem
+in Θ(n).</pre></div></details></div>
+<div class="qb"><p><b>Q10 · Section 10.</b> Find the maximum-sum contiguous subarray of A = [−2, 1, −3, 4, −1, 2, 1, −5, 4].</p><details class="ans"><summary>Show answer</summary><div class="solbody"><pre class="qa-pre">Split the array into L = [−2, 1, −3, 4, −1] and R = [2, 1, −5, 4] and compare the three cases:
+
+        Case           Best subarray                                Sum
+      inside L         [4]                                            4
+      inside R         [4]                                            4
+ crossing the middle   [4, −1] (sum 3) followed by [2, 1] (sum 3)     6
+                                       Maximum sum = 6, from the subarray [4, −1, 2, 1].
+
+Checking the other candidates: [4] = 4, [4, −1, 2, 1, −5, 4] = 5, [4] at the end = 4, and the whole array = 1, so 6 is the
+maximum. The algorithm runs in Θ(n log n), and Kadane&#x27;s algorithm finds the same answer in Θ(n).</pre></div></details></div>
+    </div>
+    <div class="iq">
+      <h4>⭐ أسئلة مهمة (Important questions)</h4>
+      <p class="muted">أسئلة متكررة في الامتحانات — جرّبي تحلّيها لوحدك الأول وبعدين افتحي الإجابة.</p>
+<div class="qb imp"><p><b>Imp 1.</b> Give the recurrence and complexity of binary search.</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p>T(n) = T(n/2) + Θ(1), T(1) = 1. Master method: a = 1, b = 2 → n<sup>log₂1</sup> = n⁰ = 1; f(n) = 1 → case 2 → <b>Θ(log n)</b>. Iteratively the search space halves each step.</p></div></details></div><div class="qb imp"><p><b>Imp 2.</b> Give the recurrence and complexity of merge sort.</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p>T(n) = 2T(n/2) + Θ(n) (divide O(1), conquer 2T(n/2), merge O(n)). a = 2, b = 2 → n<sup>log₂2</sup> = n; f(n) = n → case 2 → <b>Θ(n log n)</b> in all cases. Extra space Θ(n).</p></div></details></div><div class="qb imp"><p><b>Imp 3.</b> Compare brute force selection sort with merge sort.</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p><b>Selection sort:</b> repeatedly pick the minimum → T(n) = n + (n−1) + … + 1 = Θ(n²) comparisons, O(1) extra memory. <b>Merge sort:</b> divide &amp; conquer → Θ(n log n) comparisons, Θ(n) extra memory, stable. Merge sort wins for large n.</p></div></details></div><div class="qb imp"><p><b>Imp 4.</b> What is the maximum subarray problem and the structure of its divide &amp; conquer solution?</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p>Find the contiguous subarray with the largest sum. Divide into L and R. The answer is either: max subarray in L, max subarray in R, or crossing the midpoint (best suffix of L + best prefix of R, found in linear time). T(n) = 2T(n/2) + Θ(n) → Θ(n log n).</p></div></details></div><div class="qb imp"><p><b>Imp 5.</b> Why must binary search use a sorted array?</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p>At each step it compares the key with the middle element and discards one half based on order. Without sorting, the comparison cannot tell which half contains the key.</p></div></details></div>
+    </div>
+  </div>
+
 </section>
 
 <!-- ================= CH5 RECURRENCES ================= -->
@@ -2312,6 +2943,190 @@ Case 3: f(n) = Ω(n^(log_b a + ε)) for some ε &gt; 0
     <details><summary>Solve T(n) = 2T(n/2) + n² with a recursion tree.</summary><p>Levels n², n²/2, n²/4 … ≤ 2n²; leaves n; total O(n²).<span class="tr">الشجرة.</span></p></details>
     <details><summary>State the master theorem and solve 8T(n/2) + n², 2T(n/2) + n², T(2n/3) + 1.</summary><p>Three cases; Θ(n³) case 1; Θ(n²) case 3; Θ(lg n) case 2.<span class="tr">الحالات + الحلول.</span></p></details>
   </div>
+
+  <div class="block section-qa" data-section-qa="v-ch5" id="secqa-v-ch5">
+    <h3>📝 أسئلة السيكشن — Chapter 5 · Recurrences (substitution, recursion tree, master method)</h3>
+    <p class="muted">أسئلة السيكشن الخاصة بالشابتر ده مع الحل خطوة بخطوة، وفي الآخر أسئلة مهمة للمراجعة السريعة. حلّي على ورقة الأول وبعدين افتحي الإجابة.<span class="tr">حلّي قبل ما تفتحي الحل.</span></p>
+    <div class="qa-list">
+<div class="qb"><p><b>Q5 · Section 3.</b> Set up and solve the recurrence for a recursive factorial.</p><details class="ans"><summary>Show answer</summary><div class="solbody"><pre class="qa-pre">Algorithm Fact(n)
+  if n = 1 then return 1
+  else return n * Fact(n-1)
+
+Each call does a constant amount of work (one comparison, one multiplication, one return) and makes one call on n − 1:
+
+                                                   T(n) = T(n − 1) + 1, T(1) = 1.
+
+Expanding: T(n) = T(n − 1) + 1 = T(n − 2) + 2 = … = T(n − k) + k. With k = n − 1 we reach the base case, so
+
+                                                 T(n) = T(1) + (n − 1) = n = Θ(n).</pre></div></details></div>
+<div class="qb"><p><b>Q6 · Section 3.</b> Solve T(n) = 2T(n/2) + 1.</p><details class="ans"><summary>Show answer</summary><div class="solbody"><pre class="qa-pre">The recursion tree has one problem of size n at the top, two of size n/2 below it, four of size n/4, and so on. Each node costs 1,
+and there are log2n levels:
+
+                                   cost of level k = 2k, total = 1 + 2 + 4 + … + 2log2n = 2n − 1.
+
+So T(n) = Θ(n). This is the recurrence of an algorithm that splits the input in two and does constant work at each node, for
+example finding the maximum by divide and conquer.</pre></div></details></div>
+<div class="qb"><p><b>Q7 · Section 3.</b> Solve T(n) = T(n−1) + T(n−2) + 1.</p><details class="ans"><summary>Show answer</summary><div class="solbody"><pre class="qa-pre">This is the recurrence of the Fibonacci numbers, and its growth is exponential. The recursion tree is a binary tree of depth n, so
+it has about 2n nodes, and each node costs 1.
+
+Proof by substitution. Guess T(n) ≤ c · 2n. Then
+
+                              T(n) ≤ c·2n−1 + c·2n−2 + 1 = c·2n(1/2 + 1/4) + 1 = 0.75 · c·2n + 1 ≤ c·2n
+
+which holds for c ≥ 4. So T(n) = O(2n), and the answer is Θ(2n): the number of calls grows exponentially, which is why the
+naive Fibonacci algorithm is unusable for large n.</pre></div></details></div>
+<div class="qb"><p><b>Q8 · Section 3.</b> Solve T(n) = 2T(n/2) + 10 with the recursion tree method.</p><details class="ans"><summary>Show answer</summary><div class="solbody"><pre class="qa-pre">Every node costs 10. There are 2k nodes on level k, and the tree has log2n + 1 levels:
+
+                        T(n) = 10 + 2·10 + 4·10 + … + 2log2n·10 = 10(1 + 2 + 4 + … + n) = 10(2n − 1).
+
+So T(n) = Θ(n): a constant amount of work per node does not change the Θ(n) of the two-way split.</pre></div></details></div>
+<div class="qb"><p><b>Q9 · Section 3.</b> Solve T(n) = 3T(n/2) + n2 with the recursion tree method.</p><details class="ans"><summary>Show answer</summary><div class="solbody"><pre class="qa-pre">The top node costs n2. On level k there are 3k nodes, each of size n/2k, so level k costs
+
+                                                      3k · (n/2k)2 = n2 · (3/4)k.
+
+The costs therefore form a decreasing geometric series with ratio 3/4:
+
+                                 T(n) = n2 (1 + 3/4 + (3/4)2 + …) = n2 · 1/(1 − 3/4) = 4n2 = Θ(n2).
+
+Because 3/4 &lt; 1 the work is dominated by the root, which is the same conclusion the master method gives in its third case
+(log23 ≈ 1.58 &lt; 2).</pre></div></details></div>
+<div class="qb"><p><b>Q10 · Section 3.</b> Solve T(n) = T(n−1) + n with the recursion tree method.</p><details class="ans"><summary>Show answer</summary><div class="solbody"><pre class="qa-pre">Each level removes one from the input and costs the size of that level, so
+
+                                    T(n) = n + (n − 1) + (n − 2) + … + 1 = n(n + 1)/2 = Θ(n2).
+
+The tree is a single path of n nodes (no branching), so the number of nodes is n and the total work is the sum of their sizes.</pre></div></details></div>
+<div class="qb"><p><b>Q4 · Section 4.</b> State the master method and its three cases.</p><details class="ans"><summary>Show answer</summary><div class="solbody"><pre class="qa-pre">For a recurrence of the form T(n) = a·T(n/b) + f(n) with a ≥ 1, b &gt; 1, compare f(n) with nlogba:
+
+ Case   Condition                                                   Solution
+        f(n) = O(nlogba − ε) for some ε &gt; 0
+   1                                                                T(n) = Θ(nlogba)
+        (f grows strictly slower than the split)
+        f(n) = Θ(nlogba)
+   2                                                                T(n) = Θ(nlogba · log n)
+        (same rate)
+        f(n) = Ω(nlogba + ε) and a·f(n/b) ≤ c·f(n) for some c &lt; 1
+   3                                                                T(n) = Θ(f(n))
+        (f grows strictly faster, and is regular)</pre></div></details></div>
+<div class="qb"><p><b>Q5 · Section 4.</b> Solve T(n) = 4T(n/2) + n.</p><details class="ans"><summary>Show answer</summary><div class="solbody"><pre class="qa-pre">a = 4, b = 2, f(n) = n. Then nlog24 = n2, and f(n) = n = O(n2−ε) with ε = 1. This is case 1:
+
+                                                              T(n) = Θ(n2).
+
+Check with the tree: level k costs 4k · n/2k = n · 2k, and the sum over log2n levels is n(2log2n+1 − 1) = 2n2 − n.</pre></div></details></div>
+<div class="qb"><p><b>Q6 · Section 4.</b> Solve T(n) = 4T(n/2) + n2.</p><details class="ans"><summary>Show answer</summary><div class="solbody"><pre class="qa-pre">nlog24 = n2 and f(n) = n2, so f(n) = Θ(n2). This is case 2:
+
+                                                        T(n) = Θ(n2 log n).
+
+Check with the tree: every one of the log2n levels costs exactly n2, so the total is n2 log2n.</pre></div></details></div>
+<div class="qb"><p><b>Q7 · Section 4.</b> Solve T(n) = 4T(n/2) + n3.</p><details class="ans"><summary>Show answer</summary><div class="solbody"><pre class="qa-pre">nlog24 = n2 and f(n) = n3 = Ω(n2+ε) with ε = 1. The regularity condition holds: 4·(n/2)3 = n3/2 ≤ c·n3 for c = 1/2. This is case 3:
+
+                                                              T(n) = Θ(n3).
+
+Check with the tree: level k costs 4k(n/2k)3 = n3(1/2)k, a decreasing geometric series dominated by the root.</pre></div></details></div>
+<div class="qb"><p><b>Q8 · Section 4.</b> Solve T(n) = 2T(n/2) + n log n, and state the extended case of the master method that applies.</p><details class="ans"><summary>Show answer</summary><div class="solbody"><pre class="qa-pre">Extended case 2. If f(n) = Θ(nlogba · logkn) with k ≥ 0, then T(n) = Θ(nlogba · logk+1n).
+
+Here a = 2, b = 2, so nlog22 = n, and f(n) = n log n = Θ(n · log1n), which means k = 1. Therefore
+
+                                                T(n) = Θ(n · log1+1n) = Θ(n log2n).
+
+With the ordinary second case one would wrongly answer Θ(n log n); the extra factor log n in f(n) adds one more log.</pre></div></details></div>
+<div class="qb"><p><b>Q9 · Section 4.</b> Solve T(n) = 2T(n/8) + n1/3.</p><details class="ans"><summary>Show answer</summary><div class="solbody"><pre class="qa-pre">a = 2, b = 8, so nlog82 = n1/3 (because 81/3 = 2). f(n) = n1/3 is exactly the same rate, so this is case 2:
+
+                                                        T(n) = Θ(n1/3 log n).</pre></div></details></div>
+<div class="qb"><p><b>Q10 · Section 4.</b> Solve T(n) = T(n/2) + C and T(n) = T(n−1) + C by substitution.</p><details class="ans"><summary>Show answer</summary><div class="solbody"><pre class="qa-pre">(a) T(n) = T(n/2) + C. Expanding, T(n) = T(n/2k) + kC. The base case is reached when n/2k = 1, that is k = log2n, so
+
+                                                 T(n) = T(1) + C·log2n = Θ(log n).
+
+(b) T(n) = T(n−1) + C. Expanding, T(n) = T(n−k) + kC, and the base case is reached when k = n − 1, so
+
+                                                   T(n) = T(1) + C(n − 1) = Θ(n).
+
+The difference between the two is only in how fast the input shrinks: halving gives log n steps, subtracting one gives n steps.</pre></div></details></div>
+<div class="qb"><p><b>Q5 · Section 6.</b> Analyse the following recursive algorithm: what does it compute, and what is the recurrence for its basic operation count?</p><details class="ans"><summary>Show answer</summary><div class="solbody"><pre class="qa-pre">Algorithm Min(A[0..n-1])
+  if n = 1 then return A[0]
+  temp ← Min(A[0..n-2])
+  if temp &lt; A[n-1] then return temp
+  else return A[n-1]
+
+(a) What does it compute? It returns the smallest element of the array: it finds the minimum of the first n − 1 elements
+recursively and then compares that with the last element.
+
+(b) Recurrence for the basic operation (the comparison). One call on n − 1 elements plus a constant amount of work:
+
+                                                      T(n) = T(n − 1) + 1, T(1) = 1.
+
+Solving by substitution:
+
+  T(n) = T(n-1) + 1
+  T(n-1) = T(n-2) + 1        ⇒   T(n) = T(n-2) + 2
+  T(n-2) = T(n-3) + 1        ⇒   T(n) = T(n-3) + 3
+  ...
+  T(n) = T(n-k) + k
+
+The base case is reached when n − k = 1, that is k = n − 1, so
+
+                                                     T(n) = T(1) + (n − 1) = n = Θ(n).
+  Corrected: the sheet&#x27;s version returns 0 unless the temporary value equals A[n−1], which is not a minimum. The comparison is
+  corrected to temp &lt; A[n-1].</pre></div></details></div>
+<div class="qb"><p><b>Q6 · Section 6.</b> Solve T(n) = T(n/2) + n2 by substitution and show that it is O(n2).</p><details class="ans"><summary>Show answer</summary><div class="solbody"><pre class="qa-pre">Guess: T(n) ≤ c·n2 for all n ≥ n0. Then T(n/2) ≤ c(n/2)2 = c·n2/4, and substituting:
+
+                                                            T(n) ≤ c·n2/4 + n2.
+
+We need this to be at most c·n2:
+
+                                    c·n2/4 + n2 ≤ c·n2 ⇔ n2 ≤ (3/4)c·n2 ⇔ 1 ≤ (3/4)c ⇔ c ≥ 4/3.
+
+Taking any constant c ≥ 4/3 (for example c = 2) the induction goes through, so T(n) = O(n2). The bound is tight, so T(n) =
+Θ(n2): the expansion is n2 + n2/4 + n2/16 + … = (4/3)n2.
+
+  Corrected: the condition is c ≥ 4/3, not c ≤ 4/3. If c is smaller than 4/3 the inequality 1 ≤ (3/4)c fails and the guess is not proved.</pre></div></details></div>
+<div class="qb"><p><b>Q7 · Section 6.</b> Solve T(n) = 2T(n/2) + n4 with the recursion tree method.</p><details class="ans"><summary>Show answer</summary><div class="solbody"><pre class="qa-pre">The root costs n4. On level k there are 2k nodes of size n/2k, so level k costs
+
+                                                   2k · (n/2k)4 = n4 / 23k = n4 / 8k.
+
+Adding the levels:
+
+                                 T(n) = n4 + n4/8 + n4/64 + n4/512 + … = n4(1 + 1/8 + 1/64 + …)
+
+This is a geometric series with ratio r = 1/8, so its sum is 1/(1 − 1/8) = 8/7:
+
+                                                       T(n) = (8/7)n4 = Θ(n4).
+
+The master method agrees: nlog22 = n and f(n) = n4 grows much faster, so case 3 applies.</pre></div></details></div>
+<div class="qb"><p><b>Q5 · Section 10.</b> Solve T(n) = T(n/2) + n2 by substitution, expanding the recurrence term by term.</p><details class="ans"><summary>Show answer</summary><div class="solbody"><pre class="qa-pre">Expansion.
+
+  i = 0 : T(n)    = T(n/2)   + n²
+  i = 1 : T(n/2) = T(n/4)    + (n/2)²
+  i = 2 : T(n/4) = T(n/8)    + (n/4)²
+  i = 3 : T(n/8) = T(n/16) + (n/8)²
+  ...
+  after k steps:
+  T(n) = T(n/2^k) + n² + (n/2)² + (n/4)² + ... + (n/2^(k-1))²
+
+The sum is a geometric series with ratio 1/4:
+
+                                                    n2(1 + 1/4 + 1/16 + …) &lt; n2 · 1/(1 − 1/4) = (4/3)n2.
+
+With k = log2n the recursion reaches the base case T(1), so
+
+                                                              T(n) = T(1) + (4/3)n2 − 1 = Θ(n2).
+
+Proof by induction. Guess T(n) ≤ c·n2. Then
+
+                                                              T(n) ≤ c(n/2)2 + n2 = (c/4)n2 + n2,
+
+and this is at most c·n2 exactly when (c/4)n2 + n2 ≤ c·n2, that is when
+
+                                                                     1 ≤ (3/4)c ⇔ c ≥ 4/3.
+  Corrected: the sheet writes c ≤ 4/3. The inequality 1 ≤ (3/4)c gives c ≥ 4/3, and any constant c ≥ 4/3 (for example c = 2) proves the
+  bound.</pre></div></details></div>
+    </div>
+    <div class="iq">
+      <h4>⭐ أسئلة مهمة (Important questions)</h4>
+      <p class="muted">أسئلة متكررة في الامتحانات — جرّبي تحلّيها لوحدك الأول وبعدين افتحي الإجابة.</p>
+<div class="qb imp"><p><b>Imp 1.</b> State the master theorem for T(n) = aT(n/b) + f(n).</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p>Compare f(n) with n<sup>log<sub>b</sub>a</sup>:<br><b>Case 1:</b> f(n) = O(n<sup>log<sub>b</sub>a−ε</sup>) → T(n) = Θ(n<sup>log<sub>b</sub>a</sup>).<br><b>Case 2:</b> f(n) = Θ(n<sup>log<sub>b</sub>a</sup>) → T(n) = Θ(n<sup>log<sub>b</sub>a</sup> log n).<br><b>Case 3:</b> f(n) = Ω(n<sup>log<sub>b</sub>a+ε</sup>) and regularity a·f(n/b) ≤ c·f(n) for c &lt; 1 → T(n) = Θ(f(n)).</p></div></details></div><div class="qb imp"><p><b>Imp 2.</b> Explain the extended case 2 of the master method.</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p>If f(n) = Θ(n<sup>log<sub>b</sub>a</sup> · log<sup>k</sup>n) with k ≥ 0, then T(n) = Θ(n<sup>log<sub>b</sub>a</sup> · log<sup>k+1</sup>n). Example: T(n) = 2T(n/2) + n log n → Θ(n log² n).</p></div></details></div><div class="qb imp"><p><b>Imp 3.</b> Solve T(n) = 2T(n/2) + n by the recursion tree method.</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p>Each level costs n (root: n; level 1: 2·(n/2) = n; level k: 2<sup>k</sup>·(n/2<sup>k</sup>) = n). There are log₂n + 1 levels → total n(log n + 1) = <b>Θ(n log n)</b>.</p></div></details></div><div class="qb imp"><p><b>Imp 4.</b> What is the regularity condition in case 3? Why is it needed?</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p>It requires a·f(n/b) ≤ c·f(n) for some constant c &lt; 1 (the subproblem cost shrinks by a constant factor). Without it, the sum of costs at lower levels might still dominate the root even when f(n) is polynomially larger.</p></div></details></div><div class="qb imp"><p><b>Imp 5.</b> Solve T(n) = 8T(n/2) + n².</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p>a = 8, b = 2 → n<sup>log₂8</sup> = n³. f(n) = n² = O(n<sup>3−ε</sup>) with ε = 1 → case 1 → <b>Θ(n³)</b>. (Tree: root costs n², next level 8·(n/2)² = 2n²; total geometric series dominated by leaves: 8<sup>log₂n</sup> = n³.)</p></div></details></div><div class="qb imp"><p><b>Imp 6.</b> Solve T(n) = 2T(n/2) + n².</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p>a = 2, b = 2 → n<sup>log₂2</sup> = n. f(n) = n² = Ω(n<sup>1+ε</sup>), ε = 1; regularity: 2·(n/2)² = n²/2 ≤ c·n² with c = 1/2 &lt; 1 ✓ → case 3 → <b>Θ(n²)</b>.</p></div></details></div>
+    </div>
+  </div>
+
 </section>
 
 <!-- ================= CH6 QUICK SORT + MATRIX MULTIPLICATION ================= -->
@@ -2452,6 +3267,66 @@ normal method: [[1·5+2·7, 1·6+2·8],[3·5+4·7, 3·6+4·8]] = [[19,22],[43,50
     <details><summary>Derive the recurrence of divide-and-conquer matrix multiplication and solve it.</summary><p>8 half-size products + Θ(n²) additions: T(n) = 8T(n/2) + Θ(n²) = Θ(n³) by master case 1.<span class="tr">المعادلة + الحل.</span></p></details>
     <details><summary>How does Strassen improve matrix multiplication? Give its recurrence and complexity.</summary><p>7 multiplications and 18 additions instead of 8 multiplications: T(n) = 7T(n/2) + Θ(n²) = Θ(n^lg7) ≈ Θ(n^2.81).<span class="tr">7 بدل 8.</span></p></details>
   </div>
+
+  <div class="block section-qa" data-section-qa="v-ch6" id="secqa-v-ch6">
+    <h3>📝 أسئلة السيكشن — Chapter 6 · Quick Sort & Matrix Multiplication</h3>
+    <p class="muted">أسئلة السيكشن الخاصة بالشابتر ده مع الحل خطوة بخطوة، وفي الآخر أسئلة مهمة للمراجعة السريعة. حلّي على ورقة الأول وبعدين افتحي الإجابة.<span class="tr">حلّي قبل ما تفتحي الحل.</span></p>
+    <div class="qa-list">
+<div class="qb"><p><b>Q7 · Section 5.</b> Partition A = [9, 3, 7, 1, 8, 2, 5] using the last element as the pivot. State the pivot, the resulting array and the pivot index.</p><details class="ans"><summary>Show answer</summary><div class="solbody"><pre class="qa-pre">Pivot = A[6] = 5. Lomuto partition: j is the boundary of the elements that are ≤ pivot and i scans the array.
+
+ i   A[i]   A[i] ≤ 5 ?   j after   Array after the step
+ 0    9          no         −1       [9, 3, 7, 1, 8, 2, 5]
+ 1    3          yes        0        [3, 9, 7, 1, 8, 2, 5]
+ 2    7          no         0        [3, 9, 7, 1, 8, 2, 5]
+ 3    1          yes        1        [3, 1, 7, 9, 8, 2, 5]
+ 4    8          no         1        [3, 1, 7, 9, 8, 2, 5]
+ 5    2          yes        2        [3, 1, 2, 9, 8, 7, 5]
+
+Finally the pivot is swapped into position j + 1 = 3:
+
+                                                              [3, 1, 2, 5, 8, 7, 9]
+
+Pivot = 5, resulting array = [3, 1, 2, 5, 8, 7, 9], pivot index = 3.
+
+Everything to the left of index 3 is smaller than 5 and everything to the right is larger, which is exactly the partition property.
+The partition costs n − 1 comparisons, so one level of quicksort is Θ(n), and the whole sort is Θ(n log n) on average but Θ(n2) in
+the worst case.</pre></div></details></div>
+<div class="qb"><p><b>Q8 · Section 10.</b> Partition each array around the given pivot, and state the resulting array and the pivot index. (a) A = [9, 5, 4, 7, 1], pivot = 9 (b) A = [9, 3, 7, 1, 8, 2, 5], pivot = 5</p><details class="ans"><summary>Show answer</summary><div class="solbody"><pre class="qa-pre">(a) A = [9, 5, 4, 7, 1] with pivot 9. The pivot is the first element, so it is first moved to the end, giving [1, 5, 4, 7, 9] with the
+pivot at index 4. Then every element is compared with 9:
+
+ i       A[i]   A[i] ≤ 9 ?     j after     Array after the step
+ 0        1          yes           0       [1, 5, 4, 7, 9]
+ 1        5          yes           1       [1, 5, 4, 7, 9]
+ 2        4          yes           2       [1, 5, 4, 7, 9]
+ 3        7          yes           3       [1, 5, 4, 7, 9]
+
+The pivot is swapped into position j + 1 = 4, which is where it already is:
+
+                                                 Result = [1, 5, 4, 7, 9], pivot = 9, pivot index = 4.
+
+All the other elements are smaller than 9, so they all end up on its left and the right part is empty. (The sheet&#x27;s answer [1, 7, 4,
+5, 9] is also a valid partition: the order of the elements smaller than the pivot is not fixed by the partition, only their side.)
+
+(b) A = [9, 3, 7, 1, 8, 2, 5] with pivot 5 (the last element):
+
+ i       A[i]   A[i] ≤ 5 ?     j after     Array after the step
+ 0        9          no          −1        [9, 3, 7, 1, 8, 2, 5]
+ 1        3          yes           0       [3, 9, 7, 1, 8, 2, 5]
+ 2        7          no            0       [3, 9, 7, 1, 8, 2, 5]
+ 3        1          yes           1       [3, 1, 7, 9, 8, 2, 5]
+ 4        8          no            1       [3, 1, 7, 9, 8, 2, 5]
+ 5        2          yes           2       [3, 1, 2, 9, 8, 7, 5]
+                                               Result = [3, 1, 2, 5, 8, 7, 9], pivot = 5, pivot index = 3.
+
+After the partition the two halves are sorted recursively, and the whole array becomes [1, 2, 3, 5, 7, 8, 9].</pre></div></details></div>
+    </div>
+    <div class="iq">
+      <h4>⭐ أسئلة مهمة (Important questions)</h4>
+      <p class="muted">أسئلة متكررة في الامتحانات — جرّبي تحلّيها لوحدك الأول وبعدين افتحي الإجابة.</p>
+<div class="qb imp"><p><b>Imp 1.</b> Describe Lomuto partition and when the pivot reaches its final position.</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p>Pivot x = A[r]. Keep i = p − 1 as the end of the “≤ x” region. For j = p to r − 1: if A[j] ≤ x, increment i and swap A[i], A[j]. Finally swap A[i+1] with A[r] and return i+1. After partition the pivot is at index i+1, every element to its left is ≤ x and every element to its right is ≥ x, so the pivot is in its <b>final sorted position</b>.</p></div></details></div><div class="qb imp"><p><b>Imp 2.</b> Give the recurrence and complexity of quick sort in the best, average and worst case.</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p><b>Best / balanced:</b> T(n) = 2T(n/2) + Θ(n) → Θ(n log n).<br><b>Worst:</b> pivot is always the min or max → T(n) = T(n−1) + Θ(n) → Θ(n²) (e.g., already sorted input with last-element pivot).<br><b>Average:</b> Θ(n log n) for random order. Space: O(log n) recursion stack (worst O(n)).</p></div></details></div><div class="qb imp"><p><b>Imp 3.</b> Compare quick sort and merge sort.</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p>Both are Θ(n log n) average/best. Merge sort has guaranteed Θ(n log n) worst case but needs Θ(n) extra memory and its work is in the <b>combine (merge)</b> step. Quick sort works <b>in place</b>, its work is in the <b>divide (partition)</b> step, and its worst case is Θ(n²).</p></div></details></div><div class="qb imp"><p><b>Imp 4.</b> Give the recurrence and complexity of standard divide-and-conquer matrix multiplication and of Strassen.</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p><b>Standard:</b> 8 multiplications of (n/2)×(n/2) blocks + 4 additions → T(n) = 8T(n/2) + Θ(n²) → n<sup>log₂8</sup> = n³ → case 1 → Θ(n³).<br><b>Strassen:</b> 7 multiplications + 18 additions/subtractions → T(n) = 7T(n/2) + Θ(n²) → <b>Θ(n<sup>log₂7</sup>) ≈ Θ(n<sup>2.81</sup>)</b>.</p></div></details></div><div class="qb imp"><p><b>Imp 5.</b> How do we choose a good pivot for quick sort?</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p>Randomized quick sort (random pivot) or median-of-three (first, middle, last). Both avoid the bad case on sorted input and make the expected time Θ(n log n) regardless of input order.</p></div></details></div>
+    </div>
+  </div>
+
 </section>
 
 <section class="view" id="v-ch7" style="--k:var(--c7)" hidden>
@@ -2674,6 +3549,182 @@ normal method: [[1·5+2·7, 1·6+2·8],[3·5+4·7, 3·6+4·8]] = [[19,22],[43,50
 <details><summary>Why does Dijkstra require nonnegative edge weights? Give a counterexample.</summary><p>It settles a vertex when extracted, assuming no later path can be shorter. A negative edge can create a shorter path to an already settled vertex. Example: A→B 2, A→C 5, C→B −4; B is settled at 2 but the true distance is 1.</p><span class="tr">المثال بالأرقام + جملة "already settled".</span></details>
 <details><summary>Solve the fractional knapsack with capacity 6 for the table in 7.3.</summary><p>Ratios: A 10, B 6, C 5, D 4. Take A (4, 40), then 2 units of B (12) → 52. A fraction is allowed, so the highest-density item is always safe to take first.</p><span class="tr">الترتيب بالنسبة + الحساب خطوة بخطوة.</span></details>
 </div>
+
+  <div class="block section-qa" data-section-qa="v-ch7" id="secqa-v-ch7">
+    <h3>📝 أسئلة السيكشن — Chapter 7 · Greedy Algorithms (knapsack, activity selection, MST)</h3>
+    <p class="muted">أسئلة السيكشن الخاصة بالشابتر ده مع الحل خطوة بخطوة، وفي الآخر أسئلة مهمة للمراجعة السريعة. حلّي على ورقة الأول وبعدين افتحي الإجابة.<span class="tr">حلّي قبل ما تفتحي الحل.</span></p>
+    <div class="qa-list">
+<div class="qb"><p><b>Q1 · Section 7.</b> Given four items A, B, C, D with their profits and weights, find the maximum profit that fits in a knapsack of capacity W = 60 kg (fractional knapsack).</p><details class="ans"><summary>Show answer</summary><div class="solbody"><pre class="qa-pre">Item          A      B       C      D
+       Profit       220    100     180     120
+  Weight (kg)        40    10      80      24
+ Profit / weight     5.5   10      2.25    5
+
+Greedy rule: sort the items by profit per kilogram, from largest to smallest, and take as much as possible of each.
+
+ Order    Item     Ratio     Weight taken            Capacity left   Profit gained
+   1          B     10           10 kg (all)               50               100
+   2          A     5.5          40 kg (all)               10               220
+   3          D     5            10 kg of 24               0          10 × 5 = 50
+   4          C    2.25    0 kg (knapsack full)            0                0
+                                                   Maximum profit = 100 + 220 + 50 = 370.
+
+The knapsack is filled with 10 kg of B, all 40 kg of A and 10 kg of D.
+
+  Corrected: the sheet lists the ratios as 7, 10, 6, 5 and then takes 10 kg of C at a ratio of 6, giving 380. The ratios are 220/40 = 5.5
+  for A and 180/80 = 2.25 for C, so D (ratio 5) comes before C and the correct answer is 370.</pre></div></details></div>
+<div class="qb"><p><b>Q2 · Section 7.</b> Given three items A, B, C with their profits and weights, find the minimum profit that fills a knapsack of capacity W = 100 kg.</p><details class="ans"><summary>Show answer</summary><div class="solbody"><pre class="qa-pre">Item          A      B       C
+       Profit       200    150     360
+  Weight (kg)        40    50      60
+ Profit / weight     5      3       6
+
+Greedy rule for the minimum: sort by profit per kilogram from smallest to largest and take as much as possible of each, until
+the knapsack is exactly full.
+
+ Order    Item     Ratio   Weight taken          Capacity left   Profit gained
+   1          B     3        50 kg (all)              50              150
+   2          A     5        40 kg (all)              10              200
+   3          C     6       10 kg of 60               0           10 × 6 = 60
+                                                   Minimum profit = 150 + 200 + 60 = 410.</pre></div></details></div>
+<div class="qb"><p><b>Q3 · Section 7.</b> Trace the following greedy algorithm on items A(profit 30, weight 5), B(50, 10), C(45, 15), D(40, 20) with capacity 30.</p><details class="ans"><summary>Show answer</summary><div class="solbody"><pre class="qa-pre">def fractional_knapsack(items, capacity):
+      items.sort(key=lambda x: x[1]/x[0], reverse=True)              # by profit/weight
+      total = 0
+      for profit, weight in items:
+          if capacity == 0:
+              break
+          take = min(weight, capacity)
+          total += take * (profit / weight)
+          capacity -= take
+      return total
+ Item   Profit     Weight        Ratio
+   A      30            5           6
+   B      50            10          5
+  C       45            15          3
+  D       40            20          2
+ Step   Item      take               total            capacity left
+   1      A       5 kg          0 + 5 × 6 = 30              25
+   2      B       10 kg        30 + 10 × 5 = 80             15
+   3      C       15 kg       80 + 15 × 3 = 125             0
+   4      D         —         capacity is 0, break          0
+                                                      Total profit = 125, using all of A, B and C.
+
+Complexity. Sorting costs O(n log n) and the scan costs O(n), so the algorithm is O(n log n).</pre></div></details></div>
+<div class="qb"><p><b>Q4 · Section 7.</b> Apply Prim&#x27;s algorithm to the graph below, starting from vertex a, and give the minimum spanning tree and its cost.</p><details class="ans"><summary>Show answer</summary><div class="solbody"><pre class="qa-pre">Step   Tree so far          Candidate edges crossing the cut         Edge chosen     Cost
+   1    {a}                  a-e 2, a-b 5, a-c 7                           a-e          2
+   2    {a,e}                a-b 5, a-c 7, e-b 3, e-c 4, e-d 5             e-b          3
+   3    {a,e,b}              a-c 7, e-c 4, e-d 5, b-d 6                     e-c         4
+   4    {a,e,b,c}            e-d 5, b-d 6, c-d 4                           c-d          4
+
+Minimum spanning tree = {a-e, e-b, e-c, c-d}, and the cost is 2 + 3 + 4 + 4 = 13.
+
+Four edges for five vertices, so the tree is complete. Every step chose the cheapest edge leaving the current tree, which is what
+makes Prim&#x27;s algorithm correct.</pre></div></details></div>
+<div class="qb"><p><b>Q5 · Section 7.</b> Apply Prim&#x27;s algorithm to the graph below (adjacency matrix of five vertices 0 to 4) and give the tree and its cost.</p><details class="ans"><summary>Show answer</summary><div class="solbody"><pre class="qa-pre">The weights are: 0-1 = 3, 0-3 = 6, 1-2 = 2, 1-3 = 8, 1-4 = 5, 2-4 = 7, 3-4 = 9.
+
+ Step   Tree so far   Edge chosen    Cost   Total
+   1    {0}               0-1         3       3
+   2    {0,1}             1-2         2       5
+   3    {0,1,2}           1-4         5      10
+   4    {0,1,2,4}         0-3         6      16
+
+Minimum spanning tree = {0-1, 1-2, 1-4, 0-3}, and the cost is 3 + 2 + 5 + 6 = 16.
+
+Note that the edge 3-4 with weight 9 and the edge 1-3 with weight 8 are never chosen: once 4 is in the tree, vertex 3 is reached
+more cheaply from 0.</pre></div></details></div>
+<div class="qb"><p><b>Q1 · Section 8.</b> Select the maximum number of non-overlapping activities from A1(1,2), A2(3,4), A3(0,6), A4(5,7), A5(8,9), A6(5,9).</p><details class="ans"><summary>Show answer</summary><div class="solbody"><pre class="qa-pre">Greedy rule: sort the activities by finishing time and always take the next activity that starts after the last one taken has
+finished.
+
+ Activity   start          finish                 Decision                Last finish time
+    A3            0          6      candidate, but see the sorted order   —
+    A1            1          2              take (earliest finish)        2
+    A2            3          4                  take (3 ≥ 2)              4
+    A4            5          7                  take (5 ≥ 4)              7
+    A5            8          9                  take (8 ≥ 7)              9
+    A3            0          6          reject (overlaps A1 and A2)       9
+    A6            5          9              reject (overlaps A4)          9
+
+Selected activities: A1, A2, A4, A5 — four activities, which is the maximum.
+
+Complexity. Sorting by finish time is O(n log n) and the single scan is O(n), so the algorithm is O(n log n).</pre></div></details></div>
+<div class="qb"><p><b>Q2 · Section 8.</b> A delivery company wants to connect five branches using fibre-optic cable at the minimum total cost. The available links and their costs are shown in the figure. (1) Find the minimum total cost to connect all five branches. (2) Suppose a direct cable (1, 5) with cost 5 is added; find the new cost and the reduction.</p><details class="ans"><summary>Show answer</summary><div class="solbody"><pre class="qa-pre">Kruskal&#x27;s rule: sort all the edges by cost and accept an edge unless it forms a cycle with the edges already accepted.
+
+ Step    Edge         Cost       Forms a cycle?    Decision
+   1     (2, 3)        3              no             accept
+   2     (4, 5)        4              no             accept
+   3     (1, 3)        5              no             accept
+   4     (3, 4)        6              no             accept
+   5     (1, 2)        7              yes            reject
+   6     (2, 4)        8              yes            reject
+   7     (3, 5)        9              yes            reject
+
+Four edges for five branches is enough, so the tree is complete.
+
+                                                    (1) Minimum total cost = 3 + 4 + 5 + 6 = 18.
+
+(2) With the direct cable (1, 5) of cost 5 added:
+
+ Step         Edge      Cost        Forms a cycle?          Decision
+     1        (2, 3)        3                 no             accept
+     2        (4, 5)        4                 no             accept
+     3        (1, 3)        5                 no             accept
+     4        (1, 5)        5                 no             accept
+     5        (3, 4)        6                yes             reject
+                                            New minimum cost = 3 + 4 + 5 + 5 = 17, so the reduction is 18 − 17 = 1.
+
+The new cable replaces the edge (3, 4) of cost 6, which is why the saving is exactly 1.</pre></div></details></div>
+<div class="qb"><p><b>Q3 · Section 8.</b> Apply Prim&#x27;s algorithm to the graph given by the adjacency matrix below (six vertices 0 to 5) and find the minimum spanning tree and its cost.</p><details class="ans"><summary>Show answer</summary><div class="solbody"><pre class="qa-pre">0    1     2   3       4   5
+ 0       0    4     0   0       8   0
+ 1       4    0     3   6       0   0
+ 2       0    3     0   5       7   0
+ 3       0    6     5   0       2   9
+ 4       8    0     7   2       0   1
+ 5       0    0     0   9       1   0
+
+A zero means there is no edge. The edges are 0-1 = 4, 0-4 = 8, 1-2 = 3, 1-3 = 6, 2-3 = 5, 2-4 = 7, 3-4 = 2, 3-5 = 9, 4-5 = 1.
+
+ Step         Current tree          Candidate edges                      Chosen   Cost
+     1        {0}                   0-1 = 4, 0-4 = 8                      0-1      4
+     2        {0, 1}                0-4 = 8, 1-2 = 3, 1-3 = 6             1-2      3
+     3        {0, 1, 2}             0-4 = 8, 1-3 = 6, 2-3 = 5, 2-4 = 7    2-3      5
+     4        {0, 1, 2, 3}          0-4 = 8, 2-4 = 7, 3-4 = 2, 3-5 = 9    3-4      2
+     5        {0, 1, 2, 3, 4}       3-5 = 9, 4-5 = 1                      4-5      1
+                                            MST edges = {0-1, 1-2, 2-3, 3-4, 4-5}, cost = 4 + 3 + 5 + 2 + 1 = 15.</pre></div></details></div>
+<div class="qb"><p><b>Q4 · Section 8.</b> Five items are available and the knapsack capacity is 10 kg. Find the maximum profit (fractional knapsack).</p><details class="ans"><summary>Show answer</summary><div class="solbody"><pre class="qa-pre">Item               1       2          3    4      5
+         Profit             40          50         65   70    90
+     Weight (kg)                2       3          4    5      6
+ Profit / weight            20      16.67      16.25    14    15
+
+Order by ratio: 1 (20), 2 (16.67), 3 (16.25), 5 (15), 4 (14).
+
+ Step   Item   Weight taken     Capacity left       Profit             Running total
+   1      1          2 kg              8                 40                 40
+   2      2          3 kg              5                 50                 90
+   3      3          4 kg              1                 65                155
+   4      5       1 kg of 6            0         1 × 15 = 15               170
+   5      4          0 kg              0                 0                 170
+                              Maximum profit = 170 (9 kg of items 1, 2 and 3, plus 1 kg of item 5).</pre></div></details></div>
+<div class="qb"><p><b>Q5 · Section 8.</b> Apply Kruskal&#x27;s algorithm to the graph with vertices A to F and edges A-B = 4, A-F = 2, B-F = 5, B-C = 6, F-C = 1, F-E = 4, E-D = 2, C-D = 3. Give the tree, its cost and the complexity.</p><details class="ans"><summary>Show answer</summary><div class="solbody"><pre class="qa-pre">Sorted edges: F-C 1, A-F 2, E-D 2, C-D 3, A-B 4, F-E 4, B-F 5, B-C 6.
+
+ Step   Edge    Cost          Forms a cycle?              Decision
+   1     F-C     1                   no                       accept
+   2     A-F     2                   no                       accept
+   3     E-D     2                   no                       accept
+   4     C-D     3                   no                       accept
+   5     A-B     4                   no                       accept
+   6     F-E     4     yes (A-F-C-D-E closes the ring)        reject
+   7     B-F     5                  yes                       reject
+   8     B-C     6                  yes                       reject
+                               MST = {F-C, A-F, E-D, C-D, A-B}, cost = 1 + 2 + 2 + 3 + 4 = 12.
+
+Complexity. Sorting the E edges costs O(E log E) and the disjoint-set tests are almost constant, so Kruskal&#x27;s algorithm is O(E
+log V).</pre></div></details></div>
+    </div>
+    <div class="iq">
+      <h4>⭐ أسئلة مهمة (Important questions)</h4>
+      <p class="muted">أسئلة متكررة في الامتحانات — جرّبي تحلّيها لوحدك الأول وبعدين افتحي الإجابة.</p>
+<div class="qb imp"><p><b>Imp 1.</b> What are the greedy-choice property and optimal substructure?</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p><b>Greedy-choice property:</b> a globally optimal solution can be reached by making the locally best choice without reconsidering earlier choices. <b>Optimal substructure:</b> an optimal solution contains optimal solutions to its subproblems. Both are needed for a greedy algorithm to be correct.</p></div></details></div><div class="qb imp"><p><b>Imp 2.</b> Why does greedy work for fractional knapsack but fail for 0/1 knapsack?</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p>Fractional knapsack lets us take a <b>fraction</b> of an item, so taking items by highest value/weight ratio always fills the remaining capacity optimally (exchange argument). In 0/1 knapsack we must take an item whole or leave it; a high-ratio item can block a better combination, so greedy is not optimal. 0/1 knapsack needs dynamic programming.</p></div></details></div><div class="qb imp"><p><b>Imp 3.</b> Why is Activity Selection solved by sorting by finishing time, not by start time or duration?</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p>Choosing the activity that finishes first leaves the maximum remaining time for later activities. Sorting by start time or shortest duration can pick an early long activity that blocks several shorter compatible ones. Exchange argument: replacing the first activity of an optimal solution with the earliest-finishing one keeps the solution valid and never worse.</p></div></details></div><div class="qb imp"><p><b>Imp 4.</b> Compare Prim, Kruskal and Dijkstra.</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p><b>Prim:</b> grows one MST from a start vertex by repeatedly adding the cheapest edge crossing the cut; O(E log V) with a heap, O(V²) with a matrix. <b>Kruskal:</b> sorts all edges and adds the cheapest ones that do not form a cycle (uses Union-Find); O(E log E). <b>Dijkstra:</b> single-source shortest paths; Dijkstra chooses the min-distance vertex and relaxes edges; works with non-negative weights, O(E log V).</p></div></details></div><div class="qb imp"><p><b>Imp 5.</b> Why does Dijkstra fail with negative edge weights?</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p>Dijkstra assumes that once a vertex is extracted with the minimum distance, it can never be improved. With a negative edge, a path through a later (not yet processed) vertex could give a shorter distance. Negative edges need Bellman–Ford.</p></div></details></div><div class="qb imp"><p><b>Imp 6.</b> What is the difference between an MST and a shortest-path tree?</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p>An MST connects all vertices with minimum total edge weight; a shortest-path tree minimizes the distance from a specific source to every vertex. They can be different trees.</p></div></details></div>
+    </div>
+  </div>
+
 </section>
 <section class="view" id="v-ch8" style="--k:var(--c8)" hidden>
 <div class="chap-head"><svg class="doodle art" viewBox="0 0 160 120" role="img" aria-label="dynamic programming table with a path"><rect class="f" x="14" y="16" width="132" height="88" rx="6"/><path class="s" d="M14 38h132M14 60h132M14 82h132M46 16v88M78 16v88M110 16v88"/><path class="s" d="M50 88L82 66L114 44" stroke-width="4"/><circle class="d" cx="50" cy="88" r="5"/><circle class="d" cx="82" cy="66" r="5"/><circle class="d" cx="114" cy="44" r="5"/><text class="t" x="126" y="112">37</text></svg><small>Chapter 8 · Book chapter 6 · Lectures 9–10</small><h2>Dynamic Programming</h2><p>Turn repeated recursive work into a table: memoization vs tabulation, Fibonacci, LCS, matrix-chain multiplication and 0/1 knapsack.</p><span class="tr">نحوّل الشغل المتكرر في الـ recursion لجدول: memoization وtabulation، وفيبوناتشي، وLCS، وضرب المصفوفات، و0/1 knapsack.</span></div>
@@ -2869,6 +3920,76 @@ for i = 1 to n
 <details><summary>Why is 0/1 knapsack not solved correctly by the value/weight greedy rule? Give a counterexample.</summary><p>Capacity 10, items X(6,30), Y(5,20), Z(5,20). Greedy takes X (ratio 5) for value 30; the optimum is Y + Z = 40. Fractions are not allowed, so the greedy exchange fails.</p><span class="tr">المثال بالأرقام + جملة "no fractions".</span></details>
 <details><summary>Give the 0/1 knapsack recurrence and its complexity. Why is it called pseudo-polynomial?</summary><p>K[i][w] = max(K[i−1][w], vᵢ + K[i−1][w−wᵢ]) when wᵢ ≤ w, otherwise K[i−1][w]. Time and space Θ(nW). It is pseudo-polynomial because W is a numeric value in the input, not the input size; a large W makes the table huge.</p><span class="tr">المعادلة + Θ(nW) + تفسير pseudo-polynomial.</span></details>
 </div>
+
+  <div class="block section-qa" data-section-qa="v-ch8" id="secqa-v-ch8">
+    <h3>📝 أسئلة السيكشن — Chapter 8 · Dynamic Programming (LCS, matrix chain, 0/1 knapsack)</h3>
+    <p class="muted">أسئلة السيكشن الخاصة بالشابتر ده مع الحل خطوة بخطوة، وفي الآخر أسئلة مهمة للمراجعة السريعة. حلّي على ورقة الأول وبعدين افتحي الإجابة.<span class="tr">حلّي قبل ما تفتحي الحل.</span></p>
+    <div class="qa-list">
+<div class="qb"><p><b>Q3 · Section 9.</b> Solve the 0/1 knapsack problem with capacity W = 5 and items A (weight 2, value 12), B (1, 10), C (3, 20), D (2, 15).</p><details class="ans"><summary>Show answer</summary><div class="solbody"><pre class="qa-pre">Recurrence. V[i, w] = max( V[i−1, w] , V[i−1, w−wi] + vi ), taking the second term only when the item fits.
+
+ Items available             0 kg        1 kg       2 kg   3 kg        4 kg    5 kg
+             ∅                   0        0          0         0           0    0
+         A (2, 12)               0        0         12         12       12     12
+      A, B (1, 10)               0       10         12         22       22     22
+     A, B, C (3, 20)             0       10         12         22       30     32
+ A, B, C, D (2, 15)              0       10         15         25       30     37
+
+Reading the table. For example, the cell (A, B ; 3 kg) is max(12, 10 + 12) = 22, because B weighs 1 kg and leaves 2 kg for A.
+
+Answer: 37, obtained with A + B + D: weights 2 + 1 + 2 = 5 kg and values 12 + 10 + 15 = 37.
+
+  Corrected: the sheet&#x27;s row for A, B reads 0, 10, 12, 12, 12, 12 at the capacities 2 to 5 kg. The correct row is 0, 10, 12, 22, 22, 22:
+  with A and B available and 3 kg of capacity the best choice is B + A = 22, not 12. The final answer 37 was already right.</pre></div></details></div>
+<div class="qb"><p><b>Q4 · Section 9.</b> Find the longest common subsequence of X = ABCBDAB and Y = BDCABA.</p><details class="ans"><summary>Show answer</summary><div class="solbody"><pre class="qa-pre">Recurrence. L[i, j] = L[i−1, j−1] + 1 when X[i] = Y[j], otherwise L[i, j] = max(L[i−1, j], L[i, j−1]).
+
+         ∅   B     D     C   A       B    A
+ ∅       0   0     0     0   0       0    0
+ A       0   0     0     0   1       1    1
+ B       0   1     1     1   1       2    2
+ C       0   1     1     2   2       2    2
+ B       0   1     1     2   2       3    3
+ D       0   1     2     2   2       3    3
+ A       0   1     2     2   3       3    4
+ B       0   1     2     2   3       4    4
+
+Length of the LCS = 4. Tracing back from the bottom-right corner gives the subsequence BCBA (B, C, B, A), which appears in
+both strings.
+
+Complexity. The table has (m+1)(n+1) cells and each is filled in constant time, so the algorithm is Θ(mn).</pre></div></details></div>
+<div class="qb"><p><b>Q5 · Section 9.</b> Find the longest common subsequence of X = XzyzzyX and Y = zXyyzXz.</p><details class="ans"><summary>Show answer</summary><div class="solbody"><pre class="qa-pre">∅   z   X   y   y   z   X   z
+ ∅   0   0   0   0   0   0   0   0
+ X   0   0   1   1   1   1   1   1
+ z   0   1   1   1   1   2   2   2
+ y   0   1   1   2   2   2   2   2
+ z   0   1   1   2   2   3   3   3
+ z   0   1   1   2   2   3   3   4
+ y   0   1   1   2   3   3   3   4
+ X   0   1   2   2   3   3   4   4
+
+Length of the LCS = 4. Tracing back gives Xyzz; XyzX is another subsequence of the same length 4, so both answers are
+correct.</pre></div></details></div>
+<div class="qb"><p><b>Q6 · Section 10.</b> Revision of dynamic programming: a thief has a bag of capacity 6 kg. With the items below, find the maximum total value and the selected items.</p><details class="ans"><summary>Show answer</summary><div class="solbody"><pre class="qa-pre">Item          A     B     C       D
+    Value            14   20     8   25
+ Weight (kg)         2     3     1       4
+ Items available          0 kg   1 kg        2 kg    3 kg     4 kg   5 kg   6 kg
+          ∅                0         0        0        0       0      0      0
+       A (2, 14)           0         0       14       14       14     14    14
+    A, B (3, 20)           0         0       14       20       20     34    34
+   A, B, C (1, 8)          0         8       14       22       28     34    42
+ A, B, C, D (4, 25)        0         8       14       22       28     34    42
+
+Maximum total value = 42, with the items A + B + C: weights 2 + 3 + 1 = 6 kg and values 14 + 20 + 8 = 42.
+
+Item D is not selected: replacing A and C by D would leave 25 + 20 = 45 &gt; 42 only if the bag had 7 kg, but with 6 kg the
+combination A + B + C is the best. The table shows that adding D changes nothing, because no capacity is left.</pre></div></details></div>
+    </div>
+    <div class="iq">
+      <h4>⭐ أسئلة مهمة (Important questions)</h4>
+      <p class="muted">أسئلة متكررة في الامتحانات — جرّبي تحلّيها لوحدك الأول وبعدين افتحي الإجابة.</p>
+<div class="qb imp"><p><b>Imp 1.</b> When can we apply dynamic programming?</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p>When the problem has <b>overlapping subproblems</b> (the same subproblems are solved repeatedly) and <b>optimal substructure</b> (an optimal solution is built from optimal solutions of subproblems). We store each subproblem result once in a table.</p></div></details></div><div class="qb imp"><p><b>Imp 2.</b> Compare memoization (top-down) and tabulation (bottom-up).</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p><b>Memoization:</b> recursion + cache; computes only the subproblems actually needed; natural but uses recursion stack. <b>Tabulation:</b> iterative fill of a table in dependency order; no recursion overhead; computes all subproblems but often faster and cache-friendly. Both give the same asymptotic time.</p></div></details></div><div class="qb imp"><p><b>Imp 3.</b> Give the LCS recurrence and its complexity.</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p>If X[i] = Y[j]: L[i][j] = L[i−1][j−1] + 1; otherwise L[i][j] = max(L[i−1][j], L[i][j−1]). Base L[0][j] = L[i][0] = 0. Time Θ(mn), space Θ(mn) (can be reduced to O(min(m,n))). Backtracking through the table recovers the actual subsequence.</p></div></details></div><div class="qb imp"><p><b>Imp 4.</b> Give the 0/1 knapsack recurrence. Why is O(nW) pseudo-polynomial?</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p>V[i][w] = max(V[i−1][w], V[i−1][w − w<sub>i</sub>] + v<sub>i</sub>) if w<sub>i</sub> ≤ w, otherwise V[i−1][w]; base V[0][w] = 0. Time and space Θ(nW). It is pseudo-polynomial because W is a numeric value in the input; with W given in binary, O(nW) is exponential in the input size (bits of W).</p></div></details></div><div class="qb imp"><p><b>Imp 5.</b> What is the matrix-chain multiplication problem and its DP?</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p>Parenthesize matrices A₁…A<sub>n</sub> to minimize scalar multiplications. m[i][j] = min<sub>i≤k&lt;j</sub>(m[i][k] + m[k+1][j] + p<sub>i−1</sub>·p<sub>k</sub>·p<sub>j</sub>), base m[i][i] = 0. Time Θ(n³), space Θ(n²).</p></div></details></div><div class="qb imp"><p><b>Imp 6.</b> Give the Fibonacci recurrence and why naive recursion is slow.</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p>F(n) = F(n−1) + F(n−2), F(0) = 0, F(1) = 1. Naive recursion recomputes the same values exponentially many times → Θ(φⁿ). With memoization/tabulation each value is computed once → Θ(n) time (O(1) space with two variables).</p></div></details></div>
+    </div>
+  </div>
+
 </section>
 <section class="view" id="v-ch10" style="--k:var(--c4)" hidden>
 <div class="chap-head"><svg class="doodle art" viewBox="0 0 160 120" role="img" aria-label="graph with BFS layers and a spanning tree"><path class="s" d="M30 30L80 24L128 52L104 96L54 100L22 70Z" opacity=".45"/><path class="s" d="M30 30L80 24M80 24L128 52M128 52L104 96M104 96L54 100M54 100L22 70M22 70L30 30M80 24L54 100"/><circle class="f" cx="30" cy="30" r="10"/><circle class="f" cx="80" cy="24" r="10"/><circle class="f" cx="128" cy="52" r="10"/><circle class="f" cx="104" cy="96" r="10"/><circle class="f" cx="54" cy="100" r="10"/><circle class="f" cx="22" cy="70" r="10"/><path class="d" d="M30 30L80 24L128 52L104 96L54 100" stroke-width="3"/><text class="t" x="72" y="116">V + E</text></svg><small>Chapter 10 · Book chapter 8 · Lectures 8 and 11</small><h2>Graph Algorithms</h2><p>Representations, BFS/DFS, shortest paths, minimum spanning trees, topological order and connectivity — with the complexity of each traversal.</p><span class="tr">تمثيل الـ graph، وBFS/DFS، وأقصر المسارات، والـ MST، والترتيب الطوبولوجي، والاتصال — مع تعقيد كل traversal.</span></div>
@@ -3049,6 +4170,124 @@ DFS-VISIT(G, u)
 <details><summary>Give Kahn's topological-sort algorithm and explain how it detects a cycle.</summary><p>Compute in-degrees, enqueue all zero in-degree vertices, repeatedly remove one and decrement its neighbors. If the output has fewer than V vertices, the remaining vertices are in a cycle.</p><span class="tr">الخطوات + شرط الـ cycle.</span></details>
 <details><summary>Distinguish an MST from a shortest-path tree.</summary><p>An MST minimizes the sum of all tree edge weights; an SPT minimizes the distance from a source to each vertex. An MST can contain a long edge if it is needed to connect a component, while an SPT prefers short paths from the source.</p><span class="tr">الهدف + مثال يوضح الاختلاف.</span></details>
 </div>
+
+  <div class="block section-qa" data-section-qa="v-ch10" id="secqa-v-ch10">
+    <h3>📝 أسئلة السيكشن — Chapter 10 · Graph Algorithms (Dijkstra, BFS, DFS)</h3>
+    <p class="muted">أسئلة السيكشن الخاصة بالشابتر ده مع الحل خطوة بخطوة، وفي الآخر أسئلة مهمة للمراجعة السريعة. حلّي على ورقة الأول وبعدين افتحي الإجابة.<span class="tr">حلّي قبل ما تفتحي الحل.</span></p>
+    <div class="qa-list">
+<div class="qb"><p><b>Q1 · Section 9.</b> Apply Dijkstra&#x27;s algorithm to the undirected graph below, with source A, and give the shortest distance from A to every vertex together with the shortest paths.</p><details class="ans"><summary>Show answer</summary><div class="solbody"><pre class="qa-pre">Step     Selected    A    B    C   D   E   F    G   H
+   0         —        0    ∞    ∞   ∞   ∞   ∞    ∞   ∞
+   1        A (0)     0    8    2   5   ∞   ∞    ∞   ∞
+   2        C (2)     0    8    2   4   7   ∞    ∞   ∞
+   3       D (4)      0    6    2   4   5   10   7   ∞
+   4        E (5)     0    6    2   4   5   10   6   ∞
+   5        B (6)     0    6    2   4   5   10   6   ∞
+   6       G (6)      0    6    2   4   5   8    6   12
+   7        F (8)     0    6    2   4   5   8    6   11
+   8       H (11)     0    6    2   4   5   8    6   11
+
+Shortest distances: A = 0, B = 6, C = 2, D = 4, E = 5, F = 8, G = 6, H = 11.
+
+ Vertex    Distance       Shortest path from A
+    B            6        A→C→D→B
+    C            2        A→C
+   D             4        A→C→D
+    E            5        A→C→D→E
+    F            8        A→C→D→E→G→F
+   G             6        A→C→D→E→G
+    H            11       A→C→D→E→G→F→H
+
+Note that the direct edge A-B of weight 8 is never used: the path through C and D reaches B in 6. Dijkstra&#x27;s algorithm with a
+priority queue runs in O((V + E) log V).</pre></div></details></div>
+<div class="qb"><p><b>Q2 · Section 9.</b> Apply Dijkstra&#x27;s algorithm to the directed graph below, with source S, and give the shortest distances and the shortest path to T.</p><details class="ans"><summary>Show answer</summary><div class="solbody"><pre class="qa-pre">Step        Selected        S       A   B      C    D     E    F      T
+     0            —          0       ∞   ∞      ∞    ∞     ∞    ∞      ∞
+     1           S (0)       0       7   2      5    ∞     ∞    ∞      ∞
+     2           B (2)       0       5   2      5    4     ∞    ∞      ∞
+     3           D (4)       0       5   2      5    4     6    ∞      13
+     4           A (5)       0       5   2      5    4     6    ∞      13
+     5           C (5)       0       5   2      5    4     6    ∞      13
+     6           E (6)       0       5   2      5    4     6       7   12
+     7           F (7)       0       5   2      5    4     6    7      9
+     8           T (9)       0       5   2      5    4     6    7      9
+
+Distances: A = 5 (S→B→A), B = 2, C = 5, D = 4 (S→B→D), E = 6, F = 7, T = 9.
+
+Shortest path to T: S → B → D → E → F → T, with length 2 + 2 + 2 + 1 + 2 = 9.
+
+The direct edge D → T costs 9 as well, so there are two shortest paths of length 9; the edge E → T of weight 6 would give 12 and
+is not used.</pre></div></details></div>
+<div class="qb"><p><b>Q1 · Section 10.</b> Apply DFS to the undirected graph below, starting from vertex A, and write the traversal order. Neighbours are visited in alphabetical order.</p><details class="ans"><summary>Show answer</summary><div class="solbody"><pre class="qa-pre">Edges: A-B, A-C, B-D, B-E, C-F, C-G, F-H.
+
+ Step   Vertex    Unvisited neighbours              Action
+   1       A      B, C                              visit A, go to B
+   2       B      D, E                              visit B, go to D
+   3       D      none (only B, already visited)    visit D, backtrack to B
+   4       B      E                                 go to E
+   5       E      none                              visit E, backtrack to B, then to A
+   6       A      C                                 go to C
+   7       C      F, G                              visit C, go to F
+   8       F      H                                 visit F, go to H
+   9       H      none                              visit H, backtrack to C
+  10       C      G                                 go to G
+  11       G      none                              visit G, stop
+                                                   DFS order = A, B, D, E, C, F, H, G.
+
+The DFS tree is the chain A → B → D, A → B → E, A → C → F → H and A → C → G. Depth-first search uses a stack (or recursion) and
+runs in O(V + E).</pre></div></details></div>
+<div class="qb"><p><b>Q2 · Section 10.</b> Apply DFS to the following undirected graph with vertices {A, B, C, D, E, F, G, H} and edges A-B, A-C, B-D, B-E, C-F, D-G, E-H, F-H, starting from A.</p><details class="ans"><summary>Show answer</summary><div class="solbody"><pre class="qa-pre">Step    Vertex       Unvisited neighbours              Action
+   1         A        B, C                              visit A, go to B
+   2         B        D, E                              visit B, go to D
+   3         D        G                                 visit D, go to G
+   4         G        none                              visit G, backtrack to B
+   5         B        E                                 go to E
+   6         E        H                                 visit E, go to H
+   7         H        F                                 visit H, go to F
+   8         F        C                                 visit F, go to C
+   9         C        none (A and F already visited)    visit C, stop
+                                                       DFS order = A, B, D, G, E, H, F, C.
+
+The edge F-H is what lets the search reach C from H instead of returning to A, which is why C comes last.</pre></div></details></div>
+<div class="qb"><p><b>Q3 · Section 10.</b> Apply BFS to the following undirected graph, starting from vertex A, and write the traversal order.</p><details class="ans"><summary>Show answer</summary><div class="solbody"><pre class="qa-pre">Edges: A-B, A-C, B-D, B-E, C-F, C-S.
+
+ Level   Queue at the start of the level         Vertices visited
+   0     A                                       A
+   1     B, C                                    B, C
+   2     D, E, F, S                              D, E, F, S
+                                                        BFS order = A, B, C, D, E, F, S.
+
+Breadth-first search visits all the neighbours of A first, then all their neighbours, so the order follows the levels of the graph. It
+uses a queue and runs in O(V + E).</pre></div></details></div>
+<div class="qb"><p><b>Q4 · Section 10.</b> Apply BFS to the graph with vertices A to I and K and edges A-B, A-C, B-D, B-E, C-F, D-G, E-H, F-I, I-K, starting from A.</p><details class="ans"><summary>Show answer</summary><div class="solbody"><pre class="qa-pre">Level     Vertices
+   0       A
+   1       B, C
+   2       D, E, F
+   3       G, H, I
+   4       K
+                                                           BFS order = A, B, C, D, E, F, G, H, I, K.
+
+K is at distance 4 from A (A-C-F-I-K), so it is the last vertex to be reached.</pre></div></details></div>
+<div class="qb"><p><b>Q7 · Section 10.</b> Dijkstra revision: on the undirected graph with edges S-A = 5, S-B = 2, A-B = 3, A-C = 4, B-C = 1, C-D = 6, B-D = 10, run Dijkstra from S and find the shortest path to D.</p><details class="ans"><summary>Show answer</summary><div class="solbody"><pre class="qa-pre">Step         Selected     S   A       B   C    D
+     0           —         0   ∞       ∞   ∞    ∞
+     1          S (0)      0   5       2   ∞    ∞
+     2          B (2)      0   5       2   3    12
+     3          C (3)      0   5       2   3    9
+     4          A (5)      0   5       2   3    9
+     5          D (9)      0   5       2   3    9
+
+Distances: S = 0, B = 2, C = 3, A = 5, D = 9.
+
+Shortest path to D: S → B → C → D, with length 2 + 1 + 6 = 9.
+
+The alternative S → B → D has length 12 and S → A → C → D has length 5 + 4 + 6 = 15, so 9 is the minimum. A can be reached
+either directly (S-A = 5) or through B (2 + 3 = 5), so it has two shortest paths of the same length.</pre></div></details></div>
+    </div>
+    <div class="iq">
+      <h4>⭐ أسئلة مهمة (Important questions)</h4>
+      <p class="muted">أسئلة متكررة في الامتحانات — جرّبي تحلّيها لوحدك الأول وبعدين افتحي الإجابة.</p>
+<div class="qb imp"><p><b>Imp 1.</b> Compare BFS and DFS: data structure, order, and applications.</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p><b>BFS</b> uses a <b>queue</b>, explores level by level, finds shortest paths in unweighted graphs, O(V+E). <b>DFS</b> uses a <b>stack</b> (or recursion), goes as deep as possible then backtracks, used for topological sort, cycle detection, connected components; O(V+E).</p></div></details></div><div class="qb imp"><p><b>Imp 2.</b> Give the adjacency-list vs adjacency-matrix trade-off.</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p><b>Matrix:</b> O(V²) memory, edge query O(1), good for dense graphs. <b>List:</b> O(V+E) memory, finding a neighbour takes O(deg), better for sparse graphs. BFS/DFS run O(V+E) with lists and O(V²) with a matrix.</p></div></details></div><div class="qb imp"><p><b>Imp 3.</b> Give the Dijkstra relaxation step and the complexity with a binary heap.</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p>For each neighbour v of the extracted vertex u: if dist[u] + w(u,v) &lt; dist[v], then dist[v] = dist[u] + w(u,v), prev[v] = u. With a min-heap and adjacency list: O((V+E) log V) = O(E log V); with a simple array scan: O(V²).</p></div></details></div><div class="qb imp"><p><b>Imp 4.</b> What is topological sort and when does it exist?</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p>A linear ordering of a directed graph's vertices such that for every edge u→v, u comes before v. It exists only for a <b>DAG</b> (no directed cycles). Done by DFS finishing times (reverse post-order) or Kahn's algorithm (repeatedly remove in-degree-0 vertices); O(V+E).</p></div></details></div><div class="qb imp"><p><b>Imp 5.</b> What is the difference between an MST and a shortest-path tree? And between Dijkstra and Prim?</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p>An MST minimizes the total weight of V−1 edges connecting all vertices; an SPT minimizes the distance from the source to each vertex. Dijkstra adds the edge that gives the smallest total distance from the source; Prim adds the cheapest edge crossing from the tree to a new vertex. Different greedy key, different result.</p></div></details></div><div class="qb imp"><p><b>Imp 6.</b> What is a strongly connected component? How is it found?</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p>A maximal set of vertices such that every vertex can reach every other vertex. Found with Kosaraju's algorithm (DFS on G to get finishing order, then DFS on the reversed graph in reverse finishing order) or Tarjan's; O(V+E).</p></div></details></div>
+    </div>
+  </div>
+
 </section>
 <section class="view" id="v-ch12" style="--k:var(--c6)" hidden>
 <div class="chap-head"><svg class="doodle art" viewBox="0 0 160 120" role="img" aria-label="P inside NP with NP-complete at the boundary"><ellipse class="s" cx="80" cy="60" rx="70" ry="46" fill="none"/><ellipse class="f" cx="64" cy="62" rx="34" ry="25"/><circle class="d" cx="106" cy="70" r="20"/><text class="t" x="24" y="34">NP</text><text class="t" x="52" y="66" font-size="14">P</text><text class="t" x="96" y="108" font-size="13">NP-complete</text></svg><small>Chapter 12 · Book chapter 10 · Lecture 12</small><h2>P, NP &amp; Complexity Classes</h2><p>Decision vs optimization, what P and NP really mean, polynomial reductions and their direction, NP-hard vs NP-complete, and what to do when a problem is intractable.</p><span class="tr">قرار مقابل تحسين، ومعنى P وNP، والـ reductions واتجاهها، والفرق بين NP-hard وNP-complete، وتعمل إيه لما المشكلة تكون صعبة.</span></div>
@@ -3193,6 +4432,26 @@ Wrong direction: B → 3-SAT   (this only places B inside NP)</pre>
 <details><summary>Describe a 2-approximation for vertex cover and prove its ratio.</summary><p>Pick an uncovered edge (u, v), add both endpoints, and delete all edges incident to them. The picked edges are disjoint, so any cover needs at least one vertex per picked edge; the algorithm adds two, hence at most twice the optimum.</p><span class="tr">الخوارزمية + إن الـ edges المختارة disjoint + نسبة 2.</span></details>
 <details><summary>What do we do when a problem is NP-hard in practice?</summary><p>Use exact methods for small inputs (DP, branch and bound), approximation algorithms with guarantees (2-approx vertex cover, Christofides 1.5 for metric TSP), or heuristics for large instances; also exploit restricted input classes.</p><span class="tr">exact صغير + approximation + heuristic + restricted inputs.</span></details>
 </div>
+
+  <div class="block section-qa" data-section-qa="v-ch12" id="secqa-v-ch12">
+    <h3>📝 أسئلة السيكشن — Chapter 12 · P, NP & Complexity Classes</h3>
+    <p class="muted">أسئلة السيكشن الخاصة بالشابتر ده مع الحل خطوة بخطوة، وفي الآخر أسئلة مهمة للمراجعة السريعة. حلّي على ورقة الأول وبعدين افتحي الإجابة.<span class="tr">حلّي قبل ما تفتحي الحل.</span></p>
+    <div class="qa-list">
+<div class="qb"><p><b>Q1.</b> What is the difference between a <b>decision</b> problem and an <b>optimization</b> problem? Why are P and NP defined only for decision problems?</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p>A <b>decision</b> problem asks a yes/no question (“Is there a tour of cost ≤ k?”); an <b>optimization</b> problem asks for the best value or object (“Find the cheapest tour”). Every optimization problem has a decision version (add a bound k); if the decision version is hard, the optimization version is at least as hard. P and NP are defined for decision problems because “yes/no” has a clean certificate definition: a yes answer comes with a witness that can be verified in polynomial time.</p></div></details></div>
+<div class="qb"><p><b>Q2.</b> Define P and NP. What does NP stand for? Is P ⊆ NP? Is P = NP known?</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p><b>P</b> = decision problems solvable by a deterministic algorithm in polynomial time (sorting, searching, shortest path, MST, LCS, 2-SAT, primality). <b>NP</b> = decision problems whose <b>yes</b> answer can be <b>verified</b> in polynomial time given a certificate (equivalently, solvable by a nondeterministic machine in polynomial time). NP means <b>nondeterministic polynomial</b>, not “not polynomial”. Every problem in P is in NP (ignore the certificate and solve it), so <b>P ⊆ NP</b>. Whether P = NP is still open; most researchers believe P ≠ NP.</p></div></details></div>
+<div class="qb"><p><b>Q3.</b> For SAT, Vertex Cover (≤ k) and TSP (≤ k), what is the certificate and how fast can it be verified?</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p><b>SAT:</b> a truth assignment to the variables; evaluate the formula in time linear in the formula size. <b>Vertex Cover (≤ k):</b> a set of k vertices; check every edge has at least one endpoint in the set in O(E). <b>TSP (≤ k):</b> an ordering (tour) of the cities; sum the edge costs and compare with k in O(n). All are polynomial-time checks → these problems are in NP.</p></div></details></div>
+<div class="qb"><p><b>Q4.</b> What is a polynomial reduction A ≤ₚ B? What does A ≤ₚ B and B ∈ P imply? What is the contrapositive, and why is direction a common exam trap?</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p><b>A ≤ₚ B</b> is a polynomial-time transformation of every instance of A into an instance of B such that the answer is preserved (yes ↔ yes). If A ≤ₚ B and B is solvable in polynomial time, then A is solvable in polynomial time (transform, then solve B). Contrapositive (the useful direction): if A is hard and A ≤ₚ B, then B is hard. Trap: to prove a new problem B NP-hard, reduce a known NP-hard problem A <b>to B</b> (known → new). Reducing B → SAT only shows B ∈ NP.</p></div></details></div>
+<div class="qb"><p><b>Q5.</b> Define NP-hard and NP-complete, state the Cook–Levin theorem, and list four NP-complete problems.</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p><b>NP-hard:</b> every problem in NP reduces to it in polynomial time; it is at least as hard as every NP problem and need not be in NP or even be a decision problem. <b>NP-complete:</b> in NP <i>and</i> NP-hard (NP ∩ NP-hard). <b>Cook–Levin:</b> SAT is the first NP-complete problem (every NP problem reduces to SAT). Examples: 3-SAT, clique, vertex cover, Hamiltonian cycle, TSP (decision), subset sum, graph coloring.</p></div></details></div>
+<div class="qb"><p><b>Q6.</b> The 0/1 knapsack DP runs in O(nW). Does that mean 0/1 knapsack is in P? What is pseudo-polynomial time?</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p>No. W is a numeric value in the input; when W is given in binary it takes only log W bits. O(nW) is exponential in the input size (log W), so it is <b>pseudo-polynomial</b>, not polynomial. The 0/1 knapsack decision problem is NP-complete and its optimization version is NP-hard; the DP is only efficient when W is small.</p></div></details></div>
+<div class="qb"><p><b>Q7.</b> What can we do when a problem is intractable?</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p>Use <b>approximation algorithms</b> with proven guarantees (2-approx vertex cover, 1.5-approx Christofides for metric TSP), <b>heuristics</b> that work well in practice, exact algorithms that are fast on small or restricted inputs, or exploit special structure (bounded W for knapsack, planar graphs, small treewidth).</p></div></details></div>
+    </div>
+    <div class="iq">
+      <h4>⭐ أسئلة مهمة (Important questions)</h4>
+      <p class="muted">أسئلة متكررة في الامتحانات — جرّبي تحلّيها لوحدك الأول وبعدين افتحي الإجابة.</p>
+<div class="qb imp"><p><b>Imp 1.</b> Define the classes P and NP. What does NP stand for?</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p><b>P:</b> decision problems solvable by a deterministic algorithm in polynomial time. <b>NP:</b> decision problems whose <i>yes</i> answer can be verified in polynomial time given a certificate (witness); equivalently solvable by a nondeterministic machine in polynomial time. NP = <b>nondeterministic polynomial</b>, not “not polynomial”. P ⊆ NP.</p></div></details></div><div class="qb imp"><p><b>Imp 2.</b> Define polynomial reduction, NP-hard and NP-complete.</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p><b>A ≤ₚ B:</b> a polynomial-time transformation of every instance of A into an instance of B that preserves the answer (yes ↔ yes). <b>NP-hard:</b> every problem in NP reduces to it in polynomial time. <b>NP-complete:</b> it is in NP and it is NP-hard (NP ∩ NP-hard). The first NP-complete problem is SAT (Cook–Levin).</p></div></details></div><div class="qb imp"><p><b>Imp 3.</b> What is the correct direction to prove a new problem B is NP-hard?</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p>Reduce a <b>known NP-hard problem A → B</b> (e.g., 3-SAT ≤ₚ B). If B were solvable in polynomial time, then A would be too, contradiction. Reducing B → SAT only shows B ∈ NP, not hardness.</p></div></details></div><div class="qb imp"><p><b>Imp 4.</b> Give three examples of NP-complete problems and a P problem.</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p><b>NP-complete:</b> SAT / 3-SAT, clique, vertex cover, Hamiltonian cycle, subset sum, graph coloring, TSP decision. <b>P:</b> sorting, searching, shortest path, MST, LCS, 2-SAT, primality testing.</p></div></details></div><div class="qb imp"><p><b>Imp 5.</b> Why is the O(nW) 0/1 knapsack solution pseudo-polynomial, not polynomial? Is it NP-hard?</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p>W is a numeric value in the input; writing W in binary needs log W bits, so O(nW) is exponential in log W (the input size). Hence the pseudo-polynomial solution does not put knapsack in P. The 0/1 knapsack decision problem is NP-complete (the optimization version is NP-hard).</p></div></details></div><div class="qb imp"><p><b>Imp 6.</b> What are the options when a problem is intractable?</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p>Use approximation algorithms with guarantees (2-approx vertex cover, 1.5-approx Christofides for metric TSP), heuristics for practical instances, exact algorithms that are fast on small/restricted inputs, or exploit special structure (e.g., bounded W for knapsack, planar graphs).</p></div></details></div>
+    </div>
+  </div>
+
 </section>
 
 <!-- ================= LAB ================= -->
@@ -5080,19 +6339,98 @@ document.querySelectorAll('[data-dg]').forEach(h=>{try{W[h.dataset.dg](h);}catch
 </script>
 <script>
 (function(){
-  /* ---------- sidebar contents, studied progress, back to top ---------- */
+  /* ---------- sidebar contents, studied progress, study reminder, back to top ---------- */
   const KEY='studied:'+(location.pathname.split('/').filter(Boolean)[0]||'site');try{if(!localStorage.getItem(KEY)&&localStorage.getItem('netStudied'))localStorage.setItem(KEY,localStorage.getItem('netStudied'));}catch(e){}let done={};
   try{done=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){}
   const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(done));}catch(e){}};
+  const reduce=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
   let n=0;
+
+  /* ---------- study reminder card ---------- */
+  let rem=null,remTimer=null;
+  function hideReminder(){
+    if(remTimer){clearTimeout(remTimer);remTimer=null;}
+    if(rem){rem.classList.remove('show');rem._target=null;}
+    document.documentElement.classList.remove('study-reminder-open');
+  }
+  function remEl(){
+    if(rem)return rem;
+    rem=document.createElement('div');rem.id='studyReminder';rem.className='study-reminder';
+    rem.setAttribute('role','status');rem.setAttribute('aria-live','polite');
+    document.body.appendChild(rem);return rem;
+  }
+  function findQA(sec){
+    if(!sec)return null;
+    let qa=sec.querySelector('.section-qa');
+    if(qa)return qa;
+    qa=document.querySelector('.section-qa');
+    if(qa)return qa;
+    return document.getElementById('v-bank')||null;
+  }
+  function scrollToQA(sec,important){
+    const qa=findQA(sec);if(!qa)return;
+    const isQA=qa.classList.contains('section-qa');
+    let target=important&&qa.querySelector('.iq')?qa.querySelector('.iq'):qa;
+    if(!isQA){target=important&&qa.querySelector('.iq')?qa.querySelector('.iq'):(qa.querySelector('.block')||qa);}
+    const view=qa.closest('section.view')||qa;
+    const run=()=>{
+      target.scrollIntoView({behavior:reduce()?'auto':'smooth',block:'start'});
+      if(isQA||target.classList.contains('iq')){
+        target.classList.remove('flash');void target.offsetWidth;target.classList.add('flash');
+      }
+    };
+    if(view&&view.hidden){
+      const id=view.id.replace(/^v-/,'');
+      const tab=document.querySelector('nav.tabs button[data-v="'+id+'"]');
+      if(tab){tab.click();setTimeout(run,60);return;}
+    }
+    run();
+  }
+  function chapterDone(sec){
+    if(!sec)return false;
+    const btns=[...sec.querySelectorAll('.studied-row .studied')];
+    return btns.length>0&&btns.every(b=>!!done[b.dataset.key]);
+  }
+  function showReminder(sec,kind){
+    const el=remEl(),qa=findQA(sec),bank=qa&&!qa.classList.contains('section-qa');
+    const hasIQ=qa&&qa.querySelector('.iq');
+    let title,body,cta,important=false;
+    if(kind==='complete'){title='🎉 خلّصت الفصل كله!';body='قبل الامتحان: راجعي الأسئلة المهمة والأسئلة المحلولة في آخر الفصل عشان تثبّتي المعلومة.';cta=hasIQ?'راجعي الأسئلة المهمة':'راجعي الأسئلة';important=!!hasIQ;}
+    else if(kind==='complete-qa'){title='🎉 برافو! خلّصت الفصل والأسئلة!';body='آخر خطوة: راجعي الأسئلة المهمة ⭐ قبل ما تقفلي الفصل.';cta=hasIQ?'راجعي الأسئلة المهمة':'راجعي الأسئلة';important=!!hasIQ;}
+    else if(kind==='qa-done'){title='🎉 برافو! خلّصت أسئلة السيكشن';body='لو لسه فاضل وقت، راجعي الأسئلة المهمة ⭐ عشان تثبتي المعلومة أكتر.';cta='راجعي الأسئلة المهمة';important=true;}
+    else if(bank){title='📌 فكّرت تحلّي الأسئلة؟';body='قبل ما تكملي الفصل ده، ياريت تحلّي أسئلة بنك الأسئلة عشان تثبّتي المعلومة.';cta='افتحي بنك الأسئلة';}
+    else{title='📌 فكّرت تحلّي الأسئلة؟';body='قبل ما تكملي الفصل ده، حلّي أسئلة السيكشن اللي في آخره عشان تثبّتي المعلومة.';cta='حلّي أسئلة السيكشن ↓';}
+    el.innerHTML='<div class="sr-card"><div class="sr-txt"><b class="sr-title">'+title+'</b><span class="sr-body">'+body+'</span></div><div class="sr-actions"><button type="button" class="sr-cta">'+cta+'</button><button type="button" class="sr-close" aria-label="إغلاق التذكير">✕</button></div></div>';
+    el._target={sec:sec,important:important};
+    el.querySelector('.sr-cta').addEventListener('click',()=>{const t=el._target;hideReminder();if(t)scrollToQA(t.sec,t.important);});
+    el.querySelector('.sr-close').addEventListener('click',hideReminder);
+    el.classList.add('show');
+    document.documentElement.classList.add('study-reminder-open');
+    clearTimeout(remTimer);
+    remTimer=setTimeout(hideReminder,9000);
+  }
+
   document.querySelectorAll('section.view .block > h3').forEach(h=>{
     const b=h.parentElement;if(!b.id)b.id='s'+(++n);
-    const key=b.closest('section').id+'|'+h.textContent.trim();
+    const sec=b.closest('section');
+    const key=sec.id+'|'+h.textContent.trim();
+    const isQA=b.classList.contains('section-qa');
     const t=document.createElement('span');t.className='h3t';while(h.firstChild)t.appendChild(h.firstChild);h.appendChild(t);
     const btn=document.createElement('button');btn.type='button';btn.className='studied';btn.dataset.key=key;
     const paint=()=>{btn.setAttribute('aria-pressed',!!done[key]);btn.textContent=done[key]?'✓ Studied':'☐ Mark as studied';h.classList.toggle('isdone',!!done[key]);};
-    btn.addEventListener('click',()=>{if(done[key])delete done[key];else done[key]=1;save();paint();build();toast(done[key]?'✓ Marked as studied · اتعلّم إنه اتذاكر':'Unmarked · اتشال من المذاكر');});
-    const row=document.createElement('div');row.className='studied-row';row.innerHTML='<span>Finished this part?<span class="tr">خلصتي الجزء ده؟</span></span>';row.appendChild(btn);b.appendChild(row);const badge=document.createElement('span');badge.className='h3done';badge.textContent='✓ Studied';h.appendChild(badge);paint();
+    btn.addEventListener('click',()=>{
+      if(done[key])delete done[key];else done[key]=1;
+      save();paint();build();
+      if(!done[key]){hideReminder();toast('Unmarked · اتشال من المذاكرة');return;}
+      toast(isQA?'🎉 أسئلة السيكشن اتذاكرت':'✓ Marked as studied · اتعلّم إنه اتذاكر');
+      const all=chapterDone(sec);
+      if(all)showReminder(sec,isQA?'complete-qa':'complete');
+      else if(isQA)showReminder(sec,'qa-done');
+      else showReminder(sec,'normal');
+    });
+    const row=document.createElement('div');row.className='studied-row';
+    row.innerHTML=(isQA?'<span>Finished these questions?<span class="tr">خلصتي الأسئلة دي؟</span></span>':'<span>Finished this part?<span class="tr">خلصتي الجزء ده؟</span></span>');
+    row.appendChild(btn);b.appendChild(row);const badge=document.createElement('span');badge.className='h3done';badge.textContent='✓ Studied';h.appendChild(badge);paint();
   });
   function toast(t){let el=document.getElementById('toast');if(!el){el=document.createElement('div');el.id='toast';el.className='toast';el.setAttribute('role','status');document.body.appendChild(el);}el.textContent=t;el.classList.add('show');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('show'),1800);}
   const toc=document.getElementById('toc');let obs;
@@ -5110,13 +6448,14 @@ document.querySelectorAll('[data-dg]').forEach(h=>{try{W[h.dataset.dg](h);}catch
     obs=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting)toc.querySelectorAll('.toc-in a').forEach(a=>a.classList.toggle('cur',a.dataset.id===en.target.id));});},{rootMargin:'-80px 0px -70% 0px'});
     hs.forEach(h=>obs.observe(h.parentElement));
   }
-  document.querySelectorAll('nav.tabs button').forEach(b=>b.addEventListener('click',()=>setTimeout(build,0)));
+  document.querySelectorAll('nav.tabs button').forEach(b=>b.addEventListener('click',()=>{hideReminder();setTimeout(build,0)}));
   build();
   const top=document.createElement('button');top.type='button';top.className='totop';top.textContent='↑ Top';
   top.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));document.body.appendChild(top);
   addEventListener('scroll',()=>top.classList.toggle('show',scrollY>700),{passive:true});
 })();
 </script>
+
 
 
 
