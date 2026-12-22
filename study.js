@@ -1,0 +1,430 @@
+// Shared navigation, progress and practice for the six study guides.
+const Study = (() => {
+  const $ = (selector, root = document) => root.querySelector(selector);
+  const all = (selector, root = document) => [...root.querySelectorAll(selector)];
+  const byId = id => document.getElementById(id);
+  const view = id => byId('v-' + id);
+  const subject = document.currentScript.dataset.subject;
+  const read = (key, fallback = '') => {
+    try { return localStorage.getItem(key) || fallback; } catch { return fallback; }
+  };
+  function object(key) {
+    try {
+      const data = JSON.parse(read(key));
+      if (data && typeof data === 'object' && !Array.isArray(data)) return data;
+    } catch {}
+    return {};
+  }
+  function write(key, value) {
+    try { localStorage.setItem(key, value); return true; } catch { return false; }
+  }
+  const isChapter = id => /^(ch\d+|set)$/.test(id);
+  const chapterNumber = id => id === 'set' ? '8' : id.slice(2);
+  const tabKey = 'studyTab:' + subject;
+  const chapterKey = 'studyChapter:' + subject;
+  const nav = $('nav.tabs'), strip = $('.wrap', nav);
+  const chapters = all('button[data-v]', strip).map(b => b.dataset.v).filter(isChapter);
+  const blocks = sec => all('.block > h3', sec).map(h => h.parentElement);
+  const bank = ['sections', 'bank', 'pdfbank', 'lab', 'exams'];
+  let active, chapter = read(chapterKey), refresh = () => {}, hideReminder = () => {};
+  if (!chapters.includes(chapter)) chapter = chapters[0];
+  const group = id => isChapter(id) ? 'chapters' : bank.includes(id) ? 'bank' : id;
+  const label = id => $('button[data-v="' + id + '"]', strip).textContent.trim();
+  function button(name, action) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = name;
+    if (action) b.addEventListener('click', action);
+    return b;
+  }
+  // Keep the original keys when moving solved sections into the bank.
+  const sheets = all('.view .section-qa');
+  if (sheets.length) {
+    const sec = document.createElement('section');
+    sec.id = 'v-sections';
+    sec.className = 'view';
+    sec.hidden = true;
+    sec.style.setProperty('--k', 'var(--c4)');
+    sec.innerHTML = '<div class="chap-head"><small>Question Bank</small><h2>Section questions</h2><p class="tr" dir="rtl">أسئلة السكاشن بالإجابات، مرتّبة حسب الشابتر.</p></div>';
+    for (const sheet of sheets) {
+      sheet.dataset.origin = sheet.closest('.view').id;
+      sec.append(sheet);
+    }
+    view('quiz').before(sec);
+    const tab = button('Sections');
+    tab.dataset.v = 'sections';
+    tab.setAttribute('role', 'tab');
+    tab.style.setProperty('--k', 'var(--c4)');
+    strip.append(tab);
+  }
+  // Practice and lab assignments don't count towards completing a reading chapter.
+  const essays = [];
+  for (const id of chapters) {
+    const sec = view(id);
+    const sheet = sheets.find(b => b.dataset.origin === sec.id);
+    for (const lab of all('.block.lab-end',sec)) {
+      lab.dataset.origin = sec.id;
+      if (sheet) sheet.after(lab);
+      else view('lab').append(lab);
+    }
+    for (const essay of all('.block.essay',sec)) {
+      essay.dataset.origin = sec.id;
+      essay.dataset.filter = chapterNumber(id);
+      essay.dataset.title = $('h3',essay).textContent.trim();
+      $('h3',essay).textContent = label(id) + ' · Expected essay questions';
+      byId('qsEssay').append(essay);
+      essays.push(essay);
+    }
+  }
+  byId('eFilters').addEventListener('click', e => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    for (const essay of essays) essay.hidden = b.dataset.f !== 'all' && b.dataset.f !== essay.dataset.filter;
+    refresh();
+  });
+  const tabById = id => $('button[data-v="' + id + '"]', strip);
+  if (view('bank')) tabById('bank').textContent = sheets.length ? 'Exam questions' : 'Sections';
+  if (view('pdfbank')) tabById('pdfbank').textContent = 'PDF practice';
+  const firstBank = bank.find(id => view(id));
+  for (const id of bank) if (tabById(id)) strip.append(tabById(id));
+  const tabs = all('button[data-v]', strip);
+  const bar = document.createElement('div');
+  bar.className = 'study-bar';
+  nav.before(bar);
+  const stages = document.createElement('div');
+  stages.className = 'study-stages wrap';
+  stages.setAttribute('role', 'group');
+  stages.setAttribute('aria-label', 'Study plan');
+  bar.append(stages, nav);
+  const unit = subject === 'english';
+  const stageNames = {chapters: unit ? 'Units' : 'Chapters', quiz: unit ? 'Unit questions' : 'Chapter questions', bank: 'Question bank', review: 'Night before'};
+  for (const [id, name] of Object.entries(stageNames)) {
+    const b = button(name, () => open(id === 'chapters' ? chapter : id === 'bank' ? firstBank : id));
+    b.dataset.stage = id;
+    stages.append(b);
+  }
+  if (view(firstBank)) {
+    const picker = document.createElement('select');
+    picker.className = 'bank-picker';
+    picker.setAttribute('aria-label', 'Jump to chapter questions');
+    picker.add(new Option(unit ? 'Choose a unit' : 'Choose a chapter', ''));
+    for (const id of chapters) picker.add(new Option(label(id),id));
+    picker.addEventListener('change', () => {
+      if (picker.value) jumpToSheet(picker.value);
+      picker.selectedIndex = 0;
+    });
+    $('.chap-head', view(firstBank)).after(picker);
+  }
+  function jumpToSheet(id) {
+    const target = sheets.find(s => s.dataset.origin === 'v-' + id) || blocks(view(firstBank))[chapters.indexOf(id)];
+    target?.scrollIntoView({block:'start',behavior:'instant'});
+  }
+  const quizHeading = $('.chap-head h2', view('quiz'));
+  quizHeading.textContent = unit ? 'Unit questions' : 'Chapter questions';
+  const practice = id => {
+    const filter = chapterNumber(id);
+    byId('eType').value = '';
+    $('[data-qs="obj"]').click();
+    $('#qFilters [data-f="' + filter + '"]')?.click();
+  };
+  function center() {
+    const selected = $('[aria-selected="true"]', strip);
+    if (!selected || nav.hidden) return;
+    const r = selected.getBoundingClientRect(), s = strip.getBoundingClientRect();
+    strip.scrollLeft += r.left - s.left + (r.width - s.width) / 2;
+  }
+  function select(id) {
+    const stage = group(id);
+    active = id;
+    if (isChapter(id)) { chapter = id; write(chapterKey, id); }
+    write(tabKey, id);
+    for (const b of stages.children) b.setAttribute('aria-pressed', b.dataset.stage === stage);
+    nav.hidden = stage !== 'chapters' && stage !== 'bank';
+    for (const b of tabs) {
+      const v = b.dataset.v;
+      b.hidden = group(v) !== stage;
+      b.tabIndex = v === id ? 0 : -1;
+      b.id = 'tab-' + v;
+      b.setAttribute('aria-selected', v === id);
+      b.setAttribute('aria-controls', 'v-' + v);
+      view(v).hidden = v !== id;
+      view(v).setAttribute('role','tabpanel');
+      view(v).setAttribute('aria-labelledby', b.id);
+    }
+    hideReminder();
+    if (id === 'quiz' && byId('mList').children.length) practice(chapter);
+    refresh();
+    center();
+  }
+  function open(id) { tabById(id)?.click(); }
+  function setUrl(id) {
+    try { history.replaceState(null, '', '#' + id); } catch {}
+  }
+  for (const b of tabs) b.addEventListener('click', () => {
+    select(b.dataset.v);
+    setUrl(active);
+    window.scrollTo({top:0,behavior:'instant'});
+  });
+  strip.addEventListener('keydown', e => {
+    if (!['ArrowLeft','ArrowRight','Home','End'].includes(e.key)) return;
+    const items = tabs.filter(b => !b.hidden);
+    const i = items.indexOf(e.target);
+    if (i < 0) return;
+    e.preventDefault();
+    const n = e.key === 'Home' ? 0 : e.key === 'End' ? items.length-1 :
+      (i + (e.key === 'ArrowLeft' ? -1 : 1) + items.length) % items.length;
+    items[n].click();
+    items[n].focus({preventScroll:true});
+  });
+  const known = id => tabs.some(b => b.dataset.v === id);
+  const fromHash = () => {
+    const id = location.hash.slice(1);
+    if (id === 'bank' && !view('bank')) return firstBank;
+    return known(id) ? id : byId(id)?.closest('section.view')?.id.slice(2);
+  };
+  const start = fromHash() || read(tabKey);
+  select(known(start) ? start : chapter);
+  addEventListener('hashchange', () => {
+    const id = fromHash();
+    if (id && id !== active) open(id);
+  });
+  new ResizeObserver(() => {
+    document.documentElement.style.setProperty('--bar-height', bar.offsetHeight + 'px');
+    center();
+  }).observe(bar);
+  for (const id of chapters) {
+    const actions = document.createElement('div');
+    actions.className = 'study-actions';
+    actions.append(button('Practice · ' + label(id), () => open('quiz')), button('Section questions', () => {
+      open(firstBank);
+      jumpToSheet(id);
+    }));
+    view(id).append(actions);
+  }
+  function quiz(Q) {
+    const key = 'studyQuiz:' + subject, list = byId('qList'), score = byId('qScore');
+    const reset = byId('qReset'), filters = byId('qFilters');
+    const done = object(key);
+    // Store the question and option alongside each index so edits cannot misgrade past attempts.
+    const valid = (q, a) => q && Array.isArray(a) && Number.isInteger(a[0]) && a[0]>=0 && a[0]<q[2].length &&
+      a[1] === q[1] && a[2] === q[2][a[0]];
+    for (const i of Object.keys(done)) if (!valid(Q[i], done[i])) delete done[i];
+    let filter = 'all', mistakes = false, saved = true;
+    const inScope = i => filter === 'all' || String(Q[i][0]) === filter;
+    const wrong = i => done[i] && done[i][0] !== Q[i][3];
+    const review = button('Review mistakes', () => { mistakes = !mistakes; render(); });
+    review.className = 'btn ghost';
+    const tools = document.createElement('div');
+    tools.className = 'practice-tools';
+    reset.before(tools);
+    tools.append(review, reset);
+    score.setAttribute('role','status');
+    function update() {
+      const ids = Object.keys(done).filter(inScope);
+      const errors = ids.filter(wrong).length;
+      const total = Q.filter((q,i) => inScope(i)).length;
+      score.textContent = (ids.length-errors) + ' correct · ' + ids.length + ' of ' + total + ' answered' + (saved ? '' : ' · Could not save on this device');
+      review.textContent = mistakes ? 'Show all questions' : 'Review mistakes (' + errors + ')';
+      review.disabled = !mistakes && !errors;
+      review.setAttribute('aria-pressed', mistakes);
+      reset.disabled = !ids.length;
+      reset.textContent = mistakes ? 'Retry mistakes' : filter === 'all' ? 'Reset all answers' : 'Reset this ' + (filter === '13' ? 'lab' : unit ? 'unit' : 'chapter');
+    }
+    function mark(el, i) {
+      const q = Q[i], answer = done[i][0];
+      all('.opts button',el).forEach((b,j) => {
+        b.disabled = true;
+        if (j === q[3]) b.classList.add('right');
+        else if (j === answer) b.classList.add('wrong');
+      });
+      const why = $('.why',el);
+      why.hidden = false;
+      why.innerHTML = (answer === q[3] ? '<b>صح ✓</b> ' : '<b>غلط ✗</b> الإجابة: <span dir="ltr">' + q[2][q[3]] + '</span>. ') + q[4];
+    }
+    const tags = Object.fromEntries(all('button',filters).map(b => [b.dataset.f,b.textContent]));
+    function render() {
+      list.innerHTML = Q.map((q,i) => ({q,i})).filter(({i}) => inScope(i) && (!mistakes || wrong(i))).map(({q,i},n) => {
+        const tag = tags[q[0]];
+        const type = /^True or False/i.test(q[1]) ? 'True/False' : /____/.test(q[1]) ? 'Fill in' : /^What is printed/.test(q[1]) ? 'Output' : 'MCQ';
+        return '<div class="q" data-i="'+i+'"><p>'+(n+1)+'. <span class="pill">'+tag+'</span> <span class="pill">'+type+'</span> '+q[1]+'</p><div class="opts">'+
+          q[2].map((o,j)=>'<button type="button" data-j="'+j+'">'+o+'</button>').join('')+'</div><div class="why note" hidden></div></div>';
+      }).join('');
+      for (const el of list.children) if (done[el.dataset.i]) mark(el,el.dataset.i);
+      update();
+    }
+    list.addEventListener('click', e => {
+      const b = e.target.closest('.opts button');
+      if (!b || b.disabled) return;
+      const el = b.closest('.q'), i = el.dataset.i, j = +b.dataset.j;
+      done[i] = [j, Q[i][1], Q[i][2][j]];
+      saved = write(key,JSON.stringify(done));
+      mark(el,i);
+      update();
+    });
+    reset.addEventListener('click', () => {
+      if (!mistakes && !confirm('Reset answers for ' + (filter === 'all' ? 'all chapters' : $('#qFilters [aria-pressed="true"]').textContent) + '?')) return;
+      for (const i of Object.keys(done)) if (inScope(i) && (!mistakes || wrong(i))) delete done[i];
+      saved = write(key,JSON.stringify(done));
+      mistakes = false;
+      render();
+    });
+    filters.addEventListener('click', e => {
+      const b = e.target.closest('button');
+      if (!b) return;
+      filter = b.dataset.f;
+      mistakes = false;
+      all('button',filters).forEach(x => x.setAttribute('aria-pressed', x === b));
+      for (const set of all('#mList .mset')) set.hidden = filter !== 'all' && set.dataset.ch !== filter;
+      byId('mList').closest('.block').hidden = !$('#mList .mset:not([hidden])');
+      $('#eFilters [data-f="' + filter + '"]')?.click();
+      render();
+    });
+    render();
+  }
+  function progress() {
+    const key = 'studied:' + subject;
+    const load = () => object(subject === 'networking' && !read(key) ? 'netStudied' : key);
+    let done = load(), timer, observer, unsaved = false;
+    const toc = byId('toc');
+    const reminder = document.createElement('aside');
+    reminder.id = 'studyReminder';
+    reminder.setAttribute('role','status');
+    reminder.innerHTML = '<div class="sr-card"><div class="sr-txt"><b class="sr-title"></b><span class="sr-body"></span></div><div class="sr-actions"><button class="sr-cta" type="button"></button><button class="sr-close" type="button" aria-label="إغلاق">✕</button></div></div>';
+    document.body.append(reminder);
+    hideReminder = () => {
+      clearTimeout(timer);
+      reminder.classList.remove('show');
+      document.documentElement.classList.remove('study-reminder-open');
+    };
+    $('.sr-close',reminder).onclick = hideReminder;
+    document.addEventListener('keydown',e => { if(e.key==='Escape') hideReminder(); });
+    const checks = sec => all('.studied-row .studied',sec);
+    const checked = b => !!done[b.dataset.key];
+    const complete = id => {
+      const bs = checks(view(id));
+      return bs.length > 0 && bs.every(checked);
+    };
+    const term = unit ? 'الوحدة' : 'الشابتر';
+    function celebrate(id) {
+      const count = chapters.filter(complete).length, finished = count === chapters.length;
+      $('.sr-title',reminder).textContent = finished ? 'برافو! خلّصتي شرح المادة كلها 🎉' : 'برافو! خلّصتي ' + term + ' 🎉';
+      $('.sr-body',reminder).textContent = finished ? 'دلوقتي دور بنك الأسئلة. ابدئي بالسكاشن وراجعي اللي وقّفك.' :
+        (count === chapters.length-1 ? (unit ? 'فاضل وحدة واحدة! ' : 'فاضل شابتر واحد! ') : count >= chapters.length/2 ? 'وصلتي لنص الطريق! ' : '') + 'جرّبي تحلّي على ' + term + (unit ? ' دي' : ' ده') + ' عشان تثبّتي اللي ذاكرتيه.';
+      const cta = $('.sr-cta',reminder);
+      cta.textContent = finished ? 'افتحي بنك الأسئلة' : 'حلّي أسئلة ' + term;
+      cta.onclick = () => { if(active === id) open(finished ? firstBank : 'quiz'); };
+      reminder.classList.add('show');
+      document.documentElement.classList.add('study-reminder-open');
+      timer = setTimeout(hideReminder, 14000);
+    }
+    const paint = b => {
+      b.setAttribute('aria-pressed', checked(b));
+      b.textContent = checked(b) ? '✓ Studied' : 'Mark as studied';
+      $('h3', b.closest('.block')).classList.toggle('isdone',checked(b));
+    };
+    let n = 0;
+    for (const h of all('section.view .block > h3')) {
+      const block = h.parentElement, sec = block.closest('.view'), id = sec.id.slice(2);
+      if (!block.id) block.id = 'study-' + (++n);
+      const k = (block.dataset.origin || sec.id) + '|' + (block.dataset.title || h.textContent.trim());
+      const title = document.createElement('span');
+      title.className = 'h3t';
+      title.append(...h.childNodes);
+      h.append(title);
+      h.insertAdjacentHTML('beforeend','<span class="h3done">✓ Studied</span>');
+      const row = document.createElement('div');
+      row.className = 'studied-row';
+      const message = document.createElement('span');
+      message.dir = 'rtl';
+      message.setAttribute('role','status');
+      const b = button('', () => {
+        hideReminder();
+        const becomingDone = !checked(b);
+        if (!unsaved) done = load();
+        if (becomingDone) done[k] = 1; else delete done[k];
+        const saved = write(key,JSON.stringify(done));
+        unsaved = !saved;
+        for (const item of checks(sec)) paint(item);
+        refresh();
+        message.textContent = '';
+        if (becomingDone && isChapter(id)) {
+          const bs = checks(sec), left = bs.length - bs.filter(checked).length;
+          if (!left) celebrate(id);
+          else if (left === 1) message.textContent = 'قربتي تخلّصي، فاضل جزء واحد!';
+          else if (left === Math.floor(bs.length / 2)) message.textContent = 'برافو، وصلتي لنص ' + term + '!';
+        }
+        if (!saved) message.textContent = 'التقدّم مش محفوظ على الجهاز.';
+      });
+      b.className = 'studied';
+      b.dataset.key = k;
+      row.append(message,b);
+      block.append(row);
+      paint(b);
+    }
+    const jump = block => {
+      const qs = block.closest('.qs');
+      if (qs?.hidden) $('[data-qs="' + (qs.id === 'qsObj' ? 'obj' : 'essay') + '"]').click();
+      const details = $('.toc-mob',toc);
+      if (details) details.open = false;
+      block.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+    };
+    function build() {
+      const sec = view(active);
+      const items = blocks(sec).filter(b => !b.hidden && !b.closest('.pb-block[hidden]'));
+      const count = items.filter(b => checked($('.studied',b))).length;
+      const pct = items.length ? Math.round(count*100/items.length) : 0;
+      toc.style.setProperty('--k',getComputedStyle(sec).getPropertyValue('--k'));
+      toc.innerHTML = '<div class="toc-in"><div class="toc-h">On this page</div><div class="toc-pt"><b></b></div><div class="toc-prog"><i></i></div><div class="toc-pt summary"></div></div><details class="toc-mob"><summary></summary></details>';
+      $('.toc-pt b',toc).textContent = $('.chap-head h2',sec).textContent;
+      $('.toc-prog i',toc).style.width = pct + '%';
+      $('.summary',toc).textContent = count+' of '+items.length+' studied · '+pct+'%';
+      $('summary',toc).textContent = 'Contents · '+count+'/'+items.length+' studied';
+      const list = document.createElement('ol');
+      for (const block of items) {
+        const li = document.createElement('li'), a = document.createElement('a');
+        a.href = '#' + block.id;
+        a.dataset.id = block.id;
+        a.classList.toggle('done',checked($('.studied',block)));
+        a.innerHTML = '<span class="dot"></span><span></span>';
+        a.lastChild.textContent = $('.h3t',block).textContent.replace('★','').trim();
+        li.append(a);
+        list.append(li);
+      }
+      $('.toc-in',toc).append(list);
+      $('.toc-mob',toc).append(list.cloneNode(true));
+      observer?.disconnect();
+      observer = new IntersectionObserver(entries => {
+        for (const entry of entries) if(entry.isIntersecting)
+          all('.toc-in a',toc).forEach(a => a.classList.toggle('cur',a.dataset.id === entry.target.id));
+      },{rootMargin:'-110px 0px -55% 0px'});
+      items.forEach(b => observer.observe(b));
+      const finished = chapters.filter(complete);
+      $('[data-stage="chapters"]',stages).dataset.count = finished.length + '/' + chapters.length;
+      chapters.forEach(id => tabById(id).classList.toggle('is-complete',finished.includes(id)));
+      const summary = {total:chapters.length, count:finished.length, title:label(chapter), id:chapter};
+      write('studySummary:'+subject, JSON.stringify(summary));
+    }
+    toc.addEventListener('click',e => {
+      const a = e.target.closest('a[data-id]');
+      if (!a) return;
+      e.preventDefault();
+      jump(byId(a.dataset.id));
+    });
+    refresh = build;
+    document.addEventListener('bankfilter', () => { if (active === 'pdfbank') build(); });
+    if (active === 'quiz') practice(chapter);
+    build();
+    addEventListener('storage', e => {
+      if (e.key !== key && e.key !== null) return;
+      done = load();
+      all('.studied-row .studied').forEach(paint);
+      hideReminder();
+      build();
+    });
+    const top = button('↑ Top', () => window.scrollTo({top:0}));
+    top.className = 'totop';
+    document.body.append(top);
+    addEventListener('scroll', () => top.classList.toggle('show',scrollY > 700), {passive:true});
+  }
+  return {tabs, quiz, progress, current: () => active};
+})();

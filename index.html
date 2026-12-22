@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ملخص أم سميحة لتجنب الفضيحة</title>
-<meta name="site-version" content="hub-2026-12-21-r22">
+<meta name="site-version" content="hub-2026-12-22-r23">
 <script>
 (function(){
   try{
-    var cur='hub-2026-12-21-r22';
+    var cur='hub-2026-12-22-r23';
     fetch(location.pathname+'?nocache='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():'';}).then(function(t){
       var m=t.match(/name="site-version" content="([^"]+)"/);
       if(m&&m[1]!==cur&&!sessionStorage.getItem('reloaded-'+m[1])){sessionStorage.setItem('reloaded-'+m[1],'1');location.reload();}
@@ -21,12 +21,12 @@
 <style>
 /* Layout: one calm page with a card per subject, same look as the subject sites */
 :root{--bg:#ffffff;--panel:#ffffff;--fg:#1f2328;--muted:#59636e;--line:#d1d9e0;--code:#f6f8fa;
-  --c1:#0969da;--c2:#1a7f37;--c3:#bc4c00;--c4:#8250df;--c5:#bf3989;--c6:#0e7490;--lab:#0e7c86;color-scheme:light;
+  --c1:#2a6cb9;--c2:#2a6f3e;--c3:#9e521e;--c4:#8764c7;--c5:#aa4e85;--c6:#23687b;--lab:#216c73;color-scheme:light;
   --f-body:"Plus Jakarta Sans","Tajawal",system-ui,sans-serif;--f-ar:"Tajawal",Tahoma,sans-serif}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1117;--panel:#151b23;--fg:#f0f6fc;--muted:#9198a1;--line:#3d444d;--code:#151b23;
-  --c1:#4493f8;--c2:#3fb950;--c3:#db6d28;--c4:#ab7df8;--c5:#db61a2;--c6:#7fd6dc;--lab:#39c5cf;color-scheme:dark}}
+  --c1:#5b93da;--c2:#53a55e;--c3:#be7445;--c4:#a480e0;--c5:#c5709d;--c6:#84c4c9;--lab:#51b0b7;color-scheme:dark}}
 :root[data-theme="dark"]{--bg:#0d1117;--panel:#151b23;--fg:#f0f6fc;--muted:#9198a1;--line:#3d444d;--code:#151b23;
-  --c1:#4493f8;--c2:#3fb950;--c3:#db6d28;--c4:#ab7df8;--c5:#db61a2;--c6:#7fd6dc;--lab:#39c5cf;color-scheme:dark}
+  --c1:#5b93da;--c2:#53a55e;--c3:#be7445;--c4:#a480e0;--c5:#c5709d;--c6:#84c4c9;--lab:#51b0b7;color-scheme:dark}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%}
@@ -64,9 +64,9 @@ main{padding-block:28px 56px}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .doodle{filter:invert(1);mix-blend-mode:screen}}
 @media (max-width:560px){.card{padding-right:20px;padding-bottom:96px}.doodle{height:80px}.doodle.hd{right:16px;height:84px}}
 /*THEME*/
-:root{--bg:#f7f7f6;--panel:#ffffff;--fg:#1d1f21;--muted:#5d6266;--line:#e3e4e2;--c1:#2c4a6d;--c2:#2c6d4f;--c3:#6d442c;--c4:#4a2c6d;--c5:#6d2c42;--c6:#0e7490;--lab:#2c4a6d;--done-bg:#1a7f37;--done-fg:#ffffff;color-scheme:light}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111213;--panel:#191a1c;--fg:#ececec;--muted:#a3a6a9;--line:#2c2e30;--c1:#98b1cd;--c2:#98cdb4;--c3:#cdac98;--c4:#b198cd;--c5:#cd98aa;--c6:#7fd6dc;--lab:#98b1cd;--done-bg:#3fb950;--done-fg:#0d1117;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#111213;--panel:#191a1c;--fg:#ececec;--muted:#a3a6a9;--line:#2c2e30;--c1:#98b1cd;--c2:#98cdb4;--c3:#cdac98;--c4:#b198cd;--c5:#cd98aa;--c6:#7fd6dc;--lab:#98b1cd;--done-bg:#3fb950;--done-fg:#0d1117;color-scheme:dark}
+:root{--bg:#f7f7f6;--panel:#ffffff;--fg:#1d1f21;--muted:#5d6266;--line:#e3e4e2;--c1:#364b63;--c2:#36634e;--c3:#634736;--c4:#4b3663;--c5:#633645;--c6:#23687b;--lab:#364b63;--done-bg:#1a7f37;--done-fg:#ffffff;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111213;--panel:#191a1c;--fg:#ececec;--muted:#a3a6a9;--line:#2c2e30;--c1:#96a9be;--c2:#96beab;--c3:#bea596;--c4:#a996be;--c5:#be96a4;--c6:#84c4c9;--lab:#96a9be;--done-bg:#3fb950;--done-fg:#0d1117;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#111213;--panel:#191a1c;--fg:#ececec;--muted:#a3a6a9;--line:#2c2e30;--c1:#96a9be;--c2:#96beab;--c3:#bea596;--c4:#a996be;--c5:#be96a4;--c6:#84c4c9;--lab:#96a9be;--done-bg:#3fb950;--done-fg:#0d1117;color-scheme:dark}
 header::after{background:linear-gradient(90deg,var(--c1) 0 16.666%,var(--c2) 16.666% 33.333%,var(--c3) 33.333% 50%,var(--c4) 50% 66.666%,var(--c5) 66.666% 83.333%,var(--c6) 83.333%)!important}
 .card.grad{background:linear-gradient(160deg,color-mix(in srgb,var(--k) 13%,var(--panel)),var(--panel) 62%);border-color:color-mix(in srgb,var(--k) 32%,var(--line))}
 .card.grad .chips span{border-color:color-mix(in srgb,var(--k) 38%,var(--line))}
@@ -90,21 +90,21 @@ header::after{background:linear-gradient(90deg,var(--c1) 0 16.666%,var(--c2) 16.
 </script>
 <style id="theme-palette-style">
 /* ===== Theme palette: gradient presets in the site brand colours ===== */
-:root[data-study-theme="sunset"]{--hero1:#421022;--hero2:#9b4c17;--g1:#4e1327;--g2:#8c4617;--g3:#a15c12;--c1:#571930;--c2:#671e34;--c3:#792032;--c4:#882e20;--c5:#96411d;--c6:#a05318;--c7:#9f5e14;--c8:#926116;--lab:#a05318;--accent:#a15c12;}
-@media (prefers-color-scheme:dark){:root[data-study-theme="sunset"]:not([data-theme="light"]){--c1:#f288b4;--c2:#f48baa;--c3:#f68e9f;--c4:#f89a8c;--c5:#f7a982;--c6:#f6b379;--c7:#f4c071;--c8:#f0c86a;--lab:#f6b379;--accent:#f4c071;}}
-:root[data-study-theme="sunset"][data-theme="dark"]{--c1:#f288b4;--c2:#f48baa;--c3:#f68e9f;--c4:#f89a8c;--c5:#f7a982;--c6:#f6b379;--c7:#f4c071;--c8:#f0c86a;--lab:#f6b379;--accent:#f4c071;}
-:root[data-study-theme="ocean"]{--hero1:#091e43;--hero2:#0d5391;--g1:#0c2750;--g2:#0d5687;--g3:#0f7a95;--c1:#0f2757;--c2:#113169;--c3:#133f7c;--c4:#114d8d;--c5:#0f5d99;--c6:#0e6fa0;--c7:#0f7799;--c8:#10798e;--lab:#0e6fa0;--accent:#0f7a95;}
-@media (prefers-color-scheme:dark){:root[data-study-theme="ocean"]:not([data-theme="light"]){--c1:#8bb9f9;--c2:#8bc0f9;--c3:#82c1f7;--c4:#79c4f6;--c5:#71cbf4;--c6:#69d2f2;--c7:#6adcf0;--c8:#63e4ee;--lab:#69d2f2;--accent:#6adcf0;}}
-:root[data-study-theme="ocean"][data-theme="dark"]{--c1:#8bb9f9;--c2:#8bc0f9;--c3:#82c1f7;--c4:#79c4f6;--c5:#71cbf4;--c6:#69d2f2;--c7:#6adcf0;--c8:#63e4ee;--lab:#69d2f2;--accent:#6adcf0;}
-:root[data-study-theme="emerald"]{--hero1:#073b2b;--hero2:#10754c;--g1:#094334;--g2:#11734f;--g3:#137c6b;--c1:#0b4637;--c2:#0e5842;--c3:#0f6649;--c4:#107550;--c5:#147b59;--c6:#187c65;--c7:#1a7f72;--c8:#197b76;--lab:#187c65;--accent:#137c6b;}
-@media (prefers-color-scheme:dark){:root[data-study-theme="emerald"]:not([data-theme="light"]){--c1:#8deccd;--c2:#8decc9;--c3:#83ecc2;--c4:#7aebc2;--c5:#74e7c8;--c6:#76e5d2;--c7:#78e3dc;--c8:#71e0e0;--lab:#76e5d2;--accent:#78e3dc;}}
-:root[data-study-theme="emerald"][data-theme="dark"]{--c1:#8deccd;--c2:#8decc9;--c3:#83ecc2;--c4:#7aebc2;--c5:#74e7c8;--c6:#76e5d2;--c7:#78e3dc;--c8:#71e0e0;--lab:#76e5d2;--accent:#78e3dc;}
-:root[data-study-theme="aurora"]{--hero1:#200c50;--hero2:#7f1ea9;--g1:#2b0f5c;--g2:#811e9f;--g3:#a52294;--c1:#2f1268;--c2:#41147b;--c3:#56178c;--c4:#6a199a;--c5:#811da5;--c6:#9921ab;--c7:#a923a5;--c8:#ab2691;--lab:#9921ab;--accent:#a52294;}
-@media (prefers-color-scheme:dark){:root[data-study-theme="aurora"]:not([data-theme="light"]){--c1:#bf9dfb;--c2:#c99dfb;--c3:#d099fa;--c4:#db96f8;--c5:#e992f7;--c6:#f58ef2;--c7:#f48bdf;--c8:#f28cd0;--lab:#f58ef2;--accent:#f48bdf;}}
-:root[data-study-theme="aurora"][data-theme="dark"]{--c1:#bf9dfb;--c2:#c99dfb;--c3:#d099fa;--c4:#db96f8;--c5:#e992f7;--c6:#f58ef2;--c7:#f48bdf;--c8:#f28cd0;--lab:#f58ef2;--accent:#f48bdf;}
-:root[data-study-theme="rose"]{--hero1:#50102e;--hero2:#9b2252;--g1:#591233;--g2:#92204a;--g3:#a72048;--c1:#62183b;--c2:#741b41;--c3:#861d47;--c4:#92204a;--c5:#9f234c;--c6:#a7254c;--c7:#a72548;--c8:#a72543;--lab:#a7254c;--accent:#a72048;}
-@media (prefers-color-scheme:dark){:root[data-study-theme="rose"]:not([data-theme="light"]){--c1:#fba2cf;--c2:#fb9dc6;--c3:#fb98bc;--c4:#f994b3;--c5:#f891a9;--c6:#f68d9f;--c7:#f58e99;--c8:#f79295;--lab:#f68d9f;--accent:#f58e99;}}
-:root[data-study-theme="rose"][data-theme="dark"]{--c1:#fba2cf;--c2:#fb9dc6;--c3:#fb98bc;--c4:#f994b3;--c5:#f891a9;--c6:#f68d9f;--c7:#f58e99;--c8:#f79295;--lab:#f68d9f;--accent:#f58e99;}
+:root[data-study-theme="sunset"]{--hero1:#461d2c;--hero2:#8a522d;--g1:#4f2130;--g2:#7e4d2c;--g3:#8e5e2a;--c1:#4d2333;--c2:#5b2a39;--c3:#6b2e3a;--c4:#773a31;--c5:#834930;--c6:#8a562e;--c7:#895d2a;--c8:#7e5d2a;--lab:#8a562e;--accent:#8a5b29;}
+@media (prefers-color-scheme:dark){:root[data-study-theme="sunset"]:not([data-theme="light"]){--c1:#dc89ab;--c2:#de8aa3;--c3:#e08c9a;--c4:#e2968a;--c5:#e0a384;--c6:#deab7e;--c7:#dcb479;--c8:#d7ba75;--lab:#deab7e;--accent:#dcb479;}}
+:root[data-study-theme="sunset"][data-theme="dark"]{--c1:#dc89ab;--c2:#de8aa3;--c3:#e08c9a;--c4:#e2968a;--c5:#e0a384;--c6:#deab7e;--c7:#dcb479;--c8:#d7ba75;--lab:#deab7e;--accent:#dcb479;}
+:root[data-study-theme="ocean"]{--hero1:#162847;--hero2:#245682;--g1:#1b3051;--g2:#22577a;--g3:#267285;--c1:#1b2b4b;--c2:#1f355b;--c3:#24426b;--c4:#254e79;--c5:#255a83;--c6:#256789;--c7:#256c83;--c8:#246c7a;--lab:#256789;--accent:#246d80;}
+@media (prefers-color-scheme:dark){:root[data-study-theme="ocean"]:not([data-theme="light"]){--c1:#8aafe3;--c2:#8ab5e3;--c3:#84b6e0;--c4:#7eb8de;--c5:#79bddc;--c6:#74c1d9;--c7:#75c9d7;--c8:#70ced5;--lab:#74c1d9;--accent:#75c9d7;}}
+:root[data-study-theme="ocean"][data-theme="dark"]{--c1:#8aafe3;--c2:#8ab5e3;--c3:#84b6e0;--c4:#7eb8de;--c5:#79bddc;--c6:#74c1d9;--c7:#75c9d7;--c8:#70ced5;--lab:#74c1d9;--accent:#75c9d7;}
+:root[data-study-theme="emerald"]{--hero1:#144133;--hero2:#236d4f;--g1:#16473a;--g2:#236b51;--g3:#267266;--c1:#143d32;--c2:#1a4c3d;--c3:#1d5844;--c4:#20654c;--c5:#246b53;--c6:#286c5c;--c7:#2a6f66;--c8:#296b68;--lab:#286c5c;--accent:#246b60;}
+@media (prefers-color-scheme:dark){:root[data-study-theme="emerald"]:not([data-theme="light"]){--c1:#8dd7bf;--c2:#8dd7bc;--c3:#86d7b6;--c4:#80d5b6;--c5:#7cd1ba;--c6:#7dcfc1;--c7:#7fcec9;--c8:#7acbcb;--lab:#7dcfc1;--accent:#7fcec9;}}
+:root[data-study-theme="emerald"][data-theme="dark"]{--c1:#8dd7bf;--c2:#8dd7bc;--c3:#86d7b6;--c4:#80d5b6;--c5:#7cd1ba;--c6:#7dcfc1;--c7:#7fcec9;--c8:#7acbcb;--lab:#7dcfc1;--accent:#7fcec9;}
+:root[data-study-theme="aurora"]{--hero1:#2b1b51;--hero2:#783595;--g1:#341f5a;--g2:#78348d;--g3:#923886;--c1:#33205a;--c2:#43246b;--c3:#552a79;--c4:#652e85;--c5:#77338f;--c6:#893795;--c7:#943891;--c8:#963b84;--lab:#893795;--accent:#903784;}
+@media (prefers-color-scheme:dark){:root[data-study-theme="aurora"]:not([data-theme="light"]){--c1:#b395e7;--c2:#bb95e7;--c3:#c293e5;--c4:#cb91e3;--c5:#d68fe2;--c6:#df8cdd;--c7:#de8acd;--c8:#dd8bc1;--lab:#df8cdd;--accent:#de8acd;}}
+:root[data-study-theme="aurora"][data-theme="dark"]{--c1:#b395e7;--c2:#bb95e7;--c3:#c293e5;--c4:#cb91e3;--c5:#d68fe2;--c6:#df8cdd;--c7:#de8acd;--c8:#dd8bc1;--lab:#df8cdd;--accent:#de8acd;}
+:root[data-study-theme="rose"]{--hero1:#511e36;--hero2:#8a3658;--g1:#58213a;--g2:#833451;--g3:#933652;--c1:#56243c;--c2:#662943;--c3:#752e4a;--c4:#80324f;--c5:#8b3753;--c6:#923a54;--c7:#923a52;--c8:#923a4e;--lab:#923a54;--accent:#913651;}
+@media (prefers-color-scheme:dark){:root[data-study-theme="rose"]:not([data-theme="light"]){--c1:#e798c0;--c2:#e795b9;--c3:#e692b1;--c4:#e490a9;--c5:#e38ea2;--c6:#e08b9a;--c7:#df8c95;--c8:#e28f91;--lab:#e08b9a;--accent:#df8c95;}}
+:root[data-study-theme="rose"][data-theme="dark"]{--c1:#e798c0;--c2:#e795b9;--c3:#e692b1;--c4:#e490a9;--c5:#e38ea2;--c6:#e08b9a;--c7:#df8c95;--c8:#e28f91;--lab:#e08b9a;--accent:#df8c95;}
 /* ===== Theme palette (left slide-out drawer) ===== */
 html.pal-open{overflow:hidden}
 body{padding-bottom:calc(54px + env(safe-area-inset-bottom,0px))}
@@ -948,6 +948,7 @@ html.study-reminder-open .totop{opacity:0!important;pointer-events:none!importan
 </style>
 
 
+<link rel="stylesheet" href="study.css">
 </head>
 <body>
 <header><div class="wrap">
@@ -959,7 +960,7 @@ html.study-reminder-open .totop{opacity:0!important;pointer-events:none!importan
 <main class="wrap">
   <p class="intro">Pick a subject. Every subject has notes with an Arabic line under each point, mind maps, interactive diagrams, videos and a quiz.<span class="ar">اختاري المادة. كل مادة فيها شرح بالإنجليزي وتحته عربي، وخرايط ذهنية، ورسومات تفاعلية، وفيديوهات، وكويز.</span></p>
   <div class="grid">
-    <a class="card grad" href="networking/" style="--k:var(--c1)"><span class="done">✓ Completed · خلصت</span><svg class="doodle art" viewBox="0 0 160 120" role="img" aria-label="network of computers around a router"><circle class="f" cx="80" cy="60" r="13"/><path class="s" d="M74 60h12M80 54v12"/><path class="s" d="M80 60L26 19"/><path class="s" d="M80 60L134 19"/><path class="s" d="M80 60L26 93"/><path class="s" d="M80 60L134 93"/><path class="s" d="M80 60L80 11"/><rect class="f" x="14" y="10" width="24" height="17" rx="2"/><path class="s" d="M26 27v5M20 33h12"/><rect class="f" x="122" y="10" width="24" height="17" rx="2"/><path class="s" d="M134 27v5M128 33h12"/><rect class="f" x="14" y="84" width="24" height="17" rx="2"/><path class="s" d="M26 101v5M20 107h12"/><rect class="f" x="122" y="84" width="24" height="17" rx="2"/><path class="s" d="M134 101v5M128 107h12"/><rect class="f" x="68" y="2" width="24" height="17" rx="2"/><path class="s" d="M80 19v5M74 25h12"/></svg>
+    <a class="card grad" href="networking/" style="--k:var(--c1)"><span class="done">المحتوى كامل</span><svg class="doodle art" viewBox="0 0 160 120" role="img" aria-label="network of computers around a router"><circle class="f" cx="80" cy="60" r="13"/><path class="s" d="M74 60h12M80 54v12"/><path class="s" d="M80 60L26 19"/><path class="s" d="M80 60L134 19"/><path class="s" d="M80 60L26 93"/><path class="s" d="M80 60L134 93"/><path class="s" d="M80 60L80 11"/><rect class="f" x="14" y="10" width="24" height="17" rx="2"/><path class="s" d="M26 27v5M20 33h12"/><rect class="f" x="122" y="10" width="24" height="17" rx="2"/><path class="s" d="M134 27v5M128 33h12"/><rect class="f" x="14" y="84" width="24" height="17" rx="2"/><path class="s" d="M26 101v5M20 107h12"/><rect class="f" x="122" y="84" width="24" height="17" rx="2"/><path class="s" d="M134 101v5M128 107h12"/><rect class="f" x="68" y="2" width="24" height="17" rx="2"/><path class="s" d="M80 19v5M74 25h12"/></svg>
       <small>Subject 1</small>
       <h2>Networking Fundamentals</h2>
       <span class="ar">أساسيات الشبكات: الـ OSI، والـ TCP/IP، والـ Subnetting، والسويتشنج، والراوتنج، و IPv6، والواي فاي</span>
@@ -967,7 +968,7 @@ html.study-reminder-open .totop{opacity:0!important;pointer-events:none!importan
       <div class="stats">7 chapters · 366 MCQs · 86 essays · 7 Packet Tracer labs + 7 practice tasks</div>
       <span class="go">Open Networking →</span>
     </a>
-    <a class="card grad" href="data-structures/" style="--k:var(--c2)"><span class="done">✓ Completed · خلصت</span><svg class="doodle art" viewBox="0 0 160 120" role="img" aria-label="linked list nodes"><rect class="f" x="4" y="44" width="34" height="26" rx="4"/><path class="s" d="M26 44v26"/><text class="t" x="15" y="62" text-anchor="middle">10</text><path class="s" d="M32 57h14l-5-5M46 57l-5 5"/><rect class="f" x="50" y="44" width="34" height="26" rx="4"/><path class="s" d="M72 44v26"/><text class="t" x="61" y="62" text-anchor="middle">20</text><path class="s" d="M78 57h14l-5-5M92 57l-5 5"/><rect class="f" x="96" y="44" width="34" height="26" rx="4"/><path class="s" d="M118 44v26"/><text class="t" x="107" y="62" text-anchor="middle">30</text><path class="s" d="M124 57h14l-5-5M138 57l-5 5"/><text class="t" x="144" y="62">null</text><text class="t" x="4" y="34">head</text></svg>
+    <a class="card grad" href="data-structures/" style="--k:var(--c2)"><span class="done">المحتوى كامل</span><svg class="doodle art" viewBox="0 0 160 120" role="img" aria-label="linked list nodes"><rect class="f" x="4" y="44" width="34" height="26" rx="4"/><path class="s" d="M26 44v26"/><text class="t" x="15" y="62" text-anchor="middle">10</text><path class="s" d="M32 57h14l-5-5M46 57l-5 5"/><rect class="f" x="50" y="44" width="34" height="26" rx="4"/><path class="s" d="M72 44v26"/><text class="t" x="61" y="62" text-anchor="middle">20</text><path class="s" d="M78 57h14l-5-5M92 57l-5 5"/><rect class="f" x="96" y="44" width="34" height="26" rx="4"/><path class="s" d="M118 44v26"/><text class="t" x="107" y="62" text-anchor="middle">30</text><path class="s" d="M124 57h14l-5-5M138 57l-5 5"/><text class="t" x="144" y="62">null</text><text class="t" x="4" y="34">head</text></svg>
       <small>Subject 2</small>
       <h2>Data Structures in Java</h2>
       <span class="ar">هياكل البيانات بالجافا: Big-O و Arrays و ArrayList و Linked List و Stack و Queue و Map و Set</span>
@@ -975,7 +976,7 @@ html.study-reminder-open .totop{opacity:0!important;pointer-events:none!importan
       <div class="stats">8 chapters · 400 MCQs · 114 essay &amp; code questions · code lab + past exams</div>
       <span class="go">Open Data Structures →</span>
     </a>
-    <a class="card grad" href="algorithms/" style="--k:var(--c3)"><span class="done">✓ Completed · خلصت</span><svg class="doodle art" viewBox="0 0 160 120" role="img" aria-label="recursion tree"><circle class="f" cx="80" cy="16" r="12"/><text class="t" x="80" y="20" text-anchor="middle">n</text><path class="s" d="M72 25L48 44M88 25l24 19"/><circle class="f" cx="44" cy="52" r="11"/><circle class="f" cx="116" cy="52" r="11"/><text class="t" x="44" y="56" text-anchor="middle">n/2</text><text class="t" x="116" y="56" text-anchor="middle">n/2</text><path class="s" d="M38 62l-12 16M50 62l12 16M110 62l-12 16M122 62l12 16"/><circle class="f" cx="24" cy="88" r="9"/><circle class="f" cx="64" cy="88" r="9"/><circle class="f" cx="96" cy="88" r="9"/><circle class="f" cx="136" cy="88" r="9"/><text class="t" x="80" y="114" text-anchor="middle">T(n) = 2T(n/2) + n</text></svg>
+    <a class="card grad" href="algorithms/" style="--k:var(--c3)"><span class="done">المحتوى كامل</span><svg class="doodle art" viewBox="0 0 160 120" role="img" aria-label="recursion tree"><circle class="f" cx="80" cy="16" r="12"/><text class="t" x="80" y="20" text-anchor="middle">n</text><path class="s" d="M72 25L48 44M88 25l24 19"/><circle class="f" cx="44" cy="52" r="11"/><circle class="f" cx="116" cy="52" r="11"/><text class="t" x="44" y="56" text-anchor="middle">n/2</text><text class="t" x="116" y="56" text-anchor="middle">n/2</text><path class="s" d="M38 62l-12 16M50 62l12 16M110 62l-12 16M122 62l12 16"/><circle class="f" cx="24" cy="88" r="9"/><circle class="f" cx="64" cy="88" r="9"/><circle class="f" cx="96" cy="88" r="9"/><circle class="f" cx="136" cy="88" r="9"/><text class="t" x="80" y="114" text-anchor="middle">T(n) = 2T(n/2) + n</text></svg>
       <small>Subject 3</small>
       <h2>Design &amp; Analysis of Algorithms</h2>
       <span class="ar">تحليل وتصميم الخوارزميات: الـ Big-O، والـ recurrences، والـ Divide and Conquer</span>
@@ -983,7 +984,7 @@ html.study-reminder-open .totop{opacity:0!important;pointer-events:none!importan
       <div class="stats">10 chapters · 386 MCQs · 81 essay questions · lab</div>
       <span class="go">Open Algorithms →</span>
     </a>
-    <a class="card grad" href="linear-algebra/" style="--k:var(--c4)"><span class="done">✓ Completed · خلصت</span><svg class="doodle art" viewBox="0 0 160 120" role="img" aria-label="a 3 by 3 matrix"><path class="s" d="M14 20h-4v70h4M84 20h4v70h-4"/><text class="t" x="27.0" y="34" text-anchor="middle">2</text><text class="t" x="49.0" y="34" text-anchor="middle">5</text><text class="t" x="71.0" y="34" text-anchor="middle">1</text><text class="t" x="27.0" y="56" text-anchor="middle">0</text><text class="t" x="49.0" y="56" text-anchor="middle">-1</text><text class="t" x="71.0" y="56" text-anchor="middle">4</text><text class="t" x="27.0" y="78" text-anchor="middle">3</text><text class="t" x="49.0" y="78" text-anchor="middle">7</text><text class="t" x="71.0" y="78" text-anchor="middle">2</text><text class="t big" x="104" y="58">3×3</text><text class="t" x="96" y="84">aᵢⱼ</text></svg>
+    <a class="card grad" href="linear-algebra/" style="--k:var(--c4)"><span class="done">المحتوى كامل</span><svg class="doodle art" viewBox="0 0 160 120" role="img" aria-label="a 3 by 3 matrix"><path class="s" d="M14 20h-4v70h4M84 20h4v70h-4"/><text class="t" x="27.0" y="34" text-anchor="middle">2</text><text class="t" x="49.0" y="34" text-anchor="middle">5</text><text class="t" x="71.0" y="34" text-anchor="middle">1</text><text class="t" x="27.0" y="56" text-anchor="middle">0</text><text class="t" x="49.0" y="56" text-anchor="middle">-1</text><text class="t" x="71.0" y="56" text-anchor="middle">4</text><text class="t" x="27.0" y="78" text-anchor="middle">3</text><text class="t" x="49.0" y="78" text-anchor="middle">7</text><text class="t" x="71.0" y="78" text-anchor="middle">2</text><text class="t big" x="104" y="58">3×3</text><text class="t" x="96" y="84">aᵢⱼ</text></svg>
       <small>Subject 4</small>
       <h2>Linear Algebra</h2>
       <span class="ar">الجبر الخطي: المصفوفات، والأنظمة، وطريقة Gauss، والمعكوس، والمحددات</span>
@@ -999,7 +1000,7 @@ html.study-reminder-open .totop{opacity:0!important;pointer-events:none!importan
       <div class="stats">5 units · 253 MCQs · 5 mock exams · 37 written questions</div>
       <span class="go">Open English →</span>
     </a>
-    <a class="card grad" href="human-rights/" style="--k:var(--c6)"><span class="done">✓ Completed · خلصت</span><svg class="doodle art" viewBox="0 0 160 120" role="img" aria-label="scales of justice next to a shield"><circle class="d" cx="64" cy="16" r="5"/><path class="s" d="M64 22v76M42 98h44"/><path class="s" d="M28 38h72"/><path class="s" d="M28 38L16 64h24zM100 38L88 64h24z"/><path class="f" d="M12 64h32c0 10-7 16-16 16S12 74 12 64zM84 64h32c0 10-7 16-16 16s-16-6-16-16z"/><path class="f" d="M128 56l18 6v16c0 11-8 17-18 22-10-5-18-11-18-22V62z"/><path class="s" d="M120 79l6 6 11-12"/></svg>
+    <a class="card grad" href="human-rights/" style="--k:var(--c6)"><span class="done">المحتوى كامل</span><svg class="doodle art" viewBox="0 0 160 120" role="img" aria-label="scales of justice next to a shield"><circle class="d" cx="64" cy="16" r="5"/><path class="s" d="M64 22v76M42 98h44"/><path class="s" d="M28 38h72"/><path class="s" d="M28 38L16 64h24zM100 38L88 64h24z"/><path class="f" d="M12 64h32c0 10-7 16-16 16S12 74 12 64zM84 64h32c0 10-7 16-16 16s-16-6-16-16z"/><path class="f" d="M128 56l18 6v16c0 11-8 17-18 22-10-5-18-11-18-22V62z"/><path class="s" d="M120 79l6 6 11-12"/></svg>
       <small>Subject 6</small>
       <h2>Human Rights &amp; Computing Ethics</h2>
       <span class="ar">حقوق الإنسان وأخلاقيات الحوسبة: الأساسيات، والخصوصية، والتحيز في الـ AI، والإشراف البشري، والمراقبة، وحرية التعبير، وأمن المعلومات، والملكية الفكرية</span>
@@ -1067,12 +1068,12 @@ html.study-reminder-open .totop{opacity:0!important;pointer-events:none!importan
     <button class="pal-close" id="palClose" type="button" aria-label="Close theme palette">✕</button>
   </div>
   <div class="pal-list" role="radiogroup" aria-labelledby="palTitle">
-    <button class="pal-opt pal-orig" type="button" role="radio" aria-checked="true" data-theme-key="original" style="--pa:#2c4a6d;--pb:#0e7490;--pc:#3b2a9e;--pd:#0e7490"><span class="pal-prev" aria-hidden="true"><i class="pal-pv-hero"></i><i class="pal-pv-body"><i class="pal-pv-chip"></i><i class="pal-pv-line"></i><i class="pal-pv-line pal-pv-s"></i></i></span><span class="pal-name"><b>Default</b><small>الأصلي · لون كل مادة</small></span><span class="pal-check" aria-hidden="true">✓</span></button>
-    <button class="pal-opt" type="button" role="radio" aria-checked="false" data-theme-key="sunset" style="--pa:#421022;--pb:#9b4c17;--pc:#4e1327;--pd:#a15c12"><span class="pal-prev" aria-hidden="true"><i class="pal-pv-hero"></i><i class="pal-pv-body"><i class="pal-pv-chip"></i><i class="pal-pv-line"></i><i class="pal-pv-line pal-pv-s"></i></i></span><span class="pal-name"><b>Sunset</b><small>الغروب</small></span><span class="pal-check" aria-hidden="true">✓</span></button>
-    <button class="pal-opt" type="button" role="radio" aria-checked="false" data-theme-key="ocean" style="--pa:#091e43;--pb:#0d5391;--pc:#0c2750;--pd:#0f7a95"><span class="pal-prev" aria-hidden="true"><i class="pal-pv-hero"></i><i class="pal-pv-body"><i class="pal-pv-chip"></i><i class="pal-pv-line"></i><i class="pal-pv-line pal-pv-s"></i></i></span><span class="pal-name"><b>Ocean</b><small>المحيط</small></span><span class="pal-check" aria-hidden="true">✓</span></button>
-    <button class="pal-opt" type="button" role="radio" aria-checked="false" data-theme-key="emerald" style="--pa:#073b2b;--pb:#10754c;--pc:#094334;--pd:#137c6b"><span class="pal-prev" aria-hidden="true"><i class="pal-pv-hero"></i><i class="pal-pv-body"><i class="pal-pv-chip"></i><i class="pal-pv-line"></i><i class="pal-pv-line pal-pv-s"></i></i></span><span class="pal-name"><b>Emerald</b><small>الزمرد</small></span><span class="pal-check" aria-hidden="true">✓</span></button>
-    <button class="pal-opt" type="button" role="radio" aria-checked="false" data-theme-key="aurora" style="--pa:#200c50;--pb:#7f1ea9;--pc:#2b0f5c;--pd:#a52294"><span class="pal-prev" aria-hidden="true"><i class="pal-pv-hero"></i><i class="pal-pv-body"><i class="pal-pv-chip"></i><i class="pal-pv-line"></i><i class="pal-pv-line pal-pv-s"></i></i></span><span class="pal-name"><b>Aurora</b><small>الشفق</small></span><span class="pal-check" aria-hidden="true">✓</span></button>
-    <button class="pal-opt pal-wide" type="button" role="radio" aria-checked="false" data-theme-key="rose" style="--pa:#50102e;--pb:#9b2252;--pc:#591233;--pd:#a72048"><span class="pal-prev" aria-hidden="true"><i class="pal-pv-hero"></i><i class="pal-pv-body"><i class="pal-pv-chip"></i><i class="pal-pv-line"></i><i class="pal-pv-line pal-pv-s"></i></i></span><span class="pal-name"><b>Rose</b><small>الورد</small></span><span class="pal-check" aria-hidden="true">✓</span></button>
+    <button class="pal-opt pal-orig" type="button" role="radio" aria-checked="true" data-theme-key="original" style="--pa:#364b63;--pb:#23687b;--pc:#483d8b;--pd:#23687b"><span class="pal-prev" aria-hidden="true"><i class="pal-pv-hero"></i><i class="pal-pv-body"><i class="pal-pv-chip"></i><i class="pal-pv-line"></i><i class="pal-pv-line pal-pv-s"></i></i></span><span class="pal-name"><b>Default</b><small>الأصلي · لون كل مادة</small></span><span class="pal-check" aria-hidden="true">✓</span></button>
+    <button class="pal-opt" type="button" role="radio" aria-checked="false" data-theme-key="sunset" style="--pa:#3a1824;--pb:#86502c;--pc:#451c2a;--pd:#8a5b29"><span class="pal-prev" aria-hidden="true"><i class="pal-pv-hero"></i><i class="pal-pv-body"><i class="pal-pv-chip"></i><i class="pal-pv-line"></i><i class="pal-pv-line pal-pv-s"></i></i></span><span class="pal-name"><b>Sunset</b><small>الغروب</small></span><span class="pal-check" aria-hidden="true">✓</span></button>
+    <button class="pal-opt" type="button" role="radio" aria-checked="false" data-theme-key="ocean" style="--pa:#12213a;--pb:#22527c;--pc:#172945;--pd:#246d80"><span class="pal-prev" aria-hidden="true"><i class="pal-pv-hero"></i><i class="pal-pv-body"><i class="pal-pv-chip"></i><i class="pal-pv-line"></i><i class="pal-pv-line pal-pv-s"></i></i></span><span class="pal-name"><b>Ocean</b><small>المحيط</small></span><span class="pal-check" aria-hidden="true">✓</span></button>
+    <button class="pal-opt" type="button" role="radio" aria-checked="false" data-theme-key="emerald" style="--pa:#0f3328;--pb:#206549;--pc:#123a30;--pd:#246b60"><span class="pal-prev" aria-hidden="true"><i class="pal-pv-hero"></i><i class="pal-pv-body"><i class="pal-pv-chip"></i><i class="pal-pv-line"></i><i class="pal-pv-line pal-pv-s"></i></i></span><span class="pal-name"><b>Emerald</b><small>الزمرد</small></span><span class="pal-check" aria-hidden="true">✓</span></button>
+    <button class="pal-opt" type="button" role="radio" aria-checked="false" data-theme-key="aurora" style="--pa:#241745;--pb:#763493;--pc:#2e1b50;--pd:#903784"><span class="pal-prev" aria-hidden="true"><i class="pal-pv-hero"></i><i class="pal-pv-body"><i class="pal-pv-chip"></i><i class="pal-pv-line"></i><i class="pal-pv-line pal-pv-s"></i></i></span><span class="pal-name"><b>Aurora</b><small>الشفق</small></span><span class="pal-check" aria-hidden="true">✓</span></button>
+    <button class="pal-opt pal-wide" type="button" role="radio" aria-checked="false" data-theme-key="rose" style="--pa:#461a2f;--pb:#883556;--pc:#4e1d34;--pd:#913651"><span class="pal-prev" aria-hidden="true"><i class="pal-pv-hero"></i><i class="pal-pv-body"><i class="pal-pv-chip"></i><i class="pal-pv-line"></i><i class="pal-pv-line pal-pv-s"></i></i></span><span class="pal-name"><b>Rose</b><small>الورد</small></span><span class="pal-check" aria-hidden="true">✓</span></button>
   </div>
   <p class="pal-foot">اختيارك بيتحفظ تلقائيًا على الجهاز ✦</p>
 </aside>
@@ -1185,5 +1186,6 @@ html.study-reminder-open .totop{opacity:0!important;pointer-events:none!importan
   addEventListener('storage',function(e){ if(e.key && e.key.indexOf('studyNotes')===0) paint(); });
 })();
 </script>
+<script src="home.js"></script>
 </body>
 </html>

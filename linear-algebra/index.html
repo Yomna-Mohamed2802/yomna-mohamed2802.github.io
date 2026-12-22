@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Linear Algebra</title>
-<meta name="site-version" content="la-2026-12-21-r11">
+<meta name="site-version" content="la-2026-12-22-r12">
 <script>
 (function(){
   /* auto-update: if the server has a newer version than this cached copy, reload once */
   try{
-    var cur='la-2026-12-21-r11';
+    var cur='la-2026-12-22-r12';
     fetch(location.pathname+'?nocache='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():'';}).then(function(t){
       var m=t.match(/name="site-version" content="([^"]+)"/);
       if(m&&m[1]!==cur&&!sessionStorage.getItem('reloaded-'+m[1])){sessionStorage.setItem('reloaded-'+m[1],'1');location.reload();}
@@ -29,9 +29,9 @@ img{max-width:100%}
 /* Layout: soft blush page, rounded cards; each chapter has its own pastel (rose, lilac, peach, mint) */
 :root{
   --bg:#fff6f9; --panel:#ffffff; --fg:#3a2433; --muted:#86697b; --line:#f3d9e5;
-  --c1:#e0568f; --c2:#9b6ad6; --c3:#ea7a5f; --c4:#3fa58a; --lab:#c457b4;
+  --c1:#c86890; --c2:#9976c2; --c3:#d1816e; --c4:#4f9582; --lab:#b368a8;
   --good:#3fa58a; --bad:#d9455f; --note:#fff0f6; --noteline:#f6b8d2; --code:#fbeef4;
-  --hero1:#ffd6e7; --hero2:#e9dcff; --shadow:0 6px 22px rgba(224,86,143,.10);
+  --hero1:#f4c4d8; --hero2:#d9c8f5; --shadow:0 6px 22px rgba(224,86,143,.10);
   --f-display:"Plus Jakarta Sans","Tajawal",system-ui,sans-serif;
   --f-body:"Plus Jakarta Sans","Tajawal",system-ui,sans-serif;
   --f-ar:"Tajawal",Tahoma,sans-serif;
@@ -39,14 +39,14 @@ img{max-width:100%}
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --bg:#1e1520; --panel:#2a1d2c; --fg:#f6e7f0; --muted:#c3a6b8; --line:#47304a;
-  --c1:#ff86b6; --c2:#c4a0ff; --c3:#ffa489; --c4:#6fd3b4; --lab:#e98ad9;
+  --c1:#e885ac; --c2:#b696eb; --c3:#e89d87; --c4:#79c0aa; --lab:#d58bc8;
   --good:#6fd3b4; --bad:#ff7a90; --note:#33202f; --noteline:#7a3f62; --code:#35253a;
-  --hero1:#4a2140; --hero2:#2f2550; --shadow:0 6px 22px rgba(0,0,0,.35); color-scheme:dark}}
+  --hero1:#4c2d44; --hero2:#383151; --shadow:0 6px 22px rgba(0,0,0,.35); color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#1e1520; --panel:#2a1d2c; --fg:#f6e7f0; --muted:#c3a6b8; --line:#47304a;
-  --c1:#ff86b6; --c2:#c4a0ff; --c3:#ffa489; --c4:#6fd3b4; --lab:#e98ad9;
+  --c1:#e885ac; --c2:#b696eb; --c3:#e89d87; --c4:#79c0aa; --lab:#d58bc8;
   --good:#6fd3b4; --bad:#ff7a90; --note:#33202f; --noteline:#7a3f62; --code:#35253a;
-  --hero1:#4a2140; --hero2:#2f2550; --shadow:0 6px 22px rgba(0,0,0,.35); color-scheme:dark}
+  --hero1:#4c2d44; --hero2:#383151; --shadow:0 6px 22px rgba(0,0,0,.35); color-scheme:dark}
 *{box-sizing:border-box}
 body{background:var(--bg);color:var(--fg);font:16px/1.6 var(--f-body)}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--panel)}
@@ -391,14 +391,14 @@ th{font-size:.85rem}
 
 /* ---------- realistic palette: white docs look, one accent, GitHub-style neutrals ---------- */
 :root{--bg:#ffffff;--panel:#ffffff;--fg:#1f2328;--muted:#59636e;--line:#d1d9e0;--code:#f6f8fa;
-  --accent:#0969da;--c1:#0969da;--c2:#1a7f37;--c3:#bc4c00;--c4:#8250df;--lab:#0969da;--good:#1a7f37;--bad:#cf222e;
-  --note:#f6f8fa;--noteline:#d1d9e0;--hero1:#ffffff;--hero2:#ffffff;--shadow:none}
+  --accent:#2a6cb9;--c1:#2a6cb9;--c2:#2a6f3e;--c3:#9e521e;--c4:#8764c7;--lab:#2a6cb9;--good:#1a7f37;--bad:#cf222e;
+  --note:#f6f8fa;--noteline:#d1d9e0;--hero1:#eeeeee;--hero2:#eeeeee;--shadow:none}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1117;--panel:#151b23;--fg:#f0f6fc;--muted:#9198a1;--line:#3d444d;--code:#151b23;
-  --accent:#4493f8;--c1:#4493f8;--c2:#3fb950;--c3:#db6d28;--c4:#ab7df8;--lab:#4493f8;--good:#3fb950;--bad:#f85149;
-  --note:#151b23;--noteline:#3d444d;--hero1:#0d1117;--hero2:#0d1117;--shadow:none;color-scheme:dark}}
+  --accent:#5b93da;--c1:#5b93da;--c2:#53a55e;--c3:#be7445;--c4:#a480e0;--lab:#5b93da;--good:#3fb950;--bad:#f85149;
+  --note:#151b23;--noteline:#3d444d;--hero1:#181c23;--hero2:#181c23;--shadow:none;color-scheme:dark}}
 :root[data-theme="dark"]{--bg:#0d1117;--panel:#151b23;--fg:#f0f6fc;--muted:#9198a1;--line:#3d444d;--code:#151b23;
-  --accent:#4493f8;--c1:#4493f8;--c2:#3fb950;--c3:#db6d28;--c4:#ab7df8;--lab:#4493f8;--good:#3fb950;--bad:#f85149;
-  --note:#151b23;--noteline:#3d444d;--hero1:#0d1117;--hero2:#0d1117;--shadow:none;color-scheme:dark}
+  --accent:#5b93da;--c1:#5b93da;--c2:#53a55e;--c3:#be7445;--c4:#a480e0;--lab:#5b93da;--good:#3fb950;--bad:#f85149;
+  --note:#151b23;--noteline:#3d444d;--hero1:#181c23;--hero2:#181c23;--shadow:none;color-scheme:dark}
 header.top{background:var(--bg)!important;border-bottom:1px solid var(--line);padding-block:26px 18px}
 header.top h1{color:var(--fg)}
 header.top h1::after{content:none!important}
@@ -436,9 +436,9 @@ th{background:var(--code)!important}
 .totop{border-radius:6px!important;box-shadow:none!important}
 
 /* ---------- chapter colour coding: solid colours, one per tab ---------- */
-:root{--lab:#0e7c86;--c5:#bf3989;--c6:#9a6700}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--lab:#39c5cf;--c5:#db61a2;--c6:#d29922}}
-:root[data-theme="dark"]{--lab:#39c5cf;--c5:#db61a2;--c6:#d29922}
+:root{--lab:#216c73;--c5:#aa4e85;--c6:#815f19}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--lab:#51b0b7;--c5:#c5709d;--c6:#b68f3e}}
+:root[data-theme="dark"]{--lab:#51b0b7;--c5:#c5709d;--c6:#b68f3e}
 header.top{position:relative}
 header.top::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:4px;background:linear-gradient(90deg,var(--c1),var(--c2),var(--c3),var(--c4),var(--c5),var(--c6),var(--c7),var(--c8),var(--c9),var(--c10))}
 nav.tabs button i{display:inline-block!important;width:8px!important;height:8px!important;background:var(--k)!important}
@@ -521,9 +521,9 @@ th{background:color-mix(in srgb,var(--k) 9%,var(--code))!important}
 .flower .ptip{fill:#fff;font:700 11px var(--f-body);paint-order:stroke;stroke:#1b1820;stroke-width:4px;pointer-events:none}
 
 /* ---------- data structures additions ---------- */
-:root{--c7:#953800}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--c7:#f0883e}}
-:root[data-theme="dark"]{--c7:#f0883e}
+:root{--c7:#7d3e18}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--c7:#d38b57}}
+:root[data-theme="dark"]{--c7:#d38b57}
 .hub-back{display:inline-block;margin-bottom:6px;font:600 .88rem var(--f-body);color:var(--muted);text-decoration:none}
 .hub-back:hover{color:var(--fg)}
 pre.cli{white-space:pre;tab-size:2}
@@ -590,9 +590,9 @@ details.ans .tr{border:0!important;padding:0!important}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .doodle{filter:invert(1);mix-blend-mode:screen}}
 @media (max-width:640px){.chap-head:has(.doodle){padding-right:96px!important}.doodle{height:76px;max-width:84px;right:10px}}
 /*THEME*/
-:root{--bg:#f9fafb;--panel:#ffffff;--fg:#1d232a;--muted:#5c6570;--line:#dce0e5;--code:#f3f5f7;--accent:#0e5aa7;--c1:#1d75af;--c2:#1b6aa9;--c3:#1a60a3;--c4:#18569d;--c5:#174c97;--c6:#164391;--c7:#153a8b;--c8:#143285;--c9:#132a7f;--c10:#122279;--lab:#0f6b7a;--good:#3f7f55;--bad:#b5483f;--note:#f2f5f7;--noteline:#ced6de;--hero1:#f9fafb;--hero2:#f9fafb;--task:#fff7d6;--taskline:#e8c44a;--taskink:#6b5200;--taskbadge:#f6c945;--shadow:none;color-scheme:light}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141118;--panel:#1e1a23;--fg:#edebf0;--muted:#ada5b6;--line:#3d3645;--code:#1e1a23;--accent:#a9cdf5;--c1:#3fcff3;--c2:#4bbdf2;--c3:#57abf1;--c4:#6399f0;--c5:#6f87ef;--c6:#7b75ee;--c7:#8763ed;--c8:#9351ec;--c9:#9f3feb;--c10:#ab2dea;--lab:#6fe0ef;--task:#3b3218;--taskline:#8f7a2a;--taskink:#ffe08a;--taskbadge:#f2c94c;--good:#7cc49a;--bad:#e9877c;--note:#231e29;--noteline:#473d51;--hero1:#141118;--hero2:#141118;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#141118;--panel:#1e1a23;--fg:#edebf0;--muted:#ada5b6;--line:#3d3645;--code:#1e1a23;--accent:#a9cdf5;--c1:#3fcff3;--c2:#4bbdf2;--c3:#57abf1;--c4:#6399f0;--c5:#6f87ef;--c6:#7b75ee;--c7:#8763ed;--c8:#9351ec;--c9:#9f3feb;--c10:#ab2dea;--lab:#6fe0ef;--task:#3b3218;--taskline:#8f7a2a;--taskink:#ffe08a;--taskbadge:#f2c94c;--good:#7cc49a;--bad:#e9877c;--note:#231e29;--noteline:#473d51;--hero1:#141118;--hero2:#141118;color-scheme:dark}
+:root{--bg:#f9fafb;--panel:#ffffff;--fg:#1d232a;--muted:#5c6570;--line:#dce0e5;--code:#f3f5f7;--accent:#265a8f;--c1:#347098;--c2:#326792;--c3:#30608d;--c4:#2d5788;--c5:#2b5083;--c6:#2a487d;--c7:#284178;--c8:#263a73;--c9:#24346e;--c10:#122279;--lab:#205f69;--good:#3f7f55;--bad:#b5483f;--note:#f2f5f7;--noteline:#ced6de;--hero1:#e6e9ec;--hero2:#e6e9ec;--task:#fff7d6;--taskline:#e8c44a;--taskink:#6b5200;--taskbadge:#f6c945;--shadow:none;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141118;--panel:#1e1a23;--fg:#edebf0;--muted:#ada5b6;--line:#3d3645;--code:#1e1a23;--accent:#9ebee2;--c1:#58bcd5;--c2:#60b0d6;--c3:#68a4d6;--c4:#7097d7;--c5:#788ad7;--c6:#817cd7;--c7:#8a70d4;--c8:#9364d2;--c9:#9a58cf;--c10:#ab2dea;--lab:#78ccd7;--task:#3b3218;--taskline:#8f7a2a;--taskink:#ffe08a;--taskbadge:#f2c94c;--good:#7cc49a;--bad:#e9877c;--note:#231e29;--noteline:#473d51;--hero1:#1f1c23;--hero2:#1f1c23;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#141118;--panel:#1e1a23;--fg:#edebf0;--muted:#ada5b6;--line:#3d3645;--code:#1e1a23;--accent:#9ebee2;--c1:#58bcd5;--c2:#60b0d6;--c3:#68a4d6;--c4:#7097d7;--c5:#788ad7;--c6:#817cd7;--c7:#8a70d4;--c8:#9364d2;--c9:#9a58cf;--c10:#ab2dea;--lab:#78ccd7;--task:#3b3218;--taskline:#8f7a2a;--taskink:#ffe08a;--taskbadge:#f2c94c;--good:#7cc49a;--bad:#e9877c;--note:#231e29;--noteline:#473d51;--hero1:#1f1c23;--hero2:#1f1c23;color-scheme:dark}
 .mm{background:#1c1622!important;border-color:#322a3c!important}
 .mmg{background:radial-gradient(ellipse at 50% 45%,#2d2339 0%,#19141f 70%)!important}
 .ios-term{background:#1c1622!important;color:#edebf0!important}
@@ -655,9 +655,9 @@ details.ans .tr{border:0!important;padding:0!important}
 </style>
 <style id="subject-style">
 /* subject restyle (Human Rights look, own colour identity) */
-:root{--hero1:#171043;--hero2:#3b2a9e;--g1:#1b1250;--g2:#3b2a9e;--g3:#5b3fc4;}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--hero1:#100b2e;--hero2:#372378;--g1:#1a1247;--g2:#35227a;--g3:#4f36b3;}}
-:root[data-theme="dark"]{--hero1:#100b2e;--hero2:#372378;--g1:#1a1247;--g2:#35227a;--g3:#4f36b3;}
+:root{--hero1:#231d47;--hero2:#493d8d;--g1:#272051;--g2:#493d8d;--g3:#6551ad;}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--hero1:#1b1636;--hero2:#413370;--g1:#261f4a;--g2:#403271;--g3:#5a4a9e;}}
+:root[data-theme="dark"]{--hero1:#1b1636;--hero2:#413370;--g1:#261f4a;--g2:#403271;--g3:#5a4a9e;}
 body{background:linear-gradient(180deg,color-mix(in srgb,var(--c8) 9%,var(--bg)) 0,var(--bg) 460px) no-repeat!important;background-color:var(--bg)!important}
 header.top{background:linear-gradient(120deg,var(--hero1),var(--hero2) 72%)!important;border-bottom:0!important;border-radius:0 0 22px 22px!important;margin-bottom:6px;box-shadow:0 10px 28px color-mix(in srgb,var(--g1) 22%,transparent)!important}
 header.top h1{color:#fff!important}
@@ -722,21 +722,21 @@ nav.tabs button[aria-selected="true"] i{background:#fff!important}
 </script>
 <style id="theme-palette-style">
 /* ===== Theme palette: gradient presets in the site brand colours ===== */
-:root[data-study-theme="sunset"]{--hero1:#421022;--hero2:#9b4c17;--g1:#4e1327;--g2:#8c4617;--g3:#a15c12;--c1:#571930;--c2:#671e34;--c3:#792032;--c4:#882e20;--c5:#96411d;--c6:#a05318;--c7:#9f5e14;--c8:#926116;--lab:#a05318;--accent:#a15c12;}
-@media (prefers-color-scheme:dark){:root[data-study-theme="sunset"]:not([data-theme="light"]){--c1:#f288b4;--c2:#f48baa;--c3:#f68e9f;--c4:#f89a8c;--c5:#f7a982;--c6:#f6b379;--c7:#f4c071;--c8:#f0c86a;--lab:#f6b379;--accent:#f4c071;}}
-:root[data-study-theme="sunset"][data-theme="dark"]{--c1:#f288b4;--c2:#f48baa;--c3:#f68e9f;--c4:#f89a8c;--c5:#f7a982;--c6:#f6b379;--c7:#f4c071;--c8:#f0c86a;--lab:#f6b379;--accent:#f4c071;}
-:root[data-study-theme="ocean"]{--hero1:#091e43;--hero2:#0d5391;--g1:#0c2750;--g2:#0d5687;--g3:#0f7a95;--c1:#0f2757;--c2:#113169;--c3:#133f7c;--c4:#114d8d;--c5:#0f5d99;--c6:#0e6fa0;--c7:#0f7799;--c8:#10798e;--lab:#0e6fa0;--accent:#0f7a95;}
-@media (prefers-color-scheme:dark){:root[data-study-theme="ocean"]:not([data-theme="light"]){--c1:#8bb9f9;--c2:#8bc0f9;--c3:#82c1f7;--c4:#79c4f6;--c5:#71cbf4;--c6:#69d2f2;--c7:#6adcf0;--c8:#63e4ee;--lab:#69d2f2;--accent:#6adcf0;}}
-:root[data-study-theme="ocean"][data-theme="dark"]{--c1:#8bb9f9;--c2:#8bc0f9;--c3:#82c1f7;--c4:#79c4f6;--c5:#71cbf4;--c6:#69d2f2;--c7:#6adcf0;--c8:#63e4ee;--lab:#69d2f2;--accent:#6adcf0;}
-:root[data-study-theme="emerald"]{--hero1:#073b2b;--hero2:#10754c;--g1:#094334;--g2:#11734f;--g3:#137c6b;--c1:#0b4637;--c2:#0e5842;--c3:#0f6649;--c4:#107550;--c5:#147b59;--c6:#187c65;--c7:#1a7f72;--c8:#197b76;--lab:#187c65;--accent:#137c6b;}
-@media (prefers-color-scheme:dark){:root[data-study-theme="emerald"]:not([data-theme="light"]){--c1:#8deccd;--c2:#8decc9;--c3:#83ecc2;--c4:#7aebc2;--c5:#74e7c8;--c6:#76e5d2;--c7:#78e3dc;--c8:#71e0e0;--lab:#76e5d2;--accent:#78e3dc;}}
-:root[data-study-theme="emerald"][data-theme="dark"]{--c1:#8deccd;--c2:#8decc9;--c3:#83ecc2;--c4:#7aebc2;--c5:#74e7c8;--c6:#76e5d2;--c7:#78e3dc;--c8:#71e0e0;--lab:#76e5d2;--accent:#78e3dc;}
-:root[data-study-theme="aurora"]{--hero1:#200c50;--hero2:#7f1ea9;--g1:#2b0f5c;--g2:#811e9f;--g3:#a52294;--c1:#2f1268;--c2:#41147b;--c3:#56178c;--c4:#6a199a;--c5:#811da5;--c6:#9921ab;--c7:#a923a5;--c8:#ab2691;--lab:#9921ab;--accent:#a52294;}
-@media (prefers-color-scheme:dark){:root[data-study-theme="aurora"]:not([data-theme="light"]){--c1:#bf9dfb;--c2:#c99dfb;--c3:#d099fa;--c4:#db96f8;--c5:#e992f7;--c6:#f58ef2;--c7:#f48bdf;--c8:#f28cd0;--lab:#f58ef2;--accent:#f48bdf;}}
-:root[data-study-theme="aurora"][data-theme="dark"]{--c1:#bf9dfb;--c2:#c99dfb;--c3:#d099fa;--c4:#db96f8;--c5:#e992f7;--c6:#f58ef2;--c7:#f48bdf;--c8:#f28cd0;--lab:#f58ef2;--accent:#f48bdf;}
-:root[data-study-theme="rose"]{--hero1:#50102e;--hero2:#9b2252;--g1:#591233;--g2:#92204a;--g3:#a72048;--c1:#62183b;--c2:#741b41;--c3:#861d47;--c4:#92204a;--c5:#9f234c;--c6:#a7254c;--c7:#a72548;--c8:#a72543;--lab:#a7254c;--accent:#a72048;}
-@media (prefers-color-scheme:dark){:root[data-study-theme="rose"]:not([data-theme="light"]){--c1:#fba2cf;--c2:#fb9dc6;--c3:#fb98bc;--c4:#f994b3;--c5:#f891a9;--c6:#f68d9f;--c7:#f58e99;--c8:#f79295;--lab:#f68d9f;--accent:#f58e99;}}
-:root[data-study-theme="rose"][data-theme="dark"]{--c1:#fba2cf;--c2:#fb9dc6;--c3:#fb98bc;--c4:#f994b3;--c5:#f891a9;--c6:#f68d9f;--c7:#f58e99;--c8:#f79295;--lab:#f68d9f;--accent:#f58e99;}
+:root[data-study-theme="sunset"]{--hero1:#461d2c;--hero2:#8a522d;--g1:#4f2130;--g2:#7e4d2c;--g3:#8e5e2a;--c1:#4d2333;--c2:#5b2a39;--c3:#6b2e3a;--c4:#773a31;--c5:#834930;--c6:#8a562e;--c7:#895d2a;--c8:#7e5d2a;--lab:#8a562e;--accent:#8a5b29;}
+@media (prefers-color-scheme:dark){:root[data-study-theme="sunset"]:not([data-theme="light"]){--c1:#dc89ab;--c2:#de8aa3;--c3:#e08c9a;--c4:#e2968a;--c5:#e0a384;--c6:#deab7e;--c7:#dcb479;--c8:#d7ba75;--lab:#deab7e;--accent:#dcb479;}}
+:root[data-study-theme="sunset"][data-theme="dark"]{--c1:#dc89ab;--c2:#de8aa3;--c3:#e08c9a;--c4:#e2968a;--c5:#e0a384;--c6:#deab7e;--c7:#dcb479;--c8:#d7ba75;--lab:#deab7e;--accent:#dcb479;}
+:root[data-study-theme="ocean"]{--hero1:#162847;--hero2:#245682;--g1:#1b3051;--g2:#22577a;--g3:#267285;--c1:#1b2b4b;--c2:#1f355b;--c3:#24426b;--c4:#254e79;--c5:#255a83;--c6:#256789;--c7:#256c83;--c8:#246c7a;--lab:#256789;--accent:#246d80;}
+@media (prefers-color-scheme:dark){:root[data-study-theme="ocean"]:not([data-theme="light"]){--c1:#8aafe3;--c2:#8ab5e3;--c3:#84b6e0;--c4:#7eb8de;--c5:#79bddc;--c6:#74c1d9;--c7:#75c9d7;--c8:#70ced5;--lab:#74c1d9;--accent:#75c9d7;}}
+:root[data-study-theme="ocean"][data-theme="dark"]{--c1:#8aafe3;--c2:#8ab5e3;--c3:#84b6e0;--c4:#7eb8de;--c5:#79bddc;--c6:#74c1d9;--c7:#75c9d7;--c8:#70ced5;--lab:#74c1d9;--accent:#75c9d7;}
+:root[data-study-theme="emerald"]{--hero1:#144133;--hero2:#236d4f;--g1:#16473a;--g2:#236b51;--g3:#267266;--c1:#143d32;--c2:#1a4c3d;--c3:#1d5844;--c4:#20654c;--c5:#246b53;--c6:#286c5c;--c7:#2a6f66;--c8:#296b68;--lab:#286c5c;--accent:#246b60;}
+@media (prefers-color-scheme:dark){:root[data-study-theme="emerald"]:not([data-theme="light"]){--c1:#8dd7bf;--c2:#8dd7bc;--c3:#86d7b6;--c4:#80d5b6;--c5:#7cd1ba;--c6:#7dcfc1;--c7:#7fcec9;--c8:#7acbcb;--lab:#7dcfc1;--accent:#7fcec9;}}
+:root[data-study-theme="emerald"][data-theme="dark"]{--c1:#8dd7bf;--c2:#8dd7bc;--c3:#86d7b6;--c4:#80d5b6;--c5:#7cd1ba;--c6:#7dcfc1;--c7:#7fcec9;--c8:#7acbcb;--lab:#7dcfc1;--accent:#7fcec9;}
+:root[data-study-theme="aurora"]{--hero1:#2b1b51;--hero2:#783595;--g1:#341f5a;--g2:#78348d;--g3:#923886;--c1:#33205a;--c2:#43246b;--c3:#552a79;--c4:#652e85;--c5:#77338f;--c6:#893795;--c7:#943891;--c8:#963b84;--lab:#893795;--accent:#903784;}
+@media (prefers-color-scheme:dark){:root[data-study-theme="aurora"]:not([data-theme="light"]){--c1:#b395e7;--c2:#bb95e7;--c3:#c293e5;--c4:#cb91e3;--c5:#d68fe2;--c6:#df8cdd;--c7:#de8acd;--c8:#dd8bc1;--lab:#df8cdd;--accent:#de8acd;}}
+:root[data-study-theme="aurora"][data-theme="dark"]{--c1:#b395e7;--c2:#bb95e7;--c3:#c293e5;--c4:#cb91e3;--c5:#d68fe2;--c6:#df8cdd;--c7:#de8acd;--c8:#dd8bc1;--lab:#df8cdd;--accent:#de8acd;}
+:root[data-study-theme="rose"]{--hero1:#511e36;--hero2:#8a3658;--g1:#58213a;--g2:#833451;--g3:#933652;--c1:#56243c;--c2:#662943;--c3:#752e4a;--c4:#80324f;--c5:#8b3753;--c6:#923a54;--c7:#923a52;--c8:#923a4e;--lab:#923a54;--accent:#913651;}
+@media (prefers-color-scheme:dark){:root[data-study-theme="rose"]:not([data-theme="light"]){--c1:#e798c0;--c2:#e795b9;--c3:#e692b1;--c4:#e490a9;--c5:#e38ea2;--c6:#e08b9a;--c7:#df8c95;--c8:#e28f91;--lab:#e08b9a;--accent:#df8c95;}}
+:root[data-study-theme="rose"][data-theme="dark"]{--c1:#e798c0;--c2:#e795b9;--c3:#e692b1;--c4:#e490a9;--c5:#e38ea2;--c6:#e08b9a;--c7:#df8c95;--c8:#e28f91;--lab:#e08b9a;--accent:#df8c95;}
 /* ===== Theme palette (left slide-out drawer) ===== */
 html.pal-open{overflow:hidden}
 body{padding-bottom:calc(54px + env(safe-area-inset-bottom,0px))}
@@ -1580,6 +1580,9 @@ html.study-reminder-open .totop{opacity:0!important;pointer-events:none!importan
 </style>
 
 
+<link rel="stylesheet" href="../study.css">
+</head>
+<body>
 <header class="top"><div class="wrap">
   <a class="hub-back" href="../">← All subjects</a>
   <h1>Linear Algebra</h1>
@@ -3557,25 +3560,11 @@ orthonormal basis: coordinates = ⟨v, uᵢ⟩     Gram–Schmidt: subtract proj
 
 </main>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script defer src="../vendor/d3.min.js"></script>
+<script src="../study.js" data-subject="linear-algebra"></script>
 <script>
 (function(){
-  /* ---------- tabs ---------- */
-  const tabs=[...document.querySelectorAll('nav.tabs button')];
-  const ids=tabs.map(t=>t.dataset.v);
-  function show(v){
-    if(!ids.includes(v)) v='ch1';
-    tabs.forEach(t=>t.setAttribute('aria-selected',t.dataset.v===v));
-    const at=tabs.find(t=>t.dataset.v===v); if(at&&at.scrollIntoView){try{at.scrollIntoView({block:'nearest',inline:'nearest'})}catch(e){}}
-    ids.forEach(id=>document.getElementById('v-'+id).hidden=(id!==v));
-    try{localStorage.setItem('netTab',v)}catch(e){}
-  }
-  tabs.forEach(t=>t.addEventListener('click',()=>{show(t.dataset.v);window.scrollTo({top:0})}));
-  let start=(location.hash||'').slice(1);
-  if(start==='notes') start='';
-  if(!start){try{start=localStorage.getItem('netTab')||''}catch(e){}}
-  show(start);
-
+  const tabs = Study.tabs;
 
   /* ---------- interactive mind maps (Obsidian-style graph) ---------- */
   let uid=0;
@@ -3598,7 +3587,7 @@ orthonormal basis: coordinates = ⟨v, uᵢ⟩     Gram–Schmidt: subtract proj
       });
       if(chips.length<2) b.querySelectorAll('table tr').forEach(tr=>{
         const td=tr.querySelector('td'); if(!td) return;
-        const x=(td.querySelector('b')||td).childNodes[0].textContent.trim(); if(!x||seen.has(x)||x.length>32||/^[0-9…]+$/.test(x)) return;
+        const x=(td.querySelector('b')||td).firstChild?.textContent.trim(); if(!x||seen.has(x)||x.length>32||/^[0-9…]+$/.test(x)) return;
         seen.add(x); chips.push([x,idOf(tr)]);
       });
       return {h:(b.querySelector('h3 .h3t')||b.querySelector('h3')).textContent.trim(),id:idOf(b),hard:!!b.querySelector('.watchrow.hard'),chips:chips.slice(0,7)};
@@ -4205,37 +4194,7 @@ orthonormal basis: coordinates = ⟨v, uᵢ⟩     Gram–Schmidt: subtract proj
    [10,"proj_v(u) for u = (2, −2), v = (0, 1) is…",["(2, −2)","(−2, 0)","(0, 2)","(0, −2)"],3,"معامل × v."],
    [10,"Gram–Schmidt on v₁ = (0, 2), v₂ = (−1, −1) gives w₂ =",["(0, 2)","(−1, −1)","(−1, 0)","(−1, 1)"],2,"w₂ = v₂ − proj على v₁."]
   ];
-  const list=document.getElementById('qList'), score=document.getElementById('qScore');
-  let filter='all', done={};
-  function render(){
-    const items=Q.map((q,i)=>({q,i})).filter(o=>filter==='all'||String(o.q[0])===filter);
-    list.innerHTML=items.map(({q,i},n)=>'<div class="q" data-i="'+i+'"><p>'+(n+1)+'. <span class="pill">'+({"1": "Matrices", "2": "Systems", "3": "Gauss", "4": "Inverse", "5": "Determinants", "6": "Vector spaces", "7": "Basis", "8": "Transformations", "9": "Eigenvalues", "10": "Inner product"}[q[0]]||'Ch'+q[0])+'</span> <span class="pill">'+(/^True or False/.test(q[1])?'True/False':/____/.test(q[1])?'Fill in':/^What is printed/.test(q[1])?'Output':'MCQ')+'</span> '+q[1]+'</p><div class="opts">'+
-      q[2].map((o,j)=>'<button type="button" data-j="'+j+'">'+o+'</button>').join('')+'</div><div class="why note" hidden></div></div>').join('');
-    list.querySelectorAll('.q').forEach(el=>{const i=+el.dataset.i; if(done[i]!==undefined) mark(el,i,done[i])});
-    upd();
-  }
-  function mark(el,i,j){
-    const q=Q[i], bs=el.querySelectorAll('.opts button');
-    bs.forEach((b,k)=>{b.disabled=true; if(k===q[3]) b.classList.add('right'); else if(k===j) b.classList.add('wrong')});
-    const w=el.querySelector('.why'); w.hidden=false;
-    w.innerHTML=(j===q[3]?'<b>صح ✓</b> ':'<b>غلط ✗</b> الإجابة: <span dir="ltr">'+q[2][q[3]]+'</span>. ')+q[4];
-  }
-  function upd(){
-    const ks=Object.keys(done).filter(i=>filter==='all'||String(Q[i][0])===filter);
-    const ok=ks.filter(i=>done[i]===Q[i][3]).length;
-    const tot=Q.filter(q=>filter==='all'||String(q[0])===filter).length;
-    score.textContent='Score: '+ok+' / '+ks.length+' answered · '+tot+' questions';
-  }
-  list.addEventListener('click',e=>{
-    const b=e.target.closest('.opts button'); if(!b||b.disabled) return;
-    const el=b.closest('.q'), i=+el.dataset.i, j=+b.dataset.j; done[i]=j; mark(el,i,j); upd();
-  });
-  document.getElementById('qFilters').addEventListener('click',e=>{
-    const b=e.target.closest('button'); if(!b) return; filter=b.dataset.f;
-    document.querySelectorAll('#qFilters button').forEach(x=>x.setAttribute('aria-pressed',x===b)); render();
-  });
-  document.getElementById('qReset').addEventListener('click',()=>{done={};render()});
-  render();
+  Study.quiz(Q);
 })();
 </script>
 <script>
@@ -5033,137 +4992,7 @@ orthonormal basis: coordinates = ⟨v, uᵢ⟩     Gram–Schmidt: subtract proj
 </script>
 <script>
 (function(){
-  /* ---------- sidebar contents, studied progress, study reminder, back to top ---------- */
-  const KEY='studied:'+(location.pathname.split('/').filter(Boolean)[0]||'site');try{if(!localStorage.getItem(KEY)&&localStorage.getItem('netStudied'))localStorage.setItem(KEY,localStorage.getItem('netStudied'));}catch(e){}let done={};
-  try{done=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){}
-  const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(done));}catch(e){}};
-  const reduce=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let n=0;
-
-  /* ---------- study reminder card ---------- */
-  let rem=null,remTimer=null;
-  function hideReminder(){
-    if(remTimer){clearTimeout(remTimer);remTimer=null;}
-    if(rem){rem.classList.remove('show');rem._target=null;}
-    document.documentElement.classList.remove('study-reminder-open');
-  }
-  function remEl(){
-    if(rem)return rem;
-    rem=document.createElement('div');rem.id='studyReminder';rem.className='study-reminder';
-    rem.setAttribute('role','status');rem.setAttribute('aria-live','polite');
-    document.body.appendChild(rem);return rem;
-  }
-  function findQA(sec){
-    if(!sec)return null;
-    let qa=sec.querySelector('.section-qa');
-    if(qa)return qa;
-    qa=document.querySelector('.section-qa');
-    if(qa)return qa;
-    return document.getElementById('v-bank')||null;
-  }
-  function scrollToQA(sec,important){
-    const qa=findQA(sec);if(!qa)return;
-    const isQA=qa.classList.contains('section-qa');
-    let target=important&&qa.querySelector('.iq')?qa.querySelector('.iq'):qa;
-    if(!isQA){target=important&&qa.querySelector('.iq')?qa.querySelector('.iq'):(qa.querySelector('.block')||qa);}
-    const view=qa.closest('section.view')||qa;
-    const run=()=>{
-      target.scrollIntoView({behavior:reduce()?'auto':'smooth',block:'start'});
-      if(isQA||target.classList.contains('iq')){
-        target.classList.remove('flash');void target.offsetWidth;target.classList.add('flash');
-      }
-    };
-    if(view&&view.hidden){
-      const id=view.id.replace(/^v-/,'');
-      const tab=document.querySelector('nav.tabs button[data-v="'+id+'"]');
-      if(tab){tab.click();setTimeout(run,60);return;}
-    }
-    run();
-  }
-  function chapterDone(sec){
-    if(!sec)return false;
-    const btns=[...sec.querySelectorAll('.studied-row .studied')];
-    return btns.length>0&&btns.every(b=>!!done[b.dataset.key]);
-  }
-  function showReminder(sec,kind){
-    const el=remEl(),qa=findQA(sec),bank=qa&&!qa.classList.contains('section-qa');
-    const hasIQ=qa&&qa.querySelector('.iq');
-    let title,body,cta,important=false;
-    if(kind==='complete'){title='🎉 خلّصت الفصل كله!';body='قبل الامتحان: راجعي الأسئلة المهمة والأسئلة المحلولة في آخر الفصل عشان تثبّتي المعلومة.';cta=hasIQ?'راجعي الأسئلة المهمة':'راجعي الأسئلة';important=!!hasIQ;}
-    else if(kind==='complete-qa'){title='🎉 برافو! خلّصت الفصل والأسئلة!';body='آخر خطوة: راجعي الأسئلة المهمة ⭐ قبل ما تقفلي الفصل.';cta=hasIQ?'راجعي الأسئلة المهمة':'راجعي الأسئلة';important=!!hasIQ;}
-    else if(kind==='qa-done'){title='🎉 برافو! خلّصت أسئلة السيكشن';body='لو لسه فاضل وقت، راجعي الأسئلة المهمة ⭐ عشان تثبتي المعلومة أكتر.';cta='راجعي الأسئلة المهمة';important=true;}
-    else if(bank){title='📌 فكّرت تحلّي الأسئلة؟';body='قبل ما تكملي الفصل ده، ياريت تحلّي أسئلة بنك الأسئلة عشان تثبّتي المعلومة.';cta='افتحي بنك الأسئلة';}
-    else{title='📌 فكّرت تحلّي الأسئلة؟';body='قبل ما تكملي الفصل ده، حلّي أسئلة السيكشن اللي في آخره عشان تثبّتي المعلومة.';cta='حلّي أسئلة السيكشن ↓';}
-    el.innerHTML='<div class="sr-card"><div class="sr-txt"><b class="sr-title">'+title+'</b><span class="sr-body">'+body+'</span></div><div class="sr-actions"><button type="button" class="sr-cta">'+cta+'</button><button type="button" class="sr-close" aria-label="إغلاق التذكير">✕</button></div></div>';
-    el._target={sec:sec,important:important};
-    el.querySelector('.sr-cta').addEventListener('click',()=>{const t=el._target;hideReminder();if(t)scrollToQA(t.sec,t.important);});
-    el.querySelector('.sr-close').addEventListener('click',hideReminder);
-    el.classList.add('show');
-    document.documentElement.classList.add('study-reminder-open');
-    clearTimeout(remTimer);
-    remTimer=setTimeout(hideReminder,9000);
-  }
-
-  document.querySelectorAll('section.view .block > h3').forEach(h=>{
-    const b=h.parentElement;if(!b.id)b.id='s'+(++n);
-    const sec=b.closest('section');
-    const key=sec.id+'|'+h.textContent.trim();
-    const isQA=b.classList.contains('section-qa');
-    const t=document.createElement('span');t.className='h3t';while(h.firstChild)t.appendChild(h.firstChild);h.appendChild(t);
-    const btn=document.createElement('button');btn.type='button';btn.className='studied';btn.dataset.key=key;
-    const paint=()=>{btn.setAttribute('aria-pressed',!!done[key]);btn.textContent=done[key]?'✓ Studied':'☐ Mark as studied';h.classList.toggle('isdone',!!done[key]);};
-    btn.addEventListener('click',()=>{
-      if(done[key])delete done[key];else done[key]=1;
-      save();paint();build();
-      if(!done[key]){hideReminder();toast('Unmarked · اتشال من المذاكرة');return;}
-      toast(isQA?'🎉 أسئلة السيكشن اتذاكرت':'✓ Marked as studied · اتعلّم إنه اتذاكر');
-      const all=chapterDone(sec);
-      if(all)showReminder(sec,isQA?'complete-qa':'complete');
-      else if(isQA)showReminder(sec,'qa-done');
-      else showReminder(sec,'normal');
-    });
-    const row=document.createElement('div');row.className='studied-row';
-    row.innerHTML=(isQA?'<span>Finished these questions?<span class="tr">خلصتي الأسئلة دي؟</span></span>':'<span>Finished this part?<span class="tr">خلصتي الجزء ده؟</span></span>');
-    row.appendChild(btn);b.appendChild(row);const badge=document.createElement('span');badge.className='h3done';badge.textContent='✓ Studied';h.appendChild(badge);paint();
-  });
-  function toast(t){let el=document.getElementById('toast');if(!el){el=document.createElement('div');el.id='toast';el.className='toast';el.setAttribute('role','status');document.body.appendChild(el);}el.textContent=t;el.classList.add('show');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('show'),1800);}
-  const toc=document.getElementById('toc');let obs;
-  function build(){
-    const sec=[...document.querySelectorAll('section.view')].find(x=>!x.hidden);if(!sec)return;
-    toc.style.setProperty('--k',getComputedStyle(sec).getPropertyValue('--k'));
-    const hs=[...sec.querySelectorAll('.block > h3')];
-    const items=hs.map(h=>{const b=h.parentElement,k=b.querySelector('.studied-row .studied').dataset.key;return {id:b.id,t:h.querySelector('.h3t').textContent.replace('★','').trim(),d:!!done[k]};});
-    const c=items.filter(i=>i.d).length,pct=items.length?Math.round(c/items.length*100):0;
-    const list='<ol>'+items.map(i=>`<li><a href="#${i.id}" data-id="${i.id}" class="${i.d?'done':''}"><span class="dot"></span><span>${i.t}</span></a></li>`).join('')+'</ol>';
-    const title=sec.querySelector('.chap-head h2').textContent;
-    toc.innerHTML=`<div class="toc-in"><div class="toc-h">On this page</div><div class="toc-pt"><b>${title}</b></div><div class="toc-prog"><i style="width:${pct}%"></i></div><div class="toc-pt">${c} of ${items.length} studied · ${pct}%</div>${list}</div><details class="toc-mob"><summary>Contents · ${c}/${items.length} studied</summary>${list}</details>`;
-    toc.querySelectorAll('a[data-id]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();document.getElementById(a.dataset.id).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});}));
-    if(obs)obs.disconnect();
-    obs=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting)toc.querySelectorAll('.toc-in a').forEach(a=>a.classList.toggle('cur',a.dataset.id===en.target.id));});},{rootMargin:'-80px 0px -70% 0px'});
-    hs.forEach(h=>obs.observe(h.parentElement));
-  }
-  document.querySelectorAll('nav.tabs button').forEach(b=>b.addEventListener('click',()=>{hideReminder();setTimeout(build,0)}));
-  build();
-  const top=document.createElement('button');top.type='button';top.className='totop';top.textContent='↑ Top';
-  top.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));document.body.appendChild(top);
-  addEventListener('scroll',()=>top.classList.toggle('show',scrollY>700),{passive:true});
-})();
-</script>
-
-
-
-
-
-
-<script>
-(function(){
-  /* keep the selected section tab visible in the horizontally scrolling tab bar */
-  const nav=document.querySelector('nav.tabs .wrap');
-  if(!nav) return;
-  function center(b){ if(!b) return; const target=b.offsetLeft-(nav.clientWidth-b.offsetWidth)/2; try{nav.scrollTo({left:Math.max(0,target),behavior:'smooth'});}catch(e){} }
-  nav.addEventListener('click',e=>{ const b=e.target.closest('button'); if(b) setTimeout(()=>center(b),0); });
-  let rt; addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>center(nav.querySelector('button[aria-selected="true"]')),150);});
-  setTimeout(()=>center(nav.querySelector('button[aria-selected="true"]')),60);
+  Study.progress();
 })();
 </script>
 <button class="pal-fab" id="palOpen" type="button" aria-label="Theme palette" aria-controls="palPanel" aria-expanded="false">
@@ -5181,12 +5010,12 @@ orthonormal basis: coordinates = ⟨v, uᵢ⟩     Gram–Schmidt: subtract proj
     <button class="pal-close" id="palClose" type="button" aria-label="Close theme palette">✕</button>
   </div>
   <div class="pal-list" role="radiogroup" aria-labelledby="palTitle">
-    <button class="pal-opt pal-orig" type="button" role="radio" aria-checked="true" data-theme-key="original" style="--pa:#2c4a6d;--pb:#0e7490;--pc:#3b2a9e;--pd:#0e7490"><span class="pal-prev" aria-hidden="true"><i class="pal-pv-hero"></i><i class="pal-pv-body"><i class="pal-pv-chip"></i><i class="pal-pv-line"></i><i class="pal-pv-line pal-pv-s"></i></i></span><span class="pal-name"><b>Default</b><small>الأصلي · لون كل مادة</small></span><span class="pal-check" aria-hidden="true">✓</span></button>
-    <button class="pal-opt" type="button" role="radio" aria-checked="false" data-theme-key="sunset" style="--pa:#421022;--pb:#9b4c17;--pc:#4e1327;--pd:#a15c12"><span class="pal-prev" aria-hidden="true"><i class="pal-pv-hero"></i><i class="pal-pv-body"><i class="pal-pv-chip"></i><i class="pal-pv-line"></i><i class="pal-pv-line pal-pv-s"></i></i></span><span class="pal-name"><b>Sunset</b><small>الغروب</small></span><span class="pal-check" aria-hidden="true">✓</span></button>
-    <button class="pal-opt" type="button" role="radio" aria-checked="false" data-theme-key="ocean" style="--pa:#091e43;--pb:#0d5391;--pc:#0c2750;--pd:#0f7a95"><span class="pal-prev" aria-hidden="true"><i class="pal-pv-hero"></i><i class="pal-pv-body"><i class="pal-pv-chip"></i><i class="pal-pv-line"></i><i class="pal-pv-line pal-pv-s"></i></i></span><span class="pal-name"><b>Ocean</b><small>المحيط</small></span><span class="pal-check" aria-hidden="true">✓</span></button>
-    <button class="pal-opt" type="button" role="radio" aria-checked="false" data-theme-key="emerald" style="--pa:#073b2b;--pb:#10754c;--pc:#094334;--pd:#137c6b"><span class="pal-prev" aria-hidden="true"><i class="pal-pv-hero"></i><i class="pal-pv-body"><i class="pal-pv-chip"></i><i class="pal-pv-line"></i><i class="pal-pv-line pal-pv-s"></i></i></span><span class="pal-name"><b>Emerald</b><small>الزمرد</small></span><span class="pal-check" aria-hidden="true">✓</span></button>
-    <button class="pal-opt" type="button" role="radio" aria-checked="false" data-theme-key="aurora" style="--pa:#200c50;--pb:#7f1ea9;--pc:#2b0f5c;--pd:#a52294"><span class="pal-prev" aria-hidden="true"><i class="pal-pv-hero"></i><i class="pal-pv-body"><i class="pal-pv-chip"></i><i class="pal-pv-line"></i><i class="pal-pv-line pal-pv-s"></i></i></span><span class="pal-name"><b>Aurora</b><small>الشفق</small></span><span class="pal-check" aria-hidden="true">✓</span></button>
-    <button class="pal-opt pal-wide" type="button" role="radio" aria-checked="false" data-theme-key="rose" style="--pa:#50102e;--pb:#9b2252;--pc:#591233;--pd:#a72048"><span class="pal-prev" aria-hidden="true"><i class="pal-pv-hero"></i><i class="pal-pv-body"><i class="pal-pv-chip"></i><i class="pal-pv-line"></i><i class="pal-pv-line pal-pv-s"></i></i></span><span class="pal-name"><b>Rose</b><small>الورد</small></span><span class="pal-check" aria-hidden="true">✓</span></button>
+    <button class="pal-opt pal-orig" type="button" role="radio" aria-checked="true" data-theme-key="original" style="--pa:#364b63;--pb:#23687b;--pc:#483d8b;--pd:#23687b"><span class="pal-prev" aria-hidden="true"><i class="pal-pv-hero"></i><i class="pal-pv-body"><i class="pal-pv-chip"></i><i class="pal-pv-line"></i><i class="pal-pv-line pal-pv-s"></i></i></span><span class="pal-name"><b>Default</b><small>الأصلي · لون كل مادة</small></span><span class="pal-check" aria-hidden="true">✓</span></button>
+    <button class="pal-opt" type="button" role="radio" aria-checked="false" data-theme-key="sunset" style="--pa:#3a1824;--pb:#86502c;--pc:#451c2a;--pd:#8a5b29"><span class="pal-prev" aria-hidden="true"><i class="pal-pv-hero"></i><i class="pal-pv-body"><i class="pal-pv-chip"></i><i class="pal-pv-line"></i><i class="pal-pv-line pal-pv-s"></i></i></span><span class="pal-name"><b>Sunset</b><small>الغروب</small></span><span class="pal-check" aria-hidden="true">✓</span></button>
+    <button class="pal-opt" type="button" role="radio" aria-checked="false" data-theme-key="ocean" style="--pa:#12213a;--pb:#22527c;--pc:#172945;--pd:#246d80"><span class="pal-prev" aria-hidden="true"><i class="pal-pv-hero"></i><i class="pal-pv-body"><i class="pal-pv-chip"></i><i class="pal-pv-line"></i><i class="pal-pv-line pal-pv-s"></i></i></span><span class="pal-name"><b>Ocean</b><small>المحيط</small></span><span class="pal-check" aria-hidden="true">✓</span></button>
+    <button class="pal-opt" type="button" role="radio" aria-checked="false" data-theme-key="emerald" style="--pa:#0f3328;--pb:#206549;--pc:#123a30;--pd:#246b60"><span class="pal-prev" aria-hidden="true"><i class="pal-pv-hero"></i><i class="pal-pv-body"><i class="pal-pv-chip"></i><i class="pal-pv-line"></i><i class="pal-pv-line pal-pv-s"></i></i></span><span class="pal-name"><b>Emerald</b><small>الزمرد</small></span><span class="pal-check" aria-hidden="true">✓</span></button>
+    <button class="pal-opt" type="button" role="radio" aria-checked="false" data-theme-key="aurora" style="--pa:#241745;--pb:#763493;--pc:#2e1b50;--pd:#903784"><span class="pal-prev" aria-hidden="true"><i class="pal-pv-hero"></i><i class="pal-pv-body"><i class="pal-pv-chip"></i><i class="pal-pv-line"></i><i class="pal-pv-line pal-pv-s"></i></i></span><span class="pal-name"><b>Aurora</b><small>الشفق</small></span><span class="pal-check" aria-hidden="true">✓</span></button>
+    <button class="pal-opt pal-wide" type="button" role="radio" aria-checked="false" data-theme-key="rose" style="--pa:#461a2f;--pb:#883556;--pc:#4e1d34;--pd:#913651"><span class="pal-prev" aria-hidden="true"><i class="pal-pv-hero"></i><i class="pal-pv-body"><i class="pal-pv-chip"></i><i class="pal-pv-line"></i><i class="pal-pv-line pal-pv-s"></i></i></span><span class="pal-name"><b>Rose</b><small>الورد</small></span><span class="pal-check" aria-hidden="true">✓</span></button>
   </div>
   <p class="pal-foot">اختيارك بيتحفظ تلقائيًا على الجهاز ✦</p>
 </aside>
@@ -5346,6 +5175,7 @@ orthonormal basis: coordinates = ⟨v, uᵢ⟩     Gram–Schmidt: subtract proj
   }
   function flush(){ if(timer) save(); }
   function queue(){
+    paint();
     setStatus('saving','Saving…');
     if(timer) clearTimeout(timer);
     timer=setTimeout(save,350);
@@ -5362,7 +5192,7 @@ orthonormal basis: coordinates = ⟨v, uᵢ⟩     Gram–Schmidt: subtract proj
   function setHash(on){
     try{
       if(on){ if(location.hash!=='#notes') history.replaceState(null,'',location.pathname+location.search+'#notes'); }
-      else if(location.hash==='#notes'){ history.replaceState(null,'',location.pathname+location.search); }
+      else if(location.hash==='#notes'){ history.replaceState(null,'',location.pathname+location.search+'#'+Study.current()); }
     }catch(e){}
   }
   function focusables(){
@@ -5397,10 +5227,11 @@ orthonormal basis: coordinates = ⟨v, uᵢ⟩     Gram–Schmidt: subtract proj
   drawer.inert=true; scrim.inert=true;
   area.value=read(); lastSaved=readAt()||null; paint(); paintStatus();
   area.addEventListener('input',queue);
-  area.addEventListener('blur',save);
-  document.addEventListener('visibilitychange',function(){ if(document.visibilityState==='hidden') save(); });
-  addEventListener('pagehide',save);
+  area.addEventListener('blur',flush);
+  document.addEventListener('visibilitychange',function(){ if(document.visibilityState==='hidden') flush(); });
+  addEventListener('pagehide',flush);
   addEventListener('storage',function(e){
+    if(timer && (e.key===KEY || e.key===null)) return;
     if(e.key===KEY){ area.value=e.newValue||''; lastSaved=readAt()||null; paint(); setStatus('','Synced'); }
     else if(e.key===AT){ lastSaved=readAt()||null; paint(); }
     else if(e.key===null){ area.value=read(); lastSaved=readAt()||null; paint(); paintStatus(); }
@@ -5461,4 +5292,6 @@ orthonormal basis: coordinates = ⟨v, uᵢ⟩     Gram–Schmidt: subtract proj
   window.__studyNotes={key:KEY, subject:subject, save:save, words:words, open:function(){ setOpen(true); }, close:function(){ setOpen(false); }};
 })();
 </script>
+</html>
+</body>
 </html>

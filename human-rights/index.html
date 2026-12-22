@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Human Rights &amp; Computing Ethics</title>
-<meta name="site-version" content="hr-2026-12-21-r6">
+<meta name="site-version" content="hr-2026-12-22-r7">
 <script>
 (function(){
   /* auto-update: if the server has a newer version than this cached copy, reload once */
   try{
-    var cur='hr-2026-12-21-r6';
+    var cur='hr-2026-12-22-r7';
     fetch(location.pathname+'?nocache='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():'';}).then(function(t){
       var m=t.match(/name="site-version" content="([^"]+)"/);
       if(m&&m[1]!==cur&&!sessionStorage.getItem('reloaded-'+m[1])){sessionStorage.setItem('reloaded-'+m[1],'1');location.reload();}
@@ -29,9 +29,9 @@ img{max-width:100%}
 /* Layout: soft blush page, rounded cards; each chapter has its own pastel (rose, lilac, peach, mint) */
 :root{
   --bg:#fff6f9; --panel:#ffffff; --fg:#3a2433; --muted:#86697b; --line:#f3d9e5;
-  --c1:#e0568f; --c2:#9b6ad6; --c3:#ea7a5f; --c4:#3fa58a; --lab:#c457b4;
+  --c1:#c86890; --c2:#9976c2; --c3:#d1816e; --c4:#4f9582; --lab:#b368a8;
   --good:#3fa58a; --bad:#d9455f; --note:#fff0f6; --noteline:#f6b8d2; --code:#fbeef4;
-  --hero1:#ffd6e7; --hero2:#e9dcff; --shadow:0 6px 22px rgba(224,86,143,.10);
+  --hero1:#f4c4d8; --hero2:#d9c8f5; --shadow:0 6px 22px rgba(224,86,143,.10);
   --f-display:"Plus Jakarta Sans","Tajawal",system-ui,sans-serif;
   --f-body:"Plus Jakarta Sans","Tajawal",system-ui,sans-serif;
   --f-ar:"Tajawal",Tahoma,sans-serif;
@@ -39,14 +39,14 @@ img{max-width:100%}
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --bg:#1e1520; --panel:#2a1d2c; --fg:#f6e7f0; --muted:#c3a6b8; --line:#47304a;
-  --c1:#ff86b6; --c2:#c4a0ff; --c3:#ffa489; --c4:#6fd3b4; --lab:#e98ad9;
+  --c1:#e885ac; --c2:#b696eb; --c3:#e89d87; --c4:#79c0aa; --lab:#d58bc8;
   --good:#6fd3b4; --bad:#ff7a90; --note:#33202f; --noteline:#7a3f62; --code:#35253a;
-  --hero1:#4a2140; --hero2:#2f2550; --shadow:0 6px 22px rgba(0,0,0,.35); color-scheme:dark}}
+  --hero1:#4c2d44; --hero2:#383151; --shadow:0 6px 22px rgba(0,0,0,.35); color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#1e1520; --panel:#2a1d2c; --fg:#f6e7f0; --muted:#c3a6b8; --line:#47304a;
-  --c1:#ff86b6; --c2:#c4a0ff; --c3:#ffa489; --c4:#6fd3b4; --lab:#e98ad9;
+  --c1:#e885ac; --c2:#b696eb; --c3:#e89d87; --c4:#79c0aa; --lab:#d58bc8;
   --good:#6fd3b4; --bad:#ff7a90; --note:#33202f; --noteline:#7a3f62; --code:#35253a;
-  --hero1:#4a2140; --hero2:#2f2550; --shadow:0 6px 22px rgba(0,0,0,.35); color-scheme:dark}
+  --hero1:#4c2d44; --hero2:#383151; --shadow:0 6px 22px rgba(0,0,0,.35); color-scheme:dark}
 *{box-sizing:border-box}
 body{background:var(--bg);color:var(--fg);font:16px/1.6 var(--f-body)}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--panel)}
@@ -391,14 +391,14 @@ th{font-size:.85rem}
 
 /* ---------- realistic palette: white docs look, one accent, GitHub-style neutrals ---------- */
 :root{--bg:#ffffff;--panel:#ffffff;--fg:#1f2328;--muted:#59636e;--line:#d1d9e0;--code:#f6f8fa;
-  --accent:#0969da;--c1:#0969da;--c2:#1a7f37;--c3:#bc4c00;--c4:#8250df;--lab:#0969da;--good:#1a7f37;--bad:#cf222e;
-  --note:#f6f8fa;--noteline:#d1d9e0;--hero1:#ffffff;--hero2:#ffffff;--shadow:none}
+  --accent:#2a6cb9;--c1:#2a6cb9;--c2:#2a6f3e;--c3:#9e521e;--c4:#8764c7;--lab:#2a6cb9;--good:#1a7f37;--bad:#cf222e;
+  --note:#f6f8fa;--noteline:#d1d9e0;--hero1:#eeeeee;--hero2:#eeeeee;--shadow:none}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1117;--panel:#151b23;--fg:#f0f6fc;--muted:#9198a1;--line:#3d444d;--code:#151b23;
-  --accent:#4493f8;--c1:#4493f8;--c2:#3fb950;--c3:#db6d28;--c4:#ab7df8;--lab:#4493f8;--good:#3fb950;--bad:#f85149;
-  --note:#151b23;--noteline:#3d444d;--hero1:#0d1117;--hero2:#0d1117;--shadow:none;color-scheme:dark}}
+  --accent:#5b93da;--c1:#5b93da;--c2:#53a55e;--c3:#be7445;--c4:#a480e0;--lab:#5b93da;--good:#3fb950;--bad:#f85149;
+  --note:#151b23;--noteline:#3d444d;--hero1:#181c23;--hero2:#181c23;--shadow:none;color-scheme:dark}}
 :root[data-theme="dark"]{--bg:#0d1117;--panel:#151b23;--fg:#f0f6fc;--muted:#9198a1;--line:#3d444d;--code:#151b23;
-  --accent:#4493f8;--c1:#4493f8;--c2:#3fb950;--c3:#db6d28;--c4:#ab7df8;--lab:#4493f8;--good:#3fb950;--bad:#f85149;
-  --note:#151b23;--noteline:#3d444d;--hero1:#0d1117;--hero2:#0d1117;--shadow:none;color-scheme:dark}
+  --accent:#5b93da;--c1:#5b93da;--c2:#53a55e;--c3:#be7445;--c4:#a480e0;--lab:#5b93da;--good:#3fb950;--bad:#f85149;
+  --note:#151b23;--noteline:#3d444d;--hero1:#181c23;--hero2:#181c23;--shadow:none;color-scheme:dark}
 header.top{background:var(--bg)!important;border-bottom:1px solid var(--line);padding-block:26px 18px}
 header.top h1{color:var(--fg)}
 header.top h1::after{content:none!important}
@@ -436,9 +436,9 @@ th{background:var(--code)!important}
 .totop{border-radius:6px!important;box-shadow:none!important}
 
 /* ---------- chapter colour coding: solid colours, one per tab ---------- */
-:root{--lab:#0e7c86;--c5:#bf3989;--c6:#9a6700}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--lab:#39c5cf;--c5:#db61a2;--c6:#d29922}}
-:root[data-theme="dark"]{--lab:#39c5cf;--c5:#db61a2;--c6:#d29922}
+:root{--lab:#216c73;--c5:#aa4e85;--c6:#815f19}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--lab:#51b0b7;--c5:#c5709d;--c6:#b68f3e}}
+:root[data-theme="dark"]{--lab:#51b0b7;--c5:#c5709d;--c6:#b68f3e}
 header.top{position:relative}
 header.top::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:4px;background:linear-gradient(90deg,var(--c1) 0 16.6%,var(--c2) 16.6% 33.3%,var(--c3) 33.3% 50%,var(--c4) 50% 66.6%,var(--c5) 66.6% 83.3%,var(--c6) 83.3%)}
 nav.tabs button i{display:inline-block!important;width:8px!important;height:8px!important;background:var(--k)!important}
@@ -521,9 +521,9 @@ th{background:color-mix(in srgb,var(--k) 9%,var(--code))!important}
 .flower .ptip{fill:#fff;font:700 11px var(--f-body);paint-order:stroke;stroke:#1b1820;stroke-width:4px;pointer-events:none}
 
 /* ---------- data structures additions ---------- */
-:root{--c7:#953800}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--c7:#f0883e}}
-:root[data-theme="dark"]{--c7:#f0883e}
+:root{--c7:#7d3e18}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--c7:#d38b57}}
+:root[data-theme="dark"]{--c7:#d38b57}
 .hub-back{display:inline-block;margin-bottom:6px;font:600 .88rem var(--f-body);color:var(--muted);text-decoration:none}
 .hub-back:hover{color:var(--fg)}
 pre.cli{white-space:pre;tab-size:2}
@@ -590,9 +590,9 @@ details.ans .tr{border:0!important;padding:0!important}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .doodle{filter:invert(1);mix-blend-mode:screen}}
 @media (max-width:640px){.chap-head:has(.doodle){padding-right:96px!important}.doodle{height:76px;max-width:84px;right:10px}}
 /*THEME*/
-:root{--bg:#f4f8fa;--panel:#ffffff;--fg:#10212b;--muted:#516472;--line:#cbdae1;--code:#eef5f8;--accent:#0e7490;--c1:#083344;--c2:#093c4f;--c3:#0a465a;--c4:#0b4f65;--c5:#0b586f;--c6:#0c617a;--c7:#0d6b85;--c8:#0e7490;--lab:#0e7490;--good:#1a7a54;--bad:#b5483f;--note:#edf6f8;--noteline:#c9dfe6;--hero1:#062b39;--hero2:#0e7490;--g1:#083344;--g2:#0e7490;--g3:#0891b2;--shadow:0 6px 22px rgba(8,51,68,.10);color-scheme:light}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f161e;--panel:#16212c;--fg:#e6eff4;--muted:#93a6b5;--line:#283a48;--code:#13212b;--accent:#67d9e2;--c1:#5fc8d8;--c2:#66ceda;--c3:#6dd4dc;--c4:#74dadd;--c5:#7bdfdf;--c6:#82e3e0;--c7:#88e5de;--c8:#8fe6da;--lab:#67d9e2;--good:#5fcf9d;--bad:#e9877c;--note:#12212b;--noteline:#28414f;--hero1:#072c39;--hero2:#0d5f74;--g1:#0a3f50;--g2:#0d657c;--g3:#0e7490;--shadow:0 6px 22px rgba(0,0,0,.35);color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0f161e;--panel:#16212c;--fg:#e6eff4;--muted:#93a6b5;--line:#283a48;--code:#13212b;--accent:#67d9e2;--c1:#5fc8d8;--c2:#66ceda;--c3:#6dd4dc;--c4:#74dadd;--c5:#7bdfdf;--c6:#82e3e0;--c7:#88e5de;--c8:#8fe6da;--lab:#67d9e2;--good:#5fcf9d;--bad:#e9877c;--note:#12212b;--noteline:#28414f;--hero1:#072c39;--hero2:#0d5f74;--g1:#0a3f50;--g2:#0d657c;--g3:#0e7490;--shadow:0 6px 22px rgba(0,0,0,.35);color-scheme:dark}
+:root{--bg:#f4f8fa;--panel:#ffffff;--fg:#10212b;--muted:#516472;--line:#cbdae1;--code:#eef5f8;--accent:#23687b;--c1:#122f3a;--c2:#143744;--c3:#17404d;--c4:#194857;--c5:#1b4f5f;--c6:#1e5768;--c7:#206072;--c8:#23687b;--lab:#23687b;--good:#1a7a54;--bad:#b5483f;--note:#edf6f8;--noteline:#c9dfe6;--hero1:#123340;--hero2:#246d81;--g1:#163a48;--g2:#246d81;--g3:#24839a;--shadow:0 6px 22px rgba(8,51,68,.10);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f161e;--panel:#16212c;--fg:#e6eff4;--muted:#93a6b5;--line:#283a48;--code:#13212b;--accent:#73c5cc;--c1:#6eb8c3;--c2:#73bdc5;--c3:#78c2c7;--c4:#7cc7c9;--c5:#81cbcb;--c6:#86cfcd;--c7:#8ad1cc;--c8:#8fd2c9;--lab:#73c5cc;--good:#5fcf9d;--bad:#e9877c;--note:#12212b;--noteline:#28414f;--hero1:#13343f;--hero2:#205d6c;--g1:#194351;--g2:#216172;--g3:#246d81;--shadow:0 6px 22px rgba(0,0,0,.35);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f161e;--panel:#16212c;--fg:#e6eff4;--muted:#93a6b5;--line:#283a48;--code:#13212b;--accent:#73c5cc;--c1:#6eb8c3;--c2:#73bdc5;--c3:#78c2c7;--c4:#7cc7c9;--c5:#81cbcb;--c6:#86cfcd;--c7:#8ad1cc;--c8:#8fd2c9;--lab:#73c5cc;--good:#5fcf9d;--bad:#e9877c;--note:#12212b;--noteline:#28414f;--hero1:#13343f;--hero2:#205d6c;--g1:#194351;--g2:#216172;--g3:#246d81;--shadow:0 6px 22px rgba(0,0,0,.35);color-scheme:dark}
 body{background:linear-gradient(180deg,color-mix(in srgb,var(--c8) 9%,var(--bg)) 0,var(--bg) 460px) no-repeat!important;background-color:var(--bg)!important}
 header.top{background:linear-gradient(120deg,var(--hero1),var(--hero2) 72%)!important;border-bottom:0!important;border-radius:0 0 22px 22px!important;margin-bottom:6px;box-shadow:0 10px 28px color-mix(in srgb,var(--g1) 22%,transparent)!important}
 header.top h1{color:#fff!important}
@@ -695,21 +695,21 @@ nav.tabs button[aria-selected="true"] i{background:#fff!important}
 </script>
 <style id="theme-palette-style">
 /* ===== Theme palette: gradient presets in the site brand colours ===== */
-:root[data-study-theme="sunset"]{--hero1:#421022;--hero2:#9b4c17;--g1:#4e1327;--g2:#8c4617;--g3:#a15c12;--c1:#571930;--c2:#671e34;--c3:#792032;--c4:#882e20;--c5:#96411d;--c6:#a05318;--c7:#9f5e14;--c8:#926116;--lab:#a05318;--accent:#a15c12;}
-@media (prefers-color-scheme:dark){:root[data-study-theme="sunset"]:not([data-theme="light"]){--c1:#f288b4;--c2:#f48baa;--c3:#f68e9f;--c4:#f89a8c;--c5:#f7a982;--c6:#f6b379;--c7:#f4c071;--c8:#f0c86a;--lab:#f6b379;--accent:#f4c071;}}
-:root[data-study-theme="sunset"][data-theme="dark"]{--c1:#f288b4;--c2:#f48baa;--c3:#f68e9f;--c4:#f89a8c;--c5:#f7a982;--c6:#f6b379;--c7:#f4c071;--c8:#f0c86a;--lab:#f6b379;--accent:#f4c071;}
-:root[data-study-theme="ocean"]{--hero1:#091e43;--hero2:#0d5391;--g1:#0c2750;--g2:#0d5687;--g3:#0f7a95;--c1:#0f2757;--c2:#113169;--c3:#133f7c;--c4:#114d8d;--c5:#0f5d99;--c6:#0e6fa0;--c7:#0f7799;--c8:#10798e;--lab:#0e6fa0;--accent:#0f7a95;}
-@media (prefers-color-scheme:dark){:root[data-study-theme="ocean"]:not([data-theme="light"]){--c1:#8bb9f9;--c2:#8bc0f9;--c3:#82c1f7;--c4:#79c4f6;--c5:#71cbf4;--c6:#69d2f2;--c7:#6adcf0;--c8:#63e4ee;--lab:#69d2f2;--accent:#6adcf0;}}
-:root[data-study-theme="ocean"][data-theme="dark"]{--c1:#8bb9f9;--c2:#8bc0f9;--c3:#82c1f7;--c4:#79c4f6;--c5:#71cbf4;--c6:#69d2f2;--c7:#6adcf0;--c8:#63e4ee;--lab:#69d2f2;--accent:#6adcf0;}
-:root[data-study-theme="emerald"]{--hero1:#073b2b;--hero2:#10754c;--g1:#094334;--g2:#11734f;--g3:#137c6b;--c1:#0b4637;--c2:#0e5842;--c3:#0f6649;--c4:#107550;--c5:#147b59;--c6:#187c65;--c7:#1a7f72;--c8:#197b76;--lab:#187c65;--accent:#137c6b;}
-@media (prefers-color-scheme:dark){:root[data-study-theme="emerald"]:not([data-theme="light"]){--c1:#8deccd;--c2:#8decc9;--c3:#83ecc2;--c4:#7aebc2;--c5:#74e7c8;--c6:#76e5d2;--c7:#78e3dc;--c8:#71e0e0;--lab:#76e5d2;--accent:#78e3dc;}}
-:root[data-study-theme="emerald"][data-theme="dark"]{--c1:#8deccd;--c2:#8decc9;--c3:#83ecc2;--c4:#7aebc2;--c5:#74e7c8;--c6:#76e5d2;--c7:#78e3dc;--c8:#71e0e0;--lab:#76e5d2;--accent:#78e3dc;}
-:root[data-study-theme="aurora"]{--hero1:#200c50;--hero2:#7f1ea9;--g1:#2b0f5c;--g2:#811e9f;--g3:#a52294;--c1:#2f1268;--c2:#41147b;--c3:#56178c;--c4:#6a199a;--c5:#811da5;--c6:#9921ab;--c7:#a923a5;--c8:#ab2691;--lab:#9921ab;--accent:#a52294;}
-@media (prefers-color-scheme:dark){:root[data-study-theme="aurora"]:not([data-theme="light"]){--c1:#bf9dfb;--c2:#c99dfb;--c3:#d099fa;--c4:#db96f8;--c5:#e992f7;--c6:#f58ef2;--c7:#f48bdf;--c8:#f28cd0;--lab:#f58ef2;--accent:#f48bdf;}}
-:root[data-study-theme="aurora"][data-theme="dark"]{--c1:#bf9dfb;--c2:#c99dfb;--c3:#d099fa;--c4:#db96f8;--c5:#e992f7;--c6:#f58ef2;--c7:#f48bdf;--c8:#f28cd0;--lab:#f58ef2;--accent:#f48bdf;}
-:root[data-study-theme="rose"]{--hero1:#50102e;--hero2:#9b2252;--g1:#591233;--g2:#92204a;--g3:#a72048;--c1:#62183b;--c2:#741b41;--c3:#861d47;--c4:#92204a;--c5:#9f234c;--c6:#a7254c;--c7:#a72548;--c8:#a72543;--lab:#a7254c;--accent:#a72048;}
-@media (prefers-color-scheme:dark){:root[data-study-theme="rose"]:not([data-theme="light"]){--c1:#fba2cf;--c2:#fb9dc6;--c3:#fb98bc;--c4:#f994b3;--c5:#f891a9;--c6:#f68d9f;--c7:#f58e99;--c8:#f79295;--lab:#f68d9f;--accent:#f58e99;}}
-:root[data-study-theme="rose"][data-theme="dark"]{--c1:#fba2cf;--c2:#fb9dc6;--c3:#fb98bc;--c4:#f994b3;--c5:#f891a9;--c6:#f68d9f;--c7:#f58e99;--c8:#f79295;--lab:#f68d9f;--accent:#f58e99;}
+:root[data-study-theme="sunset"]{--hero1:#461d2c;--hero2:#8a522d;--g1:#4f2130;--g2:#7e4d2c;--g3:#8e5e2a;--c1:#4d2333;--c2:#5b2a39;--c3:#6b2e3a;--c4:#773a31;--c5:#834930;--c6:#8a562e;--c7:#895d2a;--c8:#7e5d2a;--lab:#8a562e;--accent:#8a5b29;}
+@media (prefers-color-scheme:dark){:root[data-study-theme="sunset"]:not([data-theme="light"]){--c1:#dc89ab;--c2:#de8aa3;--c3:#e08c9a;--c4:#e2968a;--c5:#e0a384;--c6:#deab7e;--c7:#dcb479;--c8:#d7ba75;--lab:#deab7e;--accent:#dcb479;}}
+:root[data-study-theme="sunset"][data-theme="dark"]{--c1:#dc89ab;--c2:#de8aa3;--c3:#e08c9a;--c4:#e2968a;--c5:#e0a384;--c6:#deab7e;--c7:#dcb479;--c8:#d7ba75;--lab:#deab7e;--accent:#dcb479;}
+:root[data-study-theme="ocean"]{--hero1:#162847;--hero2:#245682;--g1:#1b3051;--g2:#22577a;--g3:#267285;--c1:#1b2b4b;--c2:#1f355b;--c3:#24426b;--c4:#254e79;--c5:#255a83;--c6:#256789;--c7:#256c83;--c8:#246c7a;--lab:#256789;--accent:#246d80;}
+@media (prefers-color-scheme:dark){:root[data-study-theme="ocean"]:not([data-theme="light"]){--c1:#8aafe3;--c2:#8ab5e3;--c3:#84b6e0;--c4:#7eb8de;--c5:#79bddc;--c6:#74c1d9;--c7:#75c9d7;--c8:#70ced5;--lab:#74c1d9;--accent:#75c9d7;}}
+:root[data-study-theme="ocean"][data-theme="dark"]{--c1:#8aafe3;--c2:#8ab5e3;--c3:#84b6e0;--c4:#7eb8de;--c5:#79bddc;--c6:#74c1d9;--c7:#75c9d7;--c8:#70ced5;--lab:#74c1d9;--accent:#75c9d7;}
+:root[data-study-theme="emerald"]{--hero1:#144133;--hero2:#236d4f;--g1:#16473a;--g2:#236b51;--g3:#267266;--c1:#143d32;--c2:#1a4c3d;--c3:#1d5844;--c4:#20654c;--c5:#246b53;--c6:#286c5c;--c7:#2a6f66;--c8:#296b68;--lab:#286c5c;--accent:#246b60;}
+@media (prefers-color-scheme:dark){:root[data-study-theme="emerald"]:not([data-theme="light"]){--c1:#8dd7bf;--c2:#8dd7bc;--c3:#86d7b6;--c4:#80d5b6;--c5:#7cd1ba;--c6:#7dcfc1;--c7:#7fcec9;--c8:#7acbcb;--lab:#7dcfc1;--accent:#7fcec9;}}
+:root[data-study-theme="emerald"][data-theme="dark"]{--c1:#8dd7bf;--c2:#8dd7bc;--c3:#86d7b6;--c4:#80d5b6;--c5:#7cd1ba;--c6:#7dcfc1;--c7:#7fcec9;--c8:#7acbcb;--lab:#7dcfc1;--accent:#7fcec9;}
+:root[data-study-theme="aurora"]{--hero1:#2b1b51;--hero2:#783595;--g1:#341f5a;--g2:#78348d;--g3:#923886;--c1:#33205a;--c2:#43246b;--c3:#552a79;--c4:#652e85;--c5:#77338f;--c6:#893795;--c7:#943891;--c8:#963b84;--lab:#893795;--accent:#903784;}
+@media (prefers-color-scheme:dark){:root[data-study-theme="aurora"]:not([data-theme="light"]){--c1:#b395e7;--c2:#bb95e7;--c3:#c293e5;--c4:#cb91e3;--c5:#d68fe2;--c6:#df8cdd;--c7:#de8acd;--c8:#dd8bc1;--lab:#df8cdd;--accent:#de8acd;}}
+:root[data-study-theme="aurora"][data-theme="dark"]{--c1:#b395e7;--c2:#bb95e7;--c3:#c293e5;--c4:#cb91e3;--c5:#d68fe2;--c6:#df8cdd;--c7:#de8acd;--c8:#dd8bc1;--lab:#df8cdd;--accent:#de8acd;}
+:root[data-study-theme="rose"]{--hero1:#511e36;--hero2:#8a3658;--g1:#58213a;--g2:#833451;--g3:#933652;--c1:#56243c;--c2:#662943;--c3:#752e4a;--c4:#80324f;--c5:#8b3753;--c6:#923a54;--c7:#923a52;--c8:#923a4e;--lab:#923a54;--accent:#913651;}
+@media (prefers-color-scheme:dark){:root[data-study-theme="rose"]:not([data-theme="light"]){--c1:#e798c0;--c2:#e795b9;--c3:#e692b1;--c4:#e490a9;--c5:#e38ea2;--c6:#e08b9a;--c7:#df8c95;--c8:#e28f91;--lab:#e08b9a;--accent:#df8c95;}}
+:root[data-study-theme="rose"][data-theme="dark"]{--c1:#e798c0;--c2:#e795b9;--c3:#e692b1;--c4:#e490a9;--c5:#e38ea2;--c6:#e08b9a;--c7:#df8c95;--c8:#e28f91;--lab:#e08b9a;--accent:#df8c95;}
 /* ===== Theme palette (left slide-out drawer) ===== */
 html.pal-open{overflow:hidden}
 body{padding-bottom:calc(54px + env(safe-area-inset-bottom,0px))}
@@ -1553,6 +1553,7 @@ html.study-reminder-open .totop{opacity:0!important;pointer-events:none!importan
 </style>
 
 
+<link rel="stylesheet" href="../study.css">
 </head>
 <body>
 
@@ -3015,25 +3016,11 @@ Privacy → Excessive data collection → Minimize data → Collection controls 
 
 </main>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script defer src="../vendor/d3.min.js"></script>
+<script src="../study.js" data-subject="human-rights"></script>
 <script>
 (function(){
-  /* ---------- tabs ---------- */
-  const tabs=[...document.querySelectorAll('nav.tabs button')];
-  const ids=tabs.map(t=>t.dataset.v);
-  function show(v){
-    if(!ids.includes(v)) v='ch1';
-    tabs.forEach(t=>t.setAttribute('aria-selected',t.dataset.v===v));
-    const at=tabs.find(t=>t.dataset.v===v); if(at&&at.scrollIntoView){try{at.scrollIntoView({block:'nearest',inline:'nearest'})}catch(e){}}
-    ids.forEach(id=>document.getElementById('v-'+id).hidden=(id!==v));
-    try{localStorage.setItem('netTab',v)}catch(e){}
-  }
-  tabs.forEach(t=>t.addEventListener('click',()=>{show(t.dataset.v);window.scrollTo({top:0})}));
-  let start=(location.hash||'').slice(1);
-  if(start==='notes') start='';
-  if(!start){try{start=localStorage.getItem('netTab')||''}catch(e){}}
-  show(start);
-
+  const tabs = Study.tabs;
 
   /* ---------- interactive mind maps (Obsidian-style graph) ---------- */
   let uid=0;
@@ -3056,7 +3043,7 @@ Privacy → Excessive data collection → Minimize data → Collection controls 
       });
       if(chips.length<2) b.querySelectorAll('table tr').forEach(tr=>{
         const td=tr.querySelector('td'); if(!td) return;
-        const x=(td.querySelector('b')||td).childNodes[0].textContent.trim(); if(!x||seen.has(x)||x.length>32||/^[0-9…]+$/.test(x)) return;
+        const x=(td.querySelector('b')||td).firstChild?.textContent.trim(); if(!x||seen.has(x)||x.length>32||/^[0-9…]+$/.test(x)) return;
         seen.add(x); chips.push([x,idOf(tr)]);
       });
       return {h:(b.querySelector('h3 .h3t')||b.querySelector('h3')).textContent.trim(),id:idOf(b),hard:!!b.querySelector('.watchrow.hard'),chips:chips.slice(0,7)};
@@ -3139,37 +3126,7 @@ Privacy → Excessive data collection → Minimize data → Collection controls 
 (function(){
   /* ---------- quiz ---------- */
   const Q=[[1,"Human rights are best described as…",["fundamental rights and freedoms inherent to every person, grounded in dignity and equality","rules that apply only to online activity","privileges granted by technology companies","rights granted only to citizens of a particular state"],0,"حقوق الإنسان أصيلة لكل إنسان، أصلها الكرامة والمساواة."],[1,"Digital rights are…",["a separate set of rights that replaces human rights online","the application and protection of existing human rights in digital environments","only the right to access the internet","laws that apply only to governments"],1,"الحقوق الرقمية تطبيق لحقوق الإنسان في البيئة الرقمية، مش نوع منفصل."],[1,"Which of the following is NOT one of the six key characteristics of human rights?",["Universality","Non-discrimination","Profitability","Human dignity"],2,"الخصائص الست: universality, equality, non-discrimination, dignity, freedom, privacy."],[1,"Which article of the UDHR protects privacy?",["Article 1","Article 19","Article 26","Article 12"],3,"المادة 12 خصوصية، 19 تعبير، 26 تعليم، 1 كرامة ومساواة."],[1,"True or False: A system can be legal and technically impressive and still be unethical or harmful.",["True","False"],0,"الالتزام القانوني ضروري بس مش كفاية؛ ممكن حاجة قانونية وبرضه غير أخلاقية."],[1,"“What is legally permitted or prohibited?” is the central question of…",["Law","Ethics","Personal morality","Professional ethics"],0,"القانون يسأل: مسموح ولا ممنوع؟ والأخلاق تسأل: المفروض نعمل إيه؟"],[1,"Fill in the blank: The ethical principle that requires people to make informed decisions, and is weakened by dark patterns and hidden settings, is ____.",["beneficence","autonomy","justice","transparency"],1,"احترام الاستقلالية: قرار واعي من غير تلاعب أو إعدادات مخفية."],[1,"Which principle requires avoiding or reducing foreseeable harm?",["Beneficence","Transparency","Non-maleficence","Accountability"],2,"عدم الإضرار = نتجنب الضرر المحتمل."],[1,"Transparency in computing means…",["publishing every line of source code","keeping the system's operation secret from users","explaining the system only to developers","giving appropriate, understandable information about the system and its operation"],3,"الشفافية معلومات مفهومة ومناسبة للجمهور، مش بالضرورة نشر الكود كله."],[1,"A socio-technical system includes…",["people, data, algorithms, organizations, rules, infrastructure, and social context","only code and algorithms","only hardware and networks","data and models only"],0,"النظام Socio-technical فيه ناس وبيانات وخوارزميات ومؤسسات وقواعد وسياق اجتماعي."],[1,"Fill in the blank: Converting a principle such as privacy into data minimization, access controls, and encryption is an example of moving from values to technical ____.",["advertisements","requirements","opinions","excuses"],1,"المبادئ لازم تتحول لمتطلبات وتقنيات قابلة للقياس."],[1,"Privacy by design means…",["adding privacy protections only after a breach","letting users opt out of all security","building privacy into the architecture from the start","collecting all data in case it is useful later"],2,"الخصوصية تتخطط من أول تصميم النظام مش تتضاف في الآخر."],[1,"Which international instrument is a legally binding treaty for States Parties that protects privacy in Article 17 and expression in Article 19?",["UDHR","UNESCO AI Ethics Recommendation","NIST AI RMF","ICCPR"],3,"العهد الدولي ICCPR معاهدة ملزمة: مادة 17 خصوصية ومادة 19 تعبير."],[1,"True or False: UNESCO's 2021 AI Ethics recommendation and NIST AI RMF 1.0 are legally binding treaties.",["True","False"],1,"يونسكو توصية وNIST إطار تطوعي؛ مش معاهدات ملزمة."],[1,"ISO/IEC 42001:2023 provides requirements for…",["an AI management system (AIMS) inside an organization","a programming language","a data-protection law only for Egypt","a license for open-source software"],0,"ISO/IEC 42001 مواصفة لنظام إدارة الـ AI: تأسيس وتطبيق وصيانة وتحسين مستمر."],[1,"In the AI decision pathway Data → Preprocessing → Model training → Prediction → Decision → Human impact, when should human-rights questions be asked?",["Only at the data stage","At every stage","Only after deployment","Only by lawyers at the end"],1,"أسئلة حقوق الإنسان بتظهر في كل مرحلة من مسار القرار."],[2,"Which statement best distinguishes privacy from confidentiality?",["Privacy is the duty to protect entrusted information; confidentiality is the person's right over their information","They are exactly the same thing","Privacy is the person's right to control and protect personal information; confidentiality is the duty to protect information entrusted to you","Confidentiality applies only to governments"],2,"الخصوصية حق الشخص، والسرية واجبك تحمي المعلومات المسلّمة ليك."],[2,"A weather app asks for contacts, microphone, and browsing history. This is an example of…",["data minimization","anonymization","audit logging","excessive data collection"],3,"جمع بيانات أكتر من اللازم لمجرد إنها سهلة."],[2,"Using educational data to build commercial behavioral profiles is an example of…",["secondary use","encryption","authentication","load balancing"],0,"استخدام ثانوي: بيانات اتجمعت لغرض تستخدم لغرض تاني غير متوافق."],[2,"Inferring interests or risk indicators that users never directly supplied is called…",["audit logging","data inference","pseudonymization","data minimization"],1,"استنتاج: النظام يستنتج حاجات عنك إنت مديتهاش."],[2,"Fill in the blank: Combining an apparently anonymous dataset with other data to identify people is called ____.",["pseudonymization","hashing","re-identification","mirroring"],2,"إعادة التعريف: داتا شكلها مجهولة تتوصل بغيرها فيبان صاحبها."],[2,"Collecting only what is necessary for a defined purpose is the principle of…",["storage limitation","accuracy","transparency","data minimization"],3,"تقليل البيانات: اللي محتاجه بس."],[2,"Which of the following is NOT a category of sensitive personal data listed in the chapter?",["Public library opening hours","Health data","Biometric data","Religious beliefs"],0,"الحساسة: صحة، جينات، بيومتري، مالي، دين، سياسة، سوابق، أطفال."],[2,"True or False: A secure system with strong encryption can still have poor privacy practices.",["True","False"],0,"نظام آمن ممكن يكون سيئ الخصوصية: مشفّر تمامًا بس بيجمع بيانات أكتر من اللازم."],[2,"GDPR Article 5 sets out…",["the definition of personal data","data-protection principles such as purpose limitation, minimization, and accuracy","rules for software licensing","the structure of the Egyptian PDPC"],1,"مادة 5 هي مبادئ حماية البيانات؛ مادة 4 تعريف البيانات الشخصية."],[2,"The GDPR article that defines personal data broadly is…",["Article 5","Article 12","Article 4","Article 17"],2,"مادة 4 تعريف البيانات الشخصية."],[2,"Egypt's main law for protecting electronically processed personal data is…",["Law No. 816 of 2025","the GDPR","Law No. 108","Law No. 151 of 2020"],3,"قانون 151 لسنة 2020 هو الإطار الأساسي."],[2,"The Egyptian Executive Regulations No. 816 of 2025 were published on 1 November 2025, entered into force the next day, and allow…",["a one-year compliance period","no compliance period","a five-year compliance period","a 30-day compliance period"],0,"فترة توفيق أوضاع سنة من تاريخ النفاذ."],[2,"The competent Egyptian authority for personal-data protection is…",["NIST","the PDPC (Personal Data Protection Center)","the WTO","ISO"],1,"مركز حماية البيانات الشخصية PDPC هو الجهة المختصة."],[2,"True or False: MFA can be satisfied by using two different passwords.",["True","False"],1,"MFA لازم يجمع نوعين مختلفين من العوامل، مش باسوردين."],[2,"Fill in the blank: Replacing a student's name and ID with an artificial code while keeping a separately protected way to recover the identity is called ____.",["anonymization","encryption","pseudonymization","authorization"],2,"الاسم المستعار: استبدال الهوية برمز مع إمكانية الرجوع للشخص من بيانات منفصلة محمية."],[2,"Which order represents the identity process?",["Authentication → Identification → Authorization → Access → Logging","Authorization → Authentication → Identification → Logging → Access","Identification → Authorization → Authentication → Logging → Access","Identification → Authentication → Authorization → Access → Logging"],3,"تعريف ← تصديق ← تفويض ← وصول ← تسجيل."],[3,"Algorithmic bias is…",["a systematic pattern in outputs that creates unjustified disadvantage or unequal treatment for particular groups","any single wrong prediction","always identical to discrimination","a hardware failure"],0,"التحيز الخوارزمي نمط منظم في النتائج، مش خطأ فردي."],[3,"Fill in the blank: In fairness metrics, TPR equals TP / (TP + ____).",["FP","FN","TN","total"],1,"TPR = TP / (TP + FN)."],[3,"Fill in the blank: FPR equals FP / (FP + ____).",["TP","FN","TN","total"],2,"FPR = FP / (FP + TN)."],[3,"Which fairness measure asks whether the proportion of positive outcomes is similar across groups?",["Equal opportunity","Equalized odds","Precision","Demographic parity"],3,"التكافؤ الديموغرافي: نسبة النتايج الإيجابية متساوية بين المجموعات."],[3,"“Equal opportunity” compares which quantity across groups?",["TPR (recall)","FPR","positive rate","precision"],0,"تكافؤ الفرص = TPR متساوي بين المجموعات."],[3,"Equalized odds requires similarity across groups in…",["TPR only","both TPR and FPR","FPR only","accuracy only"],1,"تكافؤ الاحتمالات = TPR و FPR مع بعض."],[3,"Precision is defined as…",["TP / (TP + FN)","FP / (FP + TN)","TP / (TP + FP)","(TP + FP) / total"],2,"Precision = TP / (TP + FP)."],[3,"Using healthcare spending as a proxy for medical need is an example of…",["selection bias","deployment bias","label bias","measurement bias"],3,"تحيز القياس: المتغير بيقيس المفهوم بشكل غير دقيق."],[3,"Training a facial analysis model on data from only one population is an example of…",["representation bias","historical bias","evaluation bias","deployment bias"],0,"تحيز التمثيل: مجموعات ناقصة في بيانات التطوير أو التقييم."],[3,"A decision-support tool that ends up being used as an automatic decision-maker is an example of…",["label bias","deployment bias","selection bias","measurement bias"],1,"تحيز النشر: استخدام النظام في سياق مختلف عن اللي اتصمم واتتحقق له."],[3,"In the book's example, Group A has TPR 90% and FPR 10%, while Group B has TPR 70% and FPR 10%. What is the correct interpretation?",["Both groups are treated equally because FPR is equal","Group A has more false alarms","Group B misses more genuine positive cases even though FPR is equal","The model is fair because overall accuracy is high"],2,"FPR متساوي، لكن B بتفوّت حالات إيجابية حقيقية أكتر."],[3,"True or False: A model that is 90% accurate overall can still hide large performance gaps for a small group.",["True","False"],0,"الدقة الكلية ممكن تخفي فروق كبيرة لمجموعة صغيرة؛ المجموعة الكبيرة بتسيطر على الرقم."],[3,"True or False: Every difference in outcomes between groups proves discrimination.",["True","False"],1,"الفرق مؤشر للتحقيق مش إثبات؛ لازم نشوف هل له مبرر حقيقي ومناسب."],[3,"Adjusting the training data before training (for example, improving representation or reweighting) is called…",["in-processing mitigation","post-processing mitigation","deployment monitoring","pre-processing mitigation"],3,"ما قبل التدريب = pre-processing."],[3,"Which statement about fairness metrics is correct?",["They can conflict with each other, and group averages can hide differences within groups","They replace human-rights analysis","They only need to be checked once at deployment","They make bias impossible"],0,"المقاييس ممكن تتعارض، والمتوسطات تخفي الفروق جوه المجموعة، ومش بديل عن تحليل حقوق الإنسان."],[3,"Which step comes FIRST when measuring bias?",["Compare group-level outcomes","Define the intended purpose and who is affected","Monitor after deployment","Select metrics"],1,"أول خطوة: تحديد الغرض والمستخدمين والمتأثرين."],[4,"Which set names the three principles for responsible AI use in Chapter 4?",["Encryption, hashing, and backups","Speed, accuracy, and profit","Transparency, accountability, and human oversight","Consent, cookies, and terms"],2,"الشفافية + المساءلة + الإشراف البشري."],[4,"Transparency in AI means…",["publishing the full source code","revealing all personal data used in training","hiding system errors from users","providing appropriate, meaningful information about the system, its purpose, operation, limitations, and use"],3,"معلومات مناسبة ومفهومة عن النظام وغرضه وحدوده واستخدامه."],[4,"Which of the following is NOT one of the six dimensions of transparency?",["Profit margin","Purpose","Data","Model"],0,"الأبعاد: purpose, data, model, decision, process, responsibility."],[4,"True or False: Publishing source code by itself does not necessarily explain a particular decision.",["True","False"],0,"نشر الكود لوحده مش شرح للقرار؛ ممكن نحتاج الداتا والتصميم والعتبات والسياق."],[4,"Interpretability differs from explainability because interpretability focuses on…",["who is legally liable for an error","how readily a person can understand the model's internal logic","the number of training records","the cost of deployment"],1,"القابلية للفهم = سهولة فهم المنطق الداخلي للموديل."],[4,"True or False: An explanation proves that the prediction is correct and the decision is fair.",["True","False"],1,"التفسير مش دليل صحة أو عدالة؛ ومش علاج لوحده."],[4,"Which XAI approach explains factors associated with one specific prediction?",["Global explanation","Rule-based explanation","Local explanation","Feature deletion"],2,"الشرح المحلي يخص حالة فردية واحدة."],[4,"Fill in the blank: Excessive trust in automated recommendations instead of independent judgment is called ____ bias.",["confirmation","selection","anchoring","automation"],3,"Automation bias = ثقة زايدة في النظام."],[4,"Which is a safeguard against automation bias?",["Training reviewers on model limits, giving them evidence and the authority to disagree, and auditing agreement patterns","Requiring reviewers to approve hundreds of cases per hour","Removing all documentation","Punishing staff who challenge the model"],0,"تدريب وأدلة ووقت وسلطة اعتراض وتوثيق وتدقيق؛ وممنوع معاقبة اللي يعترض."],[4,"Human-in-the-loop means…",["a human supervises operation and may intervene","a human must review or approve a specified decision before it is finalized","humans have no role in the process","the system decides automatically without review"],1,"In-the-loop: بشر لازم يوافق قبل ما القرار يتم."],[4,"Human-on-the-loop means…",["a human must approve every decision before it is final","a human only sets the budget","a human supervises operation and can intervene when necessary","no human is involved"],2,"On-the-loop: بشر يراقب ويقدر يتدخل."],[4,"Which oversight level keeps broader authority over purpose, deployment, and continuation?",["Human-in-the-loop","Human-on-the-loop","Fully automated","Human-in-command"],3,"In-command: سلطة أعلى على الغرض والنشر والاستمرار."],[4,"Fill in the blank: Fixing inaccurate or incomplete information is called ____, while a defined route to challenge a decision, often before a different reviewer, is an appeal.",["correction","review","monitoring","escalation"],0,"التصحيح يصلّح المعلومة، والمراجعة تفحص القرار، والاستئناف طريق رسمي للاعتراض."],[4,"Accountability differs from legal liability because…",["they are exactly the same","accountability is the obligation to explain, justify, review, and address consequences, while legal liability depends on the applicable legal framework","legal liability applies only to developers","accountability only applies to courts"],1,"المساءلة التزام بالشرح والمراجعة ومعالجة النتايج؛ المسؤولية القانونية تحددها القواعد والوقائع."],[4,"In a high-likelihood, high-severity cell of the risk matrix, the general response is to…",["document and monitor only","ignore the risk","prioritize mitigation and consider restricting or suspending deployment","transfer all responsibility to users"],2,"محتمل عالي وشدة عالية: أولوية للتخفيف وتفكير في تقييد أو إيقاف النشر."],[4,"Which of the following is a requirement for meaningful human review?",["No access to evidence","Unrealistic time pressure","A rule that reviewers must always agree with the model","Authority to disagree and enough time to examine the evidence"],3,"المراجعة المفيدة: تدريب، أدلة، وقت، سلطة اعتراض، توثيق، وتصعيد."],[5,"Digital surveillance is…",["the collection, analysis, or use of digital information to observe, identify, track, or assess individuals and groups","only CCTV in banks","a type of software license","a method for encrypting data"],0,"المراقبة الرقمية: جمع أو تحليل أو استخدام معلومات رقمية لمراقبة أو تعريف أو تتبع أو تقييم."],[5,"Which of the following is NOT one of the six surveillance types in the chapter?",["Biometric surveillance","Predictive licensing","Behavioral surveillance","Workplace surveillance"],1,"الأنواع: video, biometric, location, online, workplace, behavioral."],[5,"Fill in the blank: Facial verification (1:1) asks whether a person is who they claim to be, while facial ____ (1:N) searches records to determine who a person is.",["detection","preprocessing","identification","encryption"],2,"1:1 تحقق، 1:N تعريف وسط السجلات."],[5,"In the facial recognition pipeline, what comes immediately after feature extraction?",["Threshold decision","Image capture","Human review","Comparison with stored representations"],3,"بعد استخراج التمثيل الرقمي (embedding) بتيجي المقارنة بالتمثيلات المخزنة."],[5,"True or False: A high similarity score is not by itself proof of a person's identity.",["True","False"],0,"درجة التشابه مش إثبات هوية؛ الجودة والتصميم والعتبة والداتابيز كلها بتأثر."],[5,"Which facial recognition application raises broader privacy concerns because people may be identified without actively presenting themselves?",["1:N identification","1:1 verification","unlocking your own phone","checking your own ID card"],0,"1:N تعرّف أشخاص من غير ما يقدموا نفسهم بنفسهم."],[5,"Fill in the blank: Using facial data collected for access control later for employee behavioral monitoring is an example of ____ creep.",["feature","function","scope","license"],1,"Function creep: بيانات لغرض تتحول لغرض تاني بدون تقييم أو إذن."],[5,"True or False: If a biometric template is compromised, a person can easily replace their face like a password.",["True","False"],1,"البيومتري مش زي الباسورد؛ لو اتسرب مينفعش “يتغير”، والقالب الحساس محتاج حماية شديدة."],[5,"A system reports a match when the two people are actually different. This is a…",["false negative","true positive","false positive","threshold"],2,"إيجابي كاذب: تطابق مش حقيقي."],[5,"A surveillance system fails to recognize a genuine match. This is a…",["false positive","true positive","true negative","false negative"],3,"سلبي كاذب: فوّت تطابق حقيقي."],[5,"In access control, a false positive may…",["admit an unauthorized person","deny an authorized person entry","improve privacy","eliminate bias"],0,"في التحكم بالدخول: إيجابي كاذب ممكن يدخّل شخص غير مصرح له."],[5,"The “chilling effect” of surveillance means…",["cameras overheating","people avoid lawful expression or participation because they fear being watched or recorded","data being encrypted","faster identification"],1,"الناس تمتنع عن تعبير أو تجمع قانوني خوفًا من المراقبة أو التسجيل."],[5,"Fill in the blank: The ____ test asks whether a surveillance measure is genuinely needed for a legitimate objective and whether a less intrusive method could achieve it.",["proportionality","transparency","necessity","accuracy"],2,"الضرورة: هل الإجراء لازم فعلًا ومفيش بديل أقل تدخلًا؟"],[5,"Which rule is correct?",["More intrusive systems need weaker justification","Surveillance is always justified if the technology exists","Proportionality ignores the number of people affected","The more intrusive the system and the more serious its consequences, the stronger the justification and safeguards should be"],3,"كل ما النظام أكتر تدخلًا ونتايجه أخطر، كل ما المبرر والضمانات لازم يكونوا أقوى."],[5,"Which UDHR article protects privacy?",["Article 12","Article 19","Article 20","Article 26"],0,"مادة 12 خصوصية (والعهد الدولي مادة 17)."],[5,"A possible facial match in an investigation should be treated as…",["conclusive proof of guilt","an investigative lead that requires verification and human review","a reason for automatic punishment","grounds to ignore retention rules"],1,"التطابق المحتمل خيط تحقيق مش إثبات نهائي."],[6,"Which UDHR article recognizes freedom of opinion and expression?",["Article 12","Article 17","Article 19","Article 26"],2,"المادة 19 حرية الرأي والتعبير."],[6,"Under ICCPR Article 19, restrictions on expression are permitted only when they satisfy…",["profit, popularity, and speed","a majority vote of platforms","prior government approval","legality, a legitimate purpose, and necessity and proportionality"],3,"المشروعية + الغرض المشروع + الضرورة والتناسب."],[6,"Fill in the blank: False or inaccurate information spread without intent to deceive is called ____, while deliberately spreading false information to deceive is disinformation.",["misinformation","malware","misinterpretation","satire"],0,"المعلومات الغلط مش لازم نية خداع؛ التضليل متعمد."],[6,"Which category describes repeated or targeted abusive behavior toward a person or group?",["Threat","Harassment","Parody","Satire"],1,"المضايقة: سلوك مسيء متكرر أو موجه."],[6,"A student quotes offensive language in a research paper to analyze hate speech. What should moderation consider?",["Nothing; words are always judged in isolation","Only the isolated words","Context, meaning, and educational purpose","The length of the paper"],2,"الاقتباس للتحليل التعليمي مش زي الترويج للكراهية."],[6,"True or False: Removing content without considering context can silence legitimate expression and interfere with education.",["True","False"],0,"الحذف بدون سياق ممكن يعطل تعليم مشروع ويسكت تعبير."],[6,"Hybrid moderation combines…",["only humans reviewing all content","only automated filters with no humans","only user reports","AI flagging potential violations with human review of selected cases"],3,"الهجين: AI يرشّح وبشر يراجعوا الحالات المختارة."],[6,"Which approach to moderation reflects community context but can be inconsistent or pressured by group bias?",["Community-based moderation","Automated moderation","User reporting","Encryption"],0,"المجتمعي ممكن يكون غير متسق أو تحت ضغط المجموعة."],[6,"In content moderation, a false positive means…",["harmful content stays online","legitimate content is incorrectly flagged as harmful","the system runs too quickly","a user appeals successfully"],1,"إيجابي كاذب = محتوى مشروع يتصنف مخالف."],[6,"In content moderation, a false negative means…",["legitimate content is removed","a human reviewer agrees with the AI","harmful content is incorrectly allowed to remain online","a platform publishes a transparency report"],2,"سلبي كاذب = محتوى ضار يفضل متاح."],[6,"Which is a source of algorithmic bias in moderation?",["Clear public rules","An appeals process","Publishing transparency reports","Training data that underrepresent some languages or dialects"],3,"تمثيل ناقص للغات واللهجات، وقواعد على افتراضات مش مناسبة لكل الثقافات."],[6,"Fill in the blank: The term ____ describes suppression or restriction of expression, and its legal implications depend on the circumstances and who is acting.",["censorship","licensing","encryption","caching"],0,"الرقابة: كتم أو تقييد التعبير؛ معناها يختلف حسب الظروف."],[6,"True or False: A platform saying its AI “is operating as designed” is a sufficient answer to complaints about unfair removals.",["True","False"],1,"استخدام الـ AI مش عذر للتهرب من المسؤولية."],[6,"The first step of the 7-step appeal process is…",["Review by a qualified reviewer","Notification to the user about the action taken","Correction","Monitoring repeated errors"],1,"أول خطوة: إشعار المستخدم بالإجراء."],[6,"Which sequence is the appeal process in the chapter?",["Appeal → Notify → Correct → Explain → Decide → Monitor → Review","Explain → Appeal → Notify → Decide → Review → Monitor → Correct","Notify → Explain → Appeal → Review → Decide → Correct → Monitor","Monitor → Review → Decide → Appeal → Explain → Correct → Notify"],2,"إشعار ← توضيح ← استئناف ← مراجعة ← قرار ← تصحيح ← متابعة."],[6,"Fair content moderation aims for…",["identical treatment of every item regardless of context","maximum removal of controversial content","no transparency about policies","clear rules, consistent treatment of comparable cases, context-sensitive evaluation, proportionate responses, and accessible appeals"],3,"العدالة مش معاملة متطابقة حرفيًا؛ الفروق لازم تكون مبررة ومطبقة باستمرار."],[7,"The CIA triad stands for…",["Confidentiality, Integrity, Availability","Control, Integrity, Access","Confidentiality, Identity, Authorization","Compliance, Inspection, Auditing"],0,"السرية والسلامة والإتاحة."],[7,"Preventing unauthorized changes to examination results is an example of protecting…",["confidentiality","integrity","availability","anonymity"],1,"السلامة: منع التعديل غير المصرح."],[7,"Fill in the blank: The ethical principle requiring testing to stay within permission granted by the system owner or an authorized party is ____.",["competence","availability","authorization","masking"],2,"التصريح: الاختبار في حدود الإذن."],[7,"True or False: Discovering a vulnerability on a website does not authorize a researcher to access other users' private records.",["True","False"],0,"اكتشاف الثغرة مش تصريح بدخول حسابات أو سجلات الغير."],[7,"True or False: Good intentions alone make unauthorized access ethical and lawful.",["True","False"],1,"النية الحسنة لوحدها مش مبرر للدخول غير المصرح."],[7,"Which document defines the scope, methods, time window, data restrictions, and stop conditions before a penetration test?",["Source code license","Incident response plan","Privacy policy","Rules of Engagement (RoE)"],3,"قواعد المشاركة RoE بتتفق قبل الاختبار."],[7,"A weakness in software, hardware, or configuration that could be exploited is a…",["vulnerability","threat","risk","control"],0,"الثغرة ضعف ممكن يُستغل."],[7,"A potential cause of harm, such as an attacker attempting to exploit a server, is a…",["vulnerability","threat","patch","backup"],1,"التهديد سبب محتمل للضرر."],[7,"Fill in the blank: In risk terms, ____ is the potential for harm considering both likelihood and impact.",["scope","disclosure","risk","logging"],2,"الخطر = احتمال الضرر مع الأثر."],[7,"Coordinated Vulnerability Disclosure (CVD) involves…",["publishing full technical details immediately","selling the vulnerability to the highest bidder","ignoring the affected organization","communication and coordination between the finder, the affected organization, and other relevant parties to resolve the issue and manage disclosure"],3,"الـ CVD تنسيق بين المكتشف والمؤسسة والأطراف المعنية."],[7,"A bug bounty program…",["invites researchers to report eligible vulnerabilities under published rules and scope, which must still be followed","grants unlimited permission to test any system of the company","requires public disclosure before reporting","applies to all companies automatically"],0,"مش إذن مفتوح؛ لازم الالتزام بالنطاق والشروط المعلنة."],[7,"In responsible disclosure, the first ethical step after discovering a potential weakness is to…",["access other users' records to measure impact","validate it safely using the least intrusive permitted method","post screenshots publicly","share credentials in a public chat"],1,"تأكد بأقل طريقة تدخلًا مسموحة قبل أي حاجة."],[7,"Fill in the blank: The incident-response phase that limits further harm while preserving necessary evidence is called ____.",["eradication","recovery","containment","preparation"],2,"الاحتواء: تحديد الضرر مع الحفاظ على الأدلة اللازمة."],[7,"Which is the correct order of the six incident-response phases?",["Detection → Preparation → Recovery → Containment → Eradication → Lessons learned","Containment → Preparation → Detection → Recovery → Eradication → Lessons learned","Preparation → Containment → Detection → Eradication → Recovery → Lessons learned","Preparation → Detection and analysis → Containment → Eradication → Recovery → Lessons learned"],3,"تحضير ← كشف وتحليل ← احتواء ← استئصال ← استعادة ← دروس مستفادة."],[7,"During an incident investigation involving a student database, staff should…",["use a restricted incident-management system and access only information necessary for the investigation","email full student records to all staff","delete all logs immediately","post findings in a public chat"],0,"أقل معلومات لازمة، صلاحيات محصورة، وأدلة محفوظة صح."],[7,"In the university-website case, the student should…",["access records of many students to prove the flaw","stop before accessing other students' records, collect only minimal safe evidence, and report privately through an official channel","publish the flaw immediately with other students' names","ask classmates for their passwords"],1,"يوقف قبل سجلات غيره، يحفظ أقل دليل بأمان، ويبلّغ بشكل خاص عبر قناة رسمية."],[8,"Which form of intellectual property protects qualifying original expression such as source code and documentation?",["Patent","Trademark","Copyright","Trade secret"],2,"حقوق النشر تحمي التعبير الأصلي."],[8,"A software company's brand name and logo are protected mainly by…",["copyright","patent","trade secret","trademark"],3,"العلامة التجارية تميز المنتج أو الخدمة عن مصدر معين."],[8,"Fill in the blank: A ____ protects qualifying confidential business information, such as a secret algorithm.",["trade secret","patent","trademark","copyright"],0,"السر التجاري يحمي المعلومات التجارية السرية المؤهلة."],[8,"True or False: Copyright protects the general idea behind an app, not the specific expression of it.",["True","False"],1,"حقوق النشر تحمي التعبير عن الفكرة مش الفكرة نفسها."],[8,"True or False: Buying or using software does not transfer its copyright to the user.",["True","False"],0,"الاستخدام مش ملكية؛ الترخيص يمنح صلاحيات وال حقوق النشر تفضل لصاحبها."],[8,"Attributing the source of copied material…",["automatically makes the use lawful","does not by itself make an unauthorized use lawful","removes all license obligations","replaces the need for permission"],1,"الإسناد لوحده مش تصريح استخدام."],[8,"True or False: Educational use is not a blanket exception that permits every copying and distribution.",["True","False"],0,"الغرض التعليمي مش استثناء شامل؛ الاستثناءات تختلف حسب القانون."],[8,"Which statement about open-source software is correct?",["It has no copyright and no license conditions","It can never be used in commercial projects","It is distributed under a license granting specified rights to access, use, modify, and redistribute, often with conditions such as attribution or source disclosure","It is always free of charge"],2,"مفتوح المصدر مش “بدون حقوق”؛ الترخيص هو اللي يحدد الحقوق والشروط."],[8,"Which software type is generally free of purchase price but may still restrict modification and redistribution?",["Open-source software","Copyleft software","Proprietary enterprise software","Freeware"],3,"Freeware مجاني السعر بس ممكن يقيّد التعديل وإعادة التوزيع."],[8,"Fill in the blank: Licenses such as MIT and Apache 2.0, which allow broad reuse and modification with conditions such as preserving notices, are called ____ licenses.",["permissive","copyleft","proprietary","trial"],0,"Permissive: MIT و Apache 2.0."],[8,"GPL is an example of a copyleft license, which…",["forbids any redistribution","uses copyright permissions and conditions to preserve freedoms, and may impose source-code or licensing obligations when covered modified or combined software is distributed","has no requirements at all","is the same as freeware"],1,"Copyleft بيستخدم حقوق النشر وشروطها للحفاظ على الحريات؛ ممكن يفرض التزامات كود مصدر أو ترخيص عند التوزيع."],[8,"Plagiarism differs from copyright infringement because plagiarism concerns…",["violating a registered patent","breaking a server","attribution and representing authorship as one's own","collecting personal data"],2,"الانتحال عن الإسناد ونسبة العمل، وانتهاك حقوق النشر عن تجاوز الحقوق المحمية قانونًا."],[8,"Fill in the blank: Presenting another person's words, ideas, or code as one's own without appropriate acknowledgment is called ____.",["attribution","permissive licensing","patenting","plagiarism"],3,"الانتحال: تقديم عمل الغير كأنه عملك بدون إسناد."],[8,"Which is a legitimate concern about AI-generated code?",["It may contain vulnerabilities, wrong logic, or resemble protected third-party code with license obligations","It is always original and secure","It removes the student's responsibility for the final work","It cannot be tested"],0,"كود الـ AI ممكن يكون فيه ثغرات أو منطق غلط أو تشابه مع مواد محمية."],[8,"True or False: Using an AI tool removes the developer's responsibility for testing, licensing, and the final software.",["True","False"],1,"المسؤول عن البرنامج النهائي يفضل مسؤول حتى لو استخدم AI."],[8,"In the 9-step responsible AI content workflow, what comes immediately after “Generate” within approved boundaries?",["Approve and publish","Review accuracy and originality","Monitor","Define purpose"],1,"بعد التوليد: مراجعة الدقة والأصالة، وبعدها فحص الحقوق والتراخيص."]];
-  const list=document.getElementById('qList'), score=document.getElementById('qScore');
-  let filter='all', done={};
-  function render(){
-    const items=Q.map((q,i)=>({q,i})).filter(o=>filter==='all'||String(o.q[0])===filter);
-    list.innerHTML=items.map(({q,i},n)=>'<div class="q" data-i="'+i+'"><p>'+(n+1)+'. <span class="pill">Ch'+q[0]+'</span> <span class="pill">'+(/^True or False/.test(q[1])?'True/False':/____/.test(q[1])?'Fill in':/^What is printed/.test(q[1])?'Output':'MCQ')+'</span> '+q[1]+'</p><div class="opts">'+
-      q[2].map((o,j)=>'<button type="button" data-j="'+j+'">'+o+'</button>').join('')+'</div><div class="why note" hidden></div></div>').join('');
-    list.querySelectorAll('.q').forEach(el=>{const i=+el.dataset.i; if(done[i]!==undefined) mark(el,i,done[i])});
-    upd();
-  }
-  function mark(el,i,j){
-    const q=Q[i], bs=el.querySelectorAll('.opts button');
-    bs.forEach((b,k)=>{b.disabled=true; if(k===q[3]) b.classList.add('right'); else if(k===j) b.classList.add('wrong')});
-    const w=el.querySelector('.why'); w.hidden=false;
-    w.innerHTML=(j===q[3]?'<b>صح ✓</b> ':'<b>غلط ✗</b> الإجابة: <span dir="ltr">'+q[2][q[3]]+'</span>. ')+q[4];
-  }
-  function upd(){
-    const ks=Object.keys(done).filter(i=>filter==='all'||String(Q[i][0])===filter);
-    const ok=ks.filter(i=>done[i]===Q[i][3]).length;
-    const tot=Q.filter(q=>filter==='all'||String(q[0])===filter).length;
-    score.textContent='Score: '+ok+' / '+ks.length+' answered · '+tot+' questions';
-  }
-  list.addEventListener('click',e=>{
-    const b=e.target.closest('.opts button'); if(!b||b.disabled) return;
-    const el=b.closest('.q'), i=+el.dataset.i, j=+b.dataset.j; done[i]=j; mark(el,i,j); upd();
-  });
-  document.getElementById('qFilters').addEventListener('click',e=>{
-    const b=e.target.closest('button'); if(!b) return; filter=b.dataset.f;
-    document.querySelectorAll('#qFilters button').forEach(x=>x.setAttribute('aria-pressed',x===b)); render();
-  });
-  document.getElementById('qReset').addEventListener('click',()=>{done={};render()});
-  render();
+  Study.quiz(Q);
 })();
 </script>
 <script>
@@ -3355,13 +3312,13 @@ Privacy → Excessive data collection → Minimize data → Collection controls 
     const b=e.target.closest('button'); if(!b) return;
     fCh=b.dataset.c;
     document.querySelectorAll('#pbChFilters button').forEach(x=>x.setAttribute('aria-pressed',x===b));
-    applyFilter(); upd();
+    applyFilter(); upd(); document.dispatchEvent(new Event('bankfilter'));
   });
   document.getElementById('pbTypeFilters').addEventListener('click',e=>{
     const b=e.target.closest('button'); if(!b) return;
     fType=b.dataset.t;
     document.querySelectorAll('#pbTypeFilters button').forEach(x=>x.setAttribute('aria-pressed',x===b));
-    applyFilter(); upd();
+    applyFilter(); upd(); document.dispatchEvent(new Event('bankfilter'));
   });
   document.getElementById('pbOpen').addEventListener('click',()=>box.querySelectorAll('.pb-fill:not([hidden]) details.ans').forEach(d=>{d.open=true;}));
   document.getElementById('pbClose').addEventListener('click',()=>box.querySelectorAll('details.ans').forEach(d=>{d.open=false;}));
@@ -3372,137 +3329,12 @@ Privacy → Excessive data collection → Minimize data → Collection controls 
     box.querySelectorAll('details.ans').forEach(d=>{d.open=false;});
     upd();
   });
-  applyFilter(); upd();
+  applyFilter(); upd(); document.dispatchEvent(new Event('bankfilter'));
 })();
 </script>
 <script>
 (function(){
-  /* ---------- sidebar contents, studied progress, study reminder, back to top ---------- */
-  const KEY='studied:'+(location.pathname.split('/').filter(Boolean)[0]||'site');try{if(!localStorage.getItem(KEY)&&localStorage.getItem('netStudied'))localStorage.setItem(KEY,localStorage.getItem('netStudied'));}catch(e){}let done={};
-  try{done=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){}
-  const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(done));}catch(e){}};
-  const reduce=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let n=0;
-
-  /* ---------- study reminder card ---------- */
-  let rem=null,remTimer=null;
-  function hideReminder(){
-    if(remTimer){clearTimeout(remTimer);remTimer=null;}
-    if(rem){rem.classList.remove('show');rem._target=null;}
-    document.documentElement.classList.remove('study-reminder-open');
-  }
-  function remEl(){
-    if(rem)return rem;
-    rem=document.createElement('div');rem.id='studyReminder';rem.className='study-reminder';
-    rem.setAttribute('role','status');rem.setAttribute('aria-live','polite');
-    document.body.appendChild(rem);return rem;
-  }
-  function findQA(sec){
-    if(!sec)return null;
-    let qa=sec.querySelector('.section-qa');
-    if(qa)return qa;
-    qa=document.querySelector('.section-qa');
-    if(qa)return qa;
-    return document.getElementById('v-bank')||null;
-  }
-  function scrollToQA(sec,important){
-    const qa=findQA(sec);if(!qa)return;
-    const isQA=qa.classList.contains('section-qa');
-    let target=important&&qa.querySelector('.iq')?qa.querySelector('.iq'):qa;
-    if(!isQA){target=important&&qa.querySelector('.iq')?qa.querySelector('.iq'):(qa.querySelector('.block')||qa);}
-    const view=qa.closest('section.view')||qa;
-    const run=()=>{
-      target.scrollIntoView({behavior:reduce()?'auto':'smooth',block:'start'});
-      if(isQA||target.classList.contains('iq')){
-        target.classList.remove('flash');void target.offsetWidth;target.classList.add('flash');
-      }
-    };
-    if(view&&view.hidden){
-      const id=view.id.replace(/^v-/,'');
-      const tab=document.querySelector('nav.tabs button[data-v="'+id+'"]');
-      if(tab){tab.click();setTimeout(run,60);return;}
-    }
-    run();
-  }
-  function chapterDone(sec){
-    if(!sec)return false;
-    const btns=[...sec.querySelectorAll('.studied-row .studied')];
-    return btns.length>0&&btns.every(b=>!!done[b.dataset.key]);
-  }
-  function showReminder(sec,kind){
-    const el=remEl(),qa=findQA(sec),bank=qa&&!qa.classList.contains('section-qa');
-    const hasIQ=qa&&qa.querySelector('.iq');
-    let title,body,cta,important=false;
-    if(kind==='complete'){title='🎉 خلّصت الفصل كله!';body='قبل الامتحان: راجعي الأسئلة المهمة والأسئلة المحلولة في آخر الفصل عشان تثبّتي المعلومة.';cta=hasIQ?'راجعي الأسئلة المهمة':'راجعي الأسئلة';important=!!hasIQ;}
-    else if(kind==='complete-qa'){title='🎉 برافو! خلّصت الفصل والأسئلة!';body='آخر خطوة: راجعي الأسئلة المهمة ⭐ قبل ما تقفلي الفصل.';cta=hasIQ?'راجعي الأسئلة المهمة':'راجعي الأسئلة';important=!!hasIQ;}
-    else if(kind==='qa-done'){title='🎉 برافو! خلّصت أسئلة السيكشن';body='لو لسه فاضل وقت، راجعي الأسئلة المهمة ⭐ عشان تثبتي المعلومة أكتر.';cta='راجعي الأسئلة المهمة';important=true;}
-    else if(bank){title='📌 فكّرت تحلّي الأسئلة؟';body='قبل ما تكملي الفصل ده، ياريت تحلّي أسئلة بنك الأسئلة عشان تثبّتي المعلومة.';cta='افتحي بنك الأسئلة';}
-    else{title='📌 فكّرت تحلّي الأسئلة؟';body='قبل ما تكملي الفصل ده، حلّي أسئلة السيكشن اللي في آخره عشان تثبّتي المعلومة.';cta='حلّي أسئلة السيكشن ↓';}
-    el.innerHTML='<div class="sr-card"><div class="sr-txt"><b class="sr-title">'+title+'</b><span class="sr-body">'+body+'</span></div><div class="sr-actions"><button type="button" class="sr-cta">'+cta+'</button><button type="button" class="sr-close" aria-label="إغلاق التذكير">✕</button></div></div>';
-    el._target={sec:sec,important:important};
-    el.querySelector('.sr-cta').addEventListener('click',()=>{const t=el._target;hideReminder();if(t)scrollToQA(t.sec,t.important);});
-    el.querySelector('.sr-close').addEventListener('click',hideReminder);
-    el.classList.add('show');
-    document.documentElement.classList.add('study-reminder-open');
-    clearTimeout(remTimer);
-    remTimer=setTimeout(hideReminder,9000);
-  }
-
-  document.querySelectorAll('section.view .block > h3').forEach(h=>{
-    const b=h.parentElement;if(!b.id)b.id='s'+(++n);
-    const sec=b.closest('section');
-    const key=sec.id+'|'+h.textContent.trim();
-    const isQA=b.classList.contains('section-qa');
-    const t=document.createElement('span');t.className='h3t';while(h.firstChild)t.appendChild(h.firstChild);h.appendChild(t);
-    const btn=document.createElement('button');btn.type='button';btn.className='studied';btn.dataset.key=key;
-    const paint=()=>{btn.setAttribute('aria-pressed',!!done[key]);btn.textContent=done[key]?'✓ Studied':'☐ Mark as studied';h.classList.toggle('isdone',!!done[key]);};
-    btn.addEventListener('click',()=>{
-      if(done[key])delete done[key];else done[key]=1;
-      save();paint();build();
-      if(!done[key]){hideReminder();toast('Unmarked · اتشال من المذاكرة');return;}
-      toast(isQA?'🎉 أسئلة السيكشن اتذاكرت':'✓ Marked as studied · اتعلّم إنه اتذاكر');
-      const all=chapterDone(sec);
-      if(all)showReminder(sec,isQA?'complete-qa':'complete');
-      else if(isQA)showReminder(sec,'qa-done');
-      else showReminder(sec,'normal');
-    });
-    const row=document.createElement('div');row.className='studied-row';
-    row.innerHTML=(isQA?'<span>Finished these questions?<span class="tr">خلصتي الأسئلة دي؟</span></span>':'<span>Finished this part?<span class="tr">خلصتي الجزء ده؟</span></span>');
-    row.appendChild(btn);b.appendChild(row);const badge=document.createElement('span');badge.className='h3done';badge.textContent='✓ Studied';h.appendChild(badge);paint();
-  });
-  function toast(t){let el=document.getElementById('toast');if(!el){el=document.createElement('div');el.id='toast';el.className='toast';el.setAttribute('role','status');document.body.appendChild(el);}el.textContent=t;el.classList.add('show');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('show'),1800);}
-  const toc=document.getElementById('toc');let obs;
-  function build(){
-    const sec=[...document.querySelectorAll('section.view')].find(x=>!x.hidden);if(!sec)return;
-    toc.style.setProperty('--k',getComputedStyle(sec).getPropertyValue('--k'));
-    const hs=[...sec.querySelectorAll('.block > h3')];
-    const items=hs.map(h=>{const b=h.parentElement,k=b.querySelector('.studied-row .studied').dataset.key;return {id:b.id,t:h.querySelector('.h3t').textContent.replace('★','').trim(),d:!!done[k]};});
-    const c=items.filter(i=>i.d).length,pct=items.length?Math.round(c/items.length*100):0;
-    const list='<ol>'+items.map(i=>`<li><a href="#${i.id}" data-id="${i.id}" class="${i.d?'done':''}"><span class="dot"></span><span>${i.t}</span></a></li>`).join('')+'</ol>';
-    const title=sec.querySelector('.chap-head h2').textContent;
-    toc.innerHTML=`<div class="toc-in"><div class="toc-h">On this page</div><div class="toc-pt"><b>${title}</b></div><div class="toc-prog"><i style="width:${pct}%"></i></div><div class="toc-pt">${c} of ${items.length} studied · ${pct}%</div>${list}</div><details class="toc-mob"><summary>Contents · ${c}/${items.length} studied</summary>${list}</details>`;
-    toc.querySelectorAll('a[data-id]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();document.getElementById(a.dataset.id).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});}));
-    if(obs)obs.disconnect();
-    obs=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting)toc.querySelectorAll('.toc-in a').forEach(a=>a.classList.toggle('cur',a.dataset.id===en.target.id));});},{rootMargin:'-80px 0px -70% 0px'});
-    hs.forEach(h=>obs.observe(h.parentElement));
-  }
-  document.querySelectorAll('nav.tabs button').forEach(b=>b.addEventListener('click',()=>{hideReminder();setTimeout(build,0)}));
-  build();
-  const top=document.createElement('button');top.type='button';top.className='totop';top.textContent='↑ Top';
-  top.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));document.body.appendChild(top);
-  addEventListener('scroll',()=>top.classList.toggle('show',scrollY>700),{passive:true});
-})();
-</script>
-
-<script>
-(function(){
-  /* keep the selected section tab visible in the horizontally scrolling tab bar */
-  const nav=document.querySelector('nav.tabs .wrap');
-  if(!nav) return;
-  function center(b){ if(!b) return; const target=b.offsetLeft-(nav.clientWidth-b.offsetWidth)/2; try{nav.scrollTo({left:Math.max(0,target),behavior:'smooth'});}catch(e){} }
-  nav.addEventListener('click',e=>{ const b=e.target.closest('button'); if(b) setTimeout(()=>center(b),0); });
-  let rt; addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>center(nav.querySelector('button[aria-selected="true"]')),150);});
-  setTimeout(()=>center(nav.querySelector('button[aria-selected="true"]')),60);
+  Study.progress();
 })();
 </script>
 <button class="pal-fab" id="palOpen" type="button" aria-label="Theme palette" aria-controls="palPanel" aria-expanded="false">
@@ -3520,12 +3352,12 @@ Privacy → Excessive data collection → Minimize data → Collection controls 
     <button class="pal-close" id="palClose" type="button" aria-label="Close theme palette">✕</button>
   </div>
   <div class="pal-list" role="radiogroup" aria-labelledby="palTitle">
-    <button class="pal-opt pal-orig" type="button" role="radio" aria-checked="true" data-theme-key="original" style="--pa:#2c4a6d;--pb:#0e7490;--pc:#3b2a9e;--pd:#0e7490"><span class="pal-prev" aria-hidden="true"><i class="pal-pv-hero"></i><i class="pal-pv-body"><i class="pal-pv-chip"></i><i class="pal-pv-line"></i><i class="pal-pv-line pal-pv-s"></i></i></span><span class="pal-name"><b>Default</b><small>الأصلي · لون كل مادة</small></span><span class="pal-check" aria-hidden="true">✓</span></button>
-    <button class="pal-opt" type="button" role="radio" aria-checked="false" data-theme-key="sunset" style="--pa:#421022;--pb:#9b4c17;--pc:#4e1327;--pd:#a15c12"><span class="pal-prev" aria-hidden="true"><i class="pal-pv-hero"></i><i class="pal-pv-body"><i class="pal-pv-chip"></i><i class="pal-pv-line"></i><i class="pal-pv-line pal-pv-s"></i></i></span><span class="pal-name"><b>Sunset</b><small>الغروب</small></span><span class="pal-check" aria-hidden="true">✓</span></button>
-    <button class="pal-opt" type="button" role="radio" aria-checked="false" data-theme-key="ocean" style="--pa:#091e43;--pb:#0d5391;--pc:#0c2750;--pd:#0f7a95"><span class="pal-prev" aria-hidden="true"><i class="pal-pv-hero"></i><i class="pal-pv-body"><i class="pal-pv-chip"></i><i class="pal-pv-line"></i><i class="pal-pv-line pal-pv-s"></i></i></span><span class="pal-name"><b>Ocean</b><small>المحيط</small></span><span class="pal-check" aria-hidden="true">✓</span></button>
-    <button class="pal-opt" type="button" role="radio" aria-checked="false" data-theme-key="emerald" style="--pa:#073b2b;--pb:#10754c;--pc:#094334;--pd:#137c6b"><span class="pal-prev" aria-hidden="true"><i class="pal-pv-hero"></i><i class="pal-pv-body"><i class="pal-pv-chip"></i><i class="pal-pv-line"></i><i class="pal-pv-line pal-pv-s"></i></i></span><span class="pal-name"><b>Emerald</b><small>الزمرد</small></span><span class="pal-check" aria-hidden="true">✓</span></button>
-    <button class="pal-opt" type="button" role="radio" aria-checked="false" data-theme-key="aurora" style="--pa:#200c50;--pb:#7f1ea9;--pc:#2b0f5c;--pd:#a52294"><span class="pal-prev" aria-hidden="true"><i class="pal-pv-hero"></i><i class="pal-pv-body"><i class="pal-pv-chip"></i><i class="pal-pv-line"></i><i class="pal-pv-line pal-pv-s"></i></i></span><span class="pal-name"><b>Aurora</b><small>الشفق</small></span><span class="pal-check" aria-hidden="true">✓</span></button>
-    <button class="pal-opt pal-wide" type="button" role="radio" aria-checked="false" data-theme-key="rose" style="--pa:#50102e;--pb:#9b2252;--pc:#591233;--pd:#a72048"><span class="pal-prev" aria-hidden="true"><i class="pal-pv-hero"></i><i class="pal-pv-body"><i class="pal-pv-chip"></i><i class="pal-pv-line"></i><i class="pal-pv-line pal-pv-s"></i></i></span><span class="pal-name"><b>Rose</b><small>الورد</small></span><span class="pal-check" aria-hidden="true">✓</span></button>
+    <button class="pal-opt pal-orig" type="button" role="radio" aria-checked="true" data-theme-key="original" style="--pa:#364b63;--pb:#23687b;--pc:#483d8b;--pd:#23687b"><span class="pal-prev" aria-hidden="true"><i class="pal-pv-hero"></i><i class="pal-pv-body"><i class="pal-pv-chip"></i><i class="pal-pv-line"></i><i class="pal-pv-line pal-pv-s"></i></i></span><span class="pal-name"><b>Default</b><small>الأصلي · لون كل مادة</small></span><span class="pal-check" aria-hidden="true">✓</span></button>
+    <button class="pal-opt" type="button" role="radio" aria-checked="false" data-theme-key="sunset" style="--pa:#3a1824;--pb:#86502c;--pc:#451c2a;--pd:#8a5b29"><span class="pal-prev" aria-hidden="true"><i class="pal-pv-hero"></i><i class="pal-pv-body"><i class="pal-pv-chip"></i><i class="pal-pv-line"></i><i class="pal-pv-line pal-pv-s"></i></i></span><span class="pal-name"><b>Sunset</b><small>الغروب</small></span><span class="pal-check" aria-hidden="true">✓</span></button>
+    <button class="pal-opt" type="button" role="radio" aria-checked="false" data-theme-key="ocean" style="--pa:#12213a;--pb:#22527c;--pc:#172945;--pd:#246d80"><span class="pal-prev" aria-hidden="true"><i class="pal-pv-hero"></i><i class="pal-pv-body"><i class="pal-pv-chip"></i><i class="pal-pv-line"></i><i class="pal-pv-line pal-pv-s"></i></i></span><span class="pal-name"><b>Ocean</b><small>المحيط</small></span><span class="pal-check" aria-hidden="true">✓</span></button>
+    <button class="pal-opt" type="button" role="radio" aria-checked="false" data-theme-key="emerald" style="--pa:#0f3328;--pb:#206549;--pc:#123a30;--pd:#246b60"><span class="pal-prev" aria-hidden="true"><i class="pal-pv-hero"></i><i class="pal-pv-body"><i class="pal-pv-chip"></i><i class="pal-pv-line"></i><i class="pal-pv-line pal-pv-s"></i></i></span><span class="pal-name"><b>Emerald</b><small>الزمرد</small></span><span class="pal-check" aria-hidden="true">✓</span></button>
+    <button class="pal-opt" type="button" role="radio" aria-checked="false" data-theme-key="aurora" style="--pa:#241745;--pb:#763493;--pc:#2e1b50;--pd:#903784"><span class="pal-prev" aria-hidden="true"><i class="pal-pv-hero"></i><i class="pal-pv-body"><i class="pal-pv-chip"></i><i class="pal-pv-line"></i><i class="pal-pv-line pal-pv-s"></i></i></span><span class="pal-name"><b>Aurora</b><small>الشفق</small></span><span class="pal-check" aria-hidden="true">✓</span></button>
+    <button class="pal-opt pal-wide" type="button" role="radio" aria-checked="false" data-theme-key="rose" style="--pa:#461a2f;--pb:#883556;--pc:#4e1d34;--pd:#913651"><span class="pal-prev" aria-hidden="true"><i class="pal-pv-hero"></i><i class="pal-pv-body"><i class="pal-pv-chip"></i><i class="pal-pv-line"></i><i class="pal-pv-line pal-pv-s"></i></i></span><span class="pal-name"><b>Rose</b><small>الورد</small></span><span class="pal-check" aria-hidden="true">✓</span></button>
   </div>
   <p class="pal-foot">اختيارك بيتحفظ تلقائيًا على الجهاز ✦</p>
 </aside>
@@ -3685,6 +3517,7 @@ Privacy → Excessive data collection → Minimize data → Collection controls 
   }
   function flush(){ if(timer) save(); }
   function queue(){
+    paint();
     setStatus('saving','Saving…');
     if(timer) clearTimeout(timer);
     timer=setTimeout(save,350);
@@ -3701,7 +3534,7 @@ Privacy → Excessive data collection → Minimize data → Collection controls 
   function setHash(on){
     try{
       if(on){ if(location.hash!=='#notes') history.replaceState(null,'',location.pathname+location.search+'#notes'); }
-      else if(location.hash==='#notes'){ history.replaceState(null,'',location.pathname+location.search); }
+      else if(location.hash==='#notes'){ history.replaceState(null,'',location.pathname+location.search+'#'+Study.current()); }
     }catch(e){}
   }
   function focusables(){
@@ -3736,10 +3569,11 @@ Privacy → Excessive data collection → Minimize data → Collection controls 
   drawer.inert=true; scrim.inert=true;
   area.value=read(); lastSaved=readAt()||null; paint(); paintStatus();
   area.addEventListener('input',queue);
-  area.addEventListener('blur',save);
-  document.addEventListener('visibilitychange',function(){ if(document.visibilityState==='hidden') save(); });
-  addEventListener('pagehide',save);
+  area.addEventListener('blur',flush);
+  document.addEventListener('visibilitychange',function(){ if(document.visibilityState==='hidden') flush(); });
+  addEventListener('pagehide',flush);
   addEventListener('storage',function(e){
+    if(timer && (e.key===KEY || e.key===null)) return;
     if(e.key===KEY){ area.value=e.newValue||''; lastSaved=readAt()||null; paint(); setStatus('','Synced'); }
     else if(e.key===AT){ lastSaved=readAt()||null; paint(); }
     else if(e.key===null){ area.value=read(); lastSaved=readAt()||null; paint(); paintStatus(); }
