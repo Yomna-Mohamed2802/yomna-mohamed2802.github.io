@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>English: AI Curriculum (Units 6–8)</title>
-<meta name="site-version" content="en-2026-12-21-r4">
+<meta name="site-version" content="en-2026-12-21-r5">
 <script>
 (function(){
   /* auto-update: if the server has a newer version than this cached copy, reload once */
   try{
-    var cur='en-2026-12-21-r4';
+    var cur='en-2026-12-21-r5';
     fetch(location.pathname+'?nocache='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():'';}).then(function(t){
       var m=t.match(/name="site-version" content="([^"]+)"/);
       if(m&&m[1]!==cur&&!sessionStorage.getItem('reloaded-'+m[1])){sessionStorage.setItem('reloaded-'+m[1],'1');location.reload();}
@@ -747,6 +747,656 @@ html[data-study-theme] header:not(.top)::after{background:linear-gradient(90deg,
 @media (max-width:400px){.pal-fab{padding:10px 14px 10px 12px;font-size:.82rem}.pal-head{padding:22px 16px 8px}.pal-list{padding:6px 13px 12px;gap:9px}.pal-orig .pal-prev,.pal-wide .pal-prev{flex-basis:104px}}
 @media (prefers-reduced-motion:reduce){.pal-fab,.pal-panel,.pal-scrim,.pal-opt,.pal-check{transition:none!important}}
 </style>
+<style id="notes-style">
+/* ===== My Notes: one private notes space per subject (saved on this device) ===== */
+section.view#v-notes{grid-column:1/-1!important;max-width:840px!important;width:100%!important;justify-self:center!important;min-width:0}
+.notes-card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px 22px 18px;display:grid;gap:12px;min-width:0}
+.notes-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;min-width:0}
+.notes-label{font:700 .95rem var(--f-display,var(--f-body));color:var(--fg)}
+.notes-label small{font:600 .78rem var(--f-display,var(--f-body));color:var(--muted);margin-left:6px}
+.notes-status{display:inline-flex;align-items:center;gap:6px;font:700 .78rem var(--f-display,var(--f-body));padding:4px 12px;border-radius:99px;background:color-mix(in srgb,var(--good) 12%,var(--panel));color:var(--good);border:1px solid color-mix(in srgb,var(--good) 35%,transparent);transition:background-color .2s,color .2s,border-color .2s;white-space:nowrap}
+.notes-status.is-saving{background:color-mix(in srgb,var(--k) 10%,var(--panel));color:var(--muted);border-color:var(--line)}
+.notes-status.is-error{background:color-mix(in srgb,var(--bad) 12%,var(--panel));color:var(--bad);border-color:color-mix(in srgb,var(--bad) 40%,transparent)}
+.notes-area{display:block;width:100%;min-height:340px;resize:vertical;border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;background:color-mix(in srgb,var(--code) 72%,var(--panel));color:var(--fg);font:500 1rem/1.75 var(--f-body);outline:none;transition:border-color .15s,box-shadow .15s;tab-size:2}
+.notes-area::placeholder{color:var(--muted);opacity:.75}
+.notes-area:focus{border-color:var(--k);box-shadow:0 0 0 3px color-mix(in srgb,var(--k) 18%,transparent)}
+.notes-foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;font:600 .78rem var(--f-display,var(--f-body));color:var(--muted)}
+.notes-actions{display:flex;flex-wrap:wrap;gap:8px}
+.notes-actions .btn{padding:.5rem 1rem}
+.notes-danger{color:var(--bad)!important;border-color:color-mix(in srgb,var(--bad) 42%,var(--line))!important}
+.notes-danger:hover{background:color-mix(in srgb,var(--bad) 10%,transparent)!important}
+.notes-hint{margin:0;color:var(--muted);font-size:.82rem;line-height:1.6}
+.notes-hint .tr{display:block;font-family:var(--f-ar);direction:rtl;text-align:right}
+@media (max-width:640px){.notes-card{padding:14px;border-radius:14px}.notes-area{min-height:260px;padding:12px 13px}.notes-actions .btn{flex:1 1 auto;text-align:center}}
+
+/* ===== Hub: My Notes summary ===== */
+.mynotes{margin-top:26px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px 20px 16px}
+.mynotes-head h2{margin:0 0 4px;font:800 1.2rem/1.3 var(--f-body);letter-spacing:-.01em;display:flex;flex-wrap:wrap;align-items:baseline;gap:8px}
+.mynotes-head h2 .ar{font:700 .95rem var(--f-ar);color:var(--muted)}
+.mynotes-head p{margin:0 0 14px;color:var(--muted);font-size:.9rem;line-height:1.65}
+.mynotes-head p b{color:var(--fg);font-weight:700}
+.mynotes-head p .ar{display:block;font-family:var(--f-ar);direction:rtl;text-align:right;margin-top:2px}
+.mynotes-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:8px}
+.mynote{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border:1px solid var(--line);border-left:4px solid var(--k);border-radius:8px;background:var(--bg);color:var(--fg);text-decoration:none;min-width:0;transition:border-color .15s,background-color .15s,transform .15s}
+.mynote:hover{border-color:var(--k);transform:translateY(-1px)}
+.mynote:focus-visible{outline:2px solid var(--k);outline-offset:2px}
+.mynote b{font:700 .9rem var(--f-body)}
+.mynote-meta{font:600 .78rem var(--f-body);color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mynote.has-notes{background:color-mix(in srgb,var(--k) 8%,var(--bg))}
+.mynote.has-notes .mynote-meta{color:var(--k)}
+@media (max-width:560px){.mynotes{padding:16px 14px 12px}.mynotes-grid{grid-template-columns:1fr}}
+
+</style>
+<style id="theme-structure-style">
+/* =====================================================================
+   Structural theme presets — every preset changes layout, shapes, type
+   and decoration too, not only colours. Default (no attribute) untouched.
+   ===================================================================== */
+
+/* =====================================================================
+   1. SUNSET · Editorial paper
+   inset card header, underline tabs, single centred column with
+   collapsible contents, left-rule serif chapter heads, paper cards/blocks
+   ===================================================================== */
+:root[data-study-theme="sunset"] header.top,
+:root[data-study-theme="sunset"] header:not(.top){width:calc(100% - 24px)!important;margin:14px auto 0!important;border-radius:26px!important}
+:root[data-study-theme="sunset"] header.top{max-width:1180px!important}
+:root[data-study-theme="sunset"] header:not(.top){max-width:1000px!important}
+:root[data-study-theme="sunset"] header.top::after,
+:root[data-study-theme="sunset"] header:not(.top)::after{display:none!important}
+:root[data-study-theme="sunset"] header.top{padding-block:26px 22px!important}
+:root[data-study-theme="sunset"] header:not(.top) .wrap{padding-block:30px 24px!important}
+:root[data-study-theme="sunset"] header:not(.top) .theme-btn{top:30px!important}
+:root[data-study-theme="sunset"] header.top h1,
+:root[data-study-theme="sunset"] header:not(.top) h1{font-family:Georgia,"Times New Roman","Noto Naskh Arabic",serif!important;font-weight:700!important;letter-spacing:-.015em!important}
+:root[data-study-theme="sunset"] header.top h1::after{display:none!important}
+
+/* hub: editorial list of paper sheets */
+:root[data-study-theme="sunset"] main.wrap:not(.layout){max-width:900px!important}
+:root[data-study-theme="sunset"] main.wrap:not(.layout) .intro{font-family:Georgia,"Times New Roman",serif;font-size:1.02rem;padding-bottom:14px;border-bottom:1px solid var(--line)}
+:root[data-study-theme="sunset"] main.wrap:not(.layout) .intro .ar{font-family:var(--f-ar)}
+:root[data-study-theme="sunset"] main.wrap:not(.layout) .grid{grid-template-columns:1fr!important;gap:14px!important}
+:root[data-study-theme="sunset"] .card{background:var(--panel)!important;background-image:none!important;border:1px solid var(--line)!important;border-left:5px solid var(--k)!important;border-top:1px solid var(--line)!important;border-radius:3px!important;padding:22px 26px 20px!important;gap:8px!important;box-shadow:0 1px 0 var(--line)!important}
+:root[data-study-theme="sunset"] .card:hover{border-color:var(--line)!important;border-left-color:var(--k)!important;background:color-mix(in srgb,var(--k) 6%,var(--panel))!important;transform:none!important}
+:root[data-study-theme="sunset"] .card.grad{background:var(--panel)!important;background-image:none!important}
+:root[data-study-theme="sunset"] .card .doodle{display:none!important}
+:root[data-study-theme="sunset"] .card small{font-family:Georgia,serif!important;letter-spacing:.14em!important}
+:root[data-study-theme="sunset"] .card h2{font-family:Georgia,"Times New Roman",serif!important;font-weight:700!important;font-size:1.55rem!important;letter-spacing:-.01em!important}
+:root[data-study-theme="sunset"] .card .chips span{border-radius:2px!important}
+:root[data-study-theme="sunset"] .card .done{border-radius:2px!important;box-shadow:none!important}
+:root[data-study-theme="sunset"] .card .go{font-family:Georgia,serif!important;font-style:italic;font-weight:700!important;text-align:right}
+
+/* subject: underline tabs */
+:root[data-study-theme="sunset"] nav.tabs{background:color-mix(in srgb,var(--bg) 90%,transparent)!important;border-bottom:1px solid var(--line)!important;box-shadow:none!important;top:0!important;z-index:10!important;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+:root[data-study-theme="sunset"] nav.tabs .wrap{gap:22px!important;padding-block:0!important;align-items:stretch!important}
+:root[data-study-theme="sunset"] nav.tabs button{border:0!important;border-bottom:3px solid transparent!important;border-radius:0!important;background:transparent!important;background-image:none!important;color:var(--muted)!important;padding:.9rem 1px .72rem!important;font:700 .9rem var(--f-display)!important;min-height:0!important;box-shadow:none!important;letter-spacing:.01em}
+:root[data-study-theme="sunset"] nav.tabs button i{display:none!important}
+:root[data-study-theme="sunset"] nav.tabs button:hover{background:transparent!important;color:var(--fg)!important}
+:root[data-study-theme="sunset"] nav.tabs button[aria-selected="true"],
+:root[data-study-theme="sunset"] nav.tabs button[aria-selected="true"]:hover{background:transparent!important;background-image:none!important;color:var(--fg)!important;border-bottom-color:var(--accent)!important;box-shadow:none!important}
+
+/* subject: single centred reading column, contents collapsed into a plain details row */
+:root[data-study-theme="sunset"] main.layout{display:block!important;max-width:900px!important}
+:root[data-study-theme="sunset"] main.layout>section.view{max-width:760px!important;width:100%!important;margin-inline:auto!important;grid-column:auto!important}
+:root[data-study-theme="sunset"] main.layout>section.view#v-notes{max-width:760px!important}
+:root[data-study-theme="sunset"] .toc{position:static!important;top:auto!important;max-height:none!important;overflow:visible!important;width:auto!important;max-width:760px!important;margin:0 auto 20px!important;padding:0!important;grid-column:auto!important;grid-row:auto!important}
+:root[data-study-theme="sunset"] .toc .toc-in{display:none!important}
+:root[data-study-theme="sunset"] .toc .toc-mob{display:block!important;background:transparent!important;border:0!important;border-top:1px solid var(--line)!important;border-bottom:1px solid var(--line)!important;border-radius:0!important;padding:9px 2px!important}
+:root[data-study-theme="sunset"] .toc .toc-mob summary{font:700 .82rem var(--f-display)!important;letter-spacing:.03em}
+
+/* subject: editorial chapter head (left rule, serif title, no doodle) */
+:root[data-study-theme="sunset"] .chap-head{--k:var(--accent)!important;background:transparent!important;background-image:none!important;border:0!important;border-left:5px solid var(--accent)!important;border-radius:0!important;box-shadow:none!important;padding:6px 0 6px 20px!important;overflow:visible!important}
+:root[data-study-theme="sunset"] .chap-head::before{display:none!important}
+:root[data-study-theme="sunset"] .chap-head:has(.doodle){padding-right:0!important}
+:root[data-study-theme="sunset"] .chap-head .doodle{display:none!important}
+:root[data-study-theme="sunset"] .chap-head small{color:var(--accent)!important;letter-spacing:.16em!important}
+:root[data-study-theme="sunset"] .chap-head h2{font-family:Georgia,"Times New Roman","Noto Naskh Arabic",serif!important;font-weight:700!important;font-size:clamp(2rem,4.2vw,2.7rem)!important;line-height:1.12!important;letter-spacing:-.015em!important;color:var(--fg)!important}
+:root[data-study-theme="sunset"] .chap-head p{color:var(--muted)!important;font-size:1.02rem!important}
+:root[data-study-theme="sunset"] .chap-head .tr{color:var(--muted)!important}
+
+/* subject: paper blocks */
+:root[data-study-theme="sunset"] .block{background:var(--panel)!important;border:1px solid var(--line)!important;border-top:3px solid var(--accent)!important;border-radius:3px!important;box-shadow:0 1px 0 var(--line)!important;padding:24px 26px 20px!important}
+:root[data-study-theme="sunset"] .block>h3{font-family:Georgia,"Times New Roman",serif!important;font-weight:700!important;letter-spacing:0!important;color:var(--fg)!important;border-bottom:1px solid var(--line)!important;padding-bottom:10px!important;margin-bottom:14px!important}
+:root[data-study-theme="sunset"] .block>h3 .h3t::before{display:none!important}
+
+/* subject: squared controls */
+:root[data-study-theme="sunset"] .btn,
+:root[data-study-theme="sunset"] .studied,
+:root[data-study-theme="sunset"] .opts button,
+:root[data-study-theme="sunset"] .qcmd,
+:root[data-study-theme="sunset"] .vid,
+:root[data-study-theme="sunset"] .filters button,
+:root[data-study-theme="sunset"] .seg,
+:root[data-study-theme="sunset"] .seg button,
+:root[data-study-theme="sunset"] .totop{border-radius:3px!important}
+:root[data-study-theme="sunset"] .totop{letter-spacing:.04em}
+:root[data-study-theme="sunset"] .note{border-radius:3px!important}
+:root[data-study-theme="sunset"] .notes-card{border-radius:4px!important;border-top:3px solid var(--accent)!important}
+:root[data-study-theme="sunset"] .notes-area{border-radius:3px!important}
+:root[data-study-theme="sunset"] .mynotes{border-radius:3px!important;border-top:3px solid var(--accent)!important;padding:24px 26px 20px!important}
+:root[data-study-theme="sunset"] .mynotes-head h2{font-family:Georgia,serif!important}
+:root[data-study-theme="sunset"] .mynotes-grid{grid-template-columns:1fr!important}
+:root[data-study-theme="sunset"] .mynote{border-radius:2px!important}
+:root[data-study-theme="sunset"] .pal-fab{border-radius:10px!important}
+:root[data-study-theme="sunset"] .pal-panel{border-radius:0 24px 24px 0!important}
+
+/* =====================================================================
+   2. OCEAN · Angled hero, floating pill dock, right-hand contents rail
+   ===================================================================== */
+:root[data-study-theme="ocean"] header.top,
+:root[data-study-theme="ocean"] header:not(.top){clip-path:polygon(0 0,100% 0,100% 100%,0 86%)!important;border-radius:0!important;box-shadow:none!important;margin-bottom:0!important}
+:root[data-study-theme="ocean"] header.top{padding-bottom:62px!important}
+:root[data-study-theme="ocean"] header:not(.top) .wrap{padding-block:34px 66px!important}
+:root[data-study-theme="ocean"] header.top::after,
+:root[data-study-theme="ocean"] header:not(.top)::after{display:none!important}
+:root[data-study-theme="ocean"] header.top h1::before,
+:root[data-study-theme="ocean"] header:not(.top) h1::before{content:"";display:block;width:56px;height:4px;border-radius:99px;background:rgba(255,255,255,.9);margin:0 0 14px}
+:root[data-study-theme="ocean"] header.top h1::after{display:none!important}
+
+/* floating pill dock */
+:root[data-study-theme="ocean"] nav.tabs{position:sticky!important;top:8px!important;z-index:20!important;background:transparent!important;border:0!important;box-shadow:none!important;padding:8px 12px 6px!important;margin-top:2px}
+:root[data-study-theme="ocean"] nav.tabs .wrap{background:var(--panel)!important;border:1px solid var(--line)!important;border-radius:999px!important;padding:6px 8px!important;gap:4px!important;align-items:center!important;max-width:min(1180px,100%)!important;box-shadow:0 12px 28px -14px color-mix(in srgb,var(--g1) 55%,transparent)!important}
+:root[data-study-theme="ocean"] nav.tabs button{border:0!important;border-bottom:0!important;border-radius:999px!important;padding:.5rem .95rem!important;min-height:36px!important}
+:root[data-study-theme="ocean"] nav.tabs button i{width:8px!important;height:8px!important}
+
+/* right-hand contents rail on desktop */
+@media (min-width:961px){
+:root[data-study-theme="ocean"] main.layout{grid-template-columns:minmax(0,1fr) 232px!important;gap:40px!important}
+:root[data-study-theme="ocean"] main.layout>section.view{grid-column:1!important;justify-self:end!important;max-width:860px!important;width:100%!important}
+:root[data-study-theme="ocean"] main.layout>section.view#v-notes{grid-column:1/-1!important;justify-self:center!important;max-width:860px!important}
+:root[data-study-theme="ocean"] .toc{grid-column:2!important;grid-row:1/span 60!important;top:92px!important;padding:0!important;max-height:calc(100vh - 112px)!important}
+}
+:root[data-study-theme="ocean"] .toc .toc-in{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px 14px 12px;box-shadow:0 14px 34px -26px color-mix(in srgb,var(--g1) 55%,transparent)}
+:root[data-study-theme="ocean"] .toc .toc-h{letter-spacing:.12em}
+:root[data-study-theme="ocean"] .toc ol{border-left:0!important}
+:root[data-study-theme="ocean"] .toc li a{margin-left:0!important;border-left:0!important;border-radius:9px;padding:6px 8px!important}
+:root[data-study-theme="ocean"] .toc li a.cur{background:color-mix(in srgb,var(--k) 14%,transparent)!important;border-left-color:transparent!important}
+:root[data-study-theme="ocean"] .toc-prog{border-radius:99px!important;height:5px!important}
+:root[data-study-theme="ocean"] .toc .toc-mob{border-radius:18px!important;border:1px solid var(--line)!important;background:var(--panel)!important}
+
+/* badge-style chapter head with framed doodle */
+:root[data-study-theme="ocean"] .chap-head{--k:var(--accent)!important;background:var(--panel)!important;background-image:none!important;border:1px solid var(--line)!important;border-radius:24px 24px 24px 6px!important;box-shadow:0 16px 36px -28px color-mix(in srgb,var(--g1) 60%,transparent)!important;padding:24px!important;overflow:hidden!important}
+:root[data-study-theme="ocean"] .chap-head::before{display:block!important;content:""!important;position:absolute!important;left:0!important;right:0!important;top:0!important;bottom:auto!important;width:auto!important;height:6px!important;background:linear-gradient(90deg,var(--g1),var(--g3),var(--c8))!important}
+:root[data-study-theme="ocean"] .chap-head small{display:inline-flex!important;align-items:center;background:linear-gradient(135deg,var(--g1),var(--g3))!important;color:#fff!important;padding:4px 12px!important;border-radius:999px!important;font-size:.68rem!important;letter-spacing:.1em!important}
+:root[data-study-theme="ocean"] .chap-head h2{color:var(--fg)!important;font-weight:800!important}
+:root[data-study-theme="ocean"] .chap-head p{color:var(--muted)!important}
+:root[data-study-theme="ocean"] .chap-head .tr{color:var(--muted)!important}
+:root[data-study-theme="ocean"] .chap-head:has(.doodle){padding-right:190px!important}
+:root[data-study-theme="ocean"] .chap-head .doodle{right:18px!important;height:104px!important;width:128px!important;max-width:128px!important;padding:8px;background:color-mix(in srgb,var(--accent) 10%,var(--panel))!important;border-radius:16px!important;object-fit:contain}
+
+/* rounded blocks + pill controls */
+:root[data-study-theme="ocean"] .block{border-radius:20px!important;border-top:1px solid var(--line)!important;box-shadow:0 18px 40px -34px color-mix(in srgb,var(--g1) 55%,transparent)!important;padding:24px 26px 20px!important}
+:root[data-study-theme="ocean"] .block>h3 .h3t::before{width:9px!important;height:9px!important;border-radius:50%!important;flex:0 0 9px!important}
+:root[data-study-theme="ocean"] .btn,
+:root[data-study-theme="ocean"] .studied,
+:root[data-study-theme="ocean"] .filters button,
+:root[data-study-theme="ocean"] .seg,
+:root[data-study-theme="ocean"] .seg button,
+:root[data-study-theme="ocean"] .vid,
+:root[data-study-theme="ocean"] .qcmd,
+:root[data-study-theme="ocean"] .totop{border-radius:999px!important}
+:root[data-study-theme="ocean"] .opts button{border-radius:16px!important}
+:root[data-study-theme="ocean"] .note{border-radius:14px!important}
+:root[data-study-theme="ocean"] .notes-card{border-radius:22px!important}
+:root[data-study-theme="ocean"] .notes-area{border-radius:16px!important}
+
+/* hub: two-column cards with left accent stripe */
+:root[data-study-theme="ocean"] main.wrap:not(.layout) .grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:18px!important}
+:root[data-study-theme="ocean"] .card,
+:root[data-study-theme="ocean"] .card.grad{background:var(--panel)!important;background-image:none!important;border:1px solid var(--line)!important;border-left:6px solid var(--k)!important;border-top:1px solid var(--line)!important;border-radius:22px!important;padding:24px 124px 20px 24px!important}
+:root[data-study-theme="ocean"] .card:hover{border-color:var(--line)!important;border-left-color:var(--k)!important;background:color-mix(in srgb,var(--k) 5%,var(--panel))!important}
+:root[data-study-theme="ocean"] .card .doodle{height:96px!important;width:112px!important;right:14px!important;bottom:14px!important}
+:root[data-study-theme="ocean"] .card .done{top:14px!important;right:14px!important}
+:root[data-study-theme="ocean"] .mynotes{border-radius:22px!important}
+:root[data-study-theme="ocean"] .mynotes-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+:root[data-study-theme="ocean"] .mynote{border-radius:14px!important;border-left-width:5px!important}
+:root[data-study-theme="ocean"] .pal-fab{border-radius:14px!important}
+:root[data-study-theme="ocean"] .pal-panel{border-radius:0 24px 24px 0!important}
+@media (max-width:700px){
+:root[data-study-theme="ocean"] main.wrap:not(.layout) .grid{grid-template-columns:1fr!important}
+:root[data-study-theme="ocean"] .card,
+:root[data-study-theme="ocean"] .card.grad{padding:22px 20px 98px!important}
+:root[data-study-theme="ocean"] .card .doodle{height:84px!important;width:104px!important;right:14px!important;bottom:10px!important}
+:root[data-study-theme="ocean"] .mynotes-grid{grid-template-columns:1fr!important}
+:root[data-study-theme="ocean"] .chap-head{padding:20px 18px!important}
+:root[data-study-theme="ocean"] .chap-head:has(.doodle){padding-right:104px!important}
+:root[data-study-theme="ocean"] .chap-head .doodle{height:72px!important;width:86px!important;max-width:86px!important;right:10px!important;padding:6px}
+}
+
+/* =====================================================================
+   3. EMERALD · Soft cards, centred masthead, folder tabs, contents on top
+   ===================================================================== */
+:root[data-study-theme="emerald"] header.top,
+:root[data-study-theme="emerald"] header:not(.top){text-align:center!important;border-radius:0 0 40px 40px!important}
+:root[data-study-theme="emerald"] header.top{padding-bottom:48px!important}
+:root[data-study-theme="emerald"] header:not(.top) .wrap{padding-block:32px 52px!important}
+:root[data-study-theme="emerald"] header.top h1,
+:root[data-study-theme="emerald"] header:not(.top) h1,
+:root[data-study-theme="emerald"] header.top .subtitle,
+:root[data-study-theme="emerald"] header:not(.top) .sub,
+:root[data-study-theme="emerald"] header.top .byline,
+:root[data-study-theme="emerald"] header:not(.top) .by{text-align:center!important}
+:root[data-study-theme="emerald"] header.top h1::after{display:none!important}
+:root[data-study-theme="emerald"] header.top .hub-back{display:inline-block;margin-bottom:6px}
+:root[data-study-theme="emerald"] header.top .theme-btn,
+:root[data-study-theme="emerald"] header:not(.top) .theme-btn{position:static!important;display:inline-flex!important;margin:12px auto 0!important;top:auto!important;right:auto!important}
+:root[data-study-theme="emerald"] header.top::after,
+:root[data-study-theme="emerald"] header:not(.top)::after{left:50%!important;right:auto!important;bottom:18px!important;width:120px!important;height:5px!important;transform:translateX(-50%)!important;border-radius:99px!important;background:linear-gradient(90deg,var(--g3),var(--c8),var(--g2))!important;opacity:.85}
+
+/* raised folder tabs */
+:root[data-study-theme="emerald"] nav.tabs{background:transparent!important;border-bottom:2px solid var(--line)!important;box-shadow:none!important;padding-top:14px!important;z-index:10!important}
+:root[data-study-theme="emerald"] nav.tabs .wrap{gap:8px!important;padding:0 16px!important;align-items:flex-end!important}
+:root[data-study-theme="emerald"] nav.tabs button{border:1px solid var(--line)!important;border-bottom:0!important;border-radius:16px 16px 0 0!important;background:color-mix(in srgb,var(--panel) 62%,var(--bg))!important;background-image:none!important;color:var(--muted)!important;padding:.62rem 1rem .56rem!important;font-weight:700!important;min-height:0!important;box-shadow:none!important;position:relative;bottom:-2px}
+:root[data-study-theme="emerald"] nav.tabs button i{display:inline-block!important;width:8px!important;height:8px!important;border-radius:3px!important;background:var(--k)!important}
+:root[data-study-theme="emerald"] nav.tabs button:hover{background:var(--panel)!important;color:var(--fg)!important}
+:root[data-study-theme="emerald"] nav.tabs button[aria-selected="true"],
+:root[data-study-theme="emerald"] nav.tabs button[aria-selected="true"]:hover{background:var(--panel)!important;background-image:none!important;color:var(--fg)!important;border-color:var(--line)!important;border-top:4px solid var(--k)!important;border-bottom:0!important;padding-top:.45rem!important;box-shadow:0 -6px 14px -10px rgba(0,0,0,.28)!important}
+:root[data-study-theme="emerald"] nav.tabs button[aria-selected="true"] i{background:var(--k)!important}
+
+/* contents move on top as a multi-column card */
+:root[data-study-theme="emerald"] main.layout{display:flex!important;flex-direction:column!important;gap:18px!important}
+:root[data-study-theme="emerald"] main.layout>section.view{order:1;max-width:820px!important;width:100%!important;margin-inline:auto!important;grid-column:auto!important;justify-self:auto!important}
+:root[data-study-theme="emerald"] main.layout>section.view#v-notes{max-width:820px!important}
+:root[data-study-theme="emerald"] .toc{order:0;position:static!important;top:auto!important;max-height:none!important;overflow:visible!important;width:100%!important;max-width:1000px!important;margin:0 auto!important;padding:0!important;grid-column:auto!important;grid-row:auto!important}
+:root[data-study-theme="emerald"] .toc .toc-in{display:block!important;background:var(--panel)!important;border:1px solid var(--line)!important;border-radius:24px!important;padding:18px 20px 16px!important;box-shadow:0 18px 40px -32px color-mix(in srgb,var(--g1) 55%,transparent)!important}
+:root[data-study-theme="emerald"] .toc .toc-in ol{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:2px 12px;border-left:0!important;margin-top:6px}
+:root[data-study-theme="emerald"] .toc li a{margin-left:0!important;border-left:0!important;border-radius:10px!important;padding:6px 8px!important}
+:root[data-study-theme="emerald"] .toc li a.cur{background:color-mix(in srgb,var(--k) 14%,transparent)!important;border-left-color:transparent!important}
+:root[data-study-theme="emerald"] .toc-prog{border-radius:99px!important;height:6px!important}
+:root[data-study-theme="emerald"] .toc .toc-mob{display:none!important}
+
+/* soft centred chapter head */
+:root[data-study-theme="emerald"] .chap-head{--k:var(--accent)!important;background:color-mix(in srgb,var(--accent) 11%,var(--panel))!important;background-image:none!important;border:1px solid color-mix(in srgb,var(--accent) 28%,var(--line))!important;border-radius:30px!important;box-shadow:none!important;text-align:center!important;padding:30px 28px 28px!important;overflow:hidden!important}
+:root[data-study-theme="emerald"] .chap-head::before{display:none!important}
+:root[data-study-theme="emerald"] .chap-head:has(.doodle){padding-right:28px!important}
+:root[data-study-theme="emerald"] .chap-head .doodle{display:none!important}
+:root[data-study-theme="emerald"] .chap-head small{color:var(--accent)!important;letter-spacing:.14em!important}
+:root[data-study-theme="emerald"] .chap-head h2{color:var(--fg)!important;font-weight:800!important}
+:root[data-study-theme="emerald"] .chap-head p{color:var(--muted)!important;text-align:center!important}
+:root[data-study-theme="emerald"] .chap-head .tr{color:var(--muted)!important;text-align:center!important}
+
+/* soft blocks */
+:root[data-study-theme="emerald"] .block{border-radius:28px!important;border:1px solid var(--line)!important;border-top:1px solid var(--line)!important;box-shadow:0 20px 44px -38px color-mix(in srgb,var(--g1) 60%,transparent)!important;padding:26px 28px 22px!important}
+:root[data-study-theme="emerald"] .block>h3{border-bottom:0!important;padding-bottom:2px!important;margin-bottom:10px!important}
+:root[data-study-theme="emerald"] .block>h3 .h3t::before{width:10px!important;height:10px!important;border-radius:50%!important;flex:0 0 10px!important}
+:root[data-study-theme="emerald"] .btn,
+:root[data-study-theme="emerald"] .studied,
+:root[data-study-theme="emerald"] .opts button,
+:root[data-study-theme="emerald"] .qcmd,
+:root[data-study-theme="emerald"] .vid{border-radius:14px!important}
+:root[data-study-theme="emerald"] .filters button,
+:root[data-study-theme="emerald"] .totop{border-radius:999px!important}
+:root[data-study-theme="emerald"] .seg,
+:root[data-study-theme="emerald"] .seg button{border-radius:12px!important}
+:root[data-study-theme="emerald"] .note{border-radius:16px!important}
+:root[data-study-theme="emerald"] .notes-card{border-radius:28px!important}
+:root[data-study-theme="emerald"] .notes-area{border-radius:18px!important}
+
+/* hub: centred soft cards with the doodle on top */
+:root[data-study-theme="emerald"] main.wrap:not(.layout) .intro{text-align:center!important}
+:root[data-study-theme="emerald"] main.wrap:not(.layout) .intro .ar{text-align:center!important}
+:root[data-study-theme="emerald"] main.wrap:not(.layout) .grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))!important;gap:18px!important}
+:root[data-study-theme="emerald"] .card,
+:root[data-study-theme="emerald"] .card.grad{align-items:center!important;text-align:center!important;background:var(--panel)!important;background-image:none!important;border:1px solid var(--line)!important;border-top:1px solid var(--line)!important;border-radius:30px!important;padding:26px 22px 22px!important;box-shadow:0 20px 44px -38px color-mix(in srgb,var(--g1) 60%,transparent)!important}
+:root[data-study-theme="emerald"] .card:hover{transform:translateY(-3px)!important;border-color:color-mix(in srgb,var(--k) 45%,var(--line))!important}
+:root[data-study-theme="emerald"] .card .doodle{position:static!important;order:-1!important;top:auto!important;right:auto!important;bottom:auto!important;width:118px!important;height:118px!important;max-width:118px!important;margin:0 auto 4px!important;transform:none!important}
+:root[data-study-theme="emerald"] .card .chips{justify-content:center!important}
+:root[data-study-theme="emerald"] .card .ar{text-align:center!important}
+:root[data-study-theme="emerald"] .card .done{position:static!important;order:10!important;top:auto!important;right:auto!important;margin-top:4px!important}
+:root[data-study-theme="emerald"] .card .go{margin-top:4px!important}
+:root[data-study-theme="emerald"] .mynotes{border-radius:30px!important;text-align:center!important}
+:root[data-study-theme="emerald"] .mynotes-head p .ar{text-align:center!important}
+:root[data-study-theme="emerald"] .mynotes-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))!important}
+:root[data-study-theme="emerald"] .mynote{border:1px solid var(--line)!important;border-radius:18px!important;align-items:center!important;text-align:center!important}
+:root[data-study-theme="emerald"] .pal-fab{border-radius:999px!important}
+:root[data-study-theme="emerald"] .pal-panel{border-radius:0 28px 28px 0!important}
+@media (max-width:700px){
+:root[data-study-theme="emerald"] .toc .toc-in{display:none!important}
+:root[data-study-theme="emerald"] .toc .toc-mob{display:block!important;background:var(--panel)!important;border:1px solid var(--line)!important;border-radius:20px!important;padding:12px 16px!important}
+}
+
+/* =====================================================================
+   4. AURORA · Glass & glow
+   glass centred header, segmented glass dock, immersive single column
+   with a pill contents accordion, gradient chapter banner, glass blocks
+   ===================================================================== */
+html[data-study-theme="aurora"] body{background:radial-gradient(60% 36% at 50% 0,color-mix(in srgb,var(--g3) 16%,transparent),transparent 72%),radial-gradient(38% 28% at 88% 12%,color-mix(in srgb,var(--c6) 14%,transparent),transparent 72%),radial-gradient(36% 26% at 10% 22%,color-mix(in srgb,var(--g2) 12%,transparent),transparent 72%),linear-gradient(180deg,color-mix(in srgb,var(--c8) 9%,var(--bg)) 0,var(--bg) 460px) no-repeat!important;background-color:var(--bg)!important}
+:root[data-study-theme="aurora"] header.top,
+:root[data-study-theme="aurora"] header:not(.top){text-align:center!important;background:linear-gradient(135deg,color-mix(in srgb,var(--hero1) 88%,transparent),color-mix(in srgb,var(--hero2) 84%,transparent))!important;backdrop-filter:blur(16px) saturate(1.3);-webkit-backdrop-filter:blur(16px) saturate(1.3);border-radius:0 0 38px 38px!important;box-shadow:0 22px 60px -28px color-mix(in srgb,var(--g3) 80%,transparent)!important;border-bottom:0!important}
+:root[data-study-theme="aurora"] header.top{padding-bottom:42px!important}
+:root[data-study-theme="aurora"] header:not(.top) .wrap{padding-block:32px 46px!important}
+:root[data-study-theme="aurora"] header.top h1,
+:root[data-study-theme="aurora"] header:not(.top) h1,
+:root[data-study-theme="aurora"] header.top .subtitle,
+:root[data-study-theme="aurora"] header:not(.top) .sub,
+:root[data-study-theme="aurora"] header.top .byline,
+:root[data-study-theme="aurora"] header:not(.top) .by{text-align:center!important}
+:root[data-study-theme="aurora"] header.top h1::after{display:none!important}
+:root[data-study-theme="aurora"] header.top .hub-back{display:inline-block;color:#fff!important;background:rgba(255,255,255,.15)!important;border:1px solid rgba(255,255,255,.32)!important;border-radius:999px!important;padding:4px 14px!important;margin-bottom:8px}
+:root[data-study-theme="aurora"] header.top .theme-btn,
+:root[data-study-theme="aurora"] header:not(.top) .theme-btn{position:static!important;display:inline-flex!important;margin:12px auto 0!important;top:auto!important;right:auto!important;background:rgba(255,255,255,.16)!important;border:1px solid rgba(255,255,255,.36)!important;border-radius:999px!important;padding:7px 16px!important;color:#fff!important;box-shadow:none!important;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+:root[data-study-theme="aurora"] header.top .theme-btn .ti{color:#fff!important}
+:root[data-study-theme="aurora"] header.top::after,
+:root[data-study-theme="aurora"] header:not(.top)::after{left:15%!important;right:15%!important;bottom:16px!important;height:3px!important;border-radius:99px!important;background:linear-gradient(90deg,transparent,var(--g3),var(--c8),var(--g2),transparent)!important;opacity:.9}
+
+/* segmented glass dock */
+:root[data-study-theme="aurora"] nav.tabs{position:sticky!important;top:10px!important;z-index:20!important;display:flex!important;justify-content:center!important;background:transparent!important;border:0!important;box-shadow:none!important;padding:8px 12px 4px!important}
+:root[data-study-theme="aurora"] nav.tabs .wrap{width:auto!important;max-width:100%!important;min-width:0;margin:0!important;padding:6px 8px!important;background:color-mix(in srgb,var(--panel) 74%,transparent)!important;backdrop-filter:blur(16px) saturate(1.5);-webkit-backdrop-filter:blur(16px) saturate(1.5);border:1px solid color-mix(in srgb,var(--fg) 12%,var(--line))!important;border-radius:999px!important;box-shadow:0 14px 34px -16px color-mix(in srgb,var(--g1) 60%,transparent),inset 0 1px 0 rgba(255,255,255,.3)!important;gap:2px!important;align-items:center!important}
+:root[data-study-theme="aurora"] nav.tabs button{border:1px solid transparent!important;border-radius:999px!important;background:transparent!important;background-image:none!important;color:var(--fg)!important;padding:.5rem .95rem!important;min-height:36px!important;font-weight:700!important}
+:root[data-study-theme="aurora"] nav.tabs button i{display:inline-block!important;width:8px!important;height:8px!important;border-radius:50%!important;background:var(--k)!important}
+:root[data-study-theme="aurora"] nav.tabs button:hover{background:color-mix(in srgb,var(--fg) 8%,transparent)!important;color:var(--fg)!important}
+:root[data-study-theme="aurora"] nav.tabs button[aria-selected="true"],
+:root[data-study-theme="aurora"] nav.tabs button[aria-selected="true"]:hover{background:linear-gradient(135deg,var(--g1),var(--g3))!important;background-image:linear-gradient(135deg,var(--g1),var(--g3))!important;color:#fff!important;border-color:rgba(255,255,255,.28)!important;box-shadow:0 8px 18px -8px color-mix(in srgb,var(--g3) 75%,transparent)!important}
+:root[data-study-theme="aurora"] nav.tabs button[aria-selected="true"] i{background:#fff!important}
+
+/* immersive single column with pill contents accordion */
+:root[data-study-theme="aurora"] main.layout{display:block!important;max-width:980px!important}
+:root[data-study-theme="aurora"] main.layout>section.view{max-width:900px!important;width:100%!important;margin-inline:auto!important;grid-column:auto!important}
+:root[data-study-theme="aurora"] main.layout>section.view#v-notes{max-width:900px!important}
+:root[data-study-theme="aurora"] .toc{position:static!important;top:auto!important;max-height:none!important;overflow:visible!important;width:auto!important;max-width:900px!important;margin:0 auto 18px!important;padding:0!important;grid-column:auto!important;grid-row:auto!important}
+:root[data-study-theme="aurora"] .toc .toc-in{display:none!important}
+:root[data-study-theme="aurora"] .toc .toc-mob{display:block!important;background:color-mix(in srgb,var(--panel) 72%,transparent)!important;backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);border:1px solid color-mix(in srgb,var(--accent) 25%,var(--line))!important;border-radius:999px!important;padding:10px 18px!important;box-shadow:0 12px 30px -22px color-mix(in srgb,var(--g1) 60%,transparent)!important}
+:root[data-study-theme="aurora"] .toc .toc-mob[open]{border-radius:22px!important}
+:root[data-study-theme="aurora"] .toc .toc-mob summary{font:700 .86rem var(--f-display)!important;text-align:center}
+
+/* gradient chapter banner */
+:root[data-study-theme="aurora"] .chap-head{--k:var(--accent)!important;background:linear-gradient(135deg,var(--hero1),var(--hero2) 58%,var(--g3))!important;background-image:linear-gradient(135deg,var(--hero1),var(--hero2) 58%,var(--g3))!important;border:0!important;border-radius:28px!important;box-shadow:0 24px 54px -26px color-mix(in srgb,var(--g3) 85%,transparent)!important;text-align:center!important;padding:32px 28px 30px!important;overflow:hidden!important;position:relative}
+:root[data-study-theme="aurora"] .chap-head::before{display:block!important;content:""!important;position:absolute!important;inset:0!important;width:auto!important;height:auto!important;background:radial-gradient(60% 80% at 15% 0,rgba(255,255,255,.22),transparent 60%),radial-gradient(50% 70% at 90% 100%,rgba(255,255,255,.14),transparent 60%)!important;pointer-events:none}
+:root[data-study-theme="aurora"] .chap-head:has(.doodle){padding-right:28px!important}
+:root[data-study-theme="aurora"] .chap-head .doodle{display:none!important}
+:root[data-study-theme="aurora"] .chap-head>*{position:relative;z-index:1}
+:root[data-study-theme="aurora"] .chap-head small{display:inline-block!important;color:#fff!important;background:rgba(255,255,255,.16)!important;border:1px solid rgba(255,255,255,.3)!important;border-radius:999px!important;padding:4px 14px!important;font-size:.68rem!important;letter-spacing:.14em!important}
+:root[data-study-theme="aurora"] .chap-head h2{color:#fff!important;font-weight:800!important;letter-spacing:-.02em!important}
+:root[data-study-theme="aurora"] .chap-head p{color:rgba(255,255,255,.9)!important;text-align:center!important}
+:root[data-study-theme="aurora"] .chap-head .tr{color:rgba(255,255,255,.86)!important;text-align:center!important;border:0!important}
+
+/* glass blocks */
+:root[data-study-theme="aurora"] .block{background:color-mix(in srgb,var(--panel) 88%,transparent)!important;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid color-mix(in srgb,var(--accent) 20%,var(--line))!important;border-top:1px solid color-mix(in srgb,var(--accent) 20%,var(--line))!important;border-radius:26px!important;box-shadow:0 20px 48px -36px color-mix(in srgb,var(--g1) 65%,transparent),inset 0 1px 0 rgba(255,255,255,.28)!important;padding:26px 28px 22px!important}
+:root[data-study-theme="aurora"] .block>h3 .h3t::before{display:none!important}
+:root[data-study-theme="aurora"] .block>h3{border-bottom:1px solid color-mix(in srgb,var(--accent) 22%,var(--line))!important;padding-bottom:12px!important}
+:root[data-study-theme="aurora"] .btn,
+:root[data-study-theme="aurora"] .studied,
+:root[data-study-theme="aurora"] .filters button,
+:root[data-study-theme="aurora"] .totop,
+:root[data-study-theme="aurora"] .seg,
+:root[data-study-theme="aurora"] .seg button,
+:root[data-study-theme="aurora"] .vid{border-radius:999px!important}
+:root[data-study-theme="aurora"] .opts button,
+:root[data-study-theme="aurora"] .qcmd{border-radius:16px!important}
+:root[data-study-theme="aurora"] .note{border-radius:18px!important}
+:root[data-study-theme="aurora"] .notes-card{border:1.5px solid transparent!important;border-radius:28px!important;background:linear-gradient(var(--panel),var(--panel)) padding-box,linear-gradient(135deg,var(--accent),color-mix(in srgb,var(--accent) 25%,var(--panel))) border-box!important}
+:root[data-study-theme="aurora"] .notes-area{border-radius:18px!important}
+
+/* hub: gradient-ring glass cards */
+:root[data-study-theme="aurora"] main.wrap:not(.layout) .intro{text-align:center!important}
+:root[data-study-theme="aurora"] main.wrap:not(.layout) .intro .ar{text-align:center!important}
+:root[data-study-theme="aurora"] main.wrap:not(.layout) .grid{gap:20px!important}
+:root[data-study-theme="aurora"] .card,
+:root[data-study-theme="aurora"] .card.grad{background:linear-gradient(var(--panel),var(--panel)) padding-box,linear-gradient(135deg,var(--k),color-mix(in srgb,var(--k) 22%,var(--panel))) border-box!important;border:1.5px solid transparent!important;border-radius:26px!important;box-shadow:0 22px 48px -30px color-mix(in srgb,var(--k) 65%,transparent)!important;padding:22px 120px 20px 22px!important}
+:root[data-study-theme="aurora"] .card:hover{transform:translateY(-3px)!important;border-color:transparent!important;box-shadow:0 26px 54px -26px color-mix(in srgb,var(--k) 75%,transparent)!important}
+:root[data-study-theme="aurora"] .mynotes{border:1.5px solid transparent!important;border-radius:28px!important;background:linear-gradient(var(--panel),var(--panel)) padding-box,linear-gradient(135deg,var(--accent),color-mix(in srgb,var(--accent) 22%,var(--panel))) border-box!important}
+:root[data-study-theme="aurora"] .mynote{border-radius:16px!important}
+:root[data-study-theme="aurora"] .pal-fab{border-radius:999px!important}
+:root[data-study-theme="aurora"] .pal-panel{border-radius:0 28px 28px 0!important;background:color-mix(in srgb,var(--panel) 93%,transparent)!important;backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4)}
+@media (max-width:560px){
+:root[data-study-theme="aurora"] .card,
+:root[data-study-theme="aurora"] .card.grad{padding:22px 20px 98px!important}
+:root[data-study-theme="aurora"] .card .doodle{height:82px!important;width:104px!important}
+}
+
+/* =====================================================================
+   5. ROSE · Magazine — serif type, centred masthead, squared everything
+   ===================================================================== */
+:root[data-study-theme="rose"]{--f-body:"Georgia","Times New Roman","Noto Naskh Arabic",serif;--f-display:"Georgia","Times New Roman",serif}
+:root[data-study-theme="rose"] header:not(.top){background:var(--bg)!important;border-bottom:4px double var(--fg)!important;border-top:6px solid var(--fg)!important;color:var(--fg)!important;text-align:center!important;border-radius:0!important;box-shadow:none!important;margin:0!important;padding:0!important;width:auto!important;max-width:none!important}
+:root[data-study-theme="rose"] header:not(.top)::after{display:none!important}
+:root[data-study-theme="rose"] header:not(.top) .wrap{padding-block:30px 24px!important}
+:root[data-study-theme="rose"] header:not(.top) h1{color:var(--fg)!important;font-family:Georgia,"Times New Roman",serif!important;font-weight:800!important;text-transform:uppercase;letter-spacing:.05em!important;font-size:clamp(1.7rem,4.4vw,2.5rem)!important}
+:root[data-study-theme="rose"] header:not(.top) .sub{color:var(--muted)!important;text-align:center!important;font-style:italic;font-weight:500!important}
+:root[data-study-theme="rose"] header:not(.top) .by{color:var(--muted)!important;text-transform:uppercase;letter-spacing:.22em;font-size:.72rem!important;font-weight:700!important}
+:root[data-study-theme="rose"] header:not(.top) .theme-btn{position:static!important;display:inline-flex!important;margin:12px auto 0!important;top:auto!important;right:auto!important;background:transparent!important;border:1.5px solid var(--fg)!important;border-radius:0!important;color:var(--fg)!important;box-shadow:none!important;text-transform:uppercase;letter-spacing:.14em;font:700 .72rem var(--f-body)!important;padding:7px 14px!important}
+:root[data-study-theme="rose"] header.top{background:var(--bg)!important;border-radius:0!important;border-bottom:4px double var(--fg)!important;border-top:6px solid var(--fg)!important;box-shadow:none!important;text-align:center!important;margin:0!important;padding:28px 0 24px!important;width:auto!important;max-width:none!important}
+:root[data-study-theme="rose"] header.top::after{display:none!important}
+:root[data-study-theme="rose"] header.top h1{color:var(--fg)!important;font-family:Georgia,"Times New Roman",serif!important;font-weight:800!important;text-transform:uppercase;letter-spacing:.045em!important;font-size:clamp(1.7rem,4.4vw,2.7rem)!important}
+:root[data-study-theme="rose"] header.top h1::after{display:none!important}
+:root[data-study-theme="rose"] header.top .subtitle{color:var(--muted)!important;text-align:center!important;font-style:italic;font-weight:500!important}
+:root[data-study-theme="rose"] header.top .byline{color:var(--muted)!important;text-align:center!important;font-style:normal!important;text-transform:uppercase;letter-spacing:.16em;font-size:.72rem!important;font-weight:700!important}
+:root[data-study-theme="rose"] header.top .hub-back{display:inline-block;color:var(--muted)!important;background:transparent!important;border:0!important;border-radius:0!important;padding:0!important;margin:0 0 10px!important;font:700 .7rem var(--f-body)!important;letter-spacing:.22em!important;text-transform:uppercase}
+:root[data-study-theme="rose"] header.top .theme-btn{position:static!important;display:inline-flex!important;margin:12px auto 0!important;background:transparent!important;border:1.5px solid var(--fg)!important;border-radius:0!important;color:var(--fg)!important;box-shadow:none!important;text-transform:uppercase;letter-spacing:.14em;font:700 .72rem var(--f-body)!important;padding:7px 14px!important}
+:root[data-study-theme="rose"] header.top .theme-btn .ti{color:var(--fg)!important}
+
+/* tracked uppercase text tabs */
+:root[data-study-theme="rose"] nav.tabs{background:var(--bg)!important;border-bottom:1px solid var(--fg)!important;border-top:1px solid var(--fg)!important;box-shadow:none!important;top:0!important}
+:root[data-study-theme="rose"] nav.tabs .wrap{gap:20px!important;padding-block:0!important;align-items:stretch!important}
+:root[data-study-theme="rose"] nav.tabs button{border:0!important;border-bottom:2px solid transparent!important;border-radius:0!important;background:transparent!important;background-image:none!important;color:var(--muted)!important;padding:.85rem 1px .75rem!important;min-height:0!important;font:700 .72rem var(--f-body)!important;text-transform:uppercase;letter-spacing:.12em;box-shadow:none!important}
+:root[data-study-theme="rose"] nav.tabs button i{display:none!important}
+:root[data-study-theme="rose"] nav.tabs button:hover{background:transparent!important;color:var(--fg)!important}
+:root[data-study-theme="rose"] nav.tabs button[aria-selected="true"],
+:root[data-study-theme="rose"] nav.tabs button[aria-selected="true"]:hover{background:transparent!important;background-image:none!important;color:var(--fg)!important;border-bottom-color:var(--fg)!important;box-shadow:none!important}
+
+/* numbered index-style contents */
+@media (min-width:961px){
+:root[data-study-theme="rose"] main.layout{grid-template-columns:236px minmax(0,1fr)!important;gap:44px!important}
+}
+:root[data-study-theme="rose"] .toc .toc-h{letter-spacing:.24em!important;font-size:.68rem!important;border-bottom:2px solid var(--fg);padding-bottom:7px;margin-bottom:12px}
+:root[data-study-theme="rose"] .toc .toc-pt{font-weight:600}
+:root[data-study-theme="rose"] .toc-prog{height:2px!important;border-radius:0!important}
+:root[data-study-theme="rose"] .toc-prog i{border-radius:0!important}
+:root[data-study-theme="rose"] .toc ol{border-left:0!important;counter-reset:tocitem}
+:root[data-study-theme="rose"] .toc li a{counter-increment:tocitem;align-items:baseline!important;gap:8px!important;margin-left:0!important;border-left:0!important;border-radius:0!important;padding:6px 0!important;border-bottom:1px dotted var(--line)}
+:root[data-study-theme="rose"] .toc li a .dot{display:none!important}
+:root[data-study-theme="rose"] .toc li a::before{content:counter(tocitem,decimal-leading-zero);flex:0 0 20px;font:700 .72rem var(--f-mono,monospace);color:var(--k);letter-spacing:.02em}
+:root[data-study-theme="rose"] .toc li a.cur{color:var(--fg)!important;border-left-color:transparent!important;font-weight:700}
+:root[data-study-theme="rose"] .toc .toc-mob{border-radius:0!important;border:1px solid var(--fg)!important;background:var(--panel)!important;padding:12px 16px!important}
+
+/* magazine chapter head: double rule above and below, centred serif title */
+:root[data-study-theme="rose"] .chap-head{--k:var(--accent)!important;background:transparent!important;background-image:none!important;border:0!important;border-top:3px double var(--fg)!important;border-bottom:1px solid var(--line)!important;border-radius:0!important;box-shadow:none!important;text-align:center!important;padding:24px 0 20px!important;overflow:visible!important}
+:root[data-study-theme="rose"] .chap-head::before{display:none!important}
+:root[data-study-theme="rose"] .chap-head:has(.doodle){padding-right:0!important}
+:root[data-study-theme="rose"] .chap-head .doodle{display:none!important}
+:root[data-study-theme="rose"] .chap-head small{color:var(--muted)!important;letter-spacing:.24em!important}
+:root[data-study-theme="rose"] .chap-head h2{font-family:Georgia,"Times New Roman","Noto Naskh Arabic",serif!important;font-weight:700!important;font-size:clamp(2.1rem,4.6vw,2.9rem)!important;line-height:1.1!important;letter-spacing:-.015em!important;color:var(--fg)!important}
+:root[data-study-theme="rose"] .chap-head p{color:var(--muted)!important;text-align:center!important;font-style:italic}
+:root[data-study-theme="rose"] .chap-head .tr{color:var(--muted)!important;text-align:center!important}
+
+/* squared flat blocks */
+:root[data-study-theme="rose"] .block{background:var(--panel)!important;border:1px solid var(--line)!important;border-top:1px solid var(--line)!important;border-radius:0!important;box-shadow:none!important;padding:24px 26px 18px!important}
+:root[data-study-theme="rose"] .block>h3{font-family:Georgia,"Times New Roman",serif!important;font-weight:700!important;letter-spacing:0!important;border-bottom:2px solid var(--fg)!important;padding-bottom:8px!important;margin-bottom:12px!important}
+:root[data-study-theme="rose"] .block>h3 .h3t::before{display:none!important}
+:root[data-study-theme="rose"] .btn,
+:root[data-study-theme="rose"] .studied,
+:root[data-study-theme="rose"] .opts button,
+:root[data-study-theme="rose"] .filters button,
+:root[data-study-theme="rose"] .seg,
+:root[data-study-theme="rose"] .seg button,
+:root[data-study-theme="rose"] .qcmd,
+:root[data-study-theme="rose"] .vid,
+:root[data-study-theme="rose"] .totop,
+:root[data-study-theme="rose"] .note,
+:root[data-study-theme="rose"] .notes-status,
+:root[data-study-theme="rose"] .toc .toc-mob{border-radius:0!important}
+:root[data-study-theme="rose"] .filters button,
+:root[data-study-theme="rose"] .studied,
+:root[data-study-theme="rose"] .totop{text-transform:uppercase;letter-spacing:.08em;font-weight:700!important}
+:root[data-study-theme="rose"] .notes-card{border-radius:0!important;border-top:3px double var(--fg)!important}
+:root[data-study-theme="rose"] .notes-area{border-radius:0!important}
+
+/* hub: flat magazine grid */
+:root[data-study-theme="rose"] main.wrap:not(.layout) .intro{text-align:center!important;font-style:italic}
+:root[data-study-theme="rose"] main.wrap:not(.layout) .intro .ar{text-align:center!important}
+:root[data-study-theme="rose"] main.wrap:not(.layout) .grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:0!important;border-top:2px solid var(--fg)!important;border-left:1px solid var(--fg)!important}
+:root[data-study-theme="rose"] .card,
+:root[data-study-theme="rose"] .card.grad{background:var(--panel)!important;background-image:none!important;border:0!important;border-right:1px solid var(--fg)!important;border-bottom:1px solid var(--fg)!important;border-radius:0!important;box-shadow:none!important;padding:26px 28px 22px!important;gap:9px!important;transform:none!important}
+:root[data-study-theme="rose"] .card:hover{transform:none!important;background:color-mix(in srgb,var(--k) 5%,var(--panel))!important;border-color:var(--fg)!important}
+:root[data-study-theme="rose"] .card .doodle{display:none!important}
+:root[data-study-theme="rose"] .card small{color:var(--k)!important;letter-spacing:.22em!important;font-size:.68rem!important}
+:root[data-study-theme="rose"] .card h2{font-family:Georgia,"Times New Roman",serif!important;font-weight:700!important;font-size:1.55rem!important;line-height:1.2!important;letter-spacing:-.01em!important}
+:root[data-study-theme="rose"] .card .chips span{border-radius:0!important;background:transparent!important;border:1px solid var(--line)!important;text-transform:uppercase;letter-spacing:.07em;font-size:.66rem!important;padding:3px 8px!important}
+:root[data-study-theme="rose"] .card .done{top:20px!important;right:20px!important;border-radius:0!important;box-shadow:none!important;text-transform:uppercase;letter-spacing:.06em}
+:root[data-study-theme="rose"] .card .go{text-transform:uppercase;letter-spacing:.14em;font-size:.76rem!important;font-weight:700!important}
+:root[data-study-theme="rose"] .mynotes{border-radius:0!important;border:1px solid var(--fg)!important;border-top:2px solid var(--fg)!important;background:var(--panel)!important}
+:root[data-study-theme="rose"] .mynotes-head h2{font-family:Georgia,serif!important;text-transform:uppercase;letter-spacing:.06em;font-size:1.05rem!important}
+:root[data-study-theme="rose"] .mynotes-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:0!important;border-top:1px solid var(--fg)!important;border-left:1px solid var(--fg)!important}
+:root[data-study-theme="rose"] .mynote{border:0!important;border-right:1px solid var(--fg)!important;border-bottom:1px solid var(--fg)!important;border-radius:0!important;background:var(--panel)!important}
+:root[data-study-theme="rose"] .mynote:hover{background:color-mix(in srgb,var(--k) 6%,var(--panel))!important;transform:none!important}
+:root[data-study-theme="rose"] .pal-fab{border-radius:4px!important}
+:root[data-study-theme="rose"] .pal-panel{border-radius:0!important}
+@media (max-width:640px){
+:root[data-study-theme="rose"] main.wrap:not(.layout) .grid{grid-template-columns:1fr!important}
+:root[data-study-theme="rose"] .mynotes-grid{grid-template-columns:1fr!important}
+}
+
+/* =====================================================================
+   6. MIND-MAP GRAPHS & INTERACTIVE DIAGRAMS — each preset redraws them
+   ===================================================================== */
+:root[data-study-theme] .mmg-reset{cursor:pointer}
+
+/* --- Sunset: botanical ink drawing on cream paper --- */
+:root[data-study-theme="sunset"] .mm{border-radius:4px!important;padding:8px!important}
+:root[data-study-theme="sunset"] .mmg{background:color-mix(in srgb,var(--accent) 4%,var(--panel))!important;border:1px solid var(--line)!important;border-radius:3px!important}
+:root[data-study-theme="sunset"] .mmg-bar{border-bottom:1px solid var(--line)!important;padding:2px 4px 10px!important;margin-bottom:2px}
+:root[data-study-theme="sunset"] .mmg-reset{border-radius:0!important;background:var(--panel)!important;color:var(--fg)!important;border:1px solid var(--line)!important;font-family:Georgia,serif!important;text-transform:uppercase;letter-spacing:.1em;font-size:.68rem!important}
+:root[data-study-theme="sunset"] .mmg-sky circle{fill:var(--accent)!important;opacity:.1!important}
+:root[data-study-theme="sunset"] .flowers .stem{stroke:color-mix(in srgb,var(--accent) 72%,var(--fg))!important;stroke-width:1.3!important;opacity:.55!important}
+:root[data-study-theme="sunset"] .flowers .stem.lit{stroke:var(--accent)!important;stroke-width:2.4!important;opacity:1!important}
+:root[data-study-theme="sunset"] .flowers .leaf{fill:var(--accent)!important;opacity:.3!important}
+:root[data-study-theme="sunset"] .flowers .rpetal{fill:var(--accent)!important;opacity:.22!important;stroke:var(--accent)!important;stroke-width:.8!important;rx:5px!important;ry:22px!important}
+:root[data-study-theme="sunset"] .flowers .rcenter{fill:var(--panel)!important;stroke:var(--accent)!important;stroke-width:2!important}
+:root[data-study-theme="sunset"] .flower .petal{fill:var(--accent)!important;opacity:.34!important;stroke:color-mix(in srgb,var(--accent) 80%,var(--fg))!important;stroke-width:.8!important;rx:5.5px!important;ry:20px!important}
+:root[data-study-theme="sunset"] .flower .petal.real{opacity:.82!important}
+:root[data-study-theme="sunset"] .flower .petal.real:hover,:root[data-study-theme="sunset"] .flower .petal.real:focus{fill:var(--accent)!important;opacity:1!important}
+:root[data-study-theme="sunset"] .flower .center{fill:var(--panel)!important;stroke:var(--accent)!important;stroke-width:2.2!important}
+:root[data-study-theme="sunset"] .flower.hard .center{fill:color-mix(in srgb,var(--bad) 20%,var(--panel))!important;stroke:var(--bad)!important}
+:root[data-study-theme="sunset"] .flower .flabel,:root[data-study-theme="sunset"] .flowers .rlabel{fill:var(--fg)!important;stroke:var(--panel)!important;font-family:Georgia,serif!important;font-style:italic;font-weight:700!important}
+:root[data-study-theme="sunset"] .flower .ptip{fill:var(--fg)!important;stroke:var(--panel)!important;font-family:Georgia,serif!important;font-style:italic}
+:root[data-study-theme="sunset"] .dg{border-radius:0!important;border:1px solid var(--line)!important;border-top:3px solid var(--k)!important;box-shadow:none!important}
+:root[data-study-theme="sunset"] .dg-svg{border-radius:0!important}
+:root[data-study-theme="sunset"] .dg-tag{border-radius:0!important;font-family:Georgia,serif!important}
+:root[data-study-theme="sunset"] .dg-log p{border-radius:0!important}
+:root[data-study-theme="sunset"] .mact,:root[data-study-theme="sunset"] .ios-term,:root[data-study-theme="sunset"] .ios-modes span,:root[data-study-theme="sunset"] .ios-in input,:root[data-study-theme="sunset"] .dg-ctl select,:root[data-study-theme="sunset"] .lay{border-radius:0!important}
+
+/* --- Ocean: deep-sea glass tank with bubbles and round petals --- */
+:root[data-study-theme="ocean"] .mm{border-radius:26px!important;padding:10px!important}
+:root[data-study-theme="ocean"] .mmg{background:radial-gradient(ellipse at 50% 42%,color-mix(in srgb,var(--g3) 18%,var(--panel)) 0,var(--panel) 74%)!important;border:1px solid color-mix(in srgb,var(--accent) 28%,var(--line))!important;border-radius:24px!important;box-shadow:inset 0 0 0 6px color-mix(in srgb,var(--g3) 7%,transparent)!important}
+:root[data-study-theme="ocean"] .mmg-bar{padding:6px 10px 10px!important}
+:root[data-study-theme="ocean"] .mmg-reset{border-radius:999px!important;background:linear-gradient(135deg,var(--g1),var(--g3))!important;color:#fff!important;border:0!important;box-shadow:0 6px 16px -8px color-mix(in srgb,var(--g1) 80%,transparent)}
+:root[data-study-theme="ocean"] .mmg-sky circle{fill:#fff!important;opacity:.5!important;r:2.2px!important;stroke:color-mix(in srgb,var(--accent) 55%,transparent)!important;stroke-width:.7px!important}
+:root[data-study-theme="ocean"] .flowers .stem{stroke:var(--accent)!important;stroke-width:1.8!important;opacity:.45!important}
+:root[data-study-theme="ocean"] .flowers .stem.lit{stroke:var(--g3)!important;stroke-width:3!important;opacity:1!important}
+:root[data-study-theme="ocean"] .flowers .leaf{fill:var(--accent)!important;opacity:.3!important}
+:root[data-study-theme="ocean"] .flowers .rpetal{fill:var(--c8)!important;opacity:.28!important;stroke:none!important;rx:10px!important;ry:10px!important}
+:root[data-study-theme="ocean"] .flowers .rcenter{fill:var(--c8)!important;stroke:var(--panel)!important;stroke-width:3!important}
+:root[data-study-theme="ocean"] .flower .petal{fill:var(--accent)!important;opacity:.32!important;stroke:var(--c8)!important;stroke-width:1.2!important;rx:10px!important;ry:10px!important}
+:root[data-study-theme="ocean"] .flower .petal.real{opacity:.78!important}
+:root[data-study-theme="ocean"] .flower .petal.real:hover,:root[data-study-theme="ocean"] .flower .petal.real:focus{fill:var(--c8)!important;opacity:1!important}
+:root[data-study-theme="ocean"] .flower .center{fill:var(--panel)!important;stroke:var(--accent)!important;stroke-width:2.6!important}
+:root[data-study-theme="ocean"] .flower.hard .center{fill:color-mix(in srgb,var(--bad) 22%,var(--panel))!important;stroke:var(--bad)!important}
+:root[data-study-theme="ocean"] .flower .flabel,:root[data-study-theme="ocean"] .flowers .rlabel{fill:var(--fg)!important;stroke:var(--panel)!important;font-weight:700!important}
+:root[data-study-theme="ocean"] .flower .ptip{fill:var(--accent)!important;stroke:var(--panel)!important}
+:root[data-study-theme="ocean"] .dg{border-radius:22px 22px 22px 6px!important;border:1px solid var(--line)!important}
+:root[data-study-theme="ocean"] .dg-svg{border-radius:16px!important}
+:root[data-study-theme="ocean"] .dg-tag{border-radius:999px!important;background:linear-gradient(135deg,var(--g1),var(--g3))!important}
+:root[data-study-theme="ocean"] .dg-log p{border-radius:16px!important}
+:root[data-study-theme="ocean"] .mact,:root[data-study-theme="ocean"] .ios-term,:root[data-study-theme="ocean"] .ios-modes span,:root[data-study-theme="ocean"] .ios-in input,:root[data-study-theme="ocean"] .dg-ctl select,:root[data-study-theme="ocean"] .lay{border-radius:999px!important}
+:root[data-study-theme="ocean"] .ios-term{border-radius:16px!important}
+
+/* --- Emerald: soft garden wreath, rounded leaves --- */
+:root[data-study-theme="emerald"] .mm{border-radius:30px!important;padding:10px!important}
+:root[data-study-theme="emerald"] .mmg{background:radial-gradient(circle at 50% 44%,color-mix(in srgb,var(--accent) 12%,var(--panel)) 0,var(--panel) 72%)!important;border:1px solid color-mix(in srgb,var(--accent) 25%,var(--line))!important;border-radius:28px!important;box-shadow:0 18px 40px -32px color-mix(in srgb,var(--g1) 55%,transparent)!important}
+:root[data-study-theme="emerald"] .mmg-reset{border-radius:14px!important;background:var(--panel)!important;color:var(--fg)!important;border:1px solid var(--line)!important}
+:root[data-study-theme="emerald"] .mmg-sky circle{fill:var(--accent)!important;opacity:.22!important}
+:root[data-study-theme="emerald"] .flowers .stem{stroke:color-mix(in srgb,var(--accent) 65%,var(--fg))!important;stroke-width:2!important;opacity:.5!important}
+:root[data-study-theme="emerald"] .flowers .stem.lit{stroke:var(--accent)!important;stroke-width:3!important;opacity:1!important}
+:root[data-study-theme="emerald"] .flowers .leaf{fill:var(--accent)!important;opacity:.36!important}
+:root[data-study-theme="emerald"] .flowers .rpetal{fill:var(--accent)!important;opacity:.24!important;stroke:none!important;rx:12px!important;ry:17px!important}
+:root[data-study-theme="emerald"] .flowers .rcenter{fill:color-mix(in srgb,var(--accent) 30%,var(--panel))!important;stroke:var(--panel)!important;stroke-width:3!important}
+:root[data-study-theme="emerald"] .flower .petal{fill:var(--accent)!important;opacity:.36!important;stroke:color-mix(in srgb,var(--accent) 55%,var(--panel))!important;stroke-width:1.2!important;rx:12px!important;ry:15px!important}
+:root[data-study-theme="emerald"] .flower .petal.real{opacity:.82!important}
+:root[data-study-theme="emerald"] .flower .petal.real:hover,:root[data-study-theme="emerald"] .flower .petal.real:focus{fill:color-mix(in srgb,var(--accent) 72%,var(--fg))!important;opacity:1!important}
+:root[data-study-theme="emerald"] .flower .center{fill:var(--panel)!important;stroke:var(--accent)!important;stroke-width:2.4!important}
+:root[data-study-theme="emerald"] .flower.hard .center{fill:color-mix(in srgb,var(--bad) 20%,var(--panel))!important;stroke:var(--bad)!important}
+:root[data-study-theme="emerald"] .flower .flabel,:root[data-study-theme="emerald"] .flowers .rlabel{fill:var(--fg)!important;stroke:var(--panel)!important;font-weight:700!important}
+:root[data-study-theme="emerald"] .flower .ptip{fill:var(--accent)!important;stroke:var(--panel)!important}
+:root[data-study-theme="emerald"] .dg{border-radius:28px!important;border:1px solid color-mix(in srgb,var(--k) 22%,var(--line))!important;box-shadow:0 18px 40px -34px color-mix(in srgb,var(--g1) 55%,transparent)!important}
+:root[data-study-theme="emerald"] .dg-svg{border-radius:20px!important}
+:root[data-study-theme="emerald"] .dg-tag{border-radius:14px!important}
+:root[data-study-theme="emerald"] .dg-log p{border-radius:16px!important}
+:root[data-study-theme="emerald"] .mact,:root[data-study-theme="emerald"] .ios-term,:root[data-study-theme="emerald"] .ios-in input,:root[data-study-theme="emerald"] .dg-ctl select,:root[data-study-theme="emerald"] .lay{border-radius:16px!important}
+
+/* --- Aurora: glowing constellation with glass rings and neon blossoms --- */
+:root[data-study-theme="aurora"] .mm{border-radius:30px!important;padding:10px!important}
+:root[data-study-theme="aurora"] .mmg{background:radial-gradient(55% 55% at 50% 42%,color-mix(in srgb,var(--g3) 26%,transparent) 0,transparent 70%),radial-gradient(45% 50% at 12% 88%,color-mix(in srgb,var(--c6) 18%,transparent) 0,transparent 70%),color-mix(in srgb,var(--panel) 80%,transparent)!important;border:1px solid color-mix(in srgb,var(--accent) 34%,var(--line))!important;border-radius:28px!important;box-shadow:0 24px 54px -30px color-mix(in srgb,var(--g3) 80%,transparent),inset 0 1px 0 rgba(255,255,255,.25)!important;backdrop-filter:blur(12px) saturate(1.4)}
+:root[data-study-theme="aurora"] .mmg-reset{border-radius:999px!important;background:rgba(255,255,255,.14)!important;color:var(--fg)!important;border:1px solid color-mix(in srgb,var(--accent) 45%,transparent)!important;backdrop-filter:blur(8px);box-shadow:0 0 14px -4px color-mix(in srgb,var(--accent) 60%,transparent)}
+:root[data-study-theme="aurora"] .mmg-sky circle{fill:var(--c8)!important;opacity:.85!important;filter:drop-shadow(0 0 3px var(--c8))}
+:root[data-study-theme="aurora"] .flowers .stem{stroke:var(--accent)!important;stroke-width:1.8!important;opacity:.5!important;filter:drop-shadow(0 0 3px color-mix(in srgb,var(--accent) 60%,transparent))}
+:root[data-study-theme="aurora"] .flowers .stem.lit{stroke:var(--c8)!important;stroke-width:3!important;opacity:1!important}
+:root[data-study-theme="aurora"] .flowers .leaf{fill:var(--c8)!important;opacity:.4!important}
+:root[data-study-theme="aurora"] .flowers .rpetal{fill:color-mix(in srgb,var(--g3) 70%,#fff)!important;opacity:.4!important;stroke:rgba(255,255,255,.35)!important;stroke-width:.8!important;rx:8px!important;ry:20px!important}
+:root[data-study-theme="aurora"] .flowers .rcenter{fill:#fff!important;stroke:var(--g3)!important;stroke-width:5!important;filter:drop-shadow(0 0 10px var(--c8))}
+:root[data-study-theme="aurora"] .flower .petal{fill:var(--g3)!important;opacity:.38!important;stroke:rgba(255,255,255,.4)!important;stroke-width:1!important;rx:8px!important;ry:19px!important}
+:root[data-study-theme="aurora"] .flower .petal.real{opacity:.85!important}
+:root[data-study-theme="aurora"] .flower .petal.real:hover,:root[data-study-theme="aurora"] .flower .petal.real:focus{fill:var(--c8)!important;opacity:1!important}
+:root[data-study-theme="aurora"] .flower .center{fill:var(--panel)!important;stroke:var(--c8)!important;stroke-width:2.8!important;filter:drop-shadow(0 0 6px var(--c8))}
+:root[data-study-theme="aurora"] .flower.hard .center{fill:color-mix(in srgb,var(--bad) 24%,var(--panel))!important;stroke:var(--bad)!important;filter:drop-shadow(0 0 6px var(--bad))}
+:root[data-study-theme="aurora"] .flower .flabel,:root[data-study-theme="aurora"] .flowers .rlabel{fill:var(--fg)!important;stroke:var(--panel)!important;font-weight:700!important}
+:root[data-study-theme="aurora"] .flower .ptip{fill:var(--c8)!important;stroke:var(--panel)!important}
+:root[data-study-theme="aurora"] .dg{border-radius:28px!important;border:1px solid transparent!important;background:linear-gradient(var(--panel),var(--panel)) padding-box,linear-gradient(135deg,var(--k),color-mix(in srgb,var(--k) 22%,var(--panel))) border-box!important;box-shadow:0 22px 48px -32px color-mix(in srgb,var(--k) 70%,transparent)!important}
+:root[data-study-theme="aurora"] .dg-svg{border-radius:20px!important;border-color:color-mix(in srgb,var(--k) 22%,var(--line))!important}
+:root[data-study-theme="aurora"] .dg-tag{border-radius:999px!important;background:linear-gradient(135deg,var(--g1),var(--g3))!important;box-shadow:0 0 14px -4px var(--g3)}
+:root[data-study-theme="aurora"] .dg-log p{border-radius:18px!important}
+:root[data-study-theme="aurora"] .mact,:root[data-study-theme="aurora"] .ios-term,:root[data-study-theme="aurora"] .ios-modes span,:root[data-study-theme="aurora"] .ios-in input,:root[data-study-theme="aurora"] .dg-ctl select,:root[data-study-theme="aurora"] .lay{border-radius:999px!important}
+:root[data-study-theme="aurora"] .ios-term{border-radius:20px!important}
+
+/* --- Rose: engraved botanical plate, ink outlines, square petals --- */
+:root[data-study-theme="rose"] .mm{border-radius:0!important;padding:8px!important}
+:root[data-study-theme="rose"] .mmg{background:var(--panel)!important;border:2px solid var(--fg)!important;border-radius:0!important;box-shadow:none!important}
+:root[data-study-theme="rose"] .mmg-bar{border-bottom:1px solid var(--fg)!important;padding:2px 4px 10px!important;margin-bottom:2px}
+:root[data-study-theme="rose"] .mmg-reset{border-radius:0!important;background:transparent!important;color:var(--fg)!important;border:1.5px solid var(--fg)!important;font-family:Georgia,serif!important;text-transform:uppercase;letter-spacing:.14em;font-size:.66rem!important;padding:5px 12px!important}
+:root[data-study-theme="rose"] .mmg-sky circle{display:none!important}
+:root[data-study-theme="rose"] .flowers .stem{stroke:var(--fg)!important;stroke-width:1.1!important;opacity:.55!important}
+:root[data-study-theme="rose"] .flowers .stem.lit{stroke:var(--k)!important;stroke-width:2.2!important;opacity:1!important}
+:root[data-study-theme="rose"] .flowers .leaf{fill:var(--fg)!important;opacity:.34!important}
+:root[data-study-theme="rose"] .flowers .rpetal{fill:color-mix(in srgb,var(--k) 10%,var(--panel))!important;opacity:1!important;stroke:var(--fg)!important;stroke-width:1!important;rx:3px!important;ry:17px!important}
+:root[data-study-theme="rose"] .flowers .rcenter{fill:var(--fg)!important;stroke:var(--panel)!important;stroke-width:2!important}
+:root[data-study-theme="rose"] .flower .petal{fill:color-mix(in srgb,var(--k) 8%,var(--panel))!important;opacity:1!important;stroke:var(--k)!important;stroke-width:1.1!important;rx:3.5px!important;ry:16px!important}
+:root[data-study-theme="rose"] .flower .petal.real:hover,:root[data-study-theme="rose"] .flower .petal.real:focus{fill:var(--k)!important;opacity:1!important}
+:root[data-study-theme="rose"] .flower .center{fill:var(--panel)!important;stroke:var(--fg)!important;stroke-width:2.2!important}
+:root[data-study-theme="rose"] .flower.hard .center{fill:color-mix(in srgb,var(--bad) 14%,var(--panel))!important;stroke:var(--bad)!important}
+:root[data-study-theme="rose"] .flower .flabel,:root[data-study-theme="rose"] .flowers .rlabel{fill:var(--fg)!important;stroke:var(--panel)!important;font-family:Georgia,"Times New Roman",serif!important;font-weight:700!important;letter-spacing:.02em}
+:root[data-study-theme="rose"] .flower .ptip{fill:var(--fg)!important;stroke:var(--panel)!important;font-family:Georgia,serif!important;font-style:italic}
+:root[data-study-theme="rose"] .dg{border-radius:0!important;border:1px solid var(--fg)!important;border-top:3px double var(--fg)!important;box-shadow:none!important}
+:root[data-study-theme="rose"] .dg-svg{border-radius:0!important;border-color:var(--line)!important}
+:root[data-study-theme="rose"] .dg-tag{border-radius:0!important;background:var(--fg)!important;color:var(--panel)!important;letter-spacing:.14em}
+:root[data-study-theme="rose"] .dg-log p{border-radius:0!important}
+:root[data-study-theme="rose"] .mact,:root[data-study-theme="rose"] .ios-term,:root[data-study-theme="rose"] .ios-modes span,:root[data-study-theme="rose"] .ios-in input,:root[data-study-theme="rose"] .dg-ctl select,:root[data-study-theme="rose"] .lay{border-radius:0!important}
+
+/* =====================================================================
+   7. Refinements after visual review
+   ===================================================================== */
+/* graph containers never keep the dark canvas under a light preset */
+:root[data-study-theme="sunset"] .mm{background:var(--panel)!important;border:1px solid var(--line)!important;border-radius:4px!important;box-shadow:none!important;padding:8px!important}
+:root[data-study-theme="sunset"] .mm .mm-hint,:root[data-study-theme="sunset"] .mmg-bar .mm-hint{color:var(--muted)!important;font-family:Georgia,serif!important;font-style:italic}
+:root[data-study-theme="sunset"] header:not(.top) .theme-btn{border-radius:3px!important;font-family:Georgia,serif!important;letter-spacing:.02em}
+
+:root[data-study-theme="ocean"] .mm{background:var(--panel)!important;border:1px solid var(--line)!important;border-radius:26px!important;padding:10px!important;box-shadow:0 18px 40px -32px color-mix(in srgb,var(--g1) 55%,transparent)!important}
+:root[data-study-theme="ocean"] .mm .mm-hint,:root[data-study-theme="ocean"] .mmg-bar .mm-hint{color:var(--muted)!important}
+
+:root[data-study-theme="emerald"] .mm{background:var(--panel)!important;border:1px solid color-mix(in srgb,var(--accent) 22%,var(--line))!important;border-radius:30px!important;padding:10px!important;box-shadow:0 18px 40px -32px color-mix(in srgb,var(--g1) 55%,transparent)!important}
+:root[data-study-theme="emerald"] .mm .mm-hint,:root[data-study-theme="emerald"] .mmg-bar .mm-hint{color:var(--muted)!important}
+:root[data-study-theme="emerald"] .card .done{order:-2!important;margin-top:0!important;margin-bottom:2px!important}
+
+:root[data-study-theme="aurora"] .mm{background:color-mix(in srgb,var(--panel) 72%,transparent)!important;border:1px solid color-mix(in srgb,var(--accent) 26%,var(--line))!important;border-radius:30px!important;padding:10px!important;box-shadow:0 20px 46px -34px color-mix(in srgb,var(--g1) 65%,transparent)!important;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+:root[data-study-theme="aurora"] .mm .mm-hint,:root[data-study-theme="aurora"] .mmg-bar .mm-hint{color:var(--muted)!important}
+:root[data-study-theme="aurora"] main.wrap:not(.layout) .grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:20px!important}
+@media (max-width:700px){
+:root[data-study-theme="aurora"] main.wrap:not(.layout) .grid{grid-template-columns:1fr!important}
+}
+
+:root[data-study-theme="rose"] .mm{background:var(--panel)!important;border:2px solid var(--fg)!important;border-radius:0!important;padding:8px!important;box-shadow:none!important}
+:root[data-study-theme="rose"] .mm .mm-hint,:root[data-study-theme="rose"] .mmg-bar .mm-hint{color:var(--muted)!important;font-family:Georgia,serif!important;font-style:italic}
+
+</style>
+
 <header class="top"><div class="wrap">
   <a class="hub-back" href="../">← All subjects</a>
   <h1>English: AI Curriculum (Units 6–8)</h1>
@@ -767,6 +1417,7 @@ html[data-study-theme] header:not(.top)::after{background:linear-gradient(90deg,
 </div></header>
 
 <nav class="tabs" aria-label="Sections"><div class="wrap" role="tablist">
+  <button role="tab" data-v="notes" class="notes-tab" style="--k:var(--accent)"><i></i>My Notes</button>
   <button role="tab" data-v="ch1" style="--k:var(--c1)"><i></i>Unit 6 · Robotics</button>
   <button role="tab" data-v="ch2" style="--k:var(--c2)"><i></i>Unit 7 · Ethics</button>
   <button role="tab" data-v="ch3" style="--k:var(--c3)"><i></i>Unit 8 · Data</button>
@@ -1324,6 +1975,31 @@ Q4: 1 much   2 a few   3 some   4 have been collecting   5 since</pre><span clas
   <div class="note"><b>آخر نصيحة:</b> في Give the term اكتبي الكلمة بالظبط ومن غير غلط إملائي (accountability، maintenance، visualization). وفي الصندوق شوفي نوع الكلمة المطلوبة قبل ما تختاري.</div>
 </section>
 
+  <section class="view notes-view" id="v-notes" style="--k:var(--accent)" hidden>
+    <div class="chap-head">
+      <small>Notes · ملاحظاتي</small>
+      <h2>My Notes</h2>
+      <p>Write anything you want to remember for this subject.</p>
+      <span class="tr">اكتبي أي حاجة عايزة تفتكريها في المادة دي.</span>
+    </div>
+    <div class="notes-card">
+      <div class="notes-bar">
+        <span class="notes-label">Your notes <small>ملاحظاتك</small></span>
+        <span class="notes-status" id="notesStatus">Ready</span>
+      </div>
+      <textarea class="notes-area" id="notesArea" dir="auto" spellcheck="true" placeholder="اكتبي ملاحظاتك هنا… Anything you write here stays on this device."></textarea>
+      <div class="notes-foot">
+        <span id="notesCount">0 words · 0 characters</span>
+        <span id="notesUpdated">Not saved yet</span>
+      </div>
+      <div class="notes-actions">
+        <button class="btn ghost" type="button" id="notesCopy">Copy</button>
+        <button class="btn ghost" type="button" id="notesExport">Export .txt</button>
+        <button class="btn ghost notes-danger" type="button" id="notesClear">Clear</button>
+      </div>
+      <p class="notes-hint">Saved automatically in this browser on this device only — nothing is uploaded.<span class="tr">ملاحظاتك بتتحفظ تلقائيًا على الجهاز ده بس، ومش بتترفع على أي سيرفر.</span></p>
+    </div>
+  </section>
 </main>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
@@ -1335,6 +2011,7 @@ Q4: 1 much   2 a few   3 some   4 have been collecting   5 since</pre><span clas
   function show(v){
     if(!ids.includes(v)) v='ch1';
     tabs.forEach(t=>t.setAttribute('aria-selected',t.dataset.v===v));
+    const at=tabs.find(t=>t.dataset.v===v); if(at&&at.scrollIntoView){try{at.scrollIntoView({block:'nearest',inline:'nearest'})}catch(e){}}
     ids.forEach(id=>document.getElementById('v-'+id).hidden=(id!==v));
     try{localStorage.setItem('netTab',v)}catch(e){}
   }
@@ -1771,6 +2448,7 @@ Q4: 1 much   2 a few   3 some   4 have been collecting   5 since</pre><span clas
   const toc=document.getElementById('toc');let obs;
   function build(){
     const sec=[...document.querySelectorAll('section.view')].find(x=>!x.hidden);if(!sec)return;
+    if(sec.id==='v-notes'){toc.hidden=true;if(obs)obs.disconnect();return;}toc.hidden=false;
     toc.style.setProperty('--k',getComputedStyle(sec).getPropertyValue('--k'));
     const hs=[...sec.querySelectorAll('.block > h3')];
     const items=hs.map(h=>{const b=h.parentElement,k=b.querySelector('.studied-row .studied').dataset.key;return {id:b.id,t:h.querySelector('.h3t').textContent.replace('★','').trim(),d:!!done[k]};});
@@ -1911,6 +2589,100 @@ Q4: 1 much   2 a few   3 some   4 have been collecting   5 since</pre><span clas
       }
     }
   });
+})();
+</script>
+<script>
+(function(){
+  var SUBS=['networking','data-structures','algorithms','linear-algebra','english','human-rights'];
+  var segs=location.pathname.split('/').filter(Boolean), subject='site';
+  for(var i=0;i<segs.length;i++){ if(SUBS.indexOf(segs[i])>=0){ subject=segs[i]; break; } }
+  if(subject==='site' && segs.length){ subject=segs[segs.length-1].replace(/\.html?$/,'')||'site'; }
+  var area=document.getElementById('notesArea');
+  if(!area) return;
+  var statusEl=document.getElementById('notesStatus'), countEl=document.getElementById('notesCount'),
+      updatedEl=document.getElementById('notesUpdated'), copyBtn=document.getElementById('notesCopy'),
+      exportBtn=document.getElementById('notesExport'), clearBtn=document.getElementById('notesClear');
+  var KEY='studyNotes:'+subject, AT='studyNotesAt:'+subject, timer=null, lastSaved=null;
+  function read(){ try{ return localStorage.getItem(KEY)||''; }catch(e){ return ''; } }
+  function readAt(){ try{ return localStorage.getItem(AT)||''; }catch(e){ return ''; } }
+  function words(s){ var t=s.trim(); return t? t.split(/\s+/).length : 0; }
+  function fmt(iso){
+    if(!iso) return 'Not saved yet';
+    var d=new Date(iso); if(isNaN(d.getTime())) return 'Not saved yet';
+    try{ return d.toLocaleString(undefined,{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}); }
+    catch(e){ return d.toLocaleString(); }
+  }
+  function paint(){
+    var v=area.value;
+    countEl.textContent=words(v)+' word'+(words(v)===1?'':'s')+' · '+v.length+' character'+(v.length===1?'':'s');
+    updatedEl.textContent = lastSaved ? 'Saved '+fmt(lastSaved) : (readAt()? 'Last saved '+fmt(readAt()) : 'Not saved yet');
+  }
+  function setStatus(kind,txt){ statusEl.className='notes-status'+(kind?' is-'+kind:''); statusEl.textContent=txt; }
+  function save(){
+    if(timer){ clearTimeout(timer); timer=null; }
+    var v=area.value;
+    try{
+      if(!v.trim()){ localStorage.removeItem(KEY); localStorage.removeItem(AT); lastSaved=null; setStatus('','Empty · cleared'); }
+      else { var iso=new Date().toISOString(); localStorage.setItem(KEY,v); localStorage.setItem(AT,iso); lastSaved=iso; setStatus('','Saved ✓'); }
+      paint();
+    }catch(e){ setStatus('error','Could not save'); }
+  }
+  function queue(){
+    setStatus('saving','Saving…');
+    if(timer) clearTimeout(timer);
+    timer=setTimeout(save,350);
+  }
+  function flash(txt,kind){
+    var old=statusEl.textContent;
+    setStatus(kind||'',txt);
+    setTimeout(function(){ if(statusEl.textContent===txt){ paintStatus(); } },1600);
+  }
+  function paintStatus(){
+    if(timer){ setStatus('saving','Saving…'); return; }
+    if(!area.value.trim()) setStatus('', area.value===''?'Ready':'Empty · cleared');
+    else setStatus('', 'Saved ✓');
+  }
+  area.value=read(); lastSaved=readAt()||null; paint(); paintStatus();
+  area.addEventListener('input',queue);
+  area.addEventListener('blur',save);
+  document.addEventListener('visibilitychange',function(){ if(document.visibilityState==='hidden') save(); });
+  addEventListener('pagehide',save);
+  addEventListener('storage',function(e){
+    if(e.key===KEY){ area.value=e.newValue||''; lastSaved=readAt()||null; paint(); setStatus('','Synced'); }
+  });
+  copyBtn.addEventListener('click',function(){
+    var v=area.value;
+    if(!v.trim()){ flash('Nothing to copy',''); return; }
+    function ok(){ flash('Copied ✓',''); }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(v).then(ok,function(){ legacy(); });
+    } else legacy();
+    function legacy(){
+      try{
+        var t=document.createElement('textarea'); t.value=v; t.setAttribute('readonly','');
+        t.style.position='fixed'; t.style.opacity='0'; document.body.appendChild(t);
+        t.select(); document.execCommand('copy'); t.remove(); ok();
+      }catch(e){ flash('Copy failed','error'); }
+    }
+  });
+  exportBtn.addEventListener('click',function(){
+    try{
+      var v=area.value;
+      var head='My Notes — '+subject+'\nSaved: '+new Date().toLocaleString()+'\n\n';
+      var blob=new Blob([head+v],{type:'text/plain;charset=utf-8'});
+      var url=URL.createObjectURL(blob), a=document.createElement('a');
+      a.href=url; a.download='my-notes-'+subject+'.txt';
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function(){ URL.revokeObjectURL(url); },1500);
+      flash('Exported ✓','');
+    }catch(e){ flash('Export failed','error'); }
+  });
+  clearBtn.addEventListener('click',function(){
+    if(!area.value.trim() && !read()){ flash('Already empty',''); return; }
+    if(!confirm('Delete all notes for this subject? This cannot be undone.')) return;
+    area.value=''; save(); area.focus(); flash('Cleared','');
+  });
+  window.__studyNotes={key:KEY, subject:subject, save:save, words:words};
 })();
 </script>
 </html>
