@@ -53,7 +53,10 @@ const Study = (() => {
     snd.type = 'button';
     snd.className = 'sc-snd';
     const paintSound = () => {
-      snd.textContent = soundOn ? '🔊' : '🔇';
+      const paths = soundOn
+        ? '<path d="M4 9v6h4l5 4V5L8 9H4Z"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/>'
+        : '<path d="M4 9v6h4l5 4V5L8 9H4Z"/><path d="M16 9l5 6M21 9l-5 6"/>';
+      snd.innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + paths + '</svg>';
       snd.setAttribute('aria-pressed', String(soundOn));
       const label = soundOn ? 'إيقاف الصوت' : 'تشغيل الصوت';
       snd.setAttribute('aria-label', label);
@@ -97,14 +100,14 @@ const Study = (() => {
     el.append(msg, snd);
     document.body.append(el);
     const LINES = {
-      ok: ['جزء خلص! تقدّمك حلو 🌱', 'خطوة كمان خلصت! استمري 💪', 'برافو! معلومة جديدة ثبتت ✨', 'شاطر! كمّلي بنفس الروح 🌟', 'تمام كده! كل جزء بيقرّبك 🎯'],
-      right: ['إجابة صح! 🌟', 'برافو! إجابة صح 🔥', 'جامدة! صح 💪', 'مظبوط! عقلك حديد ✨', 'صح يا نجم! 🎯', 'إجابة صح! استمري كده 🚀'],
-      half: ['وصلتي لنص الطريق! 🚀', 'نص المشوار خلص! كمّلي 💫'],
-      one: ['فاضل جزء واحد بس! 🔥', 'قربتي تخلّصي! جزء واحد فاضل 💪'],
-      chapter: ['شابتر كامل خلص! 🎉', 'شابتر خلص! برافو عليكي 🏆'],
-      allDone: ['خلّصتي المادة كلها! أسطورة 🏆'],
-      matchAll: ['كل التوصيلات صح! 🧠✨', 'توصيل كامل صح! برافو 🎯'],
-      quizAll: ['كل الأسئلة صح! علامة كاملة 🏆', 'إجابات كاملة صح! أسطورة 🔥']
+      ok: ['شطور', 'هانت اهو', 'الله المستعان', 'good job', 'جامدة والله', 'كمّلي كده'],
+      right: ['شطور', 'اصلا كتكوت اصلا', 'good job', 'amazing', 'mashallah', 'هتعدي والله', 'الله المستعان', 'تحفة والله'],
+      half: ['هانت اهو', 'u r almost there', 'نص المشوار خلص، كمّلي'],
+      one: ['هانت اهو', 'u r almost there', 'فاضل جزء واحد بس'],
+      chapter: ['congratulations', 'هتعدي والله', 'الماده دي قليلة الادب انا عارف', 'شطور', 'mashallah'],
+      allDone: ['congratulations', 'الماده دي قليلة الادب انا عارف', 'هتعدي والله', 'amazing'],
+      matchAll: ['اصلا كتكوت اصلا', 'amazing', 'good job', 'شطور', 'mashallah'],
+      quizAll: ['congratulations', 'amazing', 'شطور', 'هتعدي والله']
     };
     const lastBy = {};
     const pick = key => {
@@ -133,14 +136,14 @@ const Study = (() => {
     return {
       ok: () => show(pick('ok'), 'ok', 'ok', 2500),
       right: (streak = 1) => {
-        const text = streak === 3 ? '3 صح على التوالي! 🔥' : streak === 5 ? '5 صح ورا بعض! ماشاء الله 🚀' : pick('right');
+        const text = streak === 3 ? 'شطور، 3 صح على التوالي' : streak === 5 ? 'mashallah، 5 صح ورا بعض' : pick('right');
         show(text, 'right', streak >= 3 ? 'streak' : 'right', 2500);
       },
       milestone: (left) => show(pick(left === 1 ? 'one' : 'half'), 'big', 'big', 3400),
       chapter: (allDone) => show(pick(allDone ? 'allDone' : 'chapter'), 'big', 'big', 4200),
       match: (ok, total, all) => all
         ? show(pick('matchAll'), 'big', 'big', 3600)
-        : show('خدتي ' + ok + ' من ' + total + ' صح! كمّلي الباقي 💪', 'right', 'ok', 2800),
+        : show('خدتي ' + ok + ' من ' + total + ' صح، كمّلي الباقي', 'right', 'ok', 2800),
       quizAll: () => show(pick('quizAll'), 'big', 'big', 4200),
       sound: play
     };
