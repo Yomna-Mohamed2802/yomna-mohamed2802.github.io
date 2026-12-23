@@ -78,3 +78,67 @@ html body .view :is(.block, li, tr, .iq, .q) {scroll-margin-top:calc(var(--bar-h
 }
 .card.grad .done {color:var(--fg);background:var(--panel);box-shadow:none;border:1px solid var(--line);font-size:.8rem}
 html body .view .block:has(> .studied-row) {scroll-margin-top:calc(var(--bar-height,110px) + 14px)}
+/* Ephemeral motivational toast */
+.study-cheer {
+  position: fixed;
+  top: calc(var(--bar-height, 110px) + 12px + env(safe-area-inset-top, 0px));
+  left: 50%;
+  z-index: 80;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: calc(100vw - 20px);
+  padding: 9px 12px 9px 10px;
+  border: 1px solid color-mix(in srgb, var(--k, var(--c4, #4a8a8a)) 45%, var(--line));
+  border-right: 4px solid var(--k, var(--c4, #4a8a8a));
+  border-radius: 999px;
+  background: var(--panel);
+  color: var(--fg);
+  box-shadow: 0 12px 32px #0000002b;
+  font: 700 .95rem/1.45 var(--f-ar, var(--f-body, system-ui));
+  direction: rtl;
+  text-align: right;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translate(-50%, -10px) scale(.96);
+  transition: opacity .2s ease, transform .24s cubic-bezier(.2,.9,.3,1.25), visibility 0s linear .24s;
+}
+.study-cheer.show {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0) scale(1);
+  transition: opacity .18s ease, transform .24s cubic-bezier(.2,.9,.3,1.25), visibility 0s;
+}
+.study-cheer .sc-msg {min-width: 0; overflow-wrap: anywhere}
+.study-cheer[data-kind="big"] {
+  padding: 11px 14px 11px 11px;
+  font-size: 1.02rem;
+  background: linear-gradient(120deg, color-mix(in srgb, var(--k, var(--c4, #4a8a8a)) 15%, var(--panel)), var(--panel));
+}
+.study-cheer .sc-snd {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--fg);
+  font-size: .85rem;
+  line-height: 1;
+  cursor: pointer;
+  pointer-events: none;
+}
+.study-cheer.show .sc-snd {pointer-events: auto}
+.study-cheer .sc-snd:hover {border-color: var(--k, var(--c4, #4a8a8a))}
+@media (max-width: 480px) {
+  .study-cheer {gap: 6px; max-width: calc(100vw - 16px); padding: 8px 10px 8px 8px; font-size: .9rem}
+  .study-cheer .sc-snd {width: 28px; height: 28px}
+}
+@media (prefers-reduced-motion: reduce) {
+  .study-cheer, .study-cheer.show {transition: opacity .12s linear!important; transform: translate(-50%, 0)!important}
+}
+@media print {.study-cheer {display: none!important}}

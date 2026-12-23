@@ -37,6 +37,123 @@ const Study = (() => {
     if (action) b.addEventListener('click', action);
     return b;
   }
+  // Ephemeral motivational toasts with a gentle optional chime on correct actions.
+  const cheer = (() => {
+    const soundKey = 'studyCheerSound';
+    const canSound = typeof AudioContext !== 'undefined' || typeof webkitAudioContext !== 'undefined';
+    let soundOn = canSound && read(soundKey) !== 'off', audio;
+    const el = document.createElement('div');
+    el.id = 'studyCheer';
+    el.className = 'study-cheer';
+    el.setAttribute('aria-live', 'polite');
+    el.setAttribute('aria-atomic', 'true');
+    const msg = document.createElement('span');
+    msg.className = 'sc-msg';
+    const snd = document.createElement('button');
+    snd.type = 'button';
+    snd.className = 'sc-snd';
+    const paintSound = () => {
+      snd.textContent = soundOn ? '🔊' : '🔇';
+      snd.setAttribute('aria-pressed', String(soundOn));
+      const label = soundOn ? 'إيقاف الصوت' : 'تشغيل الصوت';
+      snd.setAttribute('aria-label', label);
+      snd.title = label;
+    };
+    if (canSound) paintSound(); else snd.hidden = true;
+    const CHIMES = {
+      ok: [[523.25, 0, .14, .045], [659.25, .08, .2, .05]],
+      right: [[783.99, 0, .12, .05], [1046.5, .08, .22, .055]],
+      streak: [[783.99, 0, .11, .05], [1046.5, .07, .12, .055], [1318.5, .15, .24, .06]],
+      big: [[523.25, 0, .16, .05], [659.25, .1, .16, .055], [783.99, .2, .18, .06], [1046.5, .32, .38, .06]]
+    };
+    function play(kind = 'right') {
+      if (!soundOn) return;
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return;
+      try {
+        audio ||= new Ctx();
+        if (audio.state === 'suspended') audio.resume().catch(() => {});
+        const t0 = audio.currentTime + 0.01;
+        for (const [freq, at, dur, vol] of CHIMES[kind] || CHIMES.right) {
+          const osc = audio.createOscillator(), gain = audio.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, t0 + at);
+          gain.gain.setValueAtTime(0.0001, t0 + at);
+          gain.gain.exponentialRampToValueAtTime(vol, t0 + at + 0.014);
+          gain.gain.exponentialRampToValueAtTime(0.0001, t0 + at + dur);
+          osc.connect(gain).connect(audio.destination);
+          osc.start(t0 + at);
+          osc.stop(t0 + at + dur + 0.03);
+        }
+      } catch {}
+    }
+    snd.addEventListener('click', e => {
+      e.stopPropagation();
+      soundOn = !soundOn;
+      write(soundKey, soundOn ? 'on' : 'off');
+      paintSound();
+      if (soundOn) play('right');
+    });
+    el.append(msg, snd);
+    document.body.append(el);
+    const LINES = {
+      ok: ['جزء خلص! تقدّمك حلو 🌱', 'خطوة كمان خلصت! استمري 💪', 'برافو! معلومة جديدة ثبتت ✨', 'شاطر! كمّلي بنفس الروح 🌟', 'تمام كده! كل جزء بيقرّبك 🎯'],
+      right: ['إجابة صح! 🌟', 'برافو! إجابة صح 🔥', 'جامدة! صح 💪', 'مظبوط! عقلك حديد ✨', 'صح يا نجم! 🎯', 'إجابة صح! استمري كده 🚀'],
+      half: ['وصلتي لنص الطريق! 🚀', 'نص المشوار خلص! كمّلي 💫'],
+      one: ['فاضل جزء واحد بس! 🔥', 'قربتي تخلّصي! جزء واحد فاضل 💪'],
+      chapter: ['شابتر كامل خلص! 🎉', 'شابتر خلص! برافو عليكي 🏆'],
+      allDone: ['خلّصتي المادة كلها! أسطورة 🏆'],
+      matchAll: ['كل التوصيلات صح! 🧠✨', 'توصيل كامل صح! برافو 🎯'],
+      quizAll: ['كل الأسئلة صح! علامة كاملة 🏆', 'إجابات كاملة صح! أسطورة 🔥']
+    };
+    const lastBy = {};
+    const pick = key => {
+      const list = LINES[key], n = list.length;
+      let i = Math.floor(Math.random() * n);
+      if (n > 1 && i === lastBy[key]) i = (i + 1) % n;
+      lastBy[key] = i;
+      return list[i];
+    };
+    let timer;
+    function show(text, kind, soundKind, ms) {
+      try {
+        const sec = active && view(active);
+        const k = sec && getComputedStyle(sec).getPropertyValue('--k').trim();
+        if (k) el.style.setProperty('--k', k);
+      } catch {}
+      msg.textContent = text;
+      el.dataset.kind = kind;
+      el.classList.remove('show');
+      void el.offsetWidth;
+      el.classList.add('show');
+      clearTimeout(timer);
+      timer = setTimeout(() => el.classList.remove('show'), ms);
+      play(soundKind);
+    }
+    return {
+      ok: () => show(pick('ok'), 'ok', 'ok', 2500),
+      right: (streak = 1) => {
+        const text = streak === 3 ? '3 صح على التوالي! 🔥' : streak === 5 ? '5 صح ورا بعض! ماشاء الله 🚀' : pick('right');
+        show(text, 'right', streak >= 3 ? 'streak' : 'right', 2500);
+      },
+      milestone: (left) => show(pick(left === 1 ? 'one' : 'half'), 'big', 'big', 3400),
+      chapter: (allDone) => show(pick(allDone ? 'allDone' : 'chapter'), 'big', 'big', 4200),
+      match: (ok, total, all) => all
+        ? show(pick('matchAll'), 'big', 'big', 3600)
+        : show('خدتي ' + ok + ' من ' + total + ' صح! كمّلي الباقي 💪', 'right', 'ok', 2800),
+      quizAll: () => show(pick('quizAll'), 'big', 'big', 4200),
+      sound: play
+    };
+  })();
+  // Matching exercises live in each page and report their score in .mscore.
+  document.addEventListener('click', e => {
+    const check = e.target.closest('[data-mcheck]');
+    if (!check) return;
+    const score = $('.mscore', check.closest('.mset'));
+    const m = score && /^(\d+)\s*\/\s*(\d+)/.exec(score.textContent.trim());
+    if (!m || !+m[2] || !+m[1]) return;
+    cheer.match(+m[1], +m[2], +m[1] === +m[2]);
+  });
   // Keep the original keys when moving solved sections into the bank.
   const sheets = all('.view .section-qa');
   if (sheets.length) {
@@ -209,7 +326,7 @@ const Study = (() => {
     const valid = (q, a) => q && Array.isArray(a) && Number.isInteger(a[0]) && a[0]>=0 && a[0]<q[2].length &&
       a[1] === q[1] && a[2] === q[2][a[0]];
     for (const i of Object.keys(done)) if (!valid(Q[i], done[i])) delete done[i];
-    let filter = 'all', mistakes = false, saved = true;
+    let filter = 'all', mistakes = false, saved = true, quizStreak = 0;
     const inScope = i => filter === 'all' || String(Q[i][0]) === filter;
     const wrong = i => done[i] && done[i][0] !== Q[i][3];
     const review = button('Review mistakes', () => { mistakes = !mistakes; render(); });
@@ -258,14 +375,23 @@ const Study = (() => {
       const el = b.closest('.q'), i = el.dataset.i, j = +b.dataset.j;
       done[i] = [j, Q[i][1], Q[i][2][j]];
       saved = write(key,JSON.stringify(done));
+      const right = j === Q[i][3];
+      if (!right) quizStreak = 0;
       mark(el,i);
       update();
+      if (right) {
+        quizStreak++;
+        const allRight = Q.every((q,k) => !inScope(k) || (done[k] && done[k][0] === q[3]));
+        if (allRight) { quizStreak = 0; cheer.quizAll(); }
+        else cheer.right(quizStreak);
+      }
     });
     reset.addEventListener('click', () => {
       if (!mistakes && !confirm('Reset answers for ' + (filter === 'all' ? 'all chapters' : $('#qFilters [aria-pressed="true"]').textContent) + '?')) return;
       for (const i of Object.keys(done)) if (inScope(i) && (!mistakes || wrong(i))) delete done[i];
       saved = write(key,JSON.stringify(done));
       mistakes = false;
+      quizStreak = 0;
       render();
     });
     filters.addEventListener('click', e => {
@@ -273,6 +399,7 @@ const Study = (() => {
       if (!b) return;
       filter = b.dataset.f;
       mistakes = false;
+      quizStreak = 0;
       all('button',filters).forEach(x => x.setAttribute('aria-pressed', x === b));
       for (const set of all('#mList .mset')) set.hidden = filter !== 'all' && set.dataset.ch !== filter;
       byId('mList').closest('.block').hidden = !$('#mList .mset:not([hidden])');
@@ -315,6 +442,7 @@ const Study = (() => {
       cta.onclick = () => { if(active === id) open(finished ? firstBank : 'quiz'); };
       reminder.classList.add('show');
       document.documentElement.classList.add('study-reminder-open');
+      cheer.chapter(finished);
       timer = setTimeout(hideReminder, 14000);
     }
     const paint = b => {
@@ -347,11 +475,18 @@ const Study = (() => {
         for (const item of checks(sec)) paint(item);
         refresh();
         message.textContent = '';
-        if (becomingDone && isChapter(id)) {
-          const bs = checks(sec), left = bs.length - bs.filter(checked).length;
-          if (!left) celebrate(id);
-          else if (left === 1) message.textContent = 'قربتي تخلّصي، فاضل جزء واحد!';
-          else if (left === Math.floor(bs.length / 2)) message.textContent = 'برافو، وصلتي لنص ' + term + '!';
+        if (becomingDone) {
+          if (isChapter(id)) {
+            const bs = checks(sec), left = bs.length - bs.filter(checked).length;
+            if (!left) celebrate(id);
+            else if (left === 1) {
+              message.textContent = 'قربتي تخلّصي، فاضل جزء واحد!';
+              cheer.milestone(1);
+            } else if (left === Math.floor(bs.length / 2)) {
+              message.textContent = 'برافو، وصلتي لنص ' + term + '!';
+              cheer.milestone(left);
+            } else cheer.ok();
+          } else cheer.ok();
         }
         if (!saved) message.textContent = 'التقدّم مش محفوظ على الجهاز.';
       });
@@ -426,5 +561,5 @@ const Study = (() => {
     document.body.append(top);
     addEventListener('scroll', () => top.classList.toggle('show',scrollY > 700), {passive:true});
   }
-  return {tabs, quiz, progress, current: () => active};
+  return {tabs, quiz, progress, cheer, current: () => active};
 })();
