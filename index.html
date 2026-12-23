@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ملخص أم سميحة لتجنب الفضيحة</title>
-<meta name="site-version" content="hub-2026-12-22-r23">
+<meta name="site-version" content="hub-2026-12-23-r24">
 <script>
 (function(){
   try{
-    var cur='hub-2026-12-22-r23';
+    var cur='hub-2026-12-23-r24';
     fetch(location.pathname+'?nocache='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():'';}).then(function(t){
       var m=t.match(/name="site-version" content="([^"]+)"/);
       if(m&&m[1]!==cur&&!sessionStorage.getItem('reloaded-'+m[1])){sessionStorage.setItem('reloaded-'+m[1],'1');location.reload();}
@@ -21,12 +21,12 @@
 <style>
 /* Layout: one calm page with a card per subject, same look as the subject sites */
 :root{--bg:#ffffff;--panel:#ffffff;--fg:#1f2328;--muted:#59636e;--line:#d1d9e0;--code:#f6f8fa;
-  --c1:#2a6cb9;--c2:#2a6f3e;--c3:#9e521e;--c4:#8764c7;--c5:#aa4e85;--c6:#23687b;--lab:#216c73;color-scheme:light;
+  --c1:#2a6cb9;--c2:#2a6f3e;--c3:#9e521e;--c4:#8764c7;--c5:#aa4e85;--c6:#23687b;--c7:#7c5e1f;--lab:#216c73;color-scheme:light;
   --f-body:"Plus Jakarta Sans","Tajawal",system-ui,sans-serif;--f-ar:"Tajawal",Tahoma,sans-serif}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1117;--panel:#151b23;--fg:#f0f6fc;--muted:#9198a1;--line:#3d444d;--code:#151b23;
-  --c1:#5b93da;--c2:#53a55e;--c3:#be7445;--c4:#a480e0;--c5:#c5709d;--c6:#84c4c9;--lab:#51b0b7;color-scheme:dark}}
+  --c1:#5b93da;--c2:#53a55e;--c3:#be7445;--c4:#a480e0;--c5:#c5709d;--c6:#84c4c9;--c7:#d4b15f;--lab:#51b0b7;color-scheme:dark}}
 :root[data-theme="dark"]{--bg:#0d1117;--panel:#151b23;--fg:#f0f6fc;--muted:#9198a1;--line:#3d444d;--code:#151b23;
-  --c1:#5b93da;--c2:#53a55e;--c3:#be7445;--c4:#a480e0;--c5:#c5709d;--c6:#84c4c9;--lab:#51b0b7;color-scheme:dark}
+  --c1:#5b93da;--c2:#53a55e;--c3:#be7445;--c4:#a480e0;--c5:#c5709d;--c6:#84c4c9;--c7:#d4b15f;--lab:#51b0b7;color-scheme:dark}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%}
@@ -35,7 +35,7 @@ body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 var(--f-body)}
 .wrap{max-width:1000px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 header{border-bottom:1px solid var(--line);position:relative}
 header .wrap{padding-block:34px 22px;position:relative}
-header::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:4px;background:linear-gradient(90deg,var(--c1) 0 16.666%,var(--c2) 16.666% 33.333%,var(--c3) 33.333% 50%,var(--c4) 50% 66.666%,var(--c5) 66.666% 83.333%,var(--c6) 83.333%)}
+header::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:4px;background:linear-gradient(90deg,var(--c1) 0 14.285%,var(--c2) 14.285% 28.571%,var(--c3) 28.571% 42.857%,var(--c4) 42.857% 57.142%,var(--c5) 57.142% 71.428%,var(--c6) 71.428% 85.714%,var(--c7) 85.714%)}
 h1{margin:0;font:800 clamp(1.8rem,5vw,2.6rem)/1.15 var(--f-body);letter-spacing:-.02em;text-wrap:balance}
 .sub{margin:.4rem 0 0;font:500 1.1rem var(--f-ar);direction:rtl;text-align:left}
 .by{margin:.2rem 0 0;color:var(--muted);font-weight:600}
@@ -64,10 +64,10 @@ main{padding-block:28px 56px}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .doodle{filter:invert(1);mix-blend-mode:screen}}
 @media (max-width:560px){.card{padding-right:20px;padding-bottom:96px}.doodle{height:80px}.doodle.hd{right:16px;height:84px}}
 /*THEME*/
-:root{--bg:#f7f7f6;--panel:#ffffff;--fg:#1d1f21;--muted:#5d6266;--line:#e3e4e2;--c1:#364b63;--c2:#36634e;--c3:#634736;--c4:#4b3663;--c5:#633645;--c6:#23687b;--lab:#364b63;--done-bg:#1a7f37;--done-fg:#ffffff;color-scheme:light}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111213;--panel:#191a1c;--fg:#ececec;--muted:#a3a6a9;--line:#2c2e30;--c1:#96a9be;--c2:#96beab;--c3:#bea596;--c4:#a996be;--c5:#be96a4;--c6:#84c4c9;--lab:#96a9be;--done-bg:#3fb950;--done-fg:#0d1117;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#111213;--panel:#191a1c;--fg:#ececec;--muted:#a3a6a9;--line:#2c2e30;--c1:#96a9be;--c2:#96beab;--c3:#bea596;--c4:#a996be;--c5:#be96a4;--c6:#84c4c9;--lab:#96a9be;--done-bg:#3fb950;--done-fg:#0d1117;color-scheme:dark}
-header::after{background:linear-gradient(90deg,var(--c1) 0 16.666%,var(--c2) 16.666% 33.333%,var(--c3) 33.333% 50%,var(--c4) 50% 66.666%,var(--c5) 66.666% 83.333%,var(--c6) 83.333%)!important}
+:root{--bg:#f7f7f6;--panel:#ffffff;--fg:#1d1f21;--muted:#5d6266;--line:#e3e4e2;--c1:#364b63;--c2:#36634e;--c3:#634736;--c4:#4b3663;--c5:#633645;--c6:#23687b;--c7:#7c5e1f;--lab:#364b63;--done-bg:#1a7f37;--done-fg:#ffffff;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111213;--panel:#191a1c;--fg:#ececec;--muted:#a3a6a9;--line:#2c2e30;--c1:#96a9be;--c2:#96beab;--c3:#bea596;--c4:#a996be;--c5:#be96a4;--c6:#84c4c9;--c7:#d4b15f;--lab:#96a9be;--done-bg:#3fb950;--done-fg:#0d1117;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#111213;--panel:#191a1c;--fg:#ececec;--muted:#a3a6a9;--line:#2c2e30;--c1:#96a9be;--c2:#96beab;--c3:#bea596;--c4:#a996be;--c5:#be96a4;--c6:#84c4c9;--c7:#d4b15f;--lab:#96a9be;--done-bg:#3fb950;--done-fg:#0d1117;color-scheme:dark}
+header::after{background:linear-gradient(90deg,var(--c1) 0 14.285%,var(--c2) 14.285% 28.571%,var(--c3) 28.571% 42.857%,var(--c4) 42.857% 57.142%,var(--c5) 57.142% 71.428%,var(--c6) 71.428% 85.714%,var(--c7) 85.714%)!important}
 .card.grad{background:linear-gradient(160deg,color-mix(in srgb,var(--k) 13%,var(--panel)),var(--panel) 62%);border-color:color-mix(in srgb,var(--k) 32%,var(--line))}
 .card.grad .chips span{border-color:color-mix(in srgb,var(--k) 38%,var(--line))}
 .card .done{position:absolute;top:12px;right:12px;display:inline-flex;align-items:center;gap:4px;font:800 .7rem var(--f-body);letter-spacing:.02em;line-height:1.2;padding:4px 10px;border-radius:99px;background:var(--done-bg);color:var(--done-fg);white-space:nowrap;box-shadow:0 2px 8px color-mix(in srgb,var(--done-bg) 28%,transparent);pointer-events:none}
@@ -1008,6 +1008,14 @@ html.study-reminder-open .totop{opacity:0!important;pointer-events:none!importan
       <div class="stats">8 chapters · 128 MCQs · 48 essays · 210-question PDF bank + 40 short answers · 8 matching sets</div>
       <span class="go">Open Human Rights →</span>
     </a>
+    <a class="card grad" href="seerah/" style="--k:var(--c7)"><span class="done">المحتوى كامل</span><svg class="doodle art" viewBox="0 0 160 120" role="img" aria-label="crescent moon above an open book"><path class="f" d="M88 12a22 22 0 1 0 16 36a18 18 0 1 1-16-36z"/><path class="d" d="M116 20l2 4 4 2-4 2-2 4-2-4-4-2 4-2z"/><path class="f" d="M22 68q29-10 58 0v32q-29-10-58 0z"/><path class="f" d="M80 68q29-10 58 0v32q-29-10-58 0z"/><path class="s" d="M80 68v32M36 82h30M94 82h30M36 90h24M94 90h24"/></svg>
+      <small>Subject 7</small>
+      <h2>Seerah &amp; Rightly Guided Caliphs</h2>
+      <span class="ar">دراسات في السيرة النبوية المطهرة وتاريخ الخلفاء الراشدين: العهد المكي والمدني، الغزوات، وحقبة أبي بكر وعمر وعثمان وعلي</span>
+      <div class="chips"><span>Makkan Era</span><span>Hijrah</span><span>Ghazawat</span><span>Abu Bakr</span><span>'Umar</span><span>'Uthman &amp; 'Ali</span></div>
+      <div class="stats">8 chapters · 128 MCQs · 48 essays · 40 short answers · 8 matching sets</div>
+      <span class="go">Open Seerah →</span>
+    </a>
   </div>
 <section class="mynotes" aria-labelledby="mynotesTitle">
   <div class="mynotes-head">
@@ -1021,6 +1029,7 @@ html.study-reminder-open .totop{opacity:0!important;pointer-events:none!importan
     <a class="mynote" href="linear-algebra/#notes" data-notes-subject="linear-algebra" style="--k:var(--c4)"><b>Linear Algebra</b><span class="mynote-meta">No notes yet</span></a>
     <a class="mynote" href="english/#notes" data-notes-subject="english" style="--k:var(--c5)"><b>English</b><span class="mynote-meta">No notes yet</span></a>
     <a class="mynote" href="human-rights/#notes" data-notes-subject="human-rights" style="--k:var(--c6)"><b>Human Rights</b><span class="mynote-meta">No notes yet</span></a>
+    <a class="mynote" href="seerah/#notes" data-notes-subject="seerah" style="--k:var(--c7)"><b>Seerah &amp; Caliphs</b><span class="mynote-meta">No notes yet</span></a>
   </div>
 </section>
 </main>
