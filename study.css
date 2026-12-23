@@ -86,9 +86,8 @@ html body .view .block:has(> .studied-row) {scroll-margin-top:calc(var(--bar-hei
   z-index: 80;
   display: flex;
   align-items: center;
-  gap: 8px;
   max-width: calc(100vw - 20px);
-  padding: 9px 12px 9px 10px;
+  padding: 9px 14px;
   border: 1px solid color-mix(in srgb, var(--k, var(--c4, #4a8a8a)) 45%, var(--line));
   border-right: 4px solid var(--k, var(--c4, #4a8a8a));
   border-radius: 999px;
@@ -112,31 +111,12 @@ html body .view .block:has(> .studied-row) {scroll-margin-top:calc(var(--bar-hei
 }
 .study-cheer .sc-msg {min-width: 0; overflow-wrap: anywhere}
 .study-cheer[data-kind="big"] {
-  padding: 11px 14px 11px 11px;
+  padding: 11px 16px;
   font-size: 1.02rem;
   background: linear-gradient(120deg, color-mix(in srgb, var(--k, var(--c4, #4a8a8a)) 15%, var(--panel)), var(--panel));
 }
-.study-cheer .sc-snd {
-  flex: 0 0 auto;
-  display: grid;
-  place-items: center;
-  width: 30px;
-  height: 30px;
-  padding: 0;
-  border: 1px solid var(--line);
-  border-radius: 50%;
-  background: transparent;
-  color: var(--fg);
-  font-size: .85rem;
-  line-height: 1;
-  cursor: pointer;
-  pointer-events: none;
-}
-.study-cheer.show .sc-snd {pointer-events: auto}
-.study-cheer .sc-snd:hover {border-color: var(--k, var(--c4, #4a8a8a))}
 @media (max-width: 480px) {
-  .study-cheer {gap: 6px; max-width: calc(100vw - 16px); padding: 8px 10px 8px 8px; font-size: .9rem}
-  .study-cheer .sc-snd {width: 28px; height: 28px}
+  .study-cheer {max-width: calc(100vw - 16px); padding: 8px 12px; font-size: .9rem}
 }
 @media (prefers-reduced-motion: reduce) {
   .study-cheer, .study-cheer.show {transition: opacity .12s linear!important; transform: translate(-50%, 0)!important}

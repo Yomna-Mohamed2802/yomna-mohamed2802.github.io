@@ -37,11 +37,9 @@ const Study = (() => {
     if (action) b.addEventListener('click', action);
     return b;
   }
-  // Ephemeral motivational toasts with a gentle optional chime on correct actions.
+  // Ephemeral motivational toasts with a gentle chime on correct actions.
   const cheer = (() => {
-    const soundKey = 'studyCheerSound';
-    const canSound = typeof AudioContext !== 'undefined' || typeof webkitAudioContext !== 'undefined';
-    let soundOn = canSound && read(soundKey) !== 'off', audio;
+    let audio;
     const el = document.createElement('div');
     el.id = 'studyCheer';
     el.className = 'study-cheer';
@@ -49,20 +47,6 @@ const Study = (() => {
     el.setAttribute('aria-atomic', 'true');
     const msg = document.createElement('span');
     msg.className = 'sc-msg';
-    const snd = document.createElement('button');
-    snd.type = 'button';
-    snd.className = 'sc-snd';
-    const paintSound = () => {
-      const paths = soundOn
-        ? '<path d="M4 9v6h4l5 4V5L8 9H4Z"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/>'
-        : '<path d="M4 9v6h4l5 4V5L8 9H4Z"/><path d="M16 9l5 6M21 9l-5 6"/>';
-      snd.innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + paths + '</svg>';
-      snd.setAttribute('aria-pressed', String(soundOn));
-      const label = soundOn ? 'إيقاف الصوت' : 'تشغيل الصوت';
-      snd.setAttribute('aria-label', label);
-      snd.title = label;
-    };
-    if (canSound) paintSound(); else snd.hidden = true;
     const CHIMES = {
       ok: [[523.25, 0, .14, .045], [659.25, .08, .2, .05]],
       right: [[783.99, 0, .12, .05], [1046.5, .08, .22, .055]],
@@ -70,7 +54,6 @@ const Study = (() => {
       big: [[523.25, 0, .16, .05], [659.25, .1, .16, .055], [783.99, .2, .18, .06], [1046.5, .32, .38, .06]]
     };
     function play(kind = 'right') {
-      if (!soundOn) return;
       const Ctx = window.AudioContext || window.webkitAudioContext;
       if (!Ctx) return;
       try {
@@ -90,14 +73,7 @@ const Study = (() => {
         }
       } catch {}
     }
-    snd.addEventListener('click', e => {
-      e.stopPropagation();
-      soundOn = !soundOn;
-      write(soundKey, soundOn ? 'on' : 'off');
-      paintSound();
-      if (soundOn) play('right');
-    });
-    el.append(msg, snd);
+    el.append(msg);
     document.body.append(el);
     const LINES = {
       ok: ['شطور', 'هانت اهو', 'الله المستعان', 'good job', 'جامدة والله', 'كمّلي كده'],
