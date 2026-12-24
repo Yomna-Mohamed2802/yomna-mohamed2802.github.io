@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ملخص أم سميحة لتجنب الفضيحة</title>
-<meta name="site-version" content="hub-2026-12-24-r25">
+<meta name="site-version" content="hub-2026-12-24-r26">
 <script>
 (function(){
   try{
-    var cur='hub-2026-12-24-r25';
+    var cur='hub-2026-12-24-r26';
     fetch(location.pathname+'?nocache='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():'';}).then(function(t){
       var m=t.match(/name="site-version" content="([^"]+)"/);
       if(m&&m[1]!==cur&&!sessionStorage.getItem('reloaded-'+m[1])){sessionStorage.setItem('reloaded-'+m[1],'1');location.reload();}
@@ -236,6 +236,8 @@ html:has(.notes-fab) .totop{bottom:calc(66px + env(safe-area-inset-bottom,0px))!
 .mynote-meta{font:600 .78rem var(--f-body);color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mynote.has-notes{background:color-mix(in srgb,var(--k) 8%,var(--bg))}
 .mynote.has-notes .mynote-meta{color:var(--k)}
+.mynote[dir="rtl"]{text-align:right;border-left:1px solid var(--line);border-right:4px solid var(--k)}
+.mynote[dir="rtl"] b{font-family:var(--f-ar)}
 @media (max-width:560px){.mynotes{padding:16px 14px 12px}.mynotes-grid{grid-template-columns:1fr}}
 
 </style>
