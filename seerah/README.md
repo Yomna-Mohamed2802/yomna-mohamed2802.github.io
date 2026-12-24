@@ -1,7 +1,7 @@
-# Seerah & Rightly Guided Caliphs — study site
+# السيرة النبوية والخلفاء الراشدون — موقع المذاكرة
 
-Bilingual study guide based on *دراسات في السيرة النبوية المطهرة وتاريخ الخلفاء الراشدين* (Al-Azhar University, 2nd ed., 2019–2020): pre-prophethood and early Makkan life, revelation and Hijrah, Madinan foundations with Badr and Uhud, Trench through Mu'tah, Conquest of Makkah through the Prophet's ﷺ passing, Abu Bakr al-Siddiq, 'Umar ibn al-Khattab, and 'Uthman ibn 'Affan & 'Ali ibn Abi Talib.
+مادة بالعربية بالكامل مبنية على كتاب *دراسات في السيرة النبوية المطهرة وتاريخ الخلفاء الراشدين* (جامعة الأزهر، الطبعة الثانية، 2019–2020): ما قبل البعثة وحياة النبي ﷺ الأولى، الوحي والهجرة، التأسيس في المدينة مع بدر وأحد، الخندق حتى مؤتة، فتح مكة حتى وفاة النبي ﷺ، أبو بكر الصديق، عمر بن الخطاب، وعثمان بن عفان وعلي بن أبي طالب.
 
-Includes 8 chapters with interactive D3 mind maps, 128 MCQs/True-False/fill-in questions, 8 matching sets, 48 essay questions, a 40-question short-answer bank, and a Night Before recall sheet.
+تشمل 8 فصول بخرائط ذهنية تفاعلية، و128 سؤالًا موضوعيًا (اختيار من متعدد وصح/خطأ وأكمل الفراغ)، و8 تدريبات توصيل، و48 سؤالًا مقاليًا بإجابات نموذجية، وبنك أسئلة من 40 سؤالًا قصيرًا، وورقة مراجعة الليلة.
 
-Open `index.html` or visit https://yomna-mohamed2802.github.io/seerah/
+افتحي `index.html` أو زوري https://yomna-mohamed2802.github.io/seerah/

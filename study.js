@@ -1,5 +1,6 @@
 // Shared navigation, progress and practice for the six study guides.
 const Study = (() => {
+  const AR = document.documentElement.lang === 'ar';
   const $ = (selector, root = document) => root.querySelector(selector);
   const all = (selector, root = document) => [...root.querySelectorAll(selector)];
   const byId = id => document.getElementById(id);
@@ -24,7 +25,7 @@ const Study = (() => {
   const chapterKey = 'studyChapter:' + subject;
   const nav = $('nav.tabs'), strip = $('.wrap', nav);
   const chapters = all('button[data-v]', strip).map(b => b.dataset.v).filter(isChapter);
-  const blocks = sec => all('.block > h3', sec).map(h => h.parentElement);
+  const blocks = sec => all('.block > h3', sec).map(h => h.parentElement).filter(b => !b.hidden && !b.closest('[hidden]'));
   const bank = ['sections', 'bank', 'pdfbank', 'lab', 'exams'];
   let active, chapter = read(chapterKey), refresh = () => {}, hideReminder = () => {};
   if (!chapters.includes(chapter)) chapter = chapters[0];
@@ -157,6 +158,7 @@ const Study = (() => {
     sec.hidden = true;
     sec.style.setProperty('--k', 'var(--c4)');
     sec.innerHTML = '<div class="chap-head"><small>Question Bank</small><h2>Section questions</h2><p class="tr" dir="rtl">أسئلة السكاشن بالإجابات، مرتّبة حسب الشابتر.</p></div>';
+    if (AR) sec.innerHTML = '<div class="chap-head"><small>بنك الأسئلة</small><h2>أسئلة السكاشن</h2><p>أسئلة السكاشن بالإجابات، مرتّبة حسب الفصل.</p></div>';
     for (const sheet of sheets) {
       sheet.dataset.origin = sheet.closest('.view').id;
       sec.append(sheet);
@@ -182,7 +184,7 @@ const Study = (() => {
       essay.dataset.origin = sec.id;
       essay.dataset.filter = chapterNumber(id);
       essay.dataset.title = $('h3',essay).textContent.trim();
-      $('h3',essay).textContent = label(id) + ' · Expected essay questions';
+      $('h3',essay).textContent = label(id) + (AR ? ' · أسئلة مقالية متوقعة' : ' · Expected essay questions');
       byId('qsEssay').append(essay);
       essays.push(essay);
     }
@@ -194,8 +196,10 @@ const Study = (() => {
     refresh();
   });
   const tabById = id => $('button[data-v="' + id + '"]', strip);
-  if (view('bank')) tabById('bank').textContent = sheets.length ? 'Exam questions' : 'Sections';
-  if (view('pdfbank')) tabById('pdfbank').textContent = 'PDF practice';
+  if (!AR) {
+    if (view('bank')) tabById('bank').textContent = sheets.length ? 'Exam questions' : 'Sections';
+    if (view('pdfbank')) tabById('pdfbank').textContent = 'PDF practice';
+  }
   const firstBank = bank.find(id => view(id));
   for (const id of bank) if (tabById(id)) strip.append(tabById(id));
   const tabs = all('button[data-v]', strip);
@@ -205,10 +209,12 @@ const Study = (() => {
   const stages = document.createElement('div');
   stages.className = 'study-stages wrap';
   stages.setAttribute('role', 'group');
-  stages.setAttribute('aria-label', 'Study plan');
+  stages.setAttribute('aria-label', AR ? 'خطة المذاكرة' : 'Study plan');
   bar.append(stages, nav);
   const unit = subject === 'english';
-  const stageNames = {chapters: unit ? 'Units' : 'Chapters', quiz: unit ? 'Unit questions' : 'Chapter questions', bank: 'Question bank', review: 'Night before'};
+  const stageNames = AR
+    ? {chapters: 'الفصول', quiz: 'أسئلة الفصول', bank: 'بنك الأسئلة', review: 'مراجعة الليلة'}
+    : {chapters: unit ? 'Units' : 'Chapters', quiz: unit ? 'Unit questions' : 'Chapter questions', bank: 'Question bank', review: 'Night before'};
   for (const [id, name] of Object.entries(stageNames)) {
     const b = button(name, () => open(id === 'chapters' ? chapter : id === 'bank' ? firstBank : id));
     b.dataset.stage = id;
@@ -217,8 +223,8 @@ const Study = (() => {
   if (view(firstBank)) {
     const picker = document.createElement('select');
     picker.className = 'bank-picker';
-    picker.setAttribute('aria-label', 'Jump to chapter questions');
-    picker.add(new Option(unit ? 'Choose a unit' : 'Choose a chapter', ''));
+    picker.setAttribute('aria-label', AR ? 'الانتقال إلى أسئلة الفصل' : 'Jump to chapter questions');
+    picker.add(new Option(AR ? 'اختاري فصلًا' : unit ? 'Choose a unit' : 'Choose a chapter', ''));
     for (const id of chapters) picker.add(new Option(label(id),id));
     picker.addEventListener('change', () => {
       if (picker.value) jumpToSheet(picker.value);
@@ -231,7 +237,7 @@ const Study = (() => {
     target?.scrollIntoView({block:'start',behavior:'instant'});
   }
   const quizHeading = $('.chap-head h2', view('quiz'));
-  quizHeading.textContent = unit ? 'Unit questions' : 'Chapter questions';
+  if (!AR) quizHeading.textContent = unit ? 'Unit questions' : 'Chapter questions';
   const practice = id => {
     const filter = chapterNumber(id);
     byId('eType').value = '';
@@ -242,7 +248,9 @@ const Study = (() => {
     const selected = $('[aria-selected="true"]', strip);
     if (!selected || nav.hidden) return;
     const r = selected.getBoundingClientRect(), s = strip.getBoundingClientRect();
-    strip.scrollLeft += r.left - s.left + (r.width - s.width) / 2;
+    const delta = (r.left + r.width / 2) - (s.left + s.width / 2);
+    if (Math.abs(delta) < 1) return;
+    strip.scrollLeft += AR ? -delta : delta;
   }
   function select(id) {
     const stage = group(id);
@@ -282,8 +290,9 @@ const Study = (() => {
     const i = items.indexOf(e.target);
     if (i < 0) return;
     e.preventDefault();
+    const step = e.key === 'ArrowLeft' ? (AR ? 1 : -1) : (AR ? -1 : 1);
     const n = e.key === 'Home' ? 0 : e.key === 'End' ? items.length-1 :
-      (i + (e.key === 'ArrowLeft' ? -1 : 1) + items.length) % items.length;
+      (i + step + items.length) % items.length;
     items[n].click();
     items[n].focus({preventScroll:true});
   });
@@ -306,7 +315,7 @@ const Study = (() => {
   for (const id of chapters) {
     const actions = document.createElement('div');
     actions.className = 'study-actions';
-    actions.append(button('Practice · ' + label(id), () => open('quiz')), button('Section questions', () => {
+    actions.append(button(AR ? 'تدريب · ' + label(id) : 'Practice · ' + label(id), () => open('quiz')), button(AR ? 'أسئلة الفصل' : 'Section questions', () => {
       open(firstBank);
       jumpToSheet(id);
     }));
@@ -323,7 +332,7 @@ const Study = (() => {
     let filter = 'all', mistakes = false, saved = true, quizStreak = 0;
     const inScope = i => filter === 'all' || String(Q[i][0]) === filter;
     const wrong = i => done[i] && done[i][0] !== Q[i][3];
-    const review = button('Review mistakes', () => { mistakes = !mistakes; render(); });
+    const review = button(AR ? 'راجعي الأخطاء' : 'Review mistakes', () => { mistakes = !mistakes; render(); });
     review.className = 'btn ghost';
     const tools = document.createElement('div');
     tools.className = 'practice-tools';
@@ -334,12 +343,18 @@ const Study = (() => {
       const ids = Object.keys(done).filter(inScope);
       const errors = ids.filter(wrong).length;
       const total = Q.filter((q,i) => inScope(i)).length;
-      score.textContent = (ids.length-errors) + ' correct · ' + ids.length + ' of ' + total + ' answered' + (saved ? '' : ' · Could not save on this device');
-      review.textContent = mistakes ? 'Show all questions' : 'Review mistakes (' + errors + ')';
+      score.textContent = AR
+        ? 'النتيجة: ' + (ids.length-errors) + ' / ' + ids.length + ' (من ' + total + ' سؤالًا)' + (saved ? '' : ' · مش قادرة أحفظ على الجهاز ده')
+        : (ids.length-errors) + ' correct · ' + ids.length + ' of ' + total + ' answered' + (saved ? '' : ' · Could not save on this device');
+      review.textContent = AR
+        ? (mistakes ? 'اعرضي كل الأسئلة' : 'راجعي الأخطاء (' + errors + ')')
+        : (mistakes ? 'Show all questions' : 'Review mistakes (' + errors + ')');
       review.disabled = !mistakes && !errors;
       review.setAttribute('aria-pressed', mistakes);
       reset.disabled = !ids.length;
-      reset.textContent = mistakes ? 'Retry mistakes' : filter === 'all' ? 'Reset all answers' : 'Reset this ' + (filter === '13' ? 'lab' : unit ? 'unit' : 'chapter');
+      reset.textContent = AR
+        ? (mistakes ? 'أعيدي المحاولة في الأخطاء' : filter === 'all' ? 'إعادة تعيين كل الإجابات' : 'إعادة تعيين إجابات هذا الفصل')
+        : (mistakes ? 'Retry mistakes' : filter === 'all' ? 'Reset all answers' : 'Reset this ' + (filter === '13' ? 'lab' : unit ? 'unit' : 'chapter'));
     }
     function mark(el, i) {
       const q = Q[i], answer = done[i][0];
@@ -350,13 +365,17 @@ const Study = (() => {
       });
       const why = $('.why',el);
       why.hidden = false;
-      why.innerHTML = (answer === q[3] ? '<b>صح ✓</b> ' : '<b>غلط ✗</b> الإجابة: <span dir="ltr">' + q[2][q[3]] + '</span>. ') + q[4];
+      why.innerHTML = AR
+        ? (answer === q[3] ? '<b>صح ✓</b> ' : '<b>غلط ✗</b> الإجابة: <span dir="auto">' + q[2][q[3]] + '</span>. ') + q[4]
+        : (answer === q[3] ? '<b>صح ✓</b> ' : '<b>غلط ✗</b> الإجابة: <span dir="ltr">' + q[2][q[3]] + '</span>. ') + q[4];
     }
     const tags = Object.fromEntries(all('button',filters).map(b => [b.dataset.f,b.textContent]));
     function render() {
       list.innerHTML = Q.map((q,i) => ({q,i})).filter(({i}) => inScope(i) && (!mistakes || wrong(i))).map(({q,i},n) => {
         const tag = tags[q[0]];
-        const type = /^True or False/i.test(q[1]) ? 'True/False' : /____/.test(q[1]) ? 'Fill in' : /^What is printed/.test(q[1]) ? 'Output' : 'MCQ';
+        const type = AR
+          ? (/^صح أم خطأ/.test(q[1]) ? 'صح/خطأ' : /____/.test(q[1]) ? 'أكملي الفراغ' : 'اختيار متعدد')
+          : (/^True or False/i.test(q[1]) ? 'True/False' : /____/.test(q[1]) ? 'Fill in' : /^What is printed/.test(q[1]) ? 'Output' : 'MCQ');
         return '<div class="q" data-i="'+i+'"><p>'+(n+1)+'. <span class="pill">'+tag+'</span> <span class="pill">'+type+'</span> '+q[1]+'</p><div class="opts">'+
           q[2].map((o,j)=>'<button type="button" data-j="'+j+'">'+o+'</button>').join('')+'</div><div class="why note" hidden></div></div>';
       }).join('');
@@ -381,7 +400,9 @@ const Study = (() => {
       }
     });
     reset.addEventListener('click', () => {
-      if (!mistakes && !confirm('Reset answers for ' + (filter === 'all' ? 'all chapters' : $('#qFilters [aria-pressed="true"]').textContent) + '?')) return;
+      if (!mistakes && !confirm(AR
+        ? 'أعيدي تعيين الإجابات لـ' + (filter === 'all' ? 'كل الفصول' : '«' + $('#qFilters [aria-pressed="true"]').textContent + '»') + '؟'
+        : 'Reset answers for ' + (filter === 'all' ? 'all chapters' : $('#qFilters [aria-pressed="true"]').textContent) + '?')) return;
       for (const i of Object.keys(done)) if (inScope(i) && (!mistakes || wrong(i))) delete done[i];
       saved = write(key,JSON.stringify(done));
       mistakes = false;
@@ -425,14 +446,16 @@ const Study = (() => {
       const bs = checks(view(id));
       return bs.length > 0 && bs.every(checked);
     };
-    const term = unit ? 'الوحدة' : 'الشابتر';
+    const term = unit ? 'الوحدة' : AR ? 'الفصل' : 'الشابتر';
     function celebrate(id) {
       const count = chapters.filter(complete).length, finished = count === chapters.length;
       $('.sr-title',reminder).textContent = finished ? 'برافو! خلّصتي شرح المادة كلها 🎉' : 'برافو! خلّصتي ' + term + ' 🎉';
       $('.sr-body',reminder).textContent = finished ? 'دلوقتي دور بنك الأسئلة. ابدئي بالسكاشن وراجعي اللي وقّفك.' :
-        (count === chapters.length-1 ? (unit ? 'فاضل وحدة واحدة! ' : 'فاضل شابتر واحد! ') : count >= chapters.length/2 ? 'وصلتي لنص الطريق! ' : '') + 'جرّبي تحلّي على ' + term + (unit ? ' دي' : ' ده') + ' عشان تثبّتي اللي ذاكرتيه.';
+        (count === chapters.length-1 ? (AR ? 'فاضل فصل واحد! ' : unit ? 'فاضل وحدة واحدة! ' : 'فاضل شابتر واحد! ') : count >= chapters.length/2 ? 'وصلتي لنص الطريق! ' : '') + (AR
+          ? 'جرّبي تحلّي أسئلة الفصل ده عشان تثبّتي اللي ذاكرتيه.'
+          : 'جرّبي تحلّي على ' + term + (unit ? ' دي' : ' ده') + ' عشان تثبّتي اللي ذاكرتيه.');
       const cta = $('.sr-cta',reminder);
-      cta.textContent = finished ? 'افتحي بنك الأسئلة' : 'حلّي أسئلة ' + term;
+      cta.textContent = finished ? 'افتحي بنك الأسئلة' : (AR ? 'حلّي أسئلة الفصل' : 'حلّي أسئلة ' + term);
       cta.onclick = () => { if(active === id) open(finished ? firstBank : 'quiz'); };
       reminder.classList.add('show');
       document.documentElement.classList.add('study-reminder-open');
@@ -441,7 +464,7 @@ const Study = (() => {
     }
     const paint = b => {
       b.setAttribute('aria-pressed', checked(b));
-      b.textContent = checked(b) ? '✓ Studied' : 'Mark as studied';
+      b.textContent = checked(b) ? (AR ? '✓ تمت المذاكرة' : '✓ Studied') : (AR ? 'علّميها كمذاكرة' : 'Mark as studied');
       $('h3', b.closest('.block')).classList.toggle('isdone',checked(b));
     };
     let n = 0;
@@ -453,7 +476,7 @@ const Study = (() => {
       title.className = 'h3t';
       title.append(...h.childNodes);
       h.append(title);
-      h.insertAdjacentHTML('beforeend','<span class="h3done">✓ Studied</span>');
+      h.insertAdjacentHTML('beforeend','<span class="h3done">' + (AR ? '✓ تمت المذاكرة' : '✓ Studied') + '</span>');
       const row = document.createElement('div');
       row.className = 'studied-row';
       const message = document.createElement('span');
@@ -503,11 +526,15 @@ const Study = (() => {
       const count = items.filter(b => checked($('.studied',b))).length;
       const pct = items.length ? Math.round(count*100/items.length) : 0;
       toc.style.setProperty('--k',getComputedStyle(sec).getPropertyValue('--k'));
-      toc.innerHTML = '<div class="toc-in"><div class="toc-h">On this page</div><div class="toc-pt"><b></b></div><div class="toc-prog"><i></i></div><div class="toc-pt summary"></div></div><details class="toc-mob"><summary></summary></details>';
+      toc.innerHTML = '<div class="toc-in"><div class="toc-h">' + (AR ? 'في هذه الصفحة' : 'On this page') + '</div><div class="toc-pt"><b></b></div><div class="toc-prog"><i></i></div><div class="toc-pt summary"></div></div><details class="toc-mob"><summary></summary></details>';
       $('.toc-pt b',toc).textContent = $('.chap-head h2',sec).textContent;
       $('.toc-prog i',toc).style.width = pct + '%';
-      $('.summary',toc).textContent = count+' of '+items.length+' studied · '+pct+'%';
-      $('summary',toc).textContent = 'Contents · '+count+'/'+items.length+' studied';
+      $('.summary',toc).textContent = AR
+        ? count + ' من ' + items.length + ' تمت مذاكرتها · ' + pct + '%'
+        : count+' of '+items.length+' studied · '+pct+'%';
+      $('summary',toc).textContent = AR
+        ? 'المحتويات · ' + count + '/' + items.length + ' تمت مذاكرتها'
+        : 'Contents · '+count+'/'+items.length+' studied';
       const list = document.createElement('ol');
       for (const block of items) {
         const li = document.createElement('li'), a = document.createElement('a');
@@ -540,6 +567,7 @@ const Study = (() => {
       jump(byId(a.dataset.id));
     });
     refresh = build;
+    document.addEventListener('qschange', () => { if (active === 'quiz') build(); });
     document.addEventListener('bankfilter', () => { if (active === 'pdfbank') build(); });
     if (active === 'quiz') practice(chapter);
     build();
@@ -550,7 +578,7 @@ const Study = (() => {
       hideReminder();
       build();
     });
-    const top = button('↑ Top', () => window.scrollTo({top:0}));
+    const top = button(AR ? '↑ للأعلى' : '↑ Top', () => window.scrollTo({top:0}));
     top.className = 'totop';
     document.body.append(top);
     addEventListener('scroll', () => top.classList.toggle('show',scrollY > 700), {passive:true});

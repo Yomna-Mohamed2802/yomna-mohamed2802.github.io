@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ملخص أم سميحة لتجنب الفضيحة</title>
-<meta name="site-version" content="hub-2026-12-23-r24">
+<meta name="site-version" content="hub-2026-12-24-r25">
 <script>
 (function(){
   try{
-    var cur='hub-2026-12-23-r24';
+    var cur='hub-2026-12-24-r25';
     fetch(location.pathname+'?nocache='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():'';}).then(function(t){
       var m=t.match(/name="site-version" content="([^"]+)"/);
       if(m&&m[1]!==cur&&!sessionStorage.getItem('reloaded-'+m[1])){sessionStorage.setItem('reloaded-'+m[1],'1');location.reload();}
@@ -1009,12 +1009,12 @@ html.study-reminder-open .totop{opacity:0!important;pointer-events:none!importan
       <span class="go">Open Human Rights →</span>
     </a>
     <a class="card grad" href="seerah/" style="--k:var(--c7)"><span class="done">المحتوى كامل</span><svg class="doodle art" viewBox="0 0 160 120" role="img" aria-label="crescent moon above an open book"><path class="f" d="M88 12a22 22 0 1 0 16 36a18 18 0 1 1-16-36z"/><path class="d" d="M116 20l2 4 4 2-4 2-2 4-2-4-4-2 4-2z"/><path class="f" d="M22 68q29-10 58 0v32q-29-10-58 0z"/><path class="f" d="M80 68q29-10 58 0v32q-29-10-58 0z"/><path class="s" d="M80 68v32M36 82h30M94 82h30M36 90h24M94 90h24"/></svg>
-      <small>Subject 7</small>
-      <h2>Seerah &amp; Rightly Guided Caliphs</h2>
+      <small>المادة 7</small>
+      <h2>السيرة النبوية والخلفاء الراشدون</h2>
       <span class="ar">دراسات في السيرة النبوية المطهرة وتاريخ الخلفاء الراشدين: العهد المكي والمدني، الغزوات، وحقبة أبي بكر وعمر وعثمان وعلي</span>
-      <div class="chips"><span>Makkan Era</span><span>Hijrah</span><span>Ghazawat</span><span>Abu Bakr</span><span>'Umar</span><span>'Uthman &amp; 'Ali</span></div>
-      <div class="stats">8 chapters · 128 MCQs · 48 essays · 40 short answers · 8 matching sets</div>
-      <span class="go">Open Seerah →</span>
+      <div class="chips"><span>العهد المكي</span><span>الهجرة</span><span>الغزوات</span><span>أبو بكر</span><span>عمر</span><span>عثمان وعلي</span></div>
+      <div class="stats">8 فصول · 128 سؤالًا موضوعيًا · 48 سؤالًا مقاليًا · 40 إجابة قصيرة · 8 تدريبات توصيل</div>
+      <span class="go">افتحي السيرة ←</span>
     </a>
   </div>
 <section class="mynotes" aria-labelledby="mynotesTitle">
@@ -1029,7 +1029,7 @@ html.study-reminder-open .totop{opacity:0!important;pointer-events:none!importan
     <a class="mynote" href="linear-algebra/#notes" data-notes-subject="linear-algebra" style="--k:var(--c4)"><b>Linear Algebra</b><span class="mynote-meta">No notes yet</span></a>
     <a class="mynote" href="english/#notes" data-notes-subject="english" style="--k:var(--c5)"><b>English</b><span class="mynote-meta">No notes yet</span></a>
     <a class="mynote" href="human-rights/#notes" data-notes-subject="human-rights" style="--k:var(--c6)"><b>Human Rights</b><span class="mynote-meta">No notes yet</span></a>
-    <a class="mynote" href="seerah/#notes" data-notes-subject="seerah" style="--k:var(--c7)"><b>Seerah &amp; Caliphs</b><span class="mynote-meta">No notes yet</span></a>
+    <a class="mynote" href="seerah/#notes" data-notes-subject="seerah" data-notes-ar="1" dir="rtl" style="--k:var(--c7)"><b>السيرة والخلفاء الراشدون</b><span class="mynote-meta">لسه من غير ملاحظات</span></a>
   </div>
 </section>
 </main>
@@ -1177,14 +1177,14 @@ html.study-reminder-open .totop{opacity:0!important;pointer-events:none!importan
     items.forEach(function(a){
       var s=a.getAttribute('data-notes-subject'), raw='', at='';
       try{ raw=localStorage.getItem('studyNotes:'+s)||''; at=localStorage.getItem('studyNotesAt:'+s)||''; }catch(e){}
-      var meta=a.querySelector('.mynote-meta'), words=raw.trim()? raw.trim().split(/\s+/).length : 0;
+      var meta=a.querySelector('.mynote-meta'), words=raw.trim()? raw.trim().split(/\s+/).length : 0, ar=a.getAttribute('data-notes-ar')==='1';
       if(words){
         var d=new Date(at), when='';
-        if(!isNaN(d.getTime())){ try{ when=d.toLocaleDateString(undefined,{day:'numeric',month:'short'}); }catch(e){} }
-        meta.textContent='✓ '+words+(words===1?' word':' words')+(when?' · '+when:'');
+        if(!isNaN(d.getTime())){ try{ when=d.toLocaleDateString(ar?'ar-EG':undefined,{day:'numeric',month:'short'}); }catch(e){} }
+        meta.textContent=ar ? '✓ '+words+' كلمة'+(when?' · '+when:'') : '✓ '+words+(words===1?' word':' words')+(when?' · '+when:'');
         a.classList.add('has-notes');
       }else{
-        meta.textContent='No notes yet';
+        meta.textContent=ar ? 'لسه من غير ملاحظات' : 'No notes yet';
         a.classList.remove('has-notes');
       }
     });
