@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Design &amp; Analysis of Algorithms</title>
-<meta name="site-version" content="algo-2026-12-22-r13">
+<meta name="site-version" content="algo-2026-12-24-r14">
 <script>
 (function(){
   /* auto-update: if the server has a newer version than this cached copy, reload once */
   try{
-    var cur='algo-2026-12-22-r13';
+    var cur='algo-2026-12-24-r14';
     fetch(location.pathname+'?nocache='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():'';}).then(function(t){
       var m=t.match(/name="site-version" content="([^"]+)"/);
       if(m&&m[1]!==cur&&!sessionStorage.getItem('reloaded-'+m[1])){sessionStorage.setItem('reloaded-'+m[1],'1');location.reload();}
@@ -1541,6 +1541,21 @@ html.study-reminder-open .totop{opacity:0!important;pointer-events:none!importan
 
 
 <link rel="stylesheet" href="../study.css">
+<style id="algo-book-r14">
+/* book-first scope: extra-reading tags, assignment banner, quick links */
+.block.extra{border-style:dashed;border-color:color-mix(in srgb,var(--muted) 45%,var(--line));background:color-mix(in srgb,var(--muted) 4%,var(--panel))}
+.block.extra>h3::after{content:"Extra · للقراءة";flex:0 0 auto;font:700 .65rem/1 var(--f-mono);letter-spacing:.04em;text-transform:uppercase;color:var(--muted);border:1px solid color-mix(in srgb,var(--muted) 45%,var(--line));border-radius:99px;padding:4px 8px;background:var(--panel)}
+.badge-extra{display:inline-block;font:700 .64rem/1 var(--f-mono);letter-spacing:.04em;text-transform:uppercase;color:var(--muted);border:1px solid color-mix(in srgb,var(--muted) 45%,var(--line));border-radius:99px;padding:3px 8px;background:color-mix(in srgb,var(--muted) 7%,var(--panel));margin-inline-start:6px;vertical-align:middle;white-space:nowrap}
+.note.imp-banner{border:2px solid color-mix(in srgb,var(--c6,var(--k)) 55%,var(--line));background:linear-gradient(180deg,color-mix(in srgb,var(--c6,var(--k)) 11%,var(--panel)),var(--panel))}
+.note .btn{margin:6px 0 2px;cursor:pointer;font-family:var(--f-body)}
+details.extra-code{margin:.6rem 0 .2rem;border:1px dashed color-mix(in srgb,var(--muted) 45%,var(--line));border-radius:8px;padding:.45rem .7rem;background:color-mix(in srgb,var(--muted) 4%,var(--panel))}
+details.extra-code>summary{cursor:pointer;font-weight:700;color:var(--muted)}
+.scope-yes{color:var(--good);font-weight:700}
+.scope-no{color:var(--bad);font-weight:700}
+.scope-extra{color:var(--muted);font-weight:700}
+.bookmap td:first-child{white-space:nowrap;font-weight:700}
+@media (max-width:640px){.block.extra>h3{flex-wrap:wrap}.block.extra>h3::after{margin-top:4px}}
+</style>
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -1575,6 +1590,7 @@ html.study-reminder-open .totop{opacity:0!important;pointer-events:none!importan
 <button role="tab" data-v="ch12" style="--k:var(--c6)"><i></i>P vs NP</button>
   <button role="tab" data-v="lab" style="--k:var(--c7)"><i></i>Lab</button>
   <button role="tab" data-v="bank" style="--k:var(--c8)"><i></i>Question Bank</button>
+  <button role="tab" data-v="assign" style="--k:var(--c6)"><i></i>⭐ Assignment</button>
   <button role="tab" data-v="quiz" style="--k:var(--c5)"><i></i>Quiz</button>
   <button role="tab" data-v="review" style="--k:var(--c6)"><i></i>Night Before</button>
 </div></nav>
@@ -1583,19 +1599,41 @@ html.study-reminder-open .totop{opacity:0!important;pointer-events:none!importan
 <aside class="toc" id="toc" aria-label="On this page"></aside>
 <!-- ================= CH1 INTRODUCTION ================= -->
 <section class="view" id="v-ch1" style="--k:var(--c1)">
-  <div class="chap-head"><svg class="doodle art" viewBox="0 0 160 120" role="img" aria-label="flowchart of an algorithm"><ellipse class="f" cx="80" cy="12" rx="26" ry="9"/><text class="t" x="80" y="16" text-anchor="middle">start</text><path class="s" d="M80 21v8"/><rect class="f" x="52" y="29" width="56" height="18" rx="3"/><text class="t" x="80" y="42" text-anchor="middle">step</text><path class="s" d="M80 47v7"/><path class="f" d="M80 54l22 14-22 14-22-14z"/><text class="t" x="80" y="72" text-anchor="middle">?</text><path class="s" d="M80 82v8M102 68h22v-48h-16"/><ellipse class="f" cx="80" cy="102" rx="26" ry="9"/><text class="t" x="80" y="106" text-anchor="middle">end</text></svg><small>Chapter 1 · Lecture 1</small><h2>Introduction</h2><p>What an algorithm is, how to write one, what makes it good, the RAM model, problem types and two first examples.</p><span class="tr">يعني إيه algorithm، وإزاي نكتبها، وإيه اللي يخليها كويسة، والـ RAM model، وأنواع المشاكل، وأول مثالين.</span></div>
+  <div class="chap-head"><svg class="doodle art" viewBox="0 0 160 120" role="img" aria-label="flowchart of an algorithm"><ellipse class="f" cx="80" cy="12" rx="26" ry="9"/><text class="t" x="80" y="16" text-anchor="middle">start</text><path class="s" d="M80 21v8"/><rect class="f" x="52" y="29" width="56" height="18" rx="3"/><text class="t" x="80" y="42" text-anchor="middle">step</text><path class="s" d="M80 47v7"/><path class="f" d="M80 54l22 14-22 14-22-14z"/><text class="t" x="80" y="72" text-anchor="middle">?</text><path class="s" d="M80 82v8M102 68h22v-48h-16"/><ellipse class="f" cx="80" cy="102" rx="26" ry="9"/><text class="t" x="80" y="106" text-anchor="middle">end</text></svg><small>Book chapter 1 · Lecture 1</small><h2>Introduction</h2><p>What an algorithm is, how to write one, what makes it good, the RAM model, problem types and two first examples.</p><span class="tr">يعني إيه algorithm، وإزاي نكتبها، وإيه اللي يخليها كويسة، والـ RAM model، وأنواع المشاكل، وأول مثالين.</span></div>
   <div class="chapvid"><div class="cv-h">🎬 شرح بالعربي (فيديو)<span>اتفرجي عليه الأول، وبعدين ذاكري من الملخص تحت.</span></div><div class="cv-b"><a class="cvid" href="https://www.youtube.com/watch?v=OPIPx7DUuK8" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span><b>مقدمة الخوارزميات ومشكلة البحث</b><small>27:47 · Algorithmatics</small></span></a><a class="cvid" href="https://www.youtube.com/watch?v=jZW2ikuEAS8" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span><b>Algorithm analysis: مقدمة وتعريف</b><small>13:09 · Ahmed Elrefa3y</small></span></a></div></div>
   <div class="mm" data-map></div>
 
   <div class="block">
-    <h3>1.1 Course map</h3>
-    <ul>
-      <li>The course covers: <b>Mathematical Foundations</b>, <b>Asymptotic Notations</b>, <b>Divide and Conquer</b>, Greedy Algorithms and Dynamic Programming.<span class="tr">المنهج: أساسيات رياضة، وAsymptotic Notations، وDivide and Conquer، وبعدهم Greedy وDP. الامتحان بتاعنا لحد Strassen في الـ Divide and Conquer.</span></li>
-      <li>Material: lecture handouts, labs, and the reference textbook <b>Introduction to Algorithms (4th ed.), Cormen et al.</b><span class="tr">المراجع: المحاضرات، والسكاشن، وكتاب Cormen (اسمه المشهور CLRS).</span></li>
-      <li>Grading: assignments 10%, quizzes 10%, task 10%, midterm 20%, final 50%.<span class="tr">توزيع الدرجات: assignments ‏10%، كويزات 10%، task ‏10%، ميدترم 20%، فاينال 50%.</span></li>
-      <li>Suggested study cycle: before class read the definitions and the worked example; during class trace the pseudocode on paper; after class reproduce the complexity derivation without looking.<span class="tr">طريقة المذاكرة اللي الدكتور قالها: اقري التعريفات قبل المحاضرة، وتتبّعي الكود على ورقة في المحاضرة، وبعدها حاولي تطلّعي الـ complexity لوحدك من غير ما تبصّي.</span></li>
-    </ul>
-    <div class="note"><b>المنهج المطلوب:</b> فصل <b>Sorting &amp; Searching</b> (Chapter 7 في الكتاب) وفصل <b>Algorithm Correctness</b> (Chapter 9 في الكتاب) ملغيين، فاتشالوا من الملخص (كانوا شابتر 9 و11 هنا) ومعاهم كل أسئلتهم في الـ Quiz والـ Question Bank والـ Night Before.<span class="tr">لو دورتي على شابتر 9 أو 11 ومش لاقيتيهم، فده لأنهم ملغيين. ركّزي على الباقي بس.</span></div>
+    <h3>1.1 Course map &amp; what is assigned (اقرئي ده الأول)</h3>
+    <p class="muted">الأساس في الامتحان هو <b>الكتاب</b> (Design &amp; Analysis of Algorithms) زي ما دكتورة أميرة قالت. الجدول ده بيقولك كل تاب في الملخص بيرجع لفصل الكتاب إيه، وإيه المطلوب وإيه الملغي.</p>
+    <div class="tw"><table class="bookmap">
+      <tr><th>Book chapter</th><th>Topic</th><th>Where in this summary</th><th>Status</th><th class="ar">بالعربي</th></tr>
+      <tr><td>Ch 1</td><td>Introduction</td><td>Introduction</td><td class="scope-yes">Required · practical + final</td><td class="ar">مطلوب</td></tr>
+      <tr><td>Ch 2</td><td>Mathematical Foundations</td><td>Math + Recurrences (§2.4–2.8)</td><td class="scope-yes">Required · practical + final</td><td class="ar">مطلوب — أول 6 فصول للعملي</td></tr>
+      <tr><td>Ch 3</td><td>Asymptotic Notations</td><td>Analysis</td><td class="scope-yes">Required · practical + final</td><td class="ar">مطلوب</td></tr>
+      <tr><td>Ch 4</td><td>Divide &amp; Conquer (incl. Quick sort §4.4, Strassen §4.6, Merge sort &amp; Binary search)</td><td>Divide &amp; Conquer + Quick Sort &amp; Matrices</td><td class="scope-yes">Required · practical + final</td><td class="ar">مطلوب</td></tr>
+      <tr><td>Ch 5</td><td>Greedy Algorithms</td><td>Greedy</td><td class="scope-yes">Required · practical + final</td><td class="ar">داخل في العملي عادي</td></tr>
+      <tr><td>Ch 6</td><td>Dynamic Programming</td><td>DP</td><td class="scope-yes">Required · practical + final</td><td class="ar">داخل في العملي عادي</td></tr>
+      <tr><td>Ch 7</td><td>Sorting &amp; Searching</td><td>removed</td><td class="scope-no">Cancelled · ملغي</td><td class="ar">مش علينا — اتشال من الملخص والأسئلة</td></tr>
+      <tr><td>Ch 8</td><td>Graph Algorithms</td><td>Graphs</td><td class="scope-yes">Required · starts in practical, final</td><td class="ar">بنبدأها في العملي ومطلوبة في الفاينال</td></tr>
+      <tr><td>Ch 9</td><td>Algorithm Correctness</td><td>removed</td><td class="scope-no">Cancelled · ملغي</td><td class="ar">مش علينا — اتشال من الملخص والأسئلة</td></tr>
+      <tr><td>Ch 10</td><td>P, NP &amp; Complexity Classes</td><td>P vs NP</td><td class="scope-yes">In the book · not cancelled</td><td class="ar">موجود في الكتاب ومش ملغي (الفاينال)</td></tr>
+    </table></div>
+    <div class="note imp-banner">
+      <b>⭐ الشيت المهم — Doctor's Assignment:</b> الدكتور قالت على شيت الـ <b>Algorithms Assignment</b> (15 سؤال، Parts A–G) إنه مهم. حطّيته محلول بالكامل خطوة بخطوة في تاب <b>⭐ Assignment</b>، وكمان فيه لينك فوق في الـ Question Bank.<br>
+      <button class="btn" type="button" data-open-assign>⭐ افتحي شيت الـ Assignment بحلوله</button>
+    </div>
+    <div class="note">
+      <b>آخر تحديث للمقرر (رسالة الدفعة + الفويسات):</b>
+      <ul>
+        <li><b>الملغي من الكتاب:</b> Chapter 7 (Sorting &amp; Searching) و Chapter 9 (Algorithm Correctness). أي حاجة عنهم اتشالت من الملخص والـ Quiz والـ Question Bank.</li>
+        <li><b>اللي اتشال من المحاضرات:</b> ملف <b>Lec 3&amp;4&amp;5</b> من <b>slide 60</b> لآخره مش معانا (Towers of Hanoi + Appendix). Strassen عند slide 59 فمطلوب، ومش في الملخص حاجة من اللي بعد slide 60 أصلاً.</li>
+        <li><b>الملفات اللي بعده:</b> فيها تفاصيل زيادة عن الكتاب؛ أي حاجة مش في الكتاب في الملخص معلّم عليها <span class="badge-extra">Extra · للقراءة</span> = للقراءة وزيادة المعلومات مش أساسية، والأساس الكتاب.</li>
+        <li><b>كود BFS و DFS:</b> اعتمدي على الكود البسيط اللي في الكتاب (الموجود في تاب Graphs) بدل كود الـ colors/times الطويل بتاع الباوربوينت (محطوط Extra).</li>
+        <li><b>الامتحان:</b> الدكتورة أميرة هتقابلنا غالبًا قبل الامتحان توضّح المقرر والملغي؛ أي كلام جديد في الاجتماع هو اللي هنمشي عليه.</li>
+      </ul>
+      <span class="tr">الخلاصة: ذاكري من الكتاب (ch1–6 + ch8 + ch10)، وياهم الشيت المهم والسكاشن. اللي معلّم Extra للقراءة بس.</span>
+    </div>
   </div>
 
   <div class="block">
@@ -1726,7 +1764,7 @@ Time Θ(n), extra space Θ(1)</pre>
   </div>
 
   <div class="block section-qa" data-section-qa="v-ch1" id="secqa-v-ch1">
-    <h3>📝 أسئلة السيكشن — Chapter 1 · Introduction to Algorithms</h3>
+    <h3>📝 أسئلة السيكشن — Book chapter 1 · Introduction to Algorithms</h3>
     <p class="muted">أسئلة السيكشن الخاصة بالشابتر ده مع الحل خطوة بخطوة، وفي الآخر أسئلة مهمة للمراجعة السريعة. حلّي على ورقة الأول وبعدين افتحي الإجابة.<span class="tr">حلّي قبل ما تفتحي الحل.</span></p>
     <div class="qa-list">
 <div class="qb"><p><b>Q1 · Section 1.</b> What is an algorithm? When is an algorithm a good algorithm?</p><details class="ans"><summary>Show answer</summary><div class="solbody"><pre class="qa-pre">An algorithm is a set of instructions that solves a specific problem.
@@ -1802,7 +1840,7 @@ is faster than another.</pre></div></details></div>
 
 <!-- ================= CH2 ALGORITHM ANALYSIS ================= -->
 <section class="view" id="v-ch2" style="--k:var(--c2)" hidden>
-  <div class="chap-head"><svg class="doodle art" viewBox="0 0 160 120" role="img" aria-label="growth of functions"><path class="s" d="M18 104V10M18 104h132"/><path class="s" d="M18 98h126"/><path class="s" d="M18 104Q60 80 140 74"/><path class="s" d="M18 104L136 44"/><path class="s" d="M18 104Q96 100 118 10"/><text class="t" x="146" y="94" text-anchor="end">O(1)</text><text class="t" x="146" y="70" text-anchor="end">log n</text><text class="t" x="138" y="40" text-anchor="end">n</text><text class="t" x="122" y="14">n²</text></svg><small>Chapter 2 · Lecture 2</small><h2>Algorithm Analysis</h2><p>Pseudocode conventions, time and space complexity, asymptotic notations, the frequency count method and growth functions.</p><span class="tr">قواعد كتابة الـ pseudocode، والـ time والـ space complexity، والـ Big-O وأخواتها، وطريقة عدّ الخطوات، وترتيب سرعة الدوال.</span></div>
+  <div class="chap-head"><svg class="doodle art" viewBox="0 0 160 120" role="img" aria-label="growth of functions"><path class="s" d="M18 104V10M18 104h132"/><path class="s" d="M18 98h126"/><path class="s" d="M18 104Q60 80 140 74"/><path class="s" d="M18 104L136 44"/><path class="s" d="M18 104Q96 100 118 10"/><text class="t" x="146" y="94" text-anchor="end">O(1)</text><text class="t" x="146" y="70" text-anchor="end">log n</text><text class="t" x="138" y="40" text-anchor="end">n</text><text class="t" x="122" y="14">n²</text></svg><small>Book chapter 3 · Lecture 2 (Asymptotic Notations &amp; Analysis)</small><h2>Algorithm Analysis</h2><p>Pseudocode conventions, time and space complexity, asymptotic notations, the frequency count method and growth functions.</p><span class="tr">قواعد كتابة الـ pseudocode، والـ time والـ space complexity، والـ Big-O وأخواتها، وطريقة عدّ الخطوات، وترتيب سرعة الدوال.</span></div>
   <div class="chapvid"><div class="cv-h">🎬 شرح بالعربي (فيديو)<span>اتفرجي عليه الأول، وبعدين ذاكري من الملخص تحت.</span></div><div class="cv-b"><a class="cvid" href="https://www.youtube.com/watch?v=84h5DjTtC58" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span><b>Time &amp; Space Complexity (جزء 1)</b><small>22:17 · Algorithmatics</small></span></a><a class="cvid" href="https://www.youtube.com/watch?v=ZRnVYsBJgSs" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span><b>Time &amp; Space Complexity (جزء 2)</b><small>25:37 · Algorithmatics</small></span></a><a class="cvid" href="https://www.youtube.com/watch?v=9pW2w0qX0QA" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span><b>Asymptotic notations: O و Omega و Theta</b><small>22:44 · Ahmed Elrefa3y</small></span></a></div></div>
   <div class="mm" data-map></div>
 
@@ -1993,7 +2031,7 @@ total = (n−1) + (n−2) + … + 1 + 0 = n(n−1)/2 = Θ(n²)</pre><span class=
   </div>
 
   <div class="block section-qa" data-section-qa="v-ch2" id="secqa-v-ch2">
-    <h3>📝 أسئلة السيكشن — Chapter 2 · Algorithm Analysis (frequency count, Θ / O / Ω)</h3>
+    <h3>📝 أسئلة السيكشن — Book chapter 3 · Asymptotic Notations &amp; Analysis (Θ / O / Ω)</h3>
     <p class="muted">أسئلة السيكشن الخاصة بالشابتر ده مع الحل خطوة بخطوة، وفي الآخر أسئلة مهمة للمراجعة السريعة. حلّي على ورقة الأول وبعدين افتحي الإجابة.<span class="tr">حلّي قبل ما تفتحي الحل.</span></p>
     <div class="qa-list">
 <div class="qb"><p><b>Q1 · Section 2.</b> Find F(n) for an algorithm that adds two numbers, and for an algorithm that adds up an array.</p><details class="ans"><summary>Show answer</summary><div class="solbody"><pre class="qa-pre">(a) Adding two numbers.
@@ -2240,7 +2278,7 @@ examined, which halves the work, but the order of growth stays quadratic.</pre><
 
 <!-- ================= CH3 MATHEMATICAL FOUNDATIONS ================= -->
 <section class="view" id="v-ch3" style="--k:var(--c3)" hidden>
-  <div class="chap-head"><svg class="doodle art" viewBox="0 0 160 120" role="img" aria-label="sigma and formulas"><text class="t huge" x="10" y="78">Σ</text><text class="t" x="62" y="40">i = n(n+1)/2</text><text class="t" x="62" y="66">log(n/2)</text><text class="t" x="62" y="92">T(n) = aT(n/b)</text></svg><small>Chapter 3 · Mathematical Foundations (book ch. 2 + lecture slides)</small><h2>Math Foundations</h2><p>Why math appears in analysis, growth of functions, summations, recurrences, the substitution method, the recursion tree and the formula sheet.</p><span class="tr">ليه بنحتاج رياضة، ونمو الدوال، وقوانين الجمع، والـ recurrences، وطريقة التعويض، وشجرة الاستدعاءات، وورقة القوانين.</span></div>
+  <div class="chap-head"><svg class="doodle art" viewBox="0 0 160 120" role="img" aria-label="sigma and formulas"><text class="t huge" x="10" y="78">Σ</text><text class="t" x="62" y="40">i = n(n+1)/2</text><text class="t" x="62" y="66">log(n/2)</text><text class="t" x="62" y="92">T(n) = aT(n/b)</text></svg><small>Book chapter 2 · Lecture 3 (Mathematical Foundations)</small><h2>Math Foundations</h2><p>Why math appears in analysis, growth of functions, summations, recurrences, the substitution method, the recursion tree and the formula sheet.</p><span class="tr">ليه بنحتاج رياضة، ونمو الدوال، وقوانين الجمع، والـ recurrences، وطريقة التعويض، وشجرة الاستدعاءات، وورقة القوانين.</span></div>
   <div class="chapvid"><div class="cv-h">🎬 شرح بالعربي (فيديو)<span>اتفرجي عليه الأول، وبعدين ذاكري من الملخص تحت.</span></div><div class="cv-b"><a class="cvid" href="https://www.youtube.com/watch?v=EXF2x1cT4yA" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span><b>Substitution method لحل الـ recurrences</b><small>13:45 · Ahmed Elrefa3y</small></span></a><a class="cvid" href="https://www.youtube.com/watch?v=furtt-gq78s" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span><b>Tree method لحل الـ recurrences</b><small>29:11 · Ahmed Elrefa3y</small></span></a></div></div>
   <div class="mm" data-map></div>
 
@@ -2334,7 +2372,7 @@ Base: T(1) = 1 but c·1·log 1 = 0, so start the induction at n₀ = 2
     <div class="dg" data-dg="rtree"></div>
   </div>
 
-  <div class="block">
+  <div class="block extra">
     <h3>3.6 Worst, best and average: searching a binary search tree</h3>
 <pre class="cli">          5
         /   \
@@ -2367,7 +2405,7 @@ Base: T(1) = 1 but c·1·log 1 = 0, so start the induction at n₀ = 2
   </div>
 
   <div class="block section-qa" data-section-qa="v-ch3" id="secqa-v-ch3">
-    <h3>📝 أسئلة السيكشن — Chapter 3 · Mathematical Foundations & Summations</h3>
+    <h3>📝 أسئلة السيكشن — Book chapter 2 · Mathematical Foundations &amp; Summations</h3>
     <p class="muted">أسئلة السيكشن الخاصة بالشابتر ده مع الحل خطوة بخطوة، وفي الآخر أسئلة مهمة للمراجعة السريعة. حلّي على ورقة الأول وبعدين افتحي الإجابة.<span class="tr">حلّي قبل ما تفتحي الحل.</span></p>
     <div class="qa-list">
 <div class="qb"><p><b>Q1 · Section 3.</b> State the summation formulas that are used to count the work of loops.</p><details class="ans"><summary>Show answer</summary><div class="solbody"><pre class="qa-pre">Sum                           Closed form             Order of growth
@@ -2486,7 +2524,7 @@ value i, whose sum is Θ(n2); the total work is therefore Θ(n3).</pre></div></d
 
 <!-- ================= CH4 BRUTE FORCE, D&C, BINARY SEARCH, MERGE SORT ================= -->
 <section class="view" id="v-ch4" style="--k:var(--c4)" hidden>
-  <div class="chap-head"><svg class="doodle art" viewBox="0 0 160 120" role="img" aria-label="array divided into halves"><rect class="f" x="10" y="8" width="140" height="18" rx="3"/><path class="s" d="M80 26v8M45 34h70M45 34v6M115 34v6"/><rect class="f" x="12" y="40" width="66" height="18" rx="3"/><rect class="f" x="82" y="40" width="66" height="18" rx="3"/><path class="s" d="M45 58v6M115 58v6M28 64h34M98 64h34M28 64v6M62 64v6M98 64v6M132 64v6"/><rect class="f" x="12" y="70" width="31" height="18" rx="3"/><rect class="f" x="47" y="70" width="31" height="18" rx="3"/><rect class="f" x="82" y="70" width="31" height="18" rx="3"/><rect class="f" x="117" y="70" width="31" height="18" rx="3"/><text class="t" x="80" y="110" text-anchor="middle">divide &amp; conquer</text></svg><small>Chapter 4 · Lecture 3</small><h2>Divide &amp; Conquer</h2><p>Brute force (linear search, selection sort), the divide-and-conquer plan, binary search and merge sort.</p><span class="tr">الـ brute force (البحث الخطي والـ selection sort)، وفكرة قسّم واحكم، والـ binary search، والـ merge sort.</span></div>
+  <div class="chap-head"><svg class="doodle art" viewBox="0 0 160 120" role="img" aria-label="array divided into halves"><rect class="f" x="10" y="8" width="140" height="18" rx="3"/><path class="s" d="M80 26v8M45 34h70M45 34v6M115 34v6"/><rect class="f" x="12" y="40" width="66" height="18" rx="3"/><rect class="f" x="82" y="40" width="66" height="18" rx="3"/><path class="s" d="M45 58v6M115 58v6M28 64h34M98 64h34M28 64v6M62 64v6M98 64v6M132 64v6"/><rect class="f" x="12" y="70" width="31" height="18" rx="3"/><rect class="f" x="47" y="70" width="31" height="18" rx="3"/><rect class="f" x="82" y="70" width="31" height="18" rx="3"/><rect class="f" x="117" y="70" width="31" height="18" rx="3"/><text class="t" x="80" y="110" text-anchor="middle">divide &amp; conquer</text></svg><small>Book chapter 4 · Lectures 3–5 (Divide &amp; Conquer)</small><h2>Divide &amp; Conquer</h2><p>Brute force (linear search, selection sort), the divide-and-conquer plan, binary search and merge sort.</p><span class="tr">الـ brute force (البحث الخطي والـ selection sort)، وفكرة قسّم واحكم، والـ binary search، والـ merge sort.</span></div>
   <div class="chapvid"><div class="cv-h">🎬 شرح بالعربي (فيديو)<span>اتفرجي عليه الأول، وبعدين ذاكري من الملخص تحت.</span></div><div class="cv-b"><a class="cvid" href="https://www.youtube.com/watch?v=W0uVesUeVUY" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span><b>Divide and Conquer: مقدمة</b><small>18:16 · Algorithmatics</small></span></a><a class="cvid" href="https://www.youtube.com/watch?v=G2Flbf1ZTWk" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span><b>Divide and Conquer و Merge Sort و Binary Search</b><small>25:00 · mahmoud gamal</small></span></a></div></div>
   <div class="mm" data-map></div>
 
@@ -2650,7 +2688,7 @@ k: 1(R) 2(L) 2(R) 3(R) 4(L) 5(L) 6(R) 7(L) → [1 2 2 3 4 5 6 7]</pre><span clas
   </div>
 
   <div class="block section-qa" data-section-qa="v-ch4" id="secqa-v-ch4">
-    <h3>📝 أسئلة السيكشن — Chapter 4 · Divide & Conquer (binary search, merge sort, max subarray)</h3>
+    <h3>📝 أسئلة السيكشن — Book chapter 4 · Divide &amp; Conquer (binary search, merge sort)</h3>
     <p class="muted">أسئلة السيكشن الخاصة بالشابتر ده مع الحل خطوة بخطوة، وفي الآخر أسئلة مهمة للمراجعة السريعة. حلّي على ورقة الأول وبعدين افتحي الإجابة.<span class="tr">حلّي قبل ما تفتحي الحل.</span></p>
     <div class="qa-list">
 <div class="qb"><p><b>Q1 · Section 5.</b> Apply binary search to A = [3, 6, 12, 17, 21, 26, 31, 39, 44, 52, 60] to find the value 39. Show every step, the number of iterations, and the recurrence.</p><details class="ans"><summary>Show answer</summary><div class="solbody"><pre class="qa-pre">Algorithm BinarySearch(A, key)
@@ -2803,7 +2841,7 @@ maximum. The algorithm runs in Θ(n log n), and Kadane&#x27;s algorithm finds th
 
 <!-- ================= CH5 RECURRENCES ================= -->
 <section class="view" id="v-ch5" style="--k:var(--lab)" hidden>
-  <div class="chap-head"><svg class="doodle art" viewBox="0 0 160 120" role="img" aria-label="recursion tree"><circle class="f" cx="80" cy="16" r="12"/><text class="t" x="80" y="20" text-anchor="middle">n</text><path class="s" d="M72 25L48 44M88 25l24 19"/><circle class="f" cx="44" cy="52" r="11"/><circle class="f" cx="116" cy="52" r="11"/><text class="t" x="44" y="56" text-anchor="middle">n/2</text><text class="t" x="116" y="56" text-anchor="middle">n/2</text><path class="s" d="M38 62l-12 16M50 62l12 16M110 62l-12 16M122 62l12 16"/><circle class="f" cx="24" cy="88" r="9"/><circle class="f" cx="64" cy="88" r="9"/><circle class="f" cx="96" cy="88" r="9"/><circle class="f" cx="136" cy="88" r="9"/><text class="t" x="80" y="114" text-anchor="middle">T(n) = 2T(n/2) + n</text></svg><small>Chapter 5 · Lecture 4</small><h2>Recurrences</h2><p>Writing recurrences for recursive algorithms and solving them with the substitution, recursion-tree and master methods.</p><span class="tr">إزاي نكتب الـ recurrence لأي recursive algorithm، ونحلها بالتعويض، وبالشجرة، وبالـ master method.</span></div>
+  <div class="chap-head"><svg class="doodle art" viewBox="0 0 160 120" role="img" aria-label="recursion tree"><circle class="f" cx="80" cy="16" r="12"/><text class="t" x="80" y="20" text-anchor="middle">n</text><path class="s" d="M72 25L48 44M88 25l24 19"/><circle class="f" cx="44" cy="52" r="11"/><circle class="f" cx="116" cy="52" r="11"/><text class="t" x="44" y="56" text-anchor="middle">n/2</text><text class="t" x="116" y="56" text-anchor="middle">n/2</text><path class="s" d="M38 62l-12 16M50 62l12 16M110 62l-12 16M122 62l12 16"/><circle class="f" cx="24" cy="88" r="9"/><circle class="f" cx="64" cy="88" r="9"/><circle class="f" cx="96" cy="88" r="9"/><circle class="f" cx="136" cy="88" r="9"/><text class="t" x="80" y="114" text-anchor="middle">T(n) = 2T(n/2) + n</text></svg><small>Book chapter 2 (§2.4–2.8) · Lecture 4 (Recurrences)</small><h2>Recurrences</h2><p>Writing recurrences for recursive algorithms and solving them with the substitution, recursion-tree and master methods.</p><span class="tr">إزاي نكتب الـ recurrence لأي recursive algorithm، ونحلها بالتعويض، وبالشجرة، وبالـ master method.</span></div>
   <div class="chapvid"><div class="cv-h">🎬 شرح بالعربي (فيديو)<span>اتفرجي عليه الأول، وبعدين ذاكري من الملخص تحت.</span></div><div class="cv-b"><a class="cvid" href="https://www.youtube.com/watch?v=qX7pfL8WBKk" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span><b>Recurrences: Iteration (Substitution) Method</b><small>19:04 · شرح مبسط</small></span></a><a class="cvid" href="https://www.youtube.com/watch?v=CHZGZ_qh0J0" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span><b>Recursion tree method</b><small>16:00 · شرح مبسط</small></span></a><a class="cvid" href="https://www.youtube.com/watch?v=IRDt8zHz7tI" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span><b>Master Theorem: الحالات التلاتة بأمثلة</b><small>17:16 · KE RO Salah</small></span></a></div></div>
   <div class="mm" data-map></div>
 
@@ -2948,7 +2986,7 @@ Case 3: f(n) = Ω(n^(log_b a + ε)) for some ε &gt; 0
   </div>
 
   <div class="block section-qa" data-section-qa="v-ch5" id="secqa-v-ch5">
-    <h3>📝 أسئلة السيكشن — Chapter 5 · Recurrences (substitution, recursion tree, master method)</h3>
+    <h3>📝 أسئلة السيكشن — Book chapter 2 · Recurrences (substitution, recursion tree, master method)</h3>
     <p class="muted">أسئلة السيكشن الخاصة بالشابتر ده مع الحل خطوة بخطوة، وفي الآخر أسئلة مهمة للمراجعة السريعة. حلّي على ورقة الأول وبعدين افتحي الإجابة.<span class="tr">حلّي قبل ما تفتحي الحل.</span></p>
     <div class="qa-list">
 <div class="qb"><p><b>Q5 · Section 3.</b> Set up and solve the recurrence for a recursive factorial.</p><details class="ans"><summary>Show answer</summary><div class="solbody"><pre class="qa-pre">Algorithm Fact(n)
@@ -3134,7 +3172,7 @@ and this is at most c·n2 exactly when (c/4)n2 + n2 ≤ c·n2, that is when
 
 <!-- ================= CH6 QUICK SORT + MATRIX MULTIPLICATION ================= -->
 <section class="view" id="v-ch6" style="--k:var(--c8)" hidden>
-  <div class="chap-head"><svg class="doodle art" viewBox="0 0 160 120" role="img" aria-label="quick sort bars and a 2x2 matrix"><rect class="f" x="8" y="70" width="10" height="30" rx="2"/><rect class="f" x="22" y="38" width="10" height="62" rx="2"/><rect class="f" x="36" y="56" width="10" height="44" rx="2"/><rect class="d" x="50" y="48" width="10" height="52" rx="2"/><rect class="f" x="64" y="78" width="10" height="22" rx="2"/><rect class="f" x="78" y="26" width="10" height="74" rx="2"/><rect class="f" x="92" y="62" width="10" height="38" rx="2"/><text class="t" x="50" y="114" text-anchor="middle">pivot</text><rect class="f" x="110" y="22" width="17" height="17" rx="2"/><rect class="f" x="130" y="22" width="17" height="17" rx="2"/><rect class="f" x="110" y="42" width="17" height="17" rx="2"/><rect class="f" x="130" y="42" width="17" height="17" rx="2"/><text class="t" x="128" y="78" text-anchor="middle">7 ×</text></svg><small>Chapter 6 · Lecture 5</small><h2>Quick Sort &amp; Matrices</h2><p>Quick sort with the partition procedure and its best and worst case, then matrix multiplication by divide and conquer and Strassen's method.</p><span class="tr">الـ Quick sort والـ partition وأحسن وأسوأ حالة، وبعدين ضرب المصفوفات بالـ divide and conquer وطريقة Strassen.</span></div>
+  <div class="chap-head"><svg class="doodle art" viewBox="0 0 160 120" role="img" aria-label="quick sort bars and a 2x2 matrix"><rect class="f" x="8" y="70" width="10" height="30" rx="2"/><rect class="f" x="22" y="38" width="10" height="62" rx="2"/><rect class="f" x="36" y="56" width="10" height="44" rx="2"/><rect class="d" x="50" y="48" width="10" height="52" rx="2"/><rect class="f" x="64" y="78" width="10" height="22" rx="2"/><rect class="f" x="78" y="26" width="10" height="74" rx="2"/><rect class="f" x="92" y="62" width="10" height="38" rx="2"/><text class="t" x="50" y="114" text-anchor="middle">pivot</text><rect class="f" x="110" y="22" width="17" height="17" rx="2"/><rect class="f" x="130" y="22" width="17" height="17" rx="2"/><rect class="f" x="110" y="42" width="17" height="17" rx="2"/><rect class="f" x="130" y="42" width="17" height="17" rx="2"/><text class="t" x="128" y="78" text-anchor="middle">7 ×</text></svg><small>Book chapter 4 (§4.4 &amp; §4.6) · Lecture 5 (Quick sort &amp; Strassen)</small><h2>Quick Sort &amp; Matrices</h2><p>Quick sort with the partition procedure and its best and worst case, then matrix multiplication by divide and conquer and Strassen's method.</p><span class="tr">الـ Quick sort والـ partition وأحسن وأسوأ حالة، وبعدين ضرب المصفوفات بالـ divide and conquer وطريقة Strassen.</span></div>
   <div class="chapvid"><div class="cv-h">🎬 شرح بالعربي (فيديو)<span>اتفرجي عليه الأول، وبعدين ذاكري من الملخص تحت.</span></div><div class="cv-b"><a class="cvid" href="https://www.youtube.com/watch?v=hnWpgFAWLms" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span><b>Divide and Conquer: Quick Sort</b><small>21:47 · Algorithmatics</small></span></a><a class="cvid" href="https://www.youtube.com/watch?v=-Y_DDt620Ao" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span><b>Matrix Multiplication و Strassen</b><small>16:27 · Algorithmatics</small></span></a></div></div>
   <div class="mm" data-map></div>
 
@@ -3248,7 +3286,7 @@ P5=5·13=65     P6=(−2)·15=−30          P7=(−2)·11=−22
 C11 = 65 + 8 − 24 − 30 = 19     C12 = −2 + 24 = 22
 C21 = 35 + 8 = 43               C22 = 65 − 2 − 35 + 22 = 50
 normal method: [[1·5+2·7, 1·6+2·8],[3·5+4·7, 3·6+4·8]] = [[19,22],[43,50]] ✓</pre><span class="tr">نفس الإجابة بالطريقتين، بس Strassen عمل 7 ضربات بدل 8.</span></details>
-    <h4>History of matrix multiplication bounds</h4>
+    <h4>History of matrix multiplication bounds <span class="badge-extra">Extra · للقراءة</span></h4>
     <div class="tw"><table>
       <tr><th>Inventor</th><th>Year</th><th>Complexity</th></tr>
       <tr><td>Classical</td><td>—</td><td>Θ(n³)</td></tr>
@@ -3272,7 +3310,7 @@ normal method: [[1·5+2·7, 1·6+2·8],[3·5+4·7, 3·6+4·8]] = [[19,22],[43,50
   </div>
 
   <div class="block section-qa" data-section-qa="v-ch6" id="secqa-v-ch6">
-    <h3>📝 أسئلة السيكشن — Chapter 6 · Quick Sort & Matrix Multiplication</h3>
+    <h3>📝 أسئلة السيكشن — Book chapter 4 · Quick Sort &amp; Strassen</h3>
     <p class="muted">أسئلة السيكشن الخاصة بالشابتر ده مع الحل خطوة بخطوة، وفي الآخر أسئلة مهمة للمراجعة السريعة. حلّي على ورقة الأول وبعدين افتحي الإجابة.<span class="tr">حلّي قبل ما تفتحي الحل.</span></p>
     <div class="qa-list">
 <div class="qb"><p><b>Q7 · Section 5.</b> Partition A = [9, 3, 7, 1, 8, 2, 5] using the last element as the pivot. State the pivot, the resulting array and the pivot index.</p><details class="ans"><summary>Show answer</summary><div class="solbody"><pre class="qa-pre">Pivot = A[6] = 5. Lomuto partition: j is the boundary of the elements that are ≤ pivot and i scans the array.
@@ -3333,7 +3371,7 @@ After the partition the two halves are sorted recursively, and the whole array b
 </section>
 
 <section class="view" id="v-ch7" style="--k:var(--c7)" hidden>
-<div class="chap-head"><svg class="doodle art" viewBox="0 0 160 120" role="img" aria-label="greedy choice: one cheap edge selected in a graph"><path class="s" d="M30 28L80 58L130 28M80 58L44 96M80 58L126 96M30 28L44 96" opacity=".4"/><circle class="f" cx="30" cy="28" r="9"/><circle class="f" cx="80" cy="58" r="9"/><circle class="f" cx="130" cy="28" r="9"/><circle class="f" cx="44" cy="96" r="9"/><circle class="f" cx="126" cy="96" r="9"/><path class="s" d="M30 28L80 58" stroke-width="4"/><text class="t" x="52" y="36">2</text><text class="t" x="108" y="38">3</text><text class="t" x="22" y="68">4</text><text class="t" x="138" y="70">5</text><text class="t" x="72" y="114" font-size="15">✓</text></svg><small>Chapter 7 · Book chapter 5 · Lectures 7–8</small><h2>Greedy Algorithms</h2><p>Build a solution by taking the best local choice and never undoing it: activity selection, fractional knapsack, Prim, Kruskal and Dijkstra — and how to prove the choice is safe.</p><span class="tr">بنبني الحل خطوة بخطوة باختيار أفضل حاجة قدامنا ومش بنرجع فيه: activity selection، fractional knapsack، وPrim وKruskal وDijkstra، وإزاي نثبت إن الاختيار ده آمن.</span></div>
+<div class="chap-head"><svg class="doodle art" viewBox="0 0 160 120" role="img" aria-label="greedy choice: one cheap edge selected in a graph"><path class="s" d="M30 28L80 58L130 28M80 58L44 96M80 58L126 96M30 28L44 96" opacity=".4"/><circle class="f" cx="30" cy="28" r="9"/><circle class="f" cx="80" cy="58" r="9"/><circle class="f" cx="130" cy="28" r="9"/><circle class="f" cx="44" cy="96" r="9"/><circle class="f" cx="126" cy="96" r="9"/><path class="s" d="M30 28L80 58" stroke-width="4"/><text class="t" x="52" y="36">2</text><text class="t" x="108" y="38">3</text><text class="t" x="22" y="68">4</text><text class="t" x="138" y="70">5</text><text class="t" x="72" y="114" font-size="15">✓</text></svg><small>Book chapter 5 · Lectures 6–7 (Greedy)</small><h2>Greedy Algorithms</h2><p>Build a solution by taking the best local choice and never undoing it: activity selection, fractional knapsack, Prim, Kruskal and Dijkstra — and how to prove the choice is safe.</p><span class="tr">بنبني الحل خطوة بخطوة باختيار أفضل حاجة قدامنا ومش بنرجع فيه: activity selection، fractional knapsack، وPrim وKruskal وDijkstra، وإزاي نثبت إن الاختيار ده آمن.</span></div>
 <div class="chapvid"><div class="cv-h">🎬 شرح بالعربي (فيديو)<span>اتفرجي عليه الأول، وبعدين ذاكري من الملخص تحت.</span></div><div class="cv-b"><a class="cvid" href="https://www.youtube.com/watch?v=rNJzabRjDVo" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span><b>Greedy Algorithms ومراجعة tree traversal</b><small>شرح مبسط · 20:01</small></span></a><a class="cvid" href="https://www.youtube.com/watch?v=7Miiq52nwzs" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span><b>Prim’s Algorithm (MST) بمثال محلول</b><small>Ahmed Hashim · 14:15</small></span></a><a class="cvid" href="https://www.youtube.com/watch?v=SVqszHPv-I8" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span><b>Kruskal Algorithm (MST) بمثال محلول</b><small>Ahmed Hashim · 11:20</small></span></a></div></div>
 <div class="mm" data-map></div>
 
@@ -3554,7 +3592,7 @@ After the partition the two halves are sorted recursively, and the whole array b
 </div>
 
   <div class="block section-qa" data-section-qa="v-ch7" id="secqa-v-ch7">
-    <h3>📝 أسئلة السيكشن — Chapter 7 · Greedy Algorithms (knapsack, activity selection, MST)</h3>
+    <h3>📝 أسئلة السيكشن — Book chapter 5 · Greedy Algorithms (knapsack, activity selection, MST)</h3>
     <p class="muted">أسئلة السيكشن الخاصة بالشابتر ده مع الحل خطوة بخطوة، وفي الآخر أسئلة مهمة للمراجعة السريعة. حلّي على ورقة الأول وبعدين افتحي الإجابة.<span class="tr">حلّي قبل ما تفتحي الحل.</span></p>
     <div class="qa-list">
 <div class="qb"><p><b>Q1 · Section 7.</b> Given four items A, B, C, D with their profits and weights, find the maximum profit that fits in a knapsack of capacity W = 60 kg (fractional knapsack).</p><details class="ans"><summary>Show answer</summary><div class="solbody"><pre class="qa-pre">Item          A      B       C      D
@@ -3730,7 +3768,7 @@ log V).</pre></div></details></div>
 
 </section>
 <section class="view" id="v-ch8" style="--k:var(--c8)" hidden>
-<div class="chap-head"><svg class="doodle art" viewBox="0 0 160 120" role="img" aria-label="dynamic programming table with a path"><rect class="f" x="14" y="16" width="132" height="88" rx="6"/><path class="s" d="M14 38h132M14 60h132M14 82h132M46 16v88M78 16v88M110 16v88"/><path class="s" d="M50 88L82 66L114 44" stroke-width="4"/><circle class="d" cx="50" cy="88" r="5"/><circle class="d" cx="82" cy="66" r="5"/><circle class="d" cx="114" cy="44" r="5"/><text class="t" x="126" y="112">37</text></svg><small>Chapter 8 · Book chapter 6 · Lectures 9–10</small><h2>Dynamic Programming</h2><p>Turn repeated recursive work into a table: memoization vs tabulation, Fibonacci, LCS, matrix-chain multiplication and 0/1 knapsack.</p><span class="tr">نحوّل الشغل المتكرر في الـ recursion لجدول: memoization وtabulation، وفيبوناتشي، وLCS، وضرب المصفوفات، و0/1 knapsack.</span></div>
+<div class="chap-head"><svg class="doodle art" viewBox="0 0 160 120" role="img" aria-label="dynamic programming table with a path"><rect class="f" x="14" y="16" width="132" height="88" rx="6"/><path class="s" d="M14 38h132M14 60h132M14 82h132M46 16v88M78 16v88M110 16v88"/><path class="s" d="M50 88L82 66L114 44" stroke-width="4"/><circle class="d" cx="50" cy="88" r="5"/><circle class="d" cx="82" cy="66" r="5"/><circle class="d" cx="114" cy="44" r="5"/><text class="t" x="126" y="112">37</text></svg><small>Book chapter 6 · Lecture 8 (Dynamic Programming)</small><h2>Dynamic Programming</h2><p>Turn repeated recursive work into a table: memoization vs tabulation, Fibonacci, LCS, matrix-chain multiplication and 0/1 knapsack.</p><span class="tr">نحوّل الشغل المتكرر في الـ recursion لجدول: memoization وtabulation، وفيبوناتشي، وLCS، وضرب المصفوفات، و0/1 knapsack.</span></div>
 <div class="chapvid"><div class="cv-h">🎬 شرح بالعربي (فيديو)<span>اتفرجي عليه الأول، وبعدين ذاكري من الملخص تحت.</span></div><div class="cv-b"><a class="cvid" href="https://www.youtube.com/watch?v=3HqnrB69X4E" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span><b>حل مسألة LCS بأسلوب Dynamic Programming</b><small>Mr Algorithms</small></span></a><a class="cvid" href="https://www.youtube.com/watch?v=gNKB5bhMmwk" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span><b>Dynamic Programming: مقدمة</b><small>Algorithmatics · 22:06</small></span></a><a class="cvid" href="https://www.youtube.com/watch?v=lTthp_z30tE" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span><b>Dynamic Programming: 0/1 Knapsack</b><small>Algorithmatics · 15:37</small></span></a><a class="cvid" href="https://www.youtube.com/watch?v=hQS0uthFqls" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span><b>Dynamic Programming: Matrix Chain Multiplication</b><small>Algorithmatics · 27:23</small></span></a></div></div>
 <div class="mm" data-map></div>
 
@@ -3925,7 +3963,7 @@ for i = 1 to n
 </div>
 
   <div class="block section-qa" data-section-qa="v-ch8" id="secqa-v-ch8">
-    <h3>📝 أسئلة السيكشن — Chapter 8 · Dynamic Programming (LCS, matrix chain, 0/1 knapsack)</h3>
+    <h3>📝 أسئلة السيكشن — Book chapter 6 · Dynamic Programming (LCS, matrix chain, 0/1 knapsack)</h3>
     <p class="muted">أسئلة السيكشن الخاصة بالشابتر ده مع الحل خطوة بخطوة، وفي الآخر أسئلة مهمة للمراجعة السريعة. حلّي على ورقة الأول وبعدين افتحي الإجابة.<span class="tr">حلّي قبل ما تفتحي الحل.</span></p>
     <div class="qa-list">
 <div class="qb"><p><b>Q3 · Section 9.</b> Solve the 0/1 knapsack problem with capacity W = 5 and items A (weight 2, value 12), B (1, 10), C (3, 20), D (2, 15).</p><details class="ans"><summary>Show answer</summary><div class="solbody"><pre class="qa-pre">Recurrence. V[i, w] = max( V[i−1, w] , V[i−1, w−wi] + vi ), taking the second term only when the item fits.
@@ -3995,7 +4033,7 @@ combination A + B + C is the best. The table shows that adding D changes nothing
 
 </section>
 <section class="view" id="v-ch10" style="--k:var(--c4)" hidden>
-<div class="chap-head"><svg class="doodle art" viewBox="0 0 160 120" role="img" aria-label="graph with BFS layers and a spanning tree"><path class="s" d="M30 30L80 24L128 52L104 96L54 100L22 70Z" opacity=".45"/><path class="s" d="M30 30L80 24M80 24L128 52M128 52L104 96M104 96L54 100M54 100L22 70M22 70L30 30M80 24L54 100"/><circle class="f" cx="30" cy="30" r="10"/><circle class="f" cx="80" cy="24" r="10"/><circle class="f" cx="128" cy="52" r="10"/><circle class="f" cx="104" cy="96" r="10"/><circle class="f" cx="54" cy="100" r="10"/><circle class="f" cx="22" cy="70" r="10"/><path class="d" d="M30 30L80 24L128 52L104 96L54 100" stroke-width="3"/><text class="t" x="72" y="116">V + E</text></svg><small>Chapter 10 · Book chapter 8 · Lectures 8 and 11</small><h2>Graph Algorithms</h2><p>Representations, BFS/DFS, shortest paths, minimum spanning trees, topological order and connectivity — with the complexity of each traversal.</p><span class="tr">تمثيل الـ graph، وBFS/DFS، وأقصر المسارات، والـ MST، والترتيب الطوبولوجي، والاتصال — مع تعقيد كل traversal.</span></div>
+<div class="chap-head"><svg class="doodle art" viewBox="0 0 160 120" role="img" aria-label="graph with BFS layers and a spanning tree"><path class="s" d="M30 30L80 24L128 52L104 96L54 100L22 70Z" opacity=".45"/><path class="s" d="M30 30L80 24M80 24L128 52M128 52L104 96M104 96L54 100M54 100L22 70M22 70L30 30M80 24L54 100"/><circle class="f" cx="30" cy="30" r="10"/><circle class="f" cx="80" cy="24" r="10"/><circle class="f" cx="128" cy="52" r="10"/><circle class="f" cx="104" cy="96" r="10"/><circle class="f" cx="54" cy="100" r="10"/><circle class="f" cx="22" cy="70" r="10"/><path class="d" d="M30 30L80 24L128 52L104 96L54 100" stroke-width="3"/><text class="t" x="72" y="116">V + E</text></svg><small>Book chapter 8 · Lecture 9 (Graph Algorithms)</small><h2>Graph Algorithms</h2><p>Representations, BFS/DFS, shortest paths, minimum spanning trees, topological order and connectivity — with the complexity of each traversal.</p><span class="tr">تمثيل الـ graph، وBFS/DFS، وأقصر المسارات، والـ MST، والترتيب الطوبولوجي، والاتصال — مع تعقيد كل traversal.</span></div>
 <div class="chapvid"><div class="cv-h">🎬 شرح بالعربي (فيديو)<span>اتفرجي عليه الأول، وبعدين ذاكري من الملخص تحت.</span></div><div class="cv-b"><a class="cvid" href="https://www.youtube.com/watch?v=uzuAtV1X3GY" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span><b>Graph Traversals: DFS و BFS</b><small>Ahmed Kamal · 2013</small></span></a><a class="cvid" href="https://www.youtube.com/watch?v=f88H3lTjekA" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span><b>Dijkstra: شرح خوارزمية وحل مثال</b><small>Dr. Mustafa Al-Khafaji · 13:54</small></span></a><a class="cvid" href="https://www.youtube.com/watch?v=L77PJaA2GFs" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span><b>Topological Sort + مثال</b><small>Ahmed Elswedy · 10:45</small></span></a></div></div>
 <div class="mm" data-map></div>
 
@@ -4004,7 +4042,7 @@ combination A + B + C is the best. The table shows that adding D changes nothing
 <ul>
 <li><b>Adjacency list:</b> for every vertex, store a list of its neighbors. Space <b>Θ(V + E)</b>; checking one edge is O(deg(u)); iterating all neighbors is optimal.<span class="tr">adjacency list: لكل رأس قائمة جيرانه. المساحة Θ(V+E)، وفحص edge واحدة O(deg(u))، والمرور على الجيران مثالي.</span></li>
 <li><b>Adjacency matrix:</b> a V × V table with 1 (or the weight) at [u][v]. Space <b>Θ(V²)</b>; edge lookup is O(1). Good for dense graphs and for algorithms that repeatedly test edges.<span class="tr">adjacency matrix: جدول V×V فيه 1 أو الوزن عند [u][v]. المساحة Θ(V²)، وفحص edge O(1). مناسب للجرافات الكثيفة.</span></li>
-<li><b>Edge list:</b> an array of (u, v, w) triples. Space Θ(E); perfect for Kruskal, bad for neighbor queries.<span class="tr">edge list: مصفوفة (u,v,w). المساحة Θ(E)، مثالية لـ Kruskal، وحشّة لاستعلامات الجيران.</span></li>
+<li><b>Edge list:</b> an array of (u, v, w) triples. Space Θ(E); perfect for Kruskal, bad for neighbor queries. <span class="badge-extra">Extra · للقراءة</span><span class="tr">edge list: مصفوفة (u,v,w). المساحة Θ(E)، مثالية لـ Kruskal، وحشّة لاستعلامات الجيران.</span></li>
 <li>An <b>undirected</b> edge stores both directions; a <b>directed</b> edge stores only u → v. A <b>weighted</b> graph stores the weight with the edge.<span class="tr">الـ undirected بيخزن الاتجاهين، والـ directed بيخزن u→v بس، والـ weighted بيخزن الوزن مع الـ edge.</span></li>
 </ul>
 <div class="tw"><table>
@@ -4026,6 +4064,18 @@ combination A + B + C is the best. The table shows that adding D changes nothing
 <li>Every vertex and edge is examined once, so the cost is <b>Θ(V + E)</b> with an adjacency list (Θ(V²) with a matrix).<span class="tr">كل رأس وedge بيتم فحصهم مرة، فالتكلفة Θ(V+E) مع adjacency list (وΘ(V²) مع matrix).</span></li>
 <li>BFS also detects whether an undirected graph is connected and finds its <b>connected components</b>.<span class="tr">BFS كمان بيكشف إذا كان الـ undirected graph متصل، وبيطلع الـ connected components.</span></li>
 </ul>
+<p><b>Book-level BFS (اعتمدي على ده):</b> mark visited + queue + discover neighbors. هو نفس الفكرة اللي في الكتاب ومبسّط عن كود الـ colors اللي في الباوربوينت.</p>
+<pre class="cli">BFS(G, s)
+1  mark s as visited
+2  Q = empty; ENQUEUE(Q, s)        // FIFO queue
+3  while Q is not empty
+4      u = DEQUEUE(Q)
+5      for each neighbor v of u
+6          if v is not visited
+7              mark v as visited
+8              d[v] = d[u] + 1       // optional: distance in edges
+9              ENQUEUE(Q, v)</pre>
+<details class="extra-code"><summary>Extra · PPT/CLRS color version (للقراءة بس — الكتاب فيه الأبسط)</summary>
 <pre class="cli">BFS(G, s)
 1 for each v in V - {s}: color[v] = WHITE; d[v] = ∞; parent[v] = NIL
 2 color[s] = GRAY; d[s] = 0; parent[s] = NIL
@@ -4037,6 +4087,7 @@ combination A + B + C is the best. The table shows that adding D changes nothing
 8             color[v] = GRAY; d[v] = d[u] + 1
 9             parent[v] = u; ENQUEUE(Q, v)
 10     color[u] = BLACK</pre>
+<span class="tr">النسخة دي بتاعة الباوربوينت (WHITE/GRAY/BLACK). الكتاب أبسط منها، فمش مطلوب منك كود الـ colors للامتحان.</span></details>
 <h4>Trace from A</h4>
 <div class="tw"><table>
 <tr><th>Dequeue</th><th>Discover</th><th>Queue after</th><th>d</th></tr>
@@ -4047,7 +4098,7 @@ combination A + B + C is the best. The table shows that adding D changes nothing
 <tr><td>E</td><td>—</td><td>[F]</td><td>—</td></tr>
 <tr><td>F</td><td>—</td><td>[]</td><td>—</td></tr>
 </table></div>
-<p>BFS order: <b>A, B, D, C, E, F</b>. Distances: A 0, B 1, D 1, C 2, E 2, F 3. One shortest A→F path is <b>A–B–C–F</b> (3 edges); the weighted shortest path is different (see chapter 7).<span class="tr">الترتيب A,B,D,C,E,F. المسافات بعدد الـ edges: F=3 عن طريق A–B–C–F، لكن أقصر مسار بالأوزان مختلف.</span></p>
+<p>BFS order: <b>A, B, D, C, E, F</b>. Distances: A 0, B 1, D 1, C 2, E 2, F 3. One shortest A→F path is <b>A–B–C–F</b> (3 edges); the weighted shortest path is different (Dijkstra — Book ch. 5 / Greedy tab).<span class="tr">الترتيب A,B,D,C,E,F. المسافات بعدد الـ edges: F=3 عن طريق A–B–C–F، لكن أقصر مسار بالأوزان مختلف.</span></p>
 <div class="dg" data-dg="bfs"></div>
 </div>
 
@@ -4055,10 +4106,24 @@ combination A + B + C is the best. The table shows that adding D changes nothing
 <h3>10.3 Depth-First Search (DFS)</h3>
 <ul>
 <li>DFS goes as deep as possible before backtracking. It uses <b>recursion</b> or an explicit <b>stack</b> (LIFO).<span class="tr">DFS بينزل لأعمق نقطة قبل ما يرجع. بيستخدم recursion أو stack (LIFO).</span></li>
-<li>Each vertex gets a <b>discovery time</b> d[u] and a <b>finish time</b> f[u]; the interval [d[u], f[u]] is the vertex's active time.<span class="tr">كل رأس ليه discovery time وfinish time؛ الفترة [d[u],f[u]] هي وقت نشاط الرأس.</span></li>
-<li>Edge classification in a directed graph: <b>tree</b>, <b>back</b> (to an ancestor), <b>forward</b> (to a descendant) and <b>cross</b> (to another finished subtree). A back edge means a <b>cycle</b>.<span class="tr">تصنيف الـ edges في directed graph: tree وback (لـ ancestor) وforward (لـ descendant) وcross. وجود back edge معناه cycle.</span></li>
-<li>DFS is the basis for topological sort, strongly connected components, cycle detection and bridge/articulation-point algorithms.<span class="tr">DFS أساس topological sort وSCC وكشف الـ cycles والـ bridges والـ articulation points.</span></li>
+<li>DFS is the basis for topological sort, connectivity/connected components, cycle detection and acyclicity analysis.<span class="tr">DFS أساس topological sort والـ connectivity والـ cycle detection.</span></li>
 <li>Cost: <b>Θ(V + E)</b> with an adjacency list.<span class="tr">التكلفة Θ(V+E) مع adjacency list.</span></li>
+</ul>
+<p><b>Book-level DFS (اعتمدي على ده):</b> mark visited + recurse on every unvisited neighbor. أبسط بكتير من كود الـ colors/times بتاع الباوربوينت.</p>
+<pre class="cli">DFS(G)
+1  for each vertex u in V: mark u as unvisited
+2  for each vertex u in V
+3      if u is unvisited: DFS-VISIT(G, u)
+
+DFS-VISIT(G, u)
+1  mark u as visited
+2  for each neighbor v of u
+3      if v is not visited: DFS-VISIT(G, v)</pre>
+<details class="extra-code"><summary>Extra · PPT discovery/finish times &amp; edge classification (للقراءة بس)</summary>
+<ul>
+<li>Each vertex gets a <b>discovery time</b> d[u] and a <b>finish time</b> f[u]; the interval [d[u], f[u]] is the vertex's active time.<span class="tr">كل رأس ليه discovery time وfinish time؛ الفترة [d[u],f[u]] هي وقت نشاط الرأس.</span></li>
+<li>Edge classification in a directed graph: <b>tree</b>, <b>back</b> (to an ancestor), <b>forward</b> (to a descendant) and <b>cross</b> (to another finished subtree). A back edge means a <b>cycle</b>.<span class="tr">تصنيف الـ edges: tree وback (لـ ancestor) وforward وcross. وجود back edge معناه cycle.</span></li>
+<li>These details are not needed for the simple book-level DFS; they are extra reading from the PPT.</li>
 </ul>
 <pre class="cli">DFS(G)
 1 for each u in V: color[u] = WHITE; parent[u] = NIL
@@ -4071,9 +4136,10 @@ DFS-VISIT(G, u)
 2 for each v adjacent to u
 3     if color[v] == WHITE
 4         parent[v] = u; DFS-VISIT(G, v)
-5 color[u] = BLACK; time = time + 1; f[u] = time</pre>
+5 color[u] = BLACK; time = time + 1; f[u] = time</pre></details>
 <h4>Trace from A (alphabetical neighbors)</h4>
 <p><b>A → B → C → E → F</b>, backtrack to C, then B, then <b>D</b>. DFS order: <b>A, B, C, E, F, D</b>.<span class="tr">الترتيب A,B,C,E,F,D. بعد ما F يخلص نرجع لـC ثم B ثم نزور D.</span></p>
+<details class="extra-code"><summary>Extra · discovery/finish time trace (للقراءة)</summary>
 <div class="tw"><table>
 <tr><th>Vertex</th><th>d</th><th>f</th><th>parent</th></tr>
 <tr><td>A</td><td>1</td><td>12</td><td>—</td></tr>
@@ -4082,7 +4148,7 @@ DFS-VISIT(G, u)
 <tr><td>E</td><td>4</td><td>7</td><td>C</td></tr>
 <tr><td>F</td><td>5</td><td>6</td><td>E</td></tr>
 <tr><td>D</td><td>8</td><td>9</td><td>B</td></tr>
-</table></div>
+</table></div></details>
 </div>
 
 <div class="block">
@@ -4091,7 +4157,7 @@ DFS-VISIT(G, u)
 <li><b>BFS</b> solves single-source shortest paths when every edge has the <b>same</b> (unit) weight: the number of edges is the distance.<span class="tr">BFS بيحل أقصر مسار من مصدر واحد لما كل الـ edges نفس الوزن: عدد الـ edges هو المسافة.</span></li>
 <li><b>Dijkstra</b> solves single-source shortest paths with <b>nonnegative</b> weights using a priority queue and relaxation.<span class="tr">Dijkstra بيحل نفس المشكلة مع أوزان غير سالبة باستخدام priority queue وrelaxation.</span></li>
 <li><b>Bellman–Ford</b> handles <b>negative</b> edges. It relaxes every edge V − 1 times; if an edge can still be relaxed after that, a <b>negative cycle</b> exists and the shortest path is undefined.<span class="tr">Bellman–Ford بيتعامل مع الأوزان السالبة: بيعمل relaxation لكل edge عدد V−1 مرة؛ لو لسه فيه edge ممكن يتحسن بعد كده، يبقى فيه negative cycle.</span></li>
-<li><b>Floyd–Warshall</b> computes all-pairs shortest paths in <b>Θ(V³)</b> and also works with negative edges (but not negative cycles).<span class="tr">Floyd–Warshall بيحسب كل الأزواج في Θ(V³)، وبيشتغل مع السالب لكن مش مع negative cycles.</span></li>
+<li><b>Floyd–Warshall</b> computes all-pairs shortest paths in <b>Θ(V³)</b> and also works with negative edges (but not negative cycles). <span class="badge-extra">Extra · للقراءة</span><span class="tr">Floyd–Warshall بيحسب كل الأزواج في Θ(V³)، وبيشتغل مع السالب لكن مش مع negative cycles. (مش في الكتاب — للقراءة)</span></li>
 <li>Relaxation is always the same: <code>if d[u] + w(u,v) &lt; d[v] then d[v] = d[u] + w(u,v)</code>.<span class="tr">الـ relaxation دايمًا: لو d[u]+w أقل من d[v]، حدّث d[v].</span></li>
 </ul>
 <div class="tw"><table>
@@ -4099,9 +4165,9 @@ DFS-VISIT(G, u)
 <tr><td>BFS</td><td>unit / unweighted</td><td>single</td><td>Θ(V + E)</td></tr>
 <tr><td>Dijkstra (heap)</td><td>nonnegative</td><td>single</td><td>O((V + E) log V)</td></tr>
 <tr><td>Bellman–Ford</td><td>negative allowed</td><td>single</td><td>O(VE)</td></tr>
-<tr><td>Floyd–Warshall</td><td>negative allowed</td><td>all pairs</td><td>Θ(V³)</td></tr>
+<tr><td>Floyd–Warshall <span class="badge-extra">Extra</span></td><td>negative allowed</td><td>all pairs</td><td>Θ(V³)</td></tr>
 </table></div>
-<div class="note"><b>DAG shortcut:</b> on a DAG, relax edges in topological order and every edge is relaxed once → <b>Θ(V + E)</b>, even with negative weights.<span class="tr">لو الـ graph DAG، رتّب طوبولوجيًا واعمل relaxation مرة واحدة لكل edge → Θ(V+E)، حتى مع أوزان سالبة.</span></div>
+<div class="note"><b>DAG shortcut:</b> on a DAG, relax edges in topological order and every edge is relaxed once → <b>Θ(V + E)</b>, even with negative weights. <span class="badge-extra">Extra · للقراءة</span><span class="tr">لو الـ graph DAG، رتّب طوبولوجيًا واعمل relaxation مرة واحدة لكل edge → Θ(V+E)، حتى مع أوزان سالبة. (مش في الكتاب — للقراءة)</span></div>
 </div>
 
 <div class="block">
@@ -4109,7 +4175,7 @@ DFS-VISIT(G, u)
 <ul>
 <li>An <b>MST</b> connects all vertices with V − 1 edges and the minimum total weight. It is defined for a <b>connected undirected weighted</b> graph.<span class="tr">الـ MST بيوصل كل الرؤوس بـ V−1 edge وأقل مجموع أوزان. معرّف لـ connected undirected weighted graph.</span></li>
 <li><b>Prim</b> grows one tree with the cheapest crossing edge; <b>Kruskal</b> sorts edges and uses Union-Find. Both run in O(E log V) or O(E log E).<span class="tr">Prim بينمّي شجرة بأرخص edge عابر، وKruskal بيرتّب ويستخدم Union-Find. الاتنين O(E log V) أو O(E log E).</span></li>
-<li>The <b>cut property</b>: the lightest edge crossing any cut is safe. The <b>cycle property</b>: the heaviest edge on any cycle is never in a unique MST.<span class="tr">cut property: أخف edge عابر أي cut آمن. cycle property: أثقل edge في أي cycle مش موجود في MST وحيد.</span></li>
+<li>The <b>cut property</b>: the lightest edge crossing any cut is safe. The <b>cycle property</b>: the heaviest edge on any cycle is never in a unique MST. <span class="badge-extra">Extra · للقراءة</span><span class="tr">cut property: أخف edge عابر أي cut آمن. cycle property: أثقل edge في أي cycle مش موجود في MST وحيد. (تفاصيل إضافية للقراءة)</span></li>
 <li>An MST is <b>not</b> a shortest-path tree: it minimizes the total weight of the tree, while an SPT minimizes distance from one source. The two can contain different edges.<span class="tr">الـ MST مش shortest-path tree: بيقلل مجموع وزن الشجرة، بينما SPT بيقلل المسافة من مصدر واحد. ممكن يختلفوا في الـ edges.</span></li>
 </ul>
 <div class="tw"><table>
@@ -4175,7 +4241,7 @@ DFS-VISIT(G, u)
 </div>
 
   <div class="block section-qa" data-section-qa="v-ch10" id="secqa-v-ch10">
-    <h3>📝 أسئلة السيكشن — Chapter 10 · Graph Algorithms (Dijkstra, BFS, DFS)</h3>
+    <h3>📝 أسئلة السيكشن — Book chapter 8 · Graph Algorithms (Dijkstra, BFS, DFS)</h3>
     <p class="muted">أسئلة السيكشن الخاصة بالشابتر ده مع الحل خطوة بخطوة، وفي الآخر أسئلة مهمة للمراجعة السريعة. حلّي على ورقة الأول وبعدين افتحي الإجابة.<span class="tr">حلّي قبل ما تفتحي الحل.</span></p>
     <div class="qa-list">
 <div class="qb"><p><b>Q1 · Section 9.</b> Apply Dijkstra&#x27;s algorithm to the undirected graph below, with source A, and give the shortest distance from A to every vertex together with the shortest paths.</p><details class="ans"><summary>Show answer</summary><div class="solbody"><pre class="qa-pre">Step     Selected    A    B    C   D   E   F    G   H
@@ -4293,7 +4359,7 @@ either directly (S-A = 5) or through B (2 + 3 = 5), so it has two shortest paths
 
 </section>
 <section class="view" id="v-ch12" style="--k:var(--c6)" hidden>
-<div class="chap-head"><svg class="doodle art" viewBox="0 0 160 120" role="img" aria-label="P inside NP with NP-complete at the boundary"><ellipse class="s" cx="80" cy="60" rx="70" ry="46" fill="none"/><ellipse class="f" cx="64" cy="62" rx="34" ry="25"/><circle class="d" cx="106" cy="70" r="20"/><text class="t" x="24" y="34">NP</text><text class="t" x="52" y="66" font-size="14">P</text><text class="t" x="96" y="108" font-size="13">NP-complete</text></svg><small>Chapter 12 · Book chapter 10 · Lecture 12</small><h2>P, NP &amp; Complexity Classes</h2><p>Decision vs optimization, what P and NP really mean, polynomial reductions and their direction, NP-hard vs NP-complete, and what to do when a problem is intractable.</p><span class="tr">قرار مقابل تحسين، ومعنى P وNP، والـ reductions واتجاهها، والفرق بين NP-hard وNP-complete، وتعمل إيه لما المشكلة تكون صعبة.</span></div>
+<div class="chap-head"><svg class="doodle art" viewBox="0 0 160 120" role="img" aria-label="P inside NP with NP-complete at the boundary"><ellipse class="s" cx="80" cy="60" rx="70" ry="46" fill="none"/><ellipse class="f" cx="64" cy="62" rx="34" ry="25"/><circle class="d" cx="106" cy="70" r="20"/><text class="t" x="24" y="34">NP</text><text class="t" x="52" y="66" font-size="14">P</text><text class="t" x="96" y="108" font-size="13">NP-complete</text></svg><small>Book chapter 10 · Lecture 12 (P, NP &amp; Complexity Classes)</small><h2>P, NP &amp; Complexity Classes</h2><p>Decision vs optimization, what P and NP really mean, polynomial reductions and their direction, NP-hard vs NP-complete, and what to do when a problem is intractable.</p><span class="tr">قرار مقابل تحسين، ومعنى P وNP، والـ reductions واتجاهها، والفرق بين NP-hard وNP-complete، وتعمل إيه لما المشكلة تكون صعبة.</span></div>
 <div class="mm" data-map></div>
 
 <div class="chapvid"><div class="cv-h">🎬 شرح بالعربي (فيديو)<span>اتفرجي عليه الأول، وبعدين ذاكري من الملخص تحت.</span></div><div class="cv-b"><a class="cvid" href="https://www.youtube.com/watch?v=2i5LUCuuGZM" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span><b>التعقيد الخوارزمي: Problem classes P و NP</b><small>رؤوف لكحل عياط · 10:46</small></span></a><a class="cvid" href="https://www.youtube.com/watch?v=8D5GP4lV7CY" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span><b>NP-Completeness - Introduction (Part 1)</b><small>Algorithmatics · 16:00</small></span></a><a class="cvid" href="https://www.youtube.com/watch?v=Z3kKVo4W38c" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span><b>NP-Completeness - Introduction (Part 2)</b><small>Algorithmatics · 23:27</small></span></a></div></div>
@@ -4437,7 +4503,7 @@ Wrong direction: B → 3-SAT   (this only places B inside NP)</pre>
 </div>
 
   <div class="block section-qa" data-section-qa="v-ch12" id="secqa-v-ch12">
-    <h3>📝 أسئلة السيكشن — Chapter 12 · P, NP & Complexity Classes</h3>
+    <h3>📝 أسئلة السيكشن — Book chapter 10 · P, NP &amp; Complexity Classes</h3>
     <p class="muted">أسئلة السيكشن الخاصة بالشابتر ده مع الحل خطوة بخطوة، وفي الآخر أسئلة مهمة للمراجعة السريعة. حلّي على ورقة الأول وبعدين افتحي الإجابة.<span class="tr">حلّي قبل ما تفتحي الحل.</span></p>
     <div class="qa-list">
 <div class="qb"><p><b>Q1.</b> What is the difference between a <b>decision</b> problem and an <b>optimization</b> problem? Why are P and NP defined only for decision problems?</p><details class="ans"><summary>Show answer</summary><div class="solbody"><p>A <b>decision</b> problem asks a yes/no question (“Is there a tour of cost ≤ k?”); an <b>optimization</b> problem asks for the best value or object (“Find the cheapest tour”). Every optimization problem has a decision version (add a bound k); if the decision version is hard, the optimization version is at least as hard. P and NP are defined for decision problems because “yes/no” has a clean certificate definition: a yes answer comes with a witness that can be verified in polynomial time.</p></div></details></div>
@@ -4458,6 +4524,550 @@ Wrong direction: B → 3-SAT   (this only places B inside NP)</pre>
 </section>
 
 <!-- ================= LAB ================= -->
+<section class="view" id="v-assign" style="--k:var(--c6)" hidden>
+  <div class="chap-head"><svg class="doodle art" viewBox="0 0 160 120" role="img" aria-label="assignment sheet with a star"><rect class="f" x="30" y="14" width="88" height="98" rx="8"/><rect class="d" x="54" y="6" width="40" height="16" rx="5"/><path class="s" d="M48 38h56M48 54h56M48 70h36"/><path class="d" d="M106 74l6 12 13 2-9.5 9 2.5 13-12-6.5L94 110l2.5-13-9.5-9 13-2z"/></svg><small>Doctor's assignment · مهم جدًا ⭐</small><h2>Algorithms Assignment — Practice Questions</h2><p>All 15 questions, Parts A–G, with full worked solutions. Dr. Amira said this assignment is important.</p><span class="tr">ده نفس شيت <b>Algorithms_Assignment.pdf</b> (8 صفحات، 15 سؤال). الدكتور قالت عليه إنه مهم، فحلّيه كويس. حاولي تحلّي أول وبعدين افتحي الإجابة.</span></div>
+
+  <div class="note imp-banner">
+    <b>⭐ مهم جدًا:</b> شيت الـ Assignment مطلوب/مهم زي ما الدكتور قالت. كل سؤال هنا ليه حل كامل خطوة بخطوة. ركّزي على طريقته في الحل (تكتبي الـ constants في الـ Big-O، تفتكري الـ Master Theorem، ترسمي خطوات الـ Merge Sort والـ Prim).
+    <div><b>بيرجع لإيه في الكتاب؟</b> Part A–B = Book ch. 3 (Asymptotic Notations) · Part C = Book ch. 2 (Summations) · Part D = Book ch. 3 (Loop analysis) · Part E = Book ch. 2 (Recurrences &amp; Master Theorem) · Part F = Book ch. 4 (Merge sort &amp; Binary search — مش ch. 7 الملغي) · Part G = Book ch. 5 (Greedy).</div>
+  </div>
+
+  <div class="block">
+    <h3>Part A · Growth Rates (Q1–Q2)</h3>
+
+    <div class="qb imp">
+      <p><b>Q1(a).</b> Arrange from slowest-growing to fastest-growing and justify: 7n, 3 log₂ n, 4n², 2ⁿ, 100, n log₂ n, n³.</p>
+      <details class="ans"><summary>Show answer</summary><div class="solbody">
+        <p><b>Order:</b> 100 ≺ 3 log₂ n ≺ 7n ≺ n log₂ n ≺ 4n² ≺ n³ ≺ 2ⁿ.</p>
+<pre class="qa-pre">100      = Θ(1)        constant
+3 log₂ n = Θ(log n)    logarithmic
+7n       = Θ(n)        linear
+n log₂ n = Θ(n log n)  between linear and quadratic
+4n²      = Θ(n²)       quadratic
+n³       = Θ(n³)       cubic
+2ⁿ       = Θ(2ⁿ)       exponential</pre>
+        <p><b>Justification:</b> drop constant factors — 7n and n have the same growth, 4n² and n² have the same growth. Compare the dominant terms: log n &lt; n &lt; n² &lt; n³, and multiplying by log n puts n log n between n and n² (because log n &lt; n). Any polynomial n^k grows slower than 2ⁿ because n^k / 2ⁿ → 0.</p>
+        <span class="tr">100 ثابت، وبعدين log n، وبعدين n، وبعدين n log n، وبعدين n²، وبعدين n³، وأخيرًا 2ⁿ. الثوابت (7 و4) مش بتغيّر الترتيب.</span>
+      </div></details>
+    </div>
+
+    <div class="qb imp">
+      <p><b>Q1(b).</b> Arrange from best to worst asymptotic growth: n!, 5ⁿ, n² log n, 2ⁿ, n log n, √n, 10n.</p>
+      <details class="ans"><summary>Show answer</summary><div class="solbody">
+        <p><b>Order:</b> √n ≺ 10n ≺ n log n ≺ n² log n ≺ 2ⁿ ≺ 5ⁿ ≺ n!.</p>
+<pre class="qa-pre">√n       = n^(1/2)    sub-linear
+10n      = Θ(n)        linear
+n log n  = Θ(n log n)
+n² log n = Θ(n² log n) between n² and n³
+2ⁿ       = Θ(2ⁿ)       exponential
+5ⁿ       = Θ(5ⁿ)       exponential with a larger base
+n!       = Θ(n!)       factorial (beats every constant-base exponential)</pre>
+        <p><b>Justification:</b> √n &lt; n &lt; n log n &lt; n² log n (log n &lt; n). Any exponential beats any polynomial, so 2ⁿ and then 5ⁿ come after n² log n; 5ⁿ &gt; 2ⁿ because (5/2)ⁿ → ∞. Finally n! grows faster than any fixed exponential cⁿ: n! / 5ⁿ → ∞ as n grows.</p>
+        <span class="tr">خدي بالك: 5ⁿ (خمسة أُس n) مش 5n. ترتيبها بعد 2ⁿ، وبعدهم n!.</span>
+      </div></details>
+    </div>
+
+    <div class="qb imp">
+      <p><b>Q2.</b> For each pair, state whether the first function has a lower, the same, or a higher asymptotic order than the second, and explain.</p>
+      <div class="tw"><table>
+        <tr><th>Pair</th><th>Answer</th><th>Reason</th></tr>
+        <tr><td>(a) 8n² + 3n and 100n²</td><td><b>Same order</b></td><td>Both are Θ(n²); ratio → 8/100 = 0.08 (positive constant).</td></tr>
+        <tr><td>(b) 4n log n and n²</td><td><b>Lower</b></td><td>4n log n = o(n²) because 4 log n / n → 0.</td></tr>
+        <tr><td>(c) 3ⁿ and 2ⁿ</td><td><b>Higher</b></td><td>(3/2)ⁿ → ∞, so 3ⁿ = ω(2ⁿ).</td></tr>
+        <tr><td>(d) n! and (n − 1)!</td><td><b>Higher</b></td><td>n! = n · (n − 1)!; ratio is n → ∞.</td></tr>
+        <tr><td>(e) n(n + 5) and 20n²</td><td><b>Same order</b></td><td>n(n + 5) = n² + 5n = Θ(n²); ratio → 1/20.</td></tr>
+        <tr><td>(f) 0.5n³ and 100n²</td><td><b>Higher</b></td><td>Cubic vs quadratic; ratio = 0.005n → ∞.</td></tr>
+        <tr><td>(g) log₂(n²) and log₂ n</td><td><b>Same order</b></td><td>log₂(n²) = 2 log₂ n; ratio is the constant 2.</td></tr>
+        <tr><td>(h) 2ⁿ and 2ⁿ⁺¹</td><td><b>Same order</b></td><td>2ⁿ⁺¹ = 2 · 2ⁿ; ratio is the constant 1/2.</td></tr>
+      </table></div>
+      <span class="tr">نفس الرتبة = النسبة بينهم ثابت موجب. أقل رتبة = النسبة بتؤول لصفر. أعلى رتبة = النسبة بتؤول لما لا نهاية.</span>
+    </div>
+  </div>
+
+  <div class="block">
+    <h3>Part B · Asymptotic Notation O, Ω, Θ (Q3–Q4)</h3>
+
+    <div class="qb imp">
+      <p><b>Q3.</b> Find the tight bound Θ(·) for each expression and order them from smallest to largest growth.</p>
+      <div class="tw"><table>
+        <tr><th>Expression</th><th>Tight bound</th><th>Why</th></tr>
+        <tr><td>(a) 6n² + 4n + 9</td><td><b>Θ(n²)</b></td><td>largest term n²</td></tr>
+        <tr><td>(b) 3n log n + 10n</td><td><b>Θ(n log n)</b></td><td>n log n dominates n</td></tr>
+        <tr><td>(c) 25</td><td><b>Θ(1)</b></td><td>constant</td></tr>
+        <tr><td>(d) 2ⁿ + n³</td><td><b>Θ(2ⁿ)</b></td><td>exponential beats polynomial</td></tr>
+        <tr><td>(e) 9n³ + 2n²</td><td><b>Θ(n³)</b></td><td>largest power n³</td></tr>
+        <tr><td>(f) 7 log n + 12</td><td><b>Θ(log n)</b></td><td>log grows with n; 12 constant</td></tr>
+        <tr><td>(g) 5n + 100</td><td><b>Θ(n)</b></td><td>linear dominates constant</td></tr>
+        <tr><td>(h) n² log n</td><td><b>Θ(n² log n)</b></td><td>already in simplest form</td></tr>
+      </table></div>
+      <p><b>Order (smallest → largest):</b></p>
+<pre class="qa-pre">25 = Θ(1)
+≺ 7 log n + 12 = Θ(log n)
+≺ 5n + 100 = Θ(n)
+≺ 3n log n + 10n = Θ(n log n)
+≺ 6n² + 4n + 9 = Θ(n²)
+≺ n² log n = Θ(n² log n)
+≺ 9n³ + 2n² = Θ(n³)
+≺ 2ⁿ + n³ = Θ(2ⁿ)</pre>
+      <span class="tr">خدي بالك من ترتيب n² log n: هي أكبر من n² وأصغر من n³ لأن log n &lt; n.</span>
+    </div>
+
+    <div class="qb imp">
+      <p><b>Q4.</b> Using the formal definitions of O, Ω and Θ, prove or disprove each statement. State suitable constants c and n₀ where the statement is true.</p>
+      <p>Formal definitions used below (for sufficiently large n ≥ n₀):</p>
+<pre class="qa-pre">f(n) = O(g(n))   iff  ∃ c &gt; 0, n₀ ≥ 1 :  0 ≤ f(n) ≤ c·g(n)      for all n ≥ n₀
+f(n) = Ω(g(n))   iff  ∃ c &gt; 0, n₀ ≥ 1 :  0 ≤ c·g(n) ≤ f(n)      for all n ≥ n₀
+f(n) = Θ(g(n))   iff  f(n) = O(g(n)) and f(n) = Ω(g(n))</pre>
+      <details class="ans"><summary>Show answer</summary><div class="solbody">
+        <p><b>(a) 5n + 20 ∈ O(n): TRUE.</b> For n ≥ 20, 20 ≤ n, so 5n + 20 ≤ 5n + n = 6n. Choose <b>c = 6, n₀ = 20</b>.</p>
+        <p><b>(b) 3n² + 7n ∈ Ω(n²): TRUE.</b> For n ≥ 1, 7n ≥ 0, so 3n² + 7n ≥ 3n². Choose <b>c = 3, n₀ = 1</b>. (In fact it is also O(n²), so it is Θ(n²), but Ω is enough for the statement.)</p>
+        <p><b>(c) 4n² + n ∈ Θ(n³): FALSE.</b> For Θ(n³) we would need 4n² + n ≥ c·n³ for all n ≥ n₀ (the Ω part). Divide by n³: 4/n + 1/n² ≥ c. But 4/n + 1/n² → 0, so for any c &gt; 0 there is an n large enough that 4/n + 1/n² &lt; c — contradiction. In fact 4n² + n = Θ(n²), not Θ(n³).</p>
+        <p><b>(d) f(n) = 8n + 15, g(n) = n: PROVE f = O(g).</b> For n ≥ 15, 15 ≤ n, so 8n + 15 ≤ 8n + n = 9n. Choose <b>c = 9, n₀ = 15</b>. Hence 8n + 15 = O(n).</p>
+        <p><b>(e) f(n) = 2n² + 9n + 4, g(n) = n²: PROVE f = O(g).</b> For n ≥ 1, 9n ≤ 9n² and 4 ≤ 4n², so 2n² + 9n + 4 ≤ 2n² + 9n² + 4n² = 15n². Choose <b>c = 15, n₀ = 1</b>. Hence f(n) = O(n²).</p>
+        <span class="tr">في الإثبات: حدّدي c وn₀ وخطوتين. في (c) اثبتي إن الـ Ω مستحيل لأن الكسر بيؤول لصفر.</span>
+      </div></details>
+    </div>
+  </div>
+
+  <div class="block">
+    <h3>Part C · Summations (Q5–Q6)</h3>
+
+    <div class="qb imp">
+      <p><b>Q5.</b> Evaluate each summation and simplify.</p>
+      <details class="ans"><summary>Show answer</summary><div class="solbody">
+<pre class="qa-pre">(a) 1 + 2 + 3 + … + 80 = 80 · 81 / 2 = 3240
+
+(b) 1 + 3 + 5 + … + 99
+    These are the first 50 odd numbers (2k − 1 = 99 → k = 50).
+    Sum = 50² = 2500
+
+(c) Σ(i = 0 to n−1) 1 = n
+
+(d) Σ(i = 1 to n) i² = n(n + 1)(2n + 1) / 6
+
+(e) Σ(i = 0 to n−1) (3i + 2)
+    = 3 · Σ(i = 0 to n−1) i  +  Σ(i = 0 to n−1) 2
+    = 3 · (n − 1)n / 2  +  2n
+    = (3n² − 3n + 4n) / 2
+    = (3n² + n) / 2 = n(3n + 1)/2
+
+(f) Σ(i = 1 to n) 2 = 2n</pre>
+        <span class="tr">قوانين مهمة: مجموع 1..n = n(n+1)/2، مجموع مربعات 1..n = n(n+1)(2n+1)/6، وأول n رقم فردي مجموعهم n².</span>
+      </div></details>
+    </div>
+
+    <div class="qb imp">
+      <p><b>Q6.</b> Evaluate each nested summation in terms of n. Show all steps.</p>
+      <details class="ans"><summary>Show answer</summary><div class="solbody">
+<pre class="qa-pre">(a) Σ(i = 0 to n−1) Σ(j = 0 to n−1) 1
+    = Σ(i = 0 to n−1) n
+    = n · n = n²
+
+(b) Σ(i = 0 to n−1) Σ(j = 0 to n−1) j
+    inner sum = (n−1)n/2   (independent of i)
+    = n · (n−1)n/2 = n²(n−1)/2
+
+(c) Σ(i = 0 to n−1) Σ(j = 0 to i) 1
+    inner sum = i + 1
+    = Σ(i = 0 to n−1) (i + 1) = 1 + 2 + … + n
+    = n(n + 1)/2
+
+(d) Σ(i = 0 to n−1) Σ(j = 0 to i) j
+    inner sum = i(i + 1)/2
+    = (1/2) Σ(i = 0 to n−1) (i² + i)
+    = (1/2) [ (n−1)n(2n−1)/6 + (n−1)n/2 ]
+    = (n−1)n(2n+2)/12
+    = (n−1)n(n+1)/6 = n(n² − 1)/6</pre>
+        <span class="tr">في الـ nested: احسبي الـ inner الأول، وبعدين اجمعي على الـ outer. لو الـ inner مفيهوش i، يبقى ثابت ونضربه في عدد مرات الـ outer.</span>
+      </div></details>
+    </div>
+  </div>
+
+  <div class="block">
+    <h3>Part D · Analysis of Non-Recursive Algorithms (Q7–Q8)</h3>
+
+    <div class="qb imp">
+      <p><b>Q7.</b> For each code fragment, identify the basic operation and derive T(n), the exact number of executions.</p>
+      <div class="tw"><table>
+        <tr><th>Code</th></tr>
+        <tr><td><pre class="qa-pre">(a)
+s ← 0
+for i ← 1 to n do
+    s ← s + 2i
+end for</pre></td></tr>
+        <tr><td><pre class="qa-pre">(b)
+i ← 1
+while i &lt; n do
+    i ← 2i
+end while</pre></td></tr>
+        <tr><td><pre class="qa-pre">(c)
+x ← 0
+for i ← 1 to n do
+    for j ← 1 to i do
+        x ← x + 1
+    end for
+end for</pre></td></tr>
+        <tr><td><pre class="qa-pre">(d)
+i ← n
+while i &gt; 1 do
+    i ← floor(i / 3)
+end while</pre></td></tr>
+      </table></div>
+      <details class="ans"><summary>Show answer</summary><div class="solbody">
+        <p><b>(a)</b> Basic operation: the loop body <code>s ← s + 2i</code>. It runs once for each i = 1, 2, …, n, so the body executes <b>n</b> times. Including <code>s ← 0</code> (1 time), total simple statements = n + 1. <b>T(n) = n = Θ(n)</b> for the basic operation.</p>
+        <p><b>(b)</b> Basic operation: <code>i ← 2i</code>. Values after each iteration: 1 → 2 → 4 → 8 → … → 2^k. The loop continues while i &lt; n, and stops after the first k with 2^k ≥ n, so the body executes <b>⌈log₂ n⌉</b> times (the condition is tested ⌈log₂ n⌉ + 1 times). Example: n = 8 gives i = 1, 2, 4 then stops → 3 iterations = log₂ 8. <b>T(n) = ⌈log₂ n⌉ = Θ(log n)</b>.</p>
+        <p><b>(c)</b> Basic operation: <code>x ← x + 1</code>. For a fixed i, the inner loop runs i times. Total = Σ(i = 1 to n) i = <b>n(n + 1)/2</b>. So <b>T(n) = n(n + 1)/2 = Θ(n²)</b>.</p>
+        <p><b>(d)</b> Basic operation: <code>i ← floor(i / 3)</code>. Each iteration divides i by 3 (floor). It stops when i ≤ 1. For n &gt; 1 the number of iterations is <b>⌊log₃(n/2)⌋ + 1</b>; roughly log₃ n iterations. Examples: n = 9 → 9, 3, 1 (2 iterations); n = 8 → 8, 2, 0 (2 iterations). <b>T(n) = Θ(log n)</b>.</p>
+        <span class="tr">لما المتغير بيتضرب في 2 أو بيتقسم على 2/3 → log n. الـ loop اللي لحد i → مجموعها n(n+1)/2.</span>
+      </div></details>
+    </div>
+
+    <div class="qb imp">
+      <p><b>Q8.</b> Find the asymptotic time complexity of each code segment. Show the number of iterations of every loop.</p>
+      <div class="tw"><table>
+        <tr><th>Code</th></tr>
+        <tr><td><pre class="qa-pre">(a)
+for i ← 1 to n do
+    for j ← 1 to n do
+        A[i, j] ← i + j
+    end for
+end for</pre></td></tr>
+        <tr><td><pre class="qa-pre">(b)
+i ← 1
+while i &lt; n do
+    i ← 2i
+end while</pre></td></tr>
+        <tr><td><pre class="qa-pre">(c)
+for i ← 1 to n do
+    for j ← 1 to n/2 do
+        x ← x + 1
+    end for
+end for</pre></td></tr>
+        <tr><td><pre class="qa-pre">(d)
+for i ← 1 to n do
+    for j ← 1 to i do
+        for k ← 1 to 5 do
+            x ← x + 1
+        end for
+    end for
+end for</pre></td></tr>
+      </table></div>
+      <details class="ans"><summary>Show answer</summary><div class="solbody">
+        <p><b>(a)</b> Outer loop: n iterations. Inner loop: n iterations for every i. Body runs n · n = <b>n²</b> times → <b>Θ(n²)</b>.</p>
+        <p><b>(b)</b> i doubles each time: 1, 2, 4, …, and the loop stops when i ≥ n. Body runs <b>⌈log₂ n⌉</b> times → <b>Θ(log n)</b>.</p>
+        <p><b>(c)</b> Outer loop: n iterations. Inner loop: n/2 iterations. Total = n · (n/2) = <b>n²/2</b> → <b>Θ(n²)</b> (constants are dropped).</p>
+        <p><b>(d)</b> k-loop: 5 iterations (constant). j-loop for a fixed i: i iterations, each doing 5 → 5i. Sum over i = 1..n: Σ 5i = 5 · n(n + 1)/2 body executions → <b>Θ(n²)</b>. (The constant 5 does not change the order.)</p>
+        <span class="tr">nested loops = ضرب، والـ loop اللي لحد i = Σi. الـ 5 الثابتة مش بتغيّر الـ Θ.</span>
+      </div></details>
+    </div>
+  </div>
+
+  <div class="block">
+    <h3>Part E · Recurrences &amp; Master Theorem (Q9–Q10)</h3>
+
+    <div class="qb imp">
+      <p><b>Q9.</b> Write a recurrence relation for each algorithm, including the base case, then solve it. Also solve (c) and (d).</p>
+      <details class="ans"><summary>Show answer</summary><div class="solbody">
+        <p><b>(a) F(n):</b> if n ≤ 1 return 1; otherwise F(n − 1) + n.</p>
+<pre class="qa-pre">Recurrence: T(n) = T(n − 1) + n,   T(1) = 1
+
+Expand:
+T(n) = T(n−1) + n
+     = T(n−2) + (n−1) + n
+     = …
+     = T(1) + 2 + 3 + … + n
+     = 1 + 2 + … + n = n(n + 1)/2
+
+Answer: T(n) = n(n + 1)/2 = Θ(n²)</pre>
+        <p><b>(b) G(n):</b> if n ≤ 1 return 1; otherwise two recursive calls on n/2 and n additional operations.</p>
+<pre class="qa-pre">Recurrence: T(n) = 2T(n/2) + n,   T(1) = 1
+
+Use the Master Theorem: a = 2, b = 2, f(n) = n
+n^(log_b a) = n^(log₂ 2) = n
+f(n) = Θ(n^(log_b a))  →  Case 2
+Answer: T(n) = Θ(n log n)
+
+(Exact for n = 2^k: T(n) = n log₂ n + n.)</pre>
+        <p><b>(c) T(n) = T(n − 1) + 3:</b> each step adds the constant 3, so after n − 1 steps T(n) = T(1) + 3(n − 1). <b>Answer: Θ(n)</b>.</p>
+        <p><b>(d) T(n) = T(n/2) + n:</b> expand: T(n) = n + n/2 + n/4 + … = n(1 + 1/2 + 1/4 + …) &lt; 2n. (Master: a = 1, b = 2, n^(log₂1) = 1, f(n) = n → Case 3.) <b>Answer: Θ(n)</b>.</p>
+        <span class="tr">قاعدة سريعة: a = 2, b = 2, f(n) = n → n log n. وT(n) = T(n/2) + n → n + n/2 + … = 2n → Θ(n).</span>
+      </div></details>
+    </div>
+
+    <div class="qb imp">
+      <p><b>Q10.</b> (a)–(b) Use the substitution method to prove the stated upper bound. (c)–(d) Use the Master Theorem to find a tight asymptotic bound.</p>
+      <details class="ans"><summary>Show answer</summary><div class="solbody">
+        <p><b>(a) Prove T(n) = T(n − 1) + n is O(n²).</b></p>
+<pre class="qa-pre">Guess: T(n) ≤ c·n²  for some c &gt; 0 and all large n.
+Base: choose c ≥ T(1) (e.g. c = 1 if T(1) = 1).
+Inductive step: assume T(n − 1) ≤ c(n − 1)².
+T(n) ≤ c(n − 1)² + n
+     = c n² − 2cn + c + n
+     = c n² − (2c − 1)n + c
+     ≤ c n²        when c ≥ 1/2 and n ≥ 1 (since (2c−1)n ≥ c).
+So T(n) = O(n²). (It is also Ω(n²), hence Θ(n²).)</pre>
+        <p><b>(b) Prove T(n) = 2T(n/2) + n is O(n log n).</b></p>
+<pre class="qa-pre">Guess: T(n) ≤ c·n·log₂ n  for n ≥ 2.
+Base: n = 2: T(2) = 2T(1) + 2 = 4 ≤ c·2·1 → c ≥ 2.
+Inductive step (for n a power of 2):
+T(n) ≤ 2·c·(n/2)·log₂(n/2) + n
+     = c n (log₂ n − 1) + n
+     = c n log₂ n − (c − 1)n
+     ≤ c n log₂ n        for c ≥ 1.
+Choose c = 2 (any c ≥ 2 works). So T(n) = O(n log n).
+(For general n, use ⌊n/2⌋ and ⌈n/2⌉; the same induction works with large enough c.)</pre>
+        <p><b>(c) Master Theorem: T(n) = 4T(n/2) + n.</b> a = 4, b = 2, f(n) = n. n^(log_b a) = n^(log₂4) = n². f(n) = n = O(n^(2−ε)) with ε = 1 → <b>Case 1 → T(n) = Θ(n²)</b>.</p>
+        <p><b>(d) Master Theorem: T(n) = 2T(n/4) + n.</b> a = 2, b = 4, f(n) = n. n^(log_b a) = n^(log₄2) = n^(1/2) = √n. f(n) = n = Ω(n^(1/2+ε)) with ε = 1/2. Regularity: a·f(n/b) = 2·(n/4) = n/2 ≤ c·n for c = 1/2 &lt; 1 → <b>Case 3 → T(n) = Θ(n)</b>.</p>
+        <span class="tr">في الـ Master: قارني f(n) بـ n^(log_b a). أكبر → Case 3 (Θ(f))، أصغر → Case 1 (Θ(n^log_b a))، يساوي → Case 2 (Θ(n^log_b a · log n)).</span>
+      </div></details>
+    </div>
+  </div>
+
+  <div class="block">
+    <h3>Part F · Merge Sort &amp; Binary Search (Q11–Q12)</h3>
+    <p class="muted">Both are in Book ch. 4 (Divide &amp; Conquer), so they are included even though Book ch. 7 (Sorting &amp; Searching) is cancelled.<span class="tr">الـ Merge Sort والـ Binary Search في فصل ch. 4 Divide &amp; Conquer، فهما معانا رغم إن ch. 7 ملغي.</span></p>
+
+    <div class="qb imp">
+      <p><b>Q11.1.</b> Apply Merge Sort to A = [38, 12, 27, 5, 49, 16, 31, 8]. Show every splitting and merging step.</p>
+      <details class="ans"><summary>Show answer</summary><div class="solbody">
+<pre class="qa-pre">SPLIT (top-down)
+[38, 12, 27, 5, 49, 16, 31, 8]
+→ [38, 12, 27, 5] | [49, 16, 31, 8]
+→ [38, 12] | [27, 5] || [49, 16] | [31, 8]
+→ [38] | [12] || [27] | [5] || [49] | [16] || [31] | [8]
+
+MERGE (bottom-up)
+[38] + [12] → [12, 38]
+[27] + [5]  → [5, 27]
+[12, 38] + [5, 27] → [5, 12, 27, 38]
+    (5; then 12 vs 27 → 12; then 27; then 38)
+
+[49] + [16] → [16, 49]
+[31] + [8]  → [8, 31]
+[16, 49] + [8, 31] → [8, 16, 31, 49]
+    (8; then 16; then 31; then 49)
+
+[5, 12, 27, 38] + [8, 16, 31, 49]
+    → [5, 8, 12, 16, 27, 31, 38, 49]
+    comparisons: 5 vs 8 → 5; 12 vs 8 → 8; 12 vs 16 → 12;
+                 27 vs 16 → 16; 27 vs 31 → 27; 38 vs 31 → 31;
+                 38 vs 49 → 38; then 49
+
+Final sorted array: [5, 8, 12, 16, 27, 31, 38, 49]</pre>
+        <span class="tr">3 مستويات تقسيم (log₂ 8 = 3)، والدمج رايح من تحت لفوق.</span>
+      </div></details>
+    </div>
+
+    <div class="qb imp">
+      <p><b>Q11.2.</b> Apply Merge Sort to A = [45, 20, 35, 10, 60, 15, 50, 25]. Show the recursion/splitting levels and the final merge process.</p>
+      <details class="ans"><summary>Show answer</summary><div class="solbody">
+<pre class="qa-pre">SPLIT (top-down)
+[45, 20, 35, 10, 60, 15, 50, 25]
+→ [45, 20, 35, 10] | [60, 15, 50, 25]
+→ [45, 20] | [35, 10] || [60, 15] | [50, 25]
+→ [45] | [20] || [35] | [10] || [60] | [15] || [50] | [25]
+
+MERGE (bottom-up)
+[45] + [20] → [20, 45]
+[35] + [10] → [10, 35]
+[20, 45] + [10, 35] → [10, 20, 35, 45]
+    (10; then 20; then 35; then 45)
+
+[60] + [15] → [15, 60]
+[50] + [25] → [25, 50]
+[15, 60] + [25, 50] → [15, 25, 50, 60]
+    (15; then 25; then 50; then 60)
+
+Final merge:
+[10, 20, 35, 45] + [15, 25, 50, 60]
+    → [10, 15, 20, 25, 35, 45, 50, 60]
+    comparisons: 10 vs 15 → 10; 20 vs 15 → 15; 20 vs 25 → 20;
+                 35 vs 25 → 25; 35 vs 50 → 35; 45 vs 50 → 45;
+                 50 vs 60 → 50; then 60
+
+Final sorted array: [10, 15, 20, 25, 35, 45, 50, 60]</pre>
+        <span class="tr">نفس الخطوات: 3 مستويات تقسيم و7 عمليات دمج.</span>
+      </div></details>
+    </div>
+
+    <div class="qb imp">
+      <p><b>Q12.1.</b> Use Binary Search to find 46 in [5, 12, 18, 24, 31, 38, 46, 53, 67, 72, 89]. Show low, high and mid at every iteration.</p>
+      <details class="ans"><summary>Show answer</summary><div class="solbody">
+<pre class="qa-pre">Array (0-based indices):
+index:  0   1   2   3   4   5   6   7   8   9  10
+value:  5  12  18  24  31  38  46  53  67  72  89
+
+Iteration   low  high  mid  A[mid]  comparison / action
+    1        0    10    5     38    46 &gt; 38  →  low = mid + 1 = 6
+    2        6    10    8     67    46 &lt; 67  →  high = mid − 1 = 7
+    3        6     7    6     46    46 = 46  →  FOUND at index 6
+
+Result: 46 is at index 6 (the 7th element). 3 iterations.</pre>
+      </div></details>
+    </div>
+
+    <div class="qb imp">
+      <p><b>Q12.2.</b> Apply Binary Search to find 41 in [3, 9, 14, 21, 28, 34, 50, 63, 77, 91]. Show each iteration and the result when the target is not present.</p>
+      <details class="ans"><summary>Show answer</summary><div class="solbody">
+<pre class="qa-pre">Array (0-based indices):
+index:  0   1   2   3   4   5   6   7   8   9
+value:  3   9  14  21  28  34  50  63  77  91
+
+Iteration   low  high  mid  A[mid]  comparison / action
+    1        0     9    4     28    41 &gt; 28  →  low = 5
+    2        5     9    7     63    41 &lt; 63  →  high = 6
+    3        5     6    5     34    41 &gt; 34  →  low = 6
+    4        6     6    6     50    41 &lt; 50  →  high = 5
+
+Now low = 6 &gt; high = 5 → loop stops → 41 is NOT present.
+Result: return −1 (not found). 4 iterations.</pre>
+        <span class="tr">لما low يعدّي high بنوقف ونقول العنصر مش موجود (return −1).</span>
+      </div></details>
+    </div>
+  </div>
+
+  <div class="block">
+    <h3>Part G · Greedy Algorithms (Q13–Q15)</h3>
+
+    <div class="qb imp">
+      <p><b>Q13 · Fractional Knapsack.</b> Capacity W = 50 kg in Part 1, W = 60 kg in Part 2. Apply the greedy strategy, show the ratio ordering, the selection and the total value.</p>
+
+      <p><b>Part 1 (W = 50 kg):</b></p>
+      <div class="tw"><table>
+        <tr><th>Item</th><th>Weight</th><th>Value</th><th>Ratio v/w</th></tr>
+        <tr><td>A</td><td>10</td><td>60</td><td>60/10 = 6</td></tr>
+        <tr><td>B</td><td>20</td><td>100</td><td>100/20 = 5</td></tr>
+        <tr><td>C</td><td>30</td><td>120</td><td>120/30 = 4</td></tr>
+        <tr><td>D</td><td>15</td><td>75</td><td>75/15 = 5</td></tr>
+      </table></div>
+      <details class="ans"><summary>Show answer — Part 1</summary><div class="solbody">
+<pre class="qa-pre">Descending ratio order: A (6), B (5), D (5), C (4)
+(B and D are tied at 5; either order gives the same result.)
+
+Step 1: take A fully: weight 10, value 60      remaining 40
+Step 2: take B fully: weight 20, value 100     remaining 20
+Step 3: take D fully: weight 15, value 75      remaining 5
+Step 4: take a fraction of C: need 5 of 30 kg
+        fraction = 5/30 = 1/6
+        value from C = (1/6) × 120 = 20
+        remaining 0
+
+Total weight = 10 + 20 + 15 + 5 = 50 kg
+Total value  = 60 + 100 + 75 + 20 = 255
+
+Optimal selection: A + B + D + 1/6 of C  →  maximum value = 255.</pre>
+        <span class="tr">الترتيب بالنسبة v/w تنازليًا، وبعدين ناخد اللي يكفي ولحد ما الـ capacity تخلص؛ آخر حاجة ممكن ناخد كسر منها.</span>
+      </div></details>
+
+      <p style="margin-top:1rem"><b>Part 2 (W = 60 kg):</b></p>
+      <div class="tw"><table>
+        <tr><th>Item</th><th>Weight</th><th>Value</th><th>Ratio v/w</th></tr>
+        <tr><td>P</td><td>20</td><td>100</td><td>100/20 = 5</td></tr>
+        <tr><td>Q</td><td>10</td><td>80</td><td>80/10 = 8</td></tr>
+        <tr><td>R</td><td>30</td><td>120</td><td>120/30 = 4</td></tr>
+        <tr><td>S</td><td>40</td><td>160</td><td>160/40 = 4</td></tr>
+      </table></div>
+      <details class="ans"><summary>Show answer — Part 2</summary><div class="solbody">
+<pre class="qa-pre">Descending ratio order: Q (8), P (5), R (4), S (4)
+(R and S are tied at 4.)
+
+Step 1: take Q fully: weight 10, value 80       remaining 50
+Step 2: take P fully: weight 20, value 100      remaining 30
+Step 3: take R fully: weight 30, value 120      remaining 0
+
+Total weight = 10 + 20 + 30 = 60 kg
+Total value  = 80 + 100 + 120 = 300
+
+Optimal selection: Q + P + R, all full → maximum value = 300.
+(If S is chosen instead of R: take 30 of 40 kg = 3/4 of S →
+ (3/4) × 160 = 120, same total value 300.)</pre>
+        <span class="tr">R وS نفس النسبة (4)؛ لو أخدتي R كاملة تكفي بالظبط وتطلع 300، ولو أخدتي 3/4 من S برضه 300.</span>
+      </div></details>
+    </div>
+
+    <div class="qb imp">
+      <p><b>Q14 · Prim's Minimum Spanning Tree.</b> Apply Prim's algorithm to the two weighted undirected graphs below.</p>
+
+      <p><b>Part 1 — start from A.</b> Edges (weight): AB = 4, AC = 2, BC = 1, BD = 5, CD = 8, CE = 10, DE = 2, DF = 6, EF = 3.</p>
+      <details class="ans"><summary>Show answer — Part 1 (steps, MST, total weight)</summary><div class="solbody">
+<div class="tw"><table>
+        <tr><th>Step</th><th>Tree vertices</th><th>Cheapest crossing edge</th><th>Selected</th><th>Total weight</th></tr>
+        <tr><td>1</td><td>{A}</td><td>AC = 2 (AB = 4)</td><td>A–C</td><td>2</td></tr>
+        <tr><td>2</td><td>{A, C}</td><td>CB = 1 (AB = 4, CD = 8, CE = 10)</td><td>C–B</td><td>3</td></tr>
+        <tr><td>3</td><td>{A, B, C}</td><td>BD = 5 (CD = 8, CE = 10)</td><td>B–D</td><td>8</td></tr>
+        <tr><td>4</td><td>{A, B, C, D}</td><td>DE = 2 (DF = 6, CE = 10)</td><td>D–E</td><td>10</td></tr>
+        <tr><td>5</td><td>{A, B, C, D, E}</td><td>EF = 3 (DF = 6, CE = 10)</td><td>E–F</td><td>13</td></tr>
+      </table></div>
+<pre class="qa-pre">Selected edges (the MST):
+A–C (2), C–B (1), B–D (5), D–E (2), E–F (3)
+
+Total weight = 2 + 1 + 5 + 2 + 3 = 13
+(V = 6 vertices → exactly V − 1 = 5 edges.)</pre>
+        <span class="tr">في كل خطوة نختار أرخص edge بتوصل من الشجرة لرأس جديدة. ممنوع نختار edge بين رأسين داخل الشجرة (تعمل cycle).</span>
+      </div></details>
+
+      <p style="margin-top:1rem"><b>Part 2 — start from C.</b> Edges (weight): AB = 3, AC = 6, AD = 5, BC = 2, BD = 4, CD = 1, CE = 7, DE = 8.</p>
+      <details class="ans"><summary>Show answer — Part 2 (order, MST, total cost)</summary><div class="solbody">
+<div class="tw"><table>
+        <tr><th>Step</th><th>Tree vertices</th><th>Cheapest crossing edge</th><th>Selected</th><th>Total cost</th></tr>
+        <tr><td>1</td><td>{C}</td><td>CD = 1 (CB = 2, CA = 6, CE = 7)</td><td>C–D</td><td>1</td></tr>
+        <tr><td>2</td><td>{C, D}</td><td>CB = 2 (DB = 4, DA = 5, CA = 6, CE = 7, DE = 8)</td><td>C–B</td><td>3</td></tr>
+        <tr><td>3</td><td>{C, D, B}</td><td>BA = 3 (DA = 5, CA = 6, CE = 7, DE = 8)</td><td>B–A</td><td>6</td></tr>
+        <tr><td>4</td><td>{C, D, B, A}</td><td>CE = 7 (DE = 8)</td><td>C–E</td><td>13</td></tr>
+      </table></div>
+<pre class="qa-pre">Order of selected edges: C–D, C–B, B–A, C–E
+MST edges: C–D (1), C–B (2), B–A (3), C–E (7)
+Total cost = 1 + 2 + 3 + 7 = 13
+(V = 5 vertices → exactly 4 edges.)</pre>
+        <span class="tr">لاحظي: BD = 4 مش هتتختار لأنها تعمل cycle B–C–D، وAD = 5 هتعمل cycle مع B–A–C–D.</span>
+      </div></details>
+    </div>
+
+    <div class="qb imp">
+      <p><b>Q15 · Activity Selection.</b> Sort by finishing time and select the maximum number of mutually compatible activities.</p>
+
+      <p><b>Part 1:</b> A (1–2), B (3–4), C (0–6), D (5–7), E (8–9), F (5–9), G (9–11).</p>
+      <details class="ans"><summary>Show answer — Part 1</summary><div class="solbody">
+<pre class="qa-pre">Sorted by finish time (increasing):
+A (1, 2), B (3, 4), C (0, 6), D (5, 7), E (8, 9), F (5, 9), G (9, 11)
+
+Greedy scan (compatible if start ≥ last finish):
+A: start 1, finish 2        → SELECT A, last finish = 2
+B: start 3 ≥ 2, finish 4    → SELECT B, last finish = 4
+C: start 0 &lt; 4              → skip (overlaps)
+D: start 5 ≥ 4, finish 7    → SELECT D, last finish = 7
+E: start 8 ≥ 7, finish 9    → SELECT E, last finish = 9
+F: start 5 &lt; 9              → skip (overlaps)
+G: start 9 ≥ 9, finish 11   → SELECT G, last finish = 11
+
+Selected (5 activities): A, B, D, E, G</pre>
+        <p><b>Compatibility:</b> B starts at 3 (after A ends at 2); D starts at 5 (after B ends at 4); E starts at 8 (after D ends at 7); G starts at 9 (exactly when E ends at 9, so s ≥ f).</p>
+        <span class="tr">الفكرة: نختار اللي خلص بدري، ونسيب أطول وقت ممكن للباقي. الترتيب بالميعاد اللي بيخلص (finish) مش البداية.</span>
+      </div></details>
+
+      <p style="margin-top:1rem"><b>Part 2:</b> P (0–1), Q (1–4), R (3–5), S (2–6), T (5–7), U (6–8), V (8–9).</p>
+      <details class="ans"><summary>Show answer — Part 2</summary><div class="solbody">
+<pre class="qa-pre">Sorted by finish time (increasing):
+P (0, 1), Q (1, 4), R (3, 5), S (2, 6), T (5, 7), U (6, 8), V (8, 9)
+
+Greedy scan:
+P: start 0, finish 1        → SELECT P, last finish = 1
+Q: start 1 ≥ 1, finish 4    → SELECT Q, last finish = 4
+R: start 3 &lt; 4              → skip
+S: start 2 &lt; 4              → skip
+T: start 5 ≥ 4, finish 7    → SELECT T, last finish = 7
+U: start 6 &lt; 7              → skip
+V: start 8 ≥ 7, finish 9    → SELECT V, last finish = 9
+
+Selected (4 activities): P, Q, T, V
+Maximum number of non-overlapping activities = 4.</pre>
+        <span class="tr">P ثم Q ثم T ثم V. R وS وU متعارضين مع اللي اتختار قبلهم.</span>
+      </div></details>
+    </div>
+  </div>
+</section>
+
+
 <section class="view" id="v-lab" style="--k:var(--c7)" hidden>
   <div class="chap-head"><svg class="doodle art" viewBox="0 0 160 120" role="img" aria-label="notebook table and pencil"><rect class="f" x="18" y="8" width="104" height="104" rx="6"/><path class="s" d="M28 30h84"/><path class="s" d="M28 48h84"/><path class="s" d="M28 66h84"/><path class="s" d="M28 84h84"/><path class="s" d="M60 22v74"/><text class="t" x="32" y="43">i</text><text class="t" x="66" y="43">T(n)</text><path class="f" d="M128 30l14 14-44 44-18 4 4-18z"/></svg><small>Practice · Sections 1–5 (3/10 → 31/10)</small><h2>Lab</h2><p>Every solved problem from the section notebooks, with step-by-step answers. The notebook's mistakes are flagged.</p><span class="tr">كل المسائل المحلولة في كشكول السكاشن، بالحل خطوة خطوة وشرح بالعربي، والغلطات اللي في الكشكول متعلّم عليها.</span></div>
   <div class="chapvid"><div class="cv-h">🎬 شرح بالعربي (فيديو)<span>اتفرجي عليه الأول، وبعدين ذاكري من الملخص تحت.</span></div><div class="cv-b"><a class="cvid" href="https://www.youtube.com/watch?v=8g0sxRhd6i4" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span><b>حل recurrence بالـ recursion tree</b><small>9:56 · Ahmed Fawzy</small></span></a><a class="cvid" href="https://www.youtube.com/watch?v=_b89FcDxg4w" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span><b>شرح Master Theorem</b><small>12:53 · Super S</small></span></a></div></div>
@@ -4793,7 +5403,7 @@ compare n^(log_b a) with n^d:
     <span class="tr">الشغل برّه (n³) أكبر، فهو اللي يكسب.</span></details>
     <div class="note"><b>غلطة كتابة في الكشكول:</b> المثال مكتوب 4T(n/2) + 3 وبعدها "n² &lt; n³ → O(n³)". الحل ده بتاع 4T(n/2) + n³. لو فعلاً + 3 (ثابت، d = 0) يبقى 2 &gt; 0 والناتج O(n²).</div>
 
-    <h4>4. Extended master: T(n) = aT(n/b) + n^d · log^k n</h4>
+    <h4>4. Extended master: T(n) = aT(n/b) + n^d · log^k n <span class="badge-extra">Extra · للقراءة</span></h4>
 <pre class="cli">same three cases; only the equal case changes:
   log_b a = d  →  O(n^d · log^(k+1) n)</pre>
     <details class="ans"><summary>Show both examples</summary>
@@ -4991,6 +5601,7 @@ pivot always extreme  → T(n) = T(n−1) + Θ(n) = Θ(n²)   (e.g. sorted input
 
 <section class="view" id="v-bank" style="--k:var(--c8)" hidden>
   <div class="chap-head"><svg class="doodle art" viewBox="0 0 160 120" role="img" aria-label="quiz checklist"><rect class="f" x="40" y="14" width="80" height="96" rx="8"/><rect class="d" x="64" y="8" width="32" height="12" rx="4"/><rect class="s" x="52" y="32" width="12" height="12" rx="2"/><path class="s" d="M54 38l4 4 8-10"/><path class="s" d="M72 38h36"/><rect class="s" x="52" y="54" width="12" height="12" rx="2"/><path class="s" d="M54 60l4 4 8-10"/><path class="s" d="M72 60h36"/><rect class="s" x="52" y="76" width="12" height="12" rx="2"/><path class="s" d="M54 82l4 4 8-10"/><path class="s" d="M72 82h36"/></svg><small>Practice · the question banks you sent</small><h2>Question Bank</h2><p>Every question from the banks, grouped by file and section, with the model answer hidden under each one.</p><span class="tr">كل أسئلة الـ question banks اللي بعتيها، متقسمة بالملف والجزء، وكل سؤال إجابته مستخبية تحته.</span></div>
+  <div class="note imp-banner"><b>⭐ متنسيش شيت الـ Assignment المهم:</b> الدكتور قالت عليه، وليه تاب كامل بحلول Q1–Q15. <button class="btn" type="button" data-open-assign>⭐ افتحي شيت الـ Assignment</button></div>
   <div class="block">
     <h3>ALGORITHM – EXAM PRACTICE QUESTIONS</h3>
     <p class="muted">88 questions · answers hidden under each question.<span class="tr">حلّي السؤال الأول على ورقة، وبعدين افتحي الإجابة.</span></p>
@@ -5179,6 +5790,8 @@ pivot always extreme  → T(n) = T(n−1) + Θ(n) = Θ(n²)   (e.g. sorted input
 <!-- ================= NIGHT BEFORE ================= -->
 <section class="view" id="v-review" style="--k:var(--c6)" hidden>
   <div class="chap-head"><svg class="doodle art" viewBox="0 0 160 120" role="img" aria-label="night before: moon and open book"><path class="f" d="M108 14a26 26 0 1 0 20 42a22 22 0 1 1-20-42z"/><path class="d" d="M40 20l2 5 5 2-5 2-2 5-2-5-5-2 5-2z M62 36l1.5 3.5 3.5 1.5-3.5 1.5-1.5 3.5-1.5-3.5-3.5-1.5 3.5-1.5z"/><path class="f" d="M24 82q28-10 56 0v26q-28-10-56 0z"/><path class="f" d="M80 82q28-10 56 0v26q-28-10-56 0z"/><path class="s" d="M34 88q18-6 36 0M34 96q18-6 36 0M90 88q18-6 36 0M90 96q18-6 36 0"/></svg><small>Last look</small><h2>Night Before the Exam</h2><p>The rules, formulas and answers that get asked the most, on one page.</p><span class="tr">أهم القواعد والقوانين والإجابات في صفحة واحدة.</span></div>
+
+  <div class="note imp-banner"><b>⭐ ليلة الامتحان:</b> راجعي كمان شيت الـ Assignment بحلوله (15 سؤال، Parts A–G) لأنه مهم زي ما الدكتور قالت. <button class="btn" type="button" data-open-assign>⭐ افتحي شيت الـ Assignment</button></div>
 
   <div class="block">
     <h3>Complexity cheat sheet</h3>
@@ -6599,5 +7212,15 @@ document.querySelectorAll('[data-dg]').forEach(h=>{try{W[h.dataset.dg](h);}catch
 })();
 </script>
 </html>
+<script>
+(function(){
+  document.addEventListener('click', function(e){
+    var b = e.target.closest('[data-open-assign]');
+    if(!b) return;
+    var tab = document.querySelector('button[data-v="assign"]');
+    if(tab) tab.click();
+  });
+})();
+</script>
 </body>
 </html>

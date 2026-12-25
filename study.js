@@ -26,7 +26,7 @@ const Study = (() => {
   const nav = $('nav.tabs'), strip = $('.wrap', nav);
   const chapters = all('button[data-v]', strip).map(b => b.dataset.v).filter(isChapter);
   const blocks = sec => all('.block > h3', sec).map(h => h.parentElement).filter(b => !b.hidden && !b.closest('[hidden]'));
-  const bank = ['sections', 'bank', 'pdfbank', 'lab', 'exams'];
+  const bank = ['sections', 'bank', 'pdfbank', 'assign', 'lab', 'exams'];
   let active, chapter = read(chapterKey), refresh = () => {}, hideReminder = () => {};
   if (!chapters.includes(chapter)) chapter = chapters[0];
   const group = id => isChapter(id) ? 'chapters' : bank.includes(id) ? 'bank' : id;
