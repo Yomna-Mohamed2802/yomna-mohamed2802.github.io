@@ -78,7 +78,7 @@
 .osfb-layer.is-open{pointer-events:auto;visibility:visible;transition:visibility 0s}
 .osfb-scrim{position:absolute;inset:0;background:rgba(9,10,16,.52);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);opacity:0;transition:opacity .26s ease}
 .osfb-layer.is-open .osfb-scrim{opacity:1}
-.osfb-card{position:relative;width:min(440px,100%);max-height:calc(100dvh - 28px - env(safe-area-inset-top,0px));display:flex;flex-direction:column;background:var(--panel,#fff);color:var(--fg,#1d1f21);border:1px solid var(--line,#e3e4e2);border-radius:20px;box-shadow:0 24px 70px rgba(0,0,0,.4),0 6px 18px rgba(0,0,0,.18);overflow:hidden;opacity:0;transform:translateY(-18px) scale(.96);transform-origin:top center;transition:opacity .24s ease,transform .3s cubic-bezier(.2,.85,.25,1.12);font-family:var(--f-ar,"Tajawal",Tahoma,system-ui,sans-serif);direction:rtl;text-align:right}
+.osfb-card{position:relative;width:min(440px,100%);max-height:calc(100dvh - 28px - env(safe-area-inset-top,0px));display:flex;flex-direction:column;background:var(--panel,#fff);color:var(--fg,#1d1f21);border:1px solid var(--line,#e3e4e2);border-radius:20px;box-shadow:0 24px 70px rgba(0,0,0,.4),0 6px 18px rgba(0,0,0,.18);overflow:hidden;opacity:0;transform:translateY(-18px) scale(.96);transform-origin:top center;transition:opacity .24s ease,transform .3s cubic-bezier(.2,.85,.25,1.12);font-family:var(--f-body,"Plus Jakarta Sans","Tajawal",system-ui,sans-serif);direction:rtl;text-align:right}
 .osfb-layer.is-open .osfb-card{opacity:1;transform:none}
 .osfb-card:focus{outline:none}
 .osfb-card::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:linear-gradient(90deg,var(--g1,#364b63),var(--g3,#5a3f78));z-index:3}
@@ -87,24 +87,24 @@
 .osfb-ico svg{display:block}
 .osfb-ico3d{display:block;flex:none}
 .osfb-head-txt{display:flex;flex-direction:column;gap:1px;min-width:0;flex:1}
-.osfb-head-txt b{font:800 1.02rem/1.3 var(--f-ar,"Tajawal",Tahoma,system-ui,sans-serif);color:var(--fg)}
-.osfb-head-txt small{display:flex;align-items:center;gap:7px;font:600 .76rem/1.5 var(--f-ar,"Tajawal",Tahoma,system-ui,sans-serif);color:var(--muted,#6b7280)}
+.osfb-head-txt b{font:700 1.02rem/1.3 var(--f-body,"Plus Jakarta Sans","Tajawal",system-ui,sans-serif);color:var(--fg)}
+.osfb-head-txt small{display:flex;align-items:center;gap:7px;font:600 .76rem/1.5 var(--f-body,"Plus Jakarta Sans","Tajawal",system-ui,sans-serif);color:var(--muted,#6b7280)}
 .osfb-live{display:inline-flex;align-items:center;gap:5px;color:var(--fg,#1d1f21);font-weight:700}
 .osfb-live::before{content:"";width:7px;height:7px;border-radius:50%;background:#2fb344;box-shadow:0 0 0 3px color-mix(in srgb,#2fb344 25%,transparent)}
 .osfb-x{flex:0 0 auto;appearance:none;-webkit-appearance:none;box-sizing:border-box;width:34px;height:34px;margin:0;padding:0;border-radius:50%;display:grid;place-items:center;cursor:pointer;color:var(--muted,#6b7280);border:1px solid var(--line,#e3e4e2);background:var(--panel,#fff);font:700 .9rem/1 system-ui,sans-serif;transition:color .15s,border-color .15s,background .15s}
 .osfb-x:hover{color:var(--fg);border-color:var(--g3,#5a3f78)}
 .osfb-body{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:14px 16px 16px}
-.osfb-lead{margin:0 0 12px;font:600 .9rem/1.75 var(--f-ar,"Tajawal",Tahoma,system-ui,sans-serif);color:var(--fg)}
+.osfb-lead{margin:0 0 12px;font:600 .9rem/1.75 var(--f-body,"Plus Jakarta Sans","Tajawal",system-ui,sans-serif);color:var(--fg)}
 .osfb-lead b{font-weight:800}
 .osfb-lead span{color:var(--muted,#6b7280);font-weight:500}
 .osfb-form{margin:0}
 .osfb-card :focus-visible{outline:2px solid var(--g3,#5a3f78);outline-offset:2px}
 .osfb-stars-f,.osfb-next-f{border:0;margin:0 0 12px;padding:0;min-width:0}
-.osfb-stars-f legend,.osfb-next-f legend,.osfb-lbl{padding:0;margin:0 0 6px;font:700 .84rem/1.4 var(--f-ar,"Tajawal",Tahoma,system-ui,sans-serif);color:var(--fg)}
+.osfb-stars-f legend,.osfb-next-f legend,.osfb-lbl{padding:0;margin:0 0 6px;font:700 .84rem/1.4 var(--f-body,"Plus Jakarta Sans","Tajawal",system-ui,sans-serif);color:var(--fg)}
 .osfb-lbl{display:flex;justify-content:flex-start;align-items:baseline;gap:7px;margin:11px 0 6px}
 .osfb-lbl span{font-weight:500;font-size:.75rem;color:var(--muted,#6b7280)}
 .osfb-next{display:flex;gap:8px;flex-wrap:wrap}
-.osfb-pill{flex:1 1 130px;min-height:42px;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:9px 12px;border:1.5px solid var(--line,#e3e4e2);border-radius:12px;background:color-mix(in srgb,var(--panel,#fff) 90%,var(--bg,#f7f7f6));color:var(--fg,#1d1f21);font:700 .86rem/1.35 var(--f-ar,"Tajawal",Tahoma,system-ui,sans-serif);cursor:pointer;transition:border-color .15s ease,background .15s ease,box-shadow .15s ease,transform .15s ease}
+.osfb-pill{flex:1 1 130px;min-height:42px;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:9px 12px;border:1.5px solid var(--line,#e3e4e2);border-radius:12px;background:color-mix(in srgb,var(--panel,#fff) 90%,var(--bg,#f7f7f6));color:var(--fg,#1d1f21);font:700 .86rem/1.35 var(--f-body,"Plus Jakarta Sans","Tajawal",system-ui,sans-serif);cursor:pointer;transition:border-color .15s ease,background .15s ease,box-shadow .15s ease,transform .15s ease}
 .osfb-pill:hover{border-color:var(--g3,#5a3f78)}
 .osfb-pill:active{transform:scale(.98)}
 .osfb-pill[aria-checked="true"]{border-color:transparent;color:#fff;background:linear-gradient(135deg,var(--g1,#364b63),var(--g3,#5a3f78));box-shadow:0 8px 18px color-mix(in srgb,var(--g3,#5a3f78) 28%,transparent)}
@@ -114,23 +114,23 @@
 .osfb-star.is-hot{color:#f7c948}
 .osfb-star:hover{transform:scale(1.13)}
 .osfb-star:active{transform:scale(.96)}
-.osfb-rate-lbl{min-height:1.5em;margin-top:2px;font:700 .8rem/1.5 var(--f-ar,"Tajawal",Tahoma,system-ui,sans-serif);color:var(--muted,#6b7280)}
+.osfb-rate-lbl{min-height:1.5em;margin-top:2px;font:700 .8rem/1.5 var(--f-body,"Plus Jakarta Sans","Tajawal",system-ui,sans-serif);color:var(--muted,#6b7280)}
 .osfb-rate-lbl.has-rating{color:var(--fg)}
-.osfb-ta{display:block;box-sizing:border-box;width:100%;min-height:70px;max-height:42vh;resize:vertical;padding:10px 12px;border:1.5px solid var(--line,#e3e4e2);border-radius:12px;background:color-mix(in srgb,var(--panel,#fff) 90%,var(--bg,#f7f7f6));color:var(--fg,#1d1f21);font:500 .92rem/1.65 var(--f-ar,"Tajawal",Tahoma,system-ui,sans-serif);transition:border-color .15s ease,box-shadow .15s ease}
+.osfb-ta{display:block;box-sizing:border-box;width:100%;min-height:70px;max-height:42vh;resize:vertical;padding:10px 12px;border:1.5px solid var(--line,#e3e4e2);border-radius:12px;background:color-mix(in srgb,var(--panel,#fff) 90%,var(--bg,#f7f7f6));color:var(--fg,#1d1f21);font:500 .92rem/1.65 var(--f-body,"Plus Jakarta Sans","Tajawal",system-ui,sans-serif);transition:border-color .15s ease,box-shadow .15s ease}
 .osfb-ta::placeholder{color:color-mix(in srgb,var(--muted,#6b7280) 72%,transparent);opacity:1}
 .osfb-ta:focus{outline:none;border-color:var(--g3,#5a3f78);box-shadow:0 0 0 3px color-mix(in srgb,var(--g3,#5a3f78) 18%,transparent)}
-.osfb-err{margin:10px 0 0;padding:8px 11px;border-radius:10px;background:color-mix(in srgb,#d9455f 11%,var(--panel,#fff));border:1px solid color-mix(in srgb,#d9455f 35%,var(--line,#e3e4e2));font:600 .8rem/1.65 var(--f-ar,"Tajawal",Tahoma,system-ui,sans-serif);color:var(--fg,#1d1f21)}
+.osfb-err{margin:10px 0 0;padding:8px 11px;border-radius:10px;background:color-mix(in srgb,#d9455f 11%,var(--panel,#fff));border:1px solid color-mix(in srgb,#d9455f 35%,var(--line,#e3e4e2));font:600 .8rem/1.65 var(--f-body,"Plus Jakarta Sans","Tajawal",system-ui,sans-serif);color:var(--fg,#1d1f21)}
 .osfb-err a{color:inherit;font-weight:800;text-decoration:underline;text-underline-offset:3px}
-.osfb-send{display:flex;align-items:center;justify-content:center;gap:8px;box-sizing:border-box;width:100%;min-height:46px;margin:12px 0 0;padding:11px 16px;border:0;border-radius:999px;cursor:pointer;color:#fff;background:linear-gradient(135deg,var(--g1,#364b63),var(--g3,#5a3f78));font:800 .97rem/1.25 var(--f-ar,"Tajawal",Tahoma,system-ui,sans-serif);box-shadow:0 10px 22px color-mix(in srgb,var(--g3,#5a3f78) 30%,transparent);transition:transform .15s ease,filter .15s ease,opacity .15s ease}
+.osfb-send{display:flex;align-items:center;justify-content:center;gap:8px;box-sizing:border-box;width:100%;min-height:46px;margin:12px 0 0;padding:11px 16px;border:0;border-radius:999px;cursor:pointer;color:#fff;background:linear-gradient(135deg,var(--g1,#364b63),var(--g3,#5a3f78));font:700 .97rem/1.25 var(--f-body,"Plus Jakarta Sans","Tajawal",system-ui,sans-serif);box-shadow:0 10px 22px color-mix(in srgb,var(--g3,#5a3f78) 30%,transparent);transition:transform .15s ease,filter .15s ease,opacity .15s ease}
 .osfb-send:hover{filter:brightness(1.08);transform:translateY(-1px)}
 .osfb-send:active{transform:translateY(0)}
 .osfb-send[disabled]{opacity:.65;cursor:wait;transform:none;filter:none}
-.osfb-note{margin:9px 2px 0;text-align:center;font:500 .73rem/1.6 var(--f-ar,"Tajawal",Tahoma,system-ui,sans-serif);color:var(--muted,#6b7280)}
+.osfb-note{margin:9px 2px 0;text-align:center;font:500 .73rem/1.6 var(--f-body,"Plus Jakarta Sans","Tajawal",system-ui,sans-serif);color:var(--muted,#6b7280)}
 .osfb-done{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 4px 4px;text-align:center}
 .osfb-done-ico{display:grid;place-items:center;margin-bottom:2px}
-.osfb-done h3{margin:0;font:800 1.08rem/1.5 var(--f-ar,"Tajawal",Tahoma,system-ui,sans-serif);color:var(--fg)}
+.osfb-done h3{margin:0;font:700 1.08rem/1.5 var(--f-body,"Plus Jakarta Sans","Tajawal",system-ui,sans-serif);color:var(--fg)}
 .osfb-done-stars{display:block;margin:2px 0 4px;font:400 1.3rem/1.4 "Segoe UI Symbol","Apple Symbols","Noto Sans Symbols 2",system-ui,sans-serif;color:#f5b301;letter-spacing:2px}
-.osfb-done p{margin:0;font:500 .87rem/1.75 var(--f-ar,"Tajawal",Tahoma,system-ui,sans-serif);color:var(--muted,#6b7280)}
+.osfb-done p{margin:0;font:500 .87rem/1.75 var(--f-body,"Plus Jakarta Sans","Tajawal",system-ui,sans-serif);color:var(--muted,#6b7280)}
 .osfb-done .osfb-send{margin-top:14px}
 html.osfb-lock{overflow:hidden!important}
 @keyframes osfb-shake{10%,90%{transform:translateX(-1px)}20%,80%{transform:translateX(2px)}30%,50%,70%{transform:translateX(-4px)}40%,60%{transform:translateX(4px)}}
@@ -539,9 +539,20 @@ html.osfb-lock{overflow:hidden!important}
     document.addEventListener('visibilitychange', function () {
       if (!document.hidden) checkNow();
     });
+    // Another tab sent the feedback: close this one too so the prompt never comes back.
+    addEventListener('storage', function (e) {
+      if (e.key === KEY_DONE && e.newValue && open) close();
+    });
 
     layer.inert = true;
     applyDraft();
+    // Warm up the site fonts so the popup renders in the same face as the page.
+    try {
+      if (document.fonts && document.fonts.load) {
+        ['500 1em "Tajawal"', '700 1em "Tajawal"', '600 1em "Plus Jakarta Sans"', '800 1em "Plus Jakarta Sans"']
+          .forEach(function (f) { document.fonts.load(f, 'ملخص أم سميحة 0123456789'); });
+      }
+    } catch (e) {}
     scheduleMidnight();
     setInterval(checkNow, 20000);
     setTimeout(checkNow, 1200);
