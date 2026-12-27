@@ -14,11 +14,11 @@
   var HOUR = 0; // 12 AM local time (00:00–00:59)
   var RATING_TEXT = [
     'لسه مقيّمتش',
-    'مش حلو 😞',
+    'مش حلو',
     'محتاج تحسين',
-    'حلو 👍',
-    'حلو جدًا 🔥',
-    'تحفة! 🌟'
+    'حلو',
+    'حلو جدًا',
+    'تحفة!'
   ];
 
   function get(key) { try { return localStorage.getItem(key) || ''; } catch (e) { return ''; } }
@@ -27,8 +27,50 @@
   function dayKey(d) {
     return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
   }
-  function moonSvg() {
-    return '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.2 14.6A8.6 8.6 0 0 1 9.4 3.8 8.6 8.6 0 1 0 20.2 14.6Z"/><path d="M17.5 4.2v2.4M16.3 5.4h2.4"/></svg>';
+  // Glossy "3D" SVG icons used instead of emojis in the notification.
+  function svgMoon3d(size) {
+    return '<svg class="osfb-ico3d" width="' + size + '" height="' + size + '" viewBox="0 0 32 32" aria-hidden="true" focusable="false">' +
+      '<defs><linearGradient id="osfbGMoon" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffce6"/><stop offset=".45" stop-color="#ffe066"/><stop offset="1" stop-color="#eda100"/></linearGradient>' +
+      '<clipPath id="osfbClipMoon"><path d="M16 4a8 8 0 0 0 12 12 12 12 0 1 1-12-12Z"/></clipPath></defs>' +
+      '<path d="M16 4a8 8 0 0 0 12 12 12 12 0 1 1-12-12Z" fill="#23305c" opacity=".45" transform="translate(.8 1.4)"/>' +
+      '<path d="M16 4a8 8 0 0 0 12 12 12 12 0 1 1-12-12Z" fill="url(#osfbGMoon)" stroke="#b97800" stroke-width=".6" stroke-linejoin="round"/>' +
+      '<ellipse cx="13.2" cy="10.4" rx="6.4" ry="2.7" fill="#fff" opacity=".55" transform="rotate(-38 13.2 10.4)" clip-path="url(#osfbClipMoon)"/>' +
+      '<circle cx="25.2" cy="7" r="1.5" fill="#fff3b0"/><circle cx="27.7" cy="11" r=".9" fill="#fff3b0" opacity=".9"/>' +
+      '</svg>';
+  }
+  function svgCheck3d(id, size) {
+    return '<svg class="osfb-ico3d" width="' + size + '" height="' + size + '" viewBox="0 0 32 32" aria-hidden="true" focusable="false">' +
+      '<defs><radialGradient id="' + id + '" cx="34%" cy="26%" r="82%"><stop offset="0" stop-color="#c9ffdb"/><stop offset=".3" stop-color="#5be08a"/><stop offset=".66" stop-color="#1fae52"/><stop offset="1" stop-color="#0b6a33"/></radialGradient></defs>' +
+      '<ellipse cx="16" cy="29" rx="9.2" ry="2.1" fill="#062d15" opacity=".28"/>' +
+      '<circle cx="16" cy="15.2" r="12.2" fill="url(#' + id + ')"/>' +
+      '<circle cx="16" cy="15.2" r="12.2" fill="none" stroke="#0a5c2c" stroke-opacity=".35" stroke-width=".8"/>' +
+      '<ellipse cx="16" cy="22.2" rx="7.6" ry="3.2" fill="#8dffb5" opacity=".2"/>' +
+      '<ellipse cx="11.4" cy="9" rx="5.1" ry="2.7" fill="#fff" opacity=".5" transform="rotate(-27 11.4 9)"/>' +
+      '<path d="M10.6 16.3l3.8 3.8 7.4-7.9" fill="none" stroke="#0a5c2c" stroke-opacity=".35" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 .8)"/>' +
+      '<path d="M10.4 15.6l3.8 3.8 7.4-7.9" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>' +
+      '</svg>';
+  }
+  function svgCross3d(id, size) {
+    return '<svg class="osfb-ico3d" width="' + size + '" height="' + size + '" viewBox="0 0 32 32" aria-hidden="true" focusable="false">' +
+      '<defs><radialGradient id="' + id + '" cx="34%" cy="26%" r="82%"><stop offset="0" stop-color="#ffe1da"/><stop offset=".3" stop-color="#ff8b82"/><stop offset=".66" stop-color="#e23d48"/><stop offset="1" stop-color="#8c1621"/></radialGradient></defs>' +
+      '<ellipse cx="16" cy="29" rx="9.2" ry="2.1" fill="#3a060a" opacity=".28"/>' +
+      '<circle cx="16" cy="15.2" r="12.2" fill="url(#' + id + ')"/>' +
+      '<circle cx="16" cy="15.2" r="12.2" fill="none" stroke="#6e0f18" stroke-opacity=".4" stroke-width=".8"/>' +
+      '<ellipse cx="16" cy="22.2" rx="7.6" ry="3.2" fill="#ffb0a8" opacity=".2"/>' +
+      '<ellipse cx="11.4" cy="9" rx="5.1" ry="2.7" fill="#fff" opacity=".5" transform="rotate(-27 11.4 9)"/>' +
+      '<path d="M11.6 11.6l8.8 8.8M20.4 11.6l-8.8 8.8" fill="none" stroke="#6e0f18" stroke-opacity=".35" stroke-width="3.2" stroke-linecap="round" transform="translate(0 .8)"/>' +
+      '<path d="M11.4 11.4l9.2 9.2M20.6 11.4l-9.2 9.2" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>' +
+      '</svg>';
+  }
+  function svgSparkle3d(size) {
+    return '<svg class="osfb-ico3d" width="' + size + '" height="' + size + '" viewBox="0 0 32 32" aria-hidden="true" focusable="false">' +
+      '<defs><linearGradient id="osfbGSpark" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff9cf"/><stop offset=".45" stop-color="#ffd24a"/><stop offset="1" stop-color="#e08a00"/></linearGradient></defs>' +
+      '<ellipse cx="16" cy="29.2" rx="8" ry="1.8" fill="#000" opacity=".28"/>' +
+      '<path d="M16 2.6c1.7 7.7 5.5 11.5 13.2 13.2-7.7 1.7-11.5 5.5-13.2 13.2C14.3 21.3 10.5 17.5 2.8 15.8 10.5 14.1 14.3 10.3 16 2.6Z" fill="url(#osfbGSpark)" stroke="#a86200" stroke-width=".7" stroke-linejoin="round"/>' +
+      '<path d="M16 7.4c.8 4.2 2.7 6.2 7 7-4.3.8-6.2 2.8-7 7-.8-4.2-2.7-6.2-7-7 4.3-.8 6.2-2.8 7-7Z" fill="#fff" opacity=".28"/>' +
+      '<ellipse cx="12.4" cy="11.2" rx="3.4" ry="1.5" fill="#fff" opacity=".55" transform="rotate(-42 12.4 11.2)"/>' +
+      '<path d="M25.6 4.2c.5 2.2 1.5 3.2 3.7 3.7-2.2.5-3.2 1.5-3.7 3.7-.5-2.2-1.5-3.2-3.7-3.7 2.2-.5 3.2-1.5 3.7-3.7Z" fill="#ffe27a" stroke="#c27a00" stroke-width=".4" stroke-linejoin="round"/>' +
+      '</svg>';
   }
 
   var CSS = `
@@ -43,6 +85,7 @@
 .osfb-head{flex:0 0 auto;display:flex;align-items:center;gap:11px;padding:18px 16px 12px;border-bottom:1px solid var(--line,#e3e4e2);background:linear-gradient(180deg,color-mix(in srgb,var(--g3,#5a3f78) 9%,var(--panel,#fff)),var(--panel,#fff))}
 .osfb-ico{flex:0 0 auto;width:42px;height:42px;border-radius:13px;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,var(--g1,#364b63),var(--g3,#5a3f78));box-shadow:0 6px 16px color-mix(in srgb,var(--g3,#5a3f78) 38%,transparent)}
 .osfb-ico svg{display:block}
+.osfb-ico3d{display:block;flex:none}
 .osfb-head-txt{display:flex;flex-direction:column;gap:1px;min-width:0;flex:1}
 .osfb-head-txt b{font:800 1.02rem/1.3 var(--f-ar,"Tajawal",Tahoma,system-ui,sans-serif);color:var(--fg)}
 .osfb-head-txt small{display:flex;align-items:center;gap:7px;font:600 .76rem/1.5 var(--f-ar,"Tajawal",Tahoma,system-ui,sans-serif);color:var(--muted,#6b7280)}
@@ -61,7 +104,7 @@
 .osfb-lbl{display:flex;justify-content:flex-start;align-items:baseline;gap:7px;margin:11px 0 6px}
 .osfb-lbl span{font-weight:500;font-size:.75rem;color:var(--muted,#6b7280)}
 .osfb-next{display:flex;gap:8px;flex-wrap:wrap}
-.osfb-pill{flex:1 1 130px;min-height:42px;box-sizing:border-box;padding:9px 12px;border:1.5px solid var(--line,#e3e4e2);border-radius:12px;background:color-mix(in srgb,var(--panel,#fff) 90%,var(--bg,#f7f7f6));color:var(--fg,#1d1f21);font:700 .86rem/1.35 var(--f-ar,"Tajawal",Tahoma,system-ui,sans-serif);cursor:pointer;transition:border-color .15s ease,background .15s ease,box-shadow .15s ease,transform .15s ease}
+.osfb-pill{flex:1 1 130px;min-height:42px;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:9px 12px;border:1.5px solid var(--line,#e3e4e2);border-radius:12px;background:color-mix(in srgb,var(--panel,#fff) 90%,var(--bg,#f7f7f6));color:var(--fg,#1d1f21);font:700 .86rem/1.35 var(--f-ar,"Tajawal",Tahoma,system-ui,sans-serif);cursor:pointer;transition:border-color .15s ease,background .15s ease,box-shadow .15s ease,transform .15s ease}
 .osfb-pill:hover{border-color:var(--g3,#5a3f78)}
 .osfb-pill:active{transform:scale(.98)}
 .osfb-pill[aria-checked="true"]{border-color:transparent;color:#fff;background:linear-gradient(135deg,var(--g1,#364b63),var(--g3,#5a3f78));box-shadow:0 8px 18px color-mix(in srgb,var(--g3,#5a3f78) 28%,transparent)}
@@ -84,7 +127,7 @@
 .osfb-send[disabled]{opacity:.65;cursor:wait;transform:none;filter:none}
 .osfb-note{margin:9px 2px 0;text-align:center;font:500 .73rem/1.6 var(--f-ar,"Tajawal",Tahoma,system-ui,sans-serif);color:var(--muted,#6b7280)}
 .osfb-done{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 4px 4px;text-align:center}
-.osfb-done-ico{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;margin-bottom:4px;color:#fff;font:800 1.7rem/1 system-ui,sans-serif;background:linear-gradient(135deg,#1f9d55,#2fb344);box-shadow:0 10px 24px rgba(47,179,68,.35)}
+.osfb-done-ico{display:grid;place-items:center;margin-bottom:2px}
 .osfb-done h3{margin:0;font:800 1.08rem/1.5 var(--f-ar,"Tajawal",Tahoma,system-ui,sans-serif);color:var(--fg)}
 .osfb-done-stars{display:block;margin:2px 0 4px;font:400 1.3rem/1.4 "Segoe UI Symbol","Apple Symbols","Noto Sans Symbols 2",system-ui,sans-serif;color:#f5b301;letter-spacing:2px}
 .osfb-done p{margin:0;font:500 .87rem/1.75 var(--f-ar,"Tajawal",Tahoma,system-ui,sans-serif);color:var(--muted,#6b7280)}
@@ -112,7 +155,7 @@ html.osfb-lock{overflow:hidden!important}
   <div class="osfb-scrim" data-osfb-close></div>
   <section class="osfb-card" id="osfbCard" role="dialog" aria-modal="true" aria-labelledby="osfbTitle" aria-describedby="osfbLead" tabindex="-1">
     <header class="osfb-head">
-      <span class="osfb-ico">${moonSvg()}</span>
+      <span class="osfb-ico">${svgMoon3d(26)}</span>
       <div class="osfb-head-txt">
         <b id="osfbTitle">إشعار الساعة 12</b>
         <small><span>منتصف الليل</span><span class="osfb-live" id="osfbTime">12:00 ص</span></small>
@@ -121,7 +164,7 @@ html.osfb-lock{overflow:hidden!important}
     </header>
     <div class="osfb-body">
       <form class="osfb-form" id="osfbForm" novalidate>
-        <p class="osfb-lead" id="osfbLead">عدّت 12 بالليل 🌙 <b>رأيك في ملخص أم سميحة يفرق!</b><br><span>قيّميه بالنجوم واكتبي رأيك، والفيدباك هيتبعت لـ Yomna على الإيميل.</span></p>
+        <p class="osfb-lead" id="osfbLead">عدّت 12 بالليل <b>رأيك في ملخص أم سميحة يفرق!</b><br><span>قيّميه بالنجوم واكتبي رأيك، والفيدباك هيتبعت لـ Yomna على الإيميل.</span></p>
         <fieldset class="osfb-stars-f">
           <legend>تقييمك لملخص أم سميحة</legend>
           <div class="osfb-stars" id="osfbStars" role="radiogroup" aria-label="التقييم بالنجوم من 1 إلى 5" aria-required="true">
@@ -136,8 +179,8 @@ html.osfb-lock{overflow:hidden!important}
         <fieldset class="osfb-next-f">
           <legend>نفسك أم سميحة تكمّل الترم الجاي؟</legend>
           <div class="osfb-next" id="osfbNext" role="radiogroup" aria-label="نفسك أم سميحة تكمّل الترم الجاي؟" aria-required="true">
-            <button type="button" class="osfb-pill" role="radio" aria-checked="false" data-next="yes" tabindex="0">أيوه، تكمّل 🙌</button>
-            <button type="button" class="osfb-pill" role="radio" aria-checked="false" data-next="no" tabindex="-1">لأ، خلاص 😅</button>
+            <button type="button" class="osfb-pill" role="radio" aria-checked="false" data-next="yes" tabindex="0"><span>أيوه، تكمّل</span>${svgCheck3d('osfbGYes', 22)}</button>
+            <button type="button" class="osfb-pill" role="radio" aria-checked="false" data-next="no" tabindex="-1"><span>لأ، خلاص</span>${svgCross3d('osfbGNo', 22)}</button>
           </div>
         </fieldset>
         <label class="osfb-lbl" for="osfbText">رأيك في الملخص</label>
@@ -145,15 +188,15 @@ html.osfb-lock{overflow:hidden!important}
         <label class="osfb-lbl" for="osfbIdeas">حاجات نفسك تتضاف للموقع؟ <span>اختياري</span></label>
         <textarea class="osfb-ta" id="osfbIdeas" name="ideas" rows="2" maxlength="800" placeholder="مواد، أسئلة، ميزات… أي حاجة تخطر على بالك"></textarea>
         <p class="osfb-err" id="osfbErr" role="alert" hidden></p>
-        <button class="osfb-send" id="osfbSend" type="submit"><span id="osfbSendLbl">ابعتي الفيدباك</span><span aria-hidden="true">✨</span></button>
+        <button class="osfb-send" id="osfbSend" type="submit"><span id="osfbSendLbl">ابعتي الفيدباك</span>${svgSparkle3d(20)}</button>
         <p class="osfb-note">الفيدباك هيوصل على إيميل Yomna · من غير أي بيانات شخصية.</p>
       </form>
       <div class="osfb-done" id="osfbDone" hidden>
-        <span class="osfb-done-ico" aria-hidden="true">✓</span>
-        <h3>وصلنا! شكرًا على رأيك 🌟</h3>
+        <span class="osfb-done-ico" aria-hidden="true">${svgCheck3d('osfbGDone', 64)}</span>
+        <h3>وصلنا! شكرًا على رأيك</h3>
         <span class="osfb-done-stars" id="osfbDoneStars" aria-hidden="true"></span>
         <p id="osfbDoneMsg"></p>
-        <button class="osfb-send" id="osfbOk" type="button">تمام ✨</button>
+        <button class="osfb-send" id="osfbOk" type="button">تمام</button>
       </div>
     </div>
   </section>
@@ -198,7 +241,7 @@ html.osfb-lock{overflow:hidden!important}
         err.appendChild(document.createTextNode(' '));
         var a = document.createElement('a');
         a.href = href;
-        a.textContent = 'افتحي الإيميل ✉';
+        a.textContent = 'افتحي الإيميل';
         err.appendChild(a);
       }
       err.hidden = false;
@@ -288,7 +331,7 @@ html.osfb-lock{overflow:hidden!important}
       return ['★', '★', '★', '★', '★'].map(function (s, i) { return i < rating ? '★' : '☆'; }).join('');
     }
     function nextLabel() {
-      return next === 'yes' ? 'أيوه — تكمّل الترم الجاي 🙌' : next === 'no' ? 'لأ — خلاص كفاية 😅' : '—';
+      return next === 'yes' ? 'أيوه — تكمّل الترم الجاي' : next === 'no' ? 'لأ — خلاص كفاية' : '—';
     }
     function mailtoLink() {
       var body = 'التقييم: ' + rating + '/5\nتكمّل الترم الجاي؟ ' + nextLabel() +
@@ -300,7 +343,7 @@ html.osfb-lock{overflow:hidden!important}
     function payload() {
       var stars = starList();
       return {
-        _subject: 'فيدباك الساعة 12 على ملخص أم سميحة — ' + rating + '/5 · ' + (next === 'yes' ? 'تكمّل الترم ✅' : 'متكملش ❌'),
+        _subject: 'فيدباك الساعة 12 على ملخص أم سميحة — ' + rating + '/5 · ' + (next === 'yes' ? 'تكمّل الترم' : 'مش هتكمّل'),
         _template: 'table',
         _captcha: 'false',
         'التقييم': stars + ' (' + rating + ' من 5) — ' + RATING_TEXT[rating],
@@ -333,17 +376,17 @@ html.osfb-lock{overflow:hidden!important}
         starsBox.classList.remove('osfb-shake');
         void starsBox.offsetWidth;
         starsBox.classList.add('osfb-shake');
-        showError('اختاري تقييمك بالنجوم الأول ⭐');
+        showError('اختاري تقييمك بالنجوم الأول');
         starBtns[0].focus();
         return;
       }
       if (!next) {
-        showError('جاوبي على سؤال الترم الجاي الأول 😄');
+        showError('جاوبي على سؤال الترم الجاي الأول');
         (nextBtns.filter(function (b) { return b.tabIndex === 0; })[0] || nextBtns[0]).focus();
         return;
       }
       if (ta.value.trim().length < 2) {
-        showError('اكتبي رأيك في الملخص الأول ✍️');
+        showError('اكتبي رأيك في الملخص الأول');
         ta.focus();
         return;
       }
@@ -377,9 +420,9 @@ html.osfb-lock{overflow:hidden!important}
         sendBtn.disabled = false;
         sendLbl.textContent = 'ابعتي الفيدباك';
         if (error && error.code === 'ACTIVATION') {
-          showError('الفورم محتاج يتفعّل من إيميل Yomna الأول ✉️ جرّبي تاني بعد التفعيل، أو ابعتي على الإيميل مباشرةً:', mailtoLink());
+          showError('الفورم محتاج يتفعّل من إيميل Yomna الأول — جرّبي تاني بعد التفعيل، أو ابعتي على الإيميل مباشرةً:', mailtoLink());
         } else {
-          showError('الإرسال مظبطش دلوقتي 😕 اطمني على النت وجرّبي تاني، أو ابعتي على الإيميل مباشرةً:', mailtoLink());
+          showError('الإرسال مظبطش دلوقتي — اطمني على النت وجرّبي تاني، أو ابعتي على الإيميل مباشرةً:', mailtoLink());
         }
       });
     });
