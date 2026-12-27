@@ -20,6 +20,8 @@
   var WAIT_BEFORE_DONE = 1000;
   var REQUEST_TIMEOUT = 120000;
   var PENDING_RETRY_AFTER = 100000;
+  var MAX_SEND_ATTEMPTS = 2; // one automatic retry for a transient FormSubmit error
+  var RETRY_DELAY = 4000;
   // Popup appears after a random delay (ms) on each page load, so it is not tied to any fixed time.
   var DELAY_MIN = 5000;
   var DELAY_MAX = 16000;
@@ -465,15 +467,29 @@ html.osfb-lock{overflow:hidden!important}
       sendTimer = setTimeout(function () {
         if (sending) paintDone();
       }, WAIT_BEFORE_DONE);
-      postPayload(p).then(function () {
-        sending = false;
-        clearTimeout(sendTimer);
-        del(KEY_PENDING);
-        del(KEY_DRAFT);
-        sendBtn.disabled = false;
-        sendLbl.textContent = 'ابعتي الفيدباك';
-        if (state !== 'done') paintDone();
-      }).catch(failSend);
+      var attempts = 0;
+      function attemptSend() {
+        if (unloading) return;
+        attempts++;
+        postPayload(p).then(function () {
+          if (unloading) return;
+          sending = false;
+          clearTimeout(sendTimer);
+          del(KEY_PENDING);
+          del(KEY_DRAFT);
+          sendBtn.disabled = false;
+          sendLbl.textContent = 'ابعتي الفيدباك';
+          if (state !== 'done') paintDone();
+        }, function (error) {
+          if (unloading) return;
+          if (!(error && error.code === 'ACTIVATION') && attempts < MAX_SEND_ATTEMPTS) {
+            setTimeout(attemptSend, RETRY_DELAY); // FormSubmit hiccup: try once more quietly
+            return;
+          }
+          failSend(error);
+        });
+      }
+      attemptSend();
     });
 
     // Stars: mouse + keyboard.
@@ -605,13 +621,25 @@ html.osfb-lock{overflow:hidden!important}
         return;
       }
       set(KEY_DONE, '1');
-      postPayload(rec.p).then(function () {
-        del(KEY_PENDING);
-        del(KEY_DRAFT);
-      }, function () {
-        del(KEY_PENDING);
-        del(KEY_DONE); // let the prompt come back later; the draft is still saved
-      });
+      var tries = 0;
+      function retryPending() {
+        if (unloading) return;
+        tries++;
+        postPayload(rec.p).then(function () {
+          if (unloading) return;
+          del(KEY_PENDING);
+          del(KEY_DRAFT);
+        }, function () {
+          if (unloading) return;
+          if (tries < MAX_SEND_ATTEMPTS) {
+            pendingTimer = setTimeout(retryPending, RETRY_DELAY);
+            return;
+          }
+          del(KEY_PENDING);
+          del(KEY_DONE); // let the prompt come back later; the draft is still saved
+        });
+      }
+      retryPending();
     }
 
     // Do not stay locked/inert in browsers that restore pages from the bfcache.
