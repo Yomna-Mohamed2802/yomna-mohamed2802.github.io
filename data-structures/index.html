@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Data Structures in Java</title>
-<meta name="site-version" content="ds-2026-12-27-r24">
+<meta name="site-version" content="ds-2026-12-27-r25">
 <script>
 (function(){
   /* auto-update: if the server has a newer version than this cached copy, reload once */
   try{
-    var cur='ds-2026-12-27-r24';
+    var cur='ds-2026-12-27-r25';
     fetch(location.pathname+'?nocache='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():'';}).then(function(t){
       var m=t.match(/name="site-version" content="([^"]+)"/);
       if(m&&m[1]!==cur&&!sessionStorage.getItem('reloaded-'+m[1])){sessionStorage.setItem('reloaded-'+m[1],'1');location.reload();}
@@ -613,6 +613,98 @@ details.ans .tr{border:0!important;padding:0!important}
 .card .art.doodle{position:absolute;right:12px;bottom:12px;top:auto;transform:none!important;height:84px;width:112px}
 /*/ART*/
 .qb{border-top:1px solid var(--line);padding:.55rem 0}.qb>p{margin:.15rem 0;font-weight:500}.qb details.ans{margin:.3rem 0 .2rem}
+/* ---------- practical exam simulation ---------- */
+.prac-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.prac-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.prac-tag{font:600 .72rem var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--k)}
+.prac-clock{font:600 .9rem var(--f-mono);font-variant-numeric:tabular-nums;padding:.2rem .6rem;border-radius:999px;border:1px solid var(--line);background:var(--code);color:var(--fg)}
+.prac-result{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 6px;padding:.7rem .9rem;margin:0 0 14px;border-radius:12px;border:1px solid color-mix(in srgb,var(--k) 35%,var(--line));background:color-mix(in srgb,var(--k) 9%,var(--panel));font:600 .95rem var(--f-display);color:var(--fg)}
+.prac-result b{font-size:1.12rem;color:var(--k)}
+.prac-result small{flex-basis:100%;font-weight:500;color:var(--muted);font-size:.8rem;line-height:1.55}
+.prac-sep{color:var(--muted)}
+.prac-part{border-top:1px solid var(--line);padding-top:14px;margin-top:14px}
+.prac-part:first-of-type{border-top:0;padding-top:0;margin-top:0}
+.prac-h{font:700 1rem/1.4 var(--f-display);margin:0 0 4px;color:var(--fg);display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px}
+.prac-h small{font:600 .74rem var(--f-body);color:var(--muted)}
+.prac-tip{margin:0 0 10px;color:var(--muted);font-size:.9rem}
+.prac-qs{display:grid;gap:10px}
+.prac-q{padding:.75rem .9rem;border:1px solid var(--line);border-radius:12px;background:color-mix(in srgb,var(--panel) 92%,var(--bg));min-width:0}
+.prac-q.is-right{border-color:color-mix(in srgb,var(--good) 55%,var(--line))}
+.prac-q.is-wrong{border-color:color-mix(in srgb,var(--bad) 55%,var(--line))}
+.prac-stmt{margin:0 0 .55rem;font-weight:600;line-height:1.65;overflow-wrap:anywhere}
+.prac-stmt b{color:var(--k);margin-right:2px}
+.prac-tf{display:flex;flex-wrap:wrap;gap:8px}
+.prac-opt,.prac-selfbtn{appearance:none;-webkit-appearance:none;font:700 .86rem/1.2 var(--f-display);padding:.48rem .95rem;border-radius:10px;border:1.5px solid var(--line);background:var(--panel);color:var(--fg);cursor:pointer;transition:border-color .15s,background .15s,color .15s,transform .1s}
+.prac-opt:hover:not(:disabled),.prac-selfbtn:hover{border-color:var(--k)}
+.prac-opt:active:not(:disabled),.prac-selfbtn:active{transform:scale(.98)}
+.prac-opt:disabled{cursor:default;opacity:.82}
+.prac-opt.is-picked{border-color:var(--k);background:color-mix(in srgb,var(--k) 14%,var(--panel));box-shadow:0 0 0 2px color-mix(in srgb,var(--k) 16%,transparent)}
+.prac-opt.is-right,.prac-opt.is-right:disabled{background:color-mix(in srgb,var(--good) 18%,var(--panel));border-color:var(--good);color:var(--fg);opacity:1}
+.prac-opt.is-wrong,.prac-opt.is-wrong:disabled{background:color-mix(in srgb,var(--bad) 16%,var(--panel));border-color:var(--bad);opacity:1}
+.prac-opt.is-right::before{content:"✓ ";font-weight:800;color:var(--good)}
+.prac-opt.is-wrong::before{content:"✗ ";font-weight:800;color:var(--bad)}
+.prac-fb{margin-top:.6rem;padding:.55rem .75rem;border-radius:10px;border:1px solid var(--line);background:var(--code);min-width:0}
+.prac-fb.is-ok{border-color:color-mix(in srgb,var(--good) 45%,var(--line))}
+.prac-fb.is-bad{border-color:color-mix(in srgb,var(--bad) 45%,var(--line))}
+.prac-verdict{margin:0 0 .2rem;font:700 .88rem var(--f-display);color:var(--fg)}
+.prac-fb.is-ok .prac-verdict b{color:var(--good)}
+.prac-fb.is-bad .prac-verdict b{color:var(--bad)}
+.prac-ar{font-family:var(--f-ar);font-weight:600;font-size:.82rem;color:var(--muted)}
+.prac-why{margin:0;font-size:.88rem;line-height:1.65;color:var(--fg);overflow-wrap:anywhere}
+.prac-task p{margin:.3rem 0}
+.prac-task-t{font:600 .95rem var(--f-display)}
+.prac-hints{margin:.65rem 0;border:1px solid var(--line);border-radius:10px;padding:.6rem .75rem;color:var(--muted);font-size:.88rem}
+.prac-hints summary{cursor:pointer;font-weight:600;color:var(--fg)}
+.prac-req{margin:.35rem 0 .6rem;padding-left:1.2rem;font-size:.9rem}
+.prac-req li{margin:.15rem 0}
+.prac-lbl{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px;margin:.9rem 0 .35rem;font:700 .85rem var(--f-display);color:var(--fg)}
+.prac-lbl small{font-weight:500;color:var(--muted);font-size:.78rem}
+.prac-code{display:block;width:100%;min-height:150px;resize:vertical;padding:.75rem .85rem;border:1.5px solid var(--line);border-radius:12px;background:var(--code);color:var(--fg);font:500 .84rem/1.55 var(--f-mono);tab-size:2;white-space:pre;overflow:auto}
+.prac-code:focus{outline:none;border-color:var(--k);box-shadow:0 0 0 3px color-mix(in srgb,var(--k) 16%,transparent)}
+.prac-code[readonly]{opacity:.8;cursor:default}
+.prac-model{margin-top:.9rem;padding:.8rem .9rem;border:1px solid var(--line);border-radius:12px;background:color-mix(in srgb,var(--k) 5%,var(--panel));min-width:0}
+.prac-model h5{margin:0 0 .3rem;font:700 .82rem var(--f-mono);letter-spacing:.04em;text-transform:uppercase;color:var(--k)}
+.prac-model pre.cli{font-size:.82rem}
+.prac-check{margin:.5rem 0 .7rem;font-size:.88rem;line-height:1.65;overflow-wrap:anywhere}
+.prac-check .tr{margin-top:.25rem}
+.prac-self{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding-top:.65rem;border-top:1px dashed var(--line)}
+.prac-self-q{flex:1 1 220px;font:600 .85rem var(--f-display);color:var(--fg)}
+.prac-self-q .tr{margin-top:.15rem}
+.prac-selfbtn.is-on[data-self="1"]{background:color-mix(in srgb,var(--good) 20%,var(--panel));border-color:var(--good)}
+.prac-selfbtn.is-on[data-self="0"]{background:color-mix(in srgb,var(--bad) 16%,var(--panel));border-color:var(--bad)}
+.prac-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.prac-hint{flex:1 1 220px;font-size:.84rem;line-height:1.55;color:var(--muted)}
+.prac-hint.is-ready{color:var(--good);font-weight:600}
+.prac-hint.is-warn{color:var(--bad);font-weight:700}
+.prac-bank-filters{margin-bottom:.2rem}
+.prac-bank-count{margin:.35rem 0 .6rem;font-size:.86rem;color:var(--muted)}
+.prac-bank-count b{color:var(--fg)}
+.prac-bank-count .tr{margin-top:.15rem}
+.prac-bank-note{margin:.1rem 0 .6rem;font-size:.86rem;color:var(--muted);line-height:1.6}
+.prac-bank-note b{color:var(--fg)}
+.prac-bank-list{display:grid;gap:8px}
+.prac-bq{padding:.6rem .8rem;border:1px solid var(--line);border-radius:10px;background:color-mix(in srgb,var(--panel) 92%,var(--bg));min-width:0}
+.prac-bq .prac-stmt{font-weight:500;font-size:.9rem;margin-bottom:.45rem}
+.prac-bq .prac-opt{padding:.35rem .8rem;font-size:.8rem}
+.prac-hist-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:.6rem}
+.prac-hist-sum{font:600 .92rem var(--f-display)}
+.prac-hist-sum b{color:var(--k)}
+.prac-hist-sum .tr{margin-top:.2rem}
+.prac-hist{display:grid;gap:6px;margin:0;padding:0;list-style:none}
+.prac-hist li{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;padding:.5rem .75rem;border:1px solid var(--line);border-radius:10px;font-size:.86rem;background:var(--code)}
+.prac-hist .prac-hs{font-weight:700}
+.prac-hist .prac-hs.good{color:var(--good)}
+.prac-hist .prac-hs.bad{color:var(--bad)}
+.prac-hist .prac-ht{margin-left:auto;font:600 .8rem var(--f-mono);color:var(--muted)}
+.prac-hist .prac-hc{color:var(--muted)}
+@media (max-width:640px){
+  .prac-q{padding:.65rem .7rem}
+  .prac-opt,.prac-selfbtn{min-height:44px;padding:.6rem 1.05rem}
+  .prac-bq .prac-opt{min-height:40px}
+  .prac-actions .btn{min-height:44px;flex:1 1 auto}
+  .prac-hist .prac-ht{margin-left:0}
+}
+@media (prefers-reduced-motion:reduce){.prac-opt,.prac-selfbtn{transition:none!important}}
 </style>
 <style id="subject-style">
 /* subject restyle (Human Rights look, own colour identity) */
@@ -1561,6 +1653,7 @@ html.study-reminder-open .totop{opacity:0!important;pointer-events:none!importan
   <button role="tab" data-v="bank" style="--k:var(--c4)"><i></i>Question Bank</button>
   <button role="tab" data-v="quiz" style="--k:var(--c5)"><i></i>Quiz</button>
   <button role="tab" data-v="exams" style="--k:var(--c7)"><i></i>Past Exams</button>
+  <button role="tab" data-v="practical" style="--k:var(--lab)"><i></i>محاكاة امتحان العملي</button>
   <button role="tab" data-v="review" style="--k:var(--c6)"><i></i>Night Before</button>
 </div></nav>
 
@@ -4470,6 +4563,24 @@ public int pop() {
   </div>
 </section>
 
+<!-- ================= PRACTICAL EXAM SIMULATION ================= -->
+<section class="view" id="v-practical" style="--k:var(--lab)" hidden>
+  <div class="chap-head"><svg class="doodle art" viewBox="0 0 160 120" role="img" aria-label="exam paper with a code check"><rect class="f" x="36" y="12" width="88" height="98" rx="8"/><rect class="d" x="60" y="6" width="40" height="12" rx="4"/><path class="s" d="M50 34h56M50 48h38"/><path class="s" d="M50 68l9 8-9 8M67 83h24"/><rect class="s" x="103" y="64" width="17" height="17" rx="4"/><path class="s" d="M107 72.5l4 4 7-8"/></svg><small>Practical · محاكاة امتحان العملي</small><h2>Practical Exam Simulation</h2><p>The real practical shape: 5 True / False questions + 1 code question to write in NetBeans. A fresh random paper each attempt, with automatic True/False marking and a model answer for self-checking your Java code.</p><span class="tr">محاكاة امتحان العملي: 5 أسئلة صح ولا غلط + سؤال كود على NetBeans. كل محاولة بأسئلة عشوائية جديدة، مع تصحيح فوري للصح والغلط وإجابة نموذجية لمراجعة الكود بنفسك.</span></div>
+  <div class="block">
+    <h3>Exam simulation</h3>
+    <div id="pracExam" class="prac"></div>
+  </div>
+  <div class="block">
+    <h3>True / False question bank (229)</h3>
+    <p>Every True / False question in the bank, grouped by topic — click True or False to check yourself.<span class="tr">كل أسئلة الصح والغلط (229 سؤال) مقسّمة حسب الموضوع — اضغطي True أو False وهيبان على طول صح ولا غلط مع السبب.</span></p>
+    <div id="pracBank"></div>
+  </div>
+  <div class="block">
+    <h3>Your attempts</h3>
+    <div id="pracHistory"></div>
+  </div>
+</section>
+
 <!-- ================= REVIEW ================= -->
 <section class="view" id="v-review" style="--k:var(--c6)" hidden>
   <div class="chap-head"><svg class="doodle art" viewBox="0 0 160 120" role="img" aria-label="night before: moon and open book"><path class="f" d="M108 14a26 26 0 1 0 20 42a22 22 0 1 1-20-42z"/><path class="d" d="M40 20l2 5 5 2-5 2-2 5-2-5-5-2 5-2z M62 36l1.5 3.5 3.5 1.5-3.5 1.5-1.5 3.5-1.5-3.5-3.5-1.5 3.5-1.5z"/><path class="f" d="M24 82q28-10 56 0v26q-28-10-56 0z"/><path class="f" d="M80 82q28-10 56 0v26q-28-10-56 0z"/><path class="s" d="M34 88q18-6 36 0M34 96q18-6 36 0M90 88q18-6 36 0M90 96q18-6 36 0"/></svg><small>Last look</small><h2>Night Before the Exam</h2><p>The things that get asked the most, on one page.</p><span class="tr">أهم الحاجات في صفحة واحدة.</span></div>
@@ -5821,6 +5932,8 @@ public int pop() {
 })();
 </script>
 </html>
+<script src="practical.js?v=1"></script>
+<script src="notice.js?v=1"></script>
 <script src="../feedback.js?v=7"></script>
 </body>
 </html>
