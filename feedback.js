@@ -9,7 +9,7 @@
 
   var EMAIL = 'yomna2008.mm@gmail.com';
   var ENDPOINT = 'https://formsubmit.co/ajax/' + EMAIL;
-  var KEY_SHOWN = 'osfb:shown';
+  var KEY_DONE = 'osfb:done'; // set only after a successful send: the prompt then never shows again
   var KEY_DRAFT = 'osfb:draft';
   var HOUR = 0; // 12 AM local time (00:00–00:59)
   var RATING_TEXT = [
@@ -187,6 +187,9 @@ html.osfb-lock{overflow:hidden!important}
 
     var open = false, sending = false, state = 'form';
     var rating = 0, hover = 0, next = '', lastFocus = null, hideTimer = null, timer = null;
+    // Day on which the prompt was dismissed on THIS page load. A reload or a new day brings it back
+    // until the user actually sends feedback once (KEY_DONE).
+    var dismissedDay = '';
 
     function hideError() { err.hidden = true; err.textContent = ''; }
     function showError(msg, href) {
@@ -312,6 +315,7 @@ html.osfb-lock{overflow:hidden!important}
     function sent(data) {
       sending = false;
       del(KEY_DRAFT);
+      set(KEY_DONE, '1');
       state = 'done';
       form.hidden = true;
       done.hidden = false;
@@ -454,6 +458,7 @@ html.osfb-lock{overflow:hidden!important}
     function close() {
       if (!open) return;
       open = false;
+      if (state !== 'done') dismissedDay = dayKey(new Date());
       layer.classList.remove('is-open');
       document.documentElement.classList.remove('osfb-lock');
       if (lastFocus && lastFocus.focus) {
@@ -472,11 +477,10 @@ html.osfb-lock{overflow:hidden!important}
 
     function checkNow() {
       if (open) return;
+      if (get(KEY_DONE)) return; // already sent once: never show again
       var now = new Date();
       if (now.getHours() !== HOUR) return;
-      var today = dayKey(now);
-      if (get(KEY_SHOWN) === today) return;
-      set(KEY_SHOWN, today);
+      if (dismissedDay === dayKey(now)) return; // dismissed today on this page load; try again on reload / next midnight
       show();
     }
     function scheduleMidnight() {
