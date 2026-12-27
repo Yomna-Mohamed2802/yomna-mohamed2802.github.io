@@ -513,6 +513,71 @@ const Study = (() => {
       block.append(row);
       paint(b);
     }
+    // Chapter questions: one studied check per chapter (taken from the quiz filter bar) instead of
+    // the two whole-section blocks, so progress is tracked chapter by chapter.
+    const quiz = view('quiz'), quizFilters = byId('qFilters');
+    const quizChapters = quizFilters ? all('button[data-f]', quizFilters)
+      .filter(b => b.dataset.f && b.dataset.f !== 'all')
+      .map(b => ({f: b.dataset.f, name: b.textContent.trim()})) : [];
+    const quizKey = f => 'quiz|' + f;
+    const quizDone = c => !!done[quizKey(c.f)];
+    let quizCard = null, quizCount = null, quizBar = null;
+    function paintQuiz() {
+      if (!quizCard) return;
+      let count = 0;
+      for (const b of all('.qc-item', quizCard)) {
+        const on = !!done[quizKey(b.dataset.f)];
+        if (on) count++;
+        b.setAttribute('aria-pressed', on);
+      }
+      const total = quizChapters.length, pct = total ? Math.round(count * 100 / total) : 0;
+      quizCount.textContent = AR ? count + ' من ' + total + ' · ' + pct + '%' : count + ' / ' + total + ' · ' + pct + '%';
+      quizBar.style.width = pct + '%';
+      const stage = $('[data-stage="quiz"]', stages);
+      if (stage) stage.dataset.count = count + '/' + total;
+    }
+    function toggleQuiz(f, fromToc) {
+      hideReminder();
+      if (!unsaved) done = load();
+      const k = quizKey(f), on = !done[k];
+      if (on) done[k] = 1; else delete done[k];
+      const saved = write(key, JSON.stringify(done));
+      unsaved = !saved;
+      build();
+      const total = quizChapters.length, count = quizChapters.filter(quizDone).length;
+      if (on) {
+        if (count === total) cheer.chapter(true);
+        else if (count === total - 1) cheer.milestone(1);
+        else cheer.ok();
+      }
+      if (fromToc) {
+        const link = all('a[data-quiz="' + f + '"]', toc).filter(a => a.offsetParent !== null)[0];
+        try { link?.focus({preventScroll: true}); } catch {}
+      }
+    }
+    if (quiz && quizChapters.length) {
+      quizCard = document.createElement('div');
+      quizCard.id = 'quizCheck';
+      quizCard.className = 'block quiz-check';
+      quizCard.innerHTML = '<div class="qc-head"><div class="qc-titles"><b class="qc-title"></b><span class="qc-sub"></span></div><span class="qc-count" role="status"></span></div><div class="qc-bar" aria-hidden="true"><i></i></div><div class="qc-grid"></div>';
+      $('.qc-title', quizCard).textContent = AR ? (unit ? 'تشيك الوحدات' : 'تشيك الشابترات') : (unit ? 'Unit checklist' : 'Chapter checklist');
+      const sub = $('.qc-sub', quizCard);
+      sub.textContent = 'علّمي كل ' + (unit ? 'وحدة' : 'شابتر') + ' خلّصتي ' + (unit ? 'أسئلتها' : 'أسئلته');
+      sub.dir = 'rtl';
+      quizCount = $('.qc-count', quizCard);
+      quizBar = $('.qc-bar i', quizCard);
+      const grid = $('.qc-grid', quizCard);
+      for (const c of quizChapters) {
+        const b = button('', () => toggleQuiz(c.f, false));
+        b.className = 'qc-item';
+        b.dataset.f = c.f;
+        b.innerHTML = '<span class="dot" aria-hidden="true"></span><span class="qc-name"></span>';
+        b.lastChild.textContent = c.name;
+        grid.append(b);
+      }
+      const tabsEl = $('.qtabs', quiz);
+      if (tabsEl) tabsEl.before(quizCard); else $('.chap-head', quiz).after(quizCard);
+    }
     const jump = block => {
       const qs = block.closest('.qs');
       if (qs?.hidden) $('[data-qs="' + (qs.id === 'qsObj' ? 'obj' : 'essay') + '"]').click();
@@ -522,49 +587,73 @@ const Study = (() => {
     };
     function build() {
       const sec = view(active);
-      const items = blocks(sec).filter(b => !b.hidden && !b.closest('.pb-block[hidden]'));
-      const count = items.filter(b => checked($('.studied',b))).length;
-      const pct = items.length ? Math.round(count*100/items.length) : 0;
+      const quizView = active === 'quiz' && quizCard;
+      const items = quizView ? [] : blocks(sec).filter(b => !b.hidden && !b.closest('.pb-block[hidden]'));
+      const total = quizView ? quizChapters.length : items.length;
+      const count = quizView ? quizChapters.filter(quizDone).length : items.filter(b => checked($('.studied',b))).length;
+      const pct = total ? Math.round(count*100/total) : 0;
+      const detailsWasOpen = $('.toc-mob',toc)?.open;
       toc.style.setProperty('--k',getComputedStyle(sec).getPropertyValue('--k'));
       toc.innerHTML = '<div class="toc-in"><div class="toc-h">' + (AR ? 'في هذه الصفحة' : 'On this page') + '</div><div class="toc-pt"><b></b></div><div class="toc-prog"><i></i></div><div class="toc-pt summary"></div></div><details class="toc-mob"><summary></summary></details>';
+      if (detailsWasOpen) $('.toc-mob',toc).open = true;
       $('.toc-pt b',toc).textContent = $('.chap-head h2',sec).textContent;
       $('.toc-prog i',toc).style.width = pct + '%';
       $('.summary',toc).textContent = AR
-        ? count + ' من ' + items.length + ' تمت مذاكرتها · ' + pct + '%'
-        : count+' of '+items.length+' studied · '+pct+'%';
+        ? count + ' من ' + total + (quizView ? ' شابتر تمت مذاكرتها · ' : ' تمت مذاكرتها · ') + pct + '%'
+        : count+' of '+total+(quizView ? (unit ? ' units' : ' chapters') : '')+' studied · '+pct+'%';
       $('summary',toc).textContent = AR
-        ? 'المحتويات · ' + count + '/' + items.length + ' تمت مذاكرتها'
-        : 'Contents · '+count+'/'+items.length+' studied';
+        ? 'المحتويات · ' + count + '/' + total + ' تمت مذاكرتها'
+        : 'Contents · '+count+'/'+total+' studied';
       const list = document.createElement('ol');
-      for (const block of items) {
-        const li = document.createElement('li'), a = document.createElement('a');
-        a.href = '#' + block.id;
-        a.dataset.id = block.id;
-        a.classList.toggle('done',checked($('.studied',block)));
-        a.innerHTML = '<span class="dot"></span><span></span>';
-        a.lastChild.textContent = $('.h3t',block).textContent.replace('★','').trim();
-        li.append(a);
-        list.append(li);
+      if (quizView) {
+        for (const c of quizChapters) {
+          const li = document.createElement('li'), a = document.createElement('a'), on = quizDone(c);
+          a.href = '#' + quizCard.id;
+          a.dataset.quiz = c.f;
+          a.setAttribute('role', 'checkbox');
+          a.setAttribute('aria-checked', on);
+          a.classList.toggle('done', on);
+          a.title = AR ? (on ? 'إلغاء التشيك' : 'علّميها كخلّصت') : (on ? 'Unmark chapter' : 'Mark chapter as done');
+          a.innerHTML = '<span class="dot"></span><span></span>';
+          a.lastChild.textContent = c.name;
+          li.append(a);
+          list.append(li);
+        }
+      } else {
+        for (const block of items) {
+          const li = document.createElement('li'), a = document.createElement('a');
+          a.href = '#' + block.id;
+          a.dataset.id = block.id;
+          a.classList.toggle('done',checked($('.studied',block)));
+          a.innerHTML = '<span class="dot"></span><span></span>';
+          a.lastChild.textContent = $('.h3t',block).textContent.replace('★','').trim();
+          li.append(a);
+          list.append(li);
+        }
       }
       $('.toc-in',toc).append(list);
       $('.toc-mob',toc).append(list.cloneNode(true));
       observer?.disconnect();
-      observer = new IntersectionObserver(entries => {
-        for (const entry of entries) if(entry.isIntersecting)
-          all('.toc-in a',toc).forEach(a => a.classList.toggle('cur',a.dataset.id === entry.target.id));
-      },{rootMargin:'-110px 0px -55% 0px'});
-      items.forEach(b => observer.observe(b));
+      if (!quizView) {
+        observer = new IntersectionObserver(entries => {
+          for (const entry of entries) if(entry.isIntersecting)
+            all('.toc-in a',toc).forEach(a => a.classList.toggle('cur',a.dataset.id === entry.target.id));
+        },{rootMargin:'-110px 0px -55% 0px'});
+        items.forEach(b => observer.observe(b));
+      }
       const finished = chapters.filter(complete);
       $('[data-stage="chapters"]',stages).dataset.count = finished.length + '/' + chapters.length;
       chapters.forEach(id => tabById(id).classList.toggle('is-complete',finished.includes(id)));
+      paintQuiz();
       const summary = {total:chapters.length, count:finished.length, title:label(chapter), id:chapter};
       write('studySummary:'+subject, JSON.stringify(summary));
     }
     toc.addEventListener('click',e => {
-      const a = e.target.closest('a[data-id]');
+      const a = e.target.closest('a[data-id], a[data-quiz]');
       if (!a) return;
       e.preventDefault();
-      jump(byId(a.dataset.id));
+      if (a.hasAttribute('data-quiz')) toggleQuiz(a.dataset.quiz, true);
+      else jump(byId(a.dataset.id));
     });
     refresh = build;
     document.addEventListener('qschange', () => { if (active === 'quiz') build(); });
