@@ -1,6 +1,8 @@
-/* Midnight feedback notification for "ملخص أم سميحة".
- * Shows at 12:00 AM local time to everyone currently using the site (once per day),
+/* Feedback notification for "ملخص أم سميحة".
+ * Pops up at a random moment after the visitor opens any page (once per page load),
  * collects a 1-5 star rating + written feedback + ideas, and emails it via FormSubmit.
+ * Once the visitor sends feedback it never shows again; if they just dismiss it,
+ * it comes back on their next page load / visit.
  * Self-contained: injects its own CSS and dialog, no other dependency. */
 (function () {
   'use strict';
@@ -11,7 +13,9 @@
   var ENDPOINT = 'https://formsubmit.co/ajax/' + EMAIL;
   var KEY_DONE = 'osfb:done'; // set only after a successful send: the prompt then never shows again
   var KEY_DRAFT = 'osfb:draft';
-  var HOUR = 0; // 12 AM local time (00:00–00:59)
+  // Popup appears after a random delay (ms) on each page load, so it is not tied to any fixed time.
+  var DELAY_MIN = 5000;
+  var DELAY_MAX = 16000;
   var RATING_TEXT = [
     'لسه مقيّمتش',
     'مش حلو',
@@ -24,9 +28,6 @@
   function get(key) { try { return localStorage.getItem(key) || ''; } catch (e) { return ''; } }
   function set(key, val) { try { localStorage.setItem(key, val); return true; } catch (e) { return false; } }
   function del(key) { try { localStorage.removeItem(key); } catch (e) {} }
-  function dayKey(d) {
-    return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
-  }
   // Glossy "3D" SVG icons used instead of emojis in the notification.
   function svgMoon3d(size) {
     return '<svg class="osfb-ico3d" width="' + size + '" height="' + size + '" viewBox="0 0 32 32" aria-hidden="true" focusable="false">' +
@@ -157,14 +158,14 @@ html.osfb-lock{overflow:hidden!important}
     <header class="osfb-head">
       <span class="osfb-ico">${svgMoon3d(26)}</span>
       <div class="osfb-head-txt">
-        <b id="osfbTitle">إشعار الساعة 12</b>
-        <small><span>منتصف الليل</span><span class="osfb-live" id="osfbTime">12:00 ص</span></small>
+        <b id="osfbTitle">فيدباك سريع</b>
+        <small><span class="osfb-live" id="osfbTime">دلوقتي</span></small>
       </div>
       <button class="osfb-x" id="osfbClose" type="button" aria-label="إغلاق الإشعار" data-osfb-close>✕</button>
     </header>
     <div class="osfb-body">
       <form class="osfb-form" id="osfbForm" novalidate>
-        <p class="osfb-lead" id="osfbLead">عدّت 12 بالليل <b>رأيك في ملخص أم سميحة يفرق!</b><br><span>قيّميه بالنجوم واكتبي رأيك، والفيدباك هيتبعت لـ Yomna على الإيميل.</span></p>
+        <p class="osfb-lead" id="osfbLead"><b>رأيك في ملخص أم سميحة يفرق!</b><br><span>قيّميه بالنجوم واكتبي رأيك، والفيدباك هيتبعت لـ Yomna على الإيميل.</span></p>
         <fieldset class="osfb-stars-f">
           <legend>تقييمك لملخص أم سميحة</legend>
           <div class="osfb-stars" id="osfbStars" role="radiogroup" aria-label="التقييم بالنجوم من 1 إلى 5" aria-required="true">
@@ -229,10 +230,11 @@ html.osfb-lock{overflow:hidden!important}
     var timeEl = document.getElementById('osfbTime');
 
     var open = false, sending = false, state = 'form';
-    var rating = 0, hover = 0, next = '', lastFocus = null, hideTimer = null, timer = null;
-    // Day on which the prompt was dismissed on THIS page load. A reload or a new day brings it back
-    // until the user actually sends feedback once (KEY_DONE).
-    var dismissedDay = '';
+    var rating = 0, hover = 0, next = '', lastFocus = null, hideTimer = null, showTimer = null;
+    // Per-page-load state: the prompt appears at most once per page load. If dismissed without
+    // sending, the next page load / navigation schedules it again (random delay) until the user
+    // actually sends feedback once (KEY_DONE).
+    var attempted = false, dismissed = false, pendingShow = false;
 
     function hideError() { err.hidden = true; err.textContent = ''; }
     function showError(msg, href) {
@@ -343,7 +345,7 @@ html.osfb-lock{overflow:hidden!important}
     function payload() {
       var stars = starList();
       return {
-        _subject: 'فيدباك الساعة 12 على ملخص أم سميحة — ' + rating + '/5 · ' + (next === 'yes' ? 'تكمّل الترم' : 'مش هتكمّل'),
+        _subject: 'فيدباك على ملخص أم سميحة — ' + rating + '/5 · ' + (next === 'yes' ? 'تكمّل الترم' : 'مش هتكمّل'),
         _template: 'table',
         _captcha: 'false',
         'التقييم': stars + ' (' + rating + ' من 5) — ' + RATING_TEXT[rating],
@@ -357,6 +359,8 @@ html.osfb-lock{overflow:hidden!important}
 
     function sent(data) {
       sending = false;
+      clearShowTimer();
+      pendingShow = false;
       del(KEY_DRAFT);
       set(KEY_DONE, '1');
       state = 'done';
@@ -492,7 +496,7 @@ html.osfb-lock{overflow:hidden!important}
       layer.classList.add('is-open');
       document.documentElement.classList.add('osfb-lock');
       try {
-        timeEl.textContent = new Date().toLocaleTimeString('ar-EG', { hour: 'numeric', minute: '2-digit' });
+        timeEl.textContent = 'دلوقتي · ' + new Date().toLocaleTimeString('ar-EG', { hour: 'numeric', minute: '2-digit' });
       } catch (e) {}
       setTimeout(function () {
         try { card.focus({ preventScroll: true }); } catch (e) { card.focus(); }
@@ -501,7 +505,7 @@ html.osfb-lock{overflow:hidden!important}
     function close() {
       if (!open) return;
       open = false;
-      if (state !== 'done') dismissedDay = dayKey(new Date());
+      if (state !== 'done') dismissed = true;
       layer.classList.remove('is-open');
       document.documentElement.classList.remove('osfb-lock');
       if (lastFocus && lastFocus.focus) {
@@ -518,30 +522,43 @@ html.osfb-lock{overflow:hidden!important}
     });
     okBtn.addEventListener('click', close);
 
-    function checkNow() {
-      if (open) return;
-      if (get(KEY_DONE)) return; // already sent once: never show again
-      var now = new Date();
-      if (now.getHours() !== HOUR) return;
-      if (dismissedDay === dayKey(now)) return; // dismissed today on this page load; try again on reload / next midnight
+    function clearShowTimer() {
+      if (showTimer) { clearTimeout(showTimer); showTimer = null; }
+    }
+    function randomDelay() {
+      return Math.round(DELAY_MIN + Math.random() * (DELAY_MAX - DELAY_MIN));
+    }
+    function maybeShow() {
+      if (get(KEY_DONE) || open || dismissed || attempted) return;
+      if (document.hidden) { pendingShow = true; return; } // wait until the tab is visible again
+      pendingShow = false;
+      attempted = true;
       show();
     }
-    function scheduleMidnight() {
-      if (timer) clearTimeout(timer);
-      var now = new Date();
-      var upcoming = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 0, 0, 0, 60);
-      var wait = Math.max(1000, upcoming.getTime() - now.getTime());
-      timer = setTimeout(function () { checkNow(); scheduleMidnight(); }, wait);
+    // Schedule the one random appearance for this page load.
+    function scheduleShow() {
+      clearShowTimer();
+      if (get(KEY_DONE) || open || dismissed || attempted) return;
+      showTimer = setTimeout(function () {
+        showTimer = null;
+        maybeShow();
+      }, randomDelay());
     }
 
     // Do not stay locked/inert in browsers that restore pages from the bfcache.
-    addEventListener('pageshow', checkNow);
-    document.addEventListener('visibilitychange', function () {
-      if (!document.hidden) checkNow();
+    addEventListener('pageshow', function (e) {
+      if (e.persisted) scheduleShow();
     });
-    // Another tab sent the feedback: close this one too so the prompt never comes back.
+    document.addEventListener('visibilitychange', function () {
+      if (!document.hidden && pendingShow) maybeShow();
+    });
+    // Another tab sent the feedback: cancel any pending popup and close this one too.
     addEventListener('storage', function (e) {
-      if (e.key === KEY_DONE && e.newValue && open) close();
+      if (e.key === KEY_DONE && e.newValue) {
+        clearShowTimer();
+        pendingShow = false;
+        if (open) close();
+      }
     });
 
     layer.inert = true;
@@ -553,11 +570,9 @@ html.osfb-lock{overflow:hidden!important}
           .forEach(function (f) { document.fonts.load(f, 'ملخص أم سميحة 0123456789'); });
       }
     } catch (e) {}
-    scheduleMidnight();
-    setInterval(checkNow, 20000);
-    setTimeout(checkNow, 1200);
+    scheduleShow();
 
-    window.__omSamihaFeedback = { open: show, close: close, check: checkNow };
+    window.__omSamihaFeedback = { open: show, close: close, schedule: scheduleShow };
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
