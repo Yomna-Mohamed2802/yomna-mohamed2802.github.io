@@ -11,8 +11,15 @@
 
   var EMAIL = 'yomna2008.mm@gmail.com';
   var ENDPOINT = 'https://formsubmit.co/ajax/' + EMAIL;
-  var KEY_DONE = 'osfb:done'; // set only after a successful send: the prompt then never shows again
+  var KEY_DONE = 'osfb:done'; // set once the user sends feedback: the prompt then never shows again
   var KEY_DRAFT = 'osfb:draft';
+  var KEY_PENDING = 'osfb:pending'; // payload waiting for FormSubmit's slow reply, so it can be retried on a later visit
+  // FormSubmit takes ~50-70 s to answer though it does send the email. Show the thank-you
+  // screen quickly, keep the request running in the background, and only report an error
+  // if it actually fails.
+  var WAIT_BEFORE_DONE = 1000;
+  var REQUEST_TIMEOUT = 120000;
+  var PENDING_RETRY_AFTER = 100000;
   // Popup appears after a random delay (ms) on each page load, so it is not tied to any fixed time.
   var DELAY_MIN = 5000;
   var DELAY_MAX = 16000;
@@ -231,6 +238,7 @@ html.osfb-lock{overflow:hidden!important}
 
     var open = false, sending = false, state = 'form';
     var rating = 0, hover = 0, next = '', lastFocus = null, hideTimer = null, showTimer = null;
+    var sendTimer = null, pendingTimer = null, unloading = false;
     // Per-page-load state: the prompt appears at most once per page load. If dismissed without
     // sending, the next page load / navigation schedules it again (random delay) until the user
     // actually sends feedback once (KEY_DONE).
@@ -357,12 +365,40 @@ html.osfb-lock{overflow:hidden!important}
       };
     }
 
-    function sent(data) {
-      sending = false;
-      clearShowTimer();
-      pendingShow = false;
-      del(KEY_DRAFT);
-      set(KEY_DONE, '1');
+    function postPayload(p) {
+      var ctrl = null;
+      var opts = {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(p),
+        keepalive: true // let the request finish even if the visitor closes the tab
+      };
+      if (typeof AbortController === 'function') {
+        ctrl = new AbortController();
+        opts.signal = ctrl.signal;
+      }
+      var timeoutId = setTimeout(function () { if (ctrl) ctrl.abort(); }, REQUEST_TIMEOUT);
+      function clear() { clearTimeout(timeoutId); }
+      return fetch(ENDPOINT, opts).then(function (res) {
+        return res.text().then(function (txt) {
+          var body = null;
+          try { body = JSON.parse(txt); } catch (err) {}
+          if (!res.ok) throw new Error((body && (body.message || body.error)) || ('HTTP ' + res.status));
+          if (body && (body.success === false || body.success === 'false')) {
+            var msg = String(body.message || '');
+            if (/activat/i.test(msg)) {
+              var actErr = new Error(msg);
+              actErr.code = 'ACTIVATION';
+              throw actErr;
+            }
+            throw new Error(msg || 'send failed');
+          }
+          return body || {};
+        });
+      }).then(function (body) { clear(); return body; }, function (err) { clear(); throw err; });
+    }
+
+    function paintDone() {
       state = 'done';
       form.hidden = true;
       done.hidden = false;
@@ -370,6 +406,30 @@ html.osfb-lock{overflow:hidden!important}
       doneStars.textContent = stars;
       doneMsg.textContent = 'تقييمك ' + stars + ' (' + rating + '/5) والفيدباك اتبعت على إيميل Yomna.';
       try { okBtn.focus({ preventScroll: true }); } catch (e) { okBtn.focus(); }
+    }
+
+    function failSend(error) {
+      // The page is closing/reloading: keep pending + done so the next visit retries the send.
+      if (unloading) return;
+      sending = false;
+      clearTimeout(sendTimer);
+      sendBtn.disabled = false;
+      sendLbl.textContent = 'ابعتي الفيدباك';
+      del(KEY_PENDING);
+      del(KEY_DONE); // delivery failed: let the prompt come back later (draft is still saved)
+      if (state === 'done') {
+        // the thank-you screen was already shown optimistically — bring the form back, data intact
+        state = 'form';
+        form.hidden = false;
+        done.hidden = true;
+        saveDraft();
+      }
+      if (!open) show(); // reopening calls hideError(), so show the error afterwards
+      if (error && error.code === 'ACTIVATION') {
+        showError('الفورم محتاج يتفعّل من إيميل Yomna الأول — جرّبي تاني بعد التفعيل، أو ابعتي على الإيميل مباشرةً:', mailtoLink());
+      } else {
+        showError('الإرسال مظبطش دلوقتي — اطمني على النت وجرّبي تاني، أو ابعتي على الإيميل مباشرةً:', mailtoLink());
+      }
     }
 
     form.addEventListener('submit', function (e) {
@@ -397,38 +457,23 @@ html.osfb-lock{overflow:hidden!important}
       sending = true;
       sendBtn.disabled = true;
       sendLbl.textContent = 'بتبعت…';
-      fetch(ENDPOINT, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify(payload())
-      }).then(function (res) {
-        return res.text().then(function (txt) {
-          var body = null;
-          try { body = JSON.parse(txt); } catch (err) {}
-          if (!res.ok) throw new Error((body && (body.message || body.error)) || ('HTTP ' + res.status));
-          if (body && (body.success === false || body.success === 'false')) {
-            var msg = String(body.message || '');
-            if (/activat/i.test(msg)) {
-              var actErr = new Error(msg);
-              actErr.code = 'ACTIVATION';
-              throw actErr;
-            }
-            throw new Error(msg || 'send failed');
-          }
-          return body || {};
-        });
-      }).then(function (body) {
-        sent(body);
-      }).catch(function (error) {
+      var p = payload();
+      // Remember the answer right away (so the prompt never comes back) and keep the payload
+      // until FormSubmit confirms, so a closed tab / reload can retry it later.
+      set(KEY_DONE, '1');
+      set(KEY_PENDING, JSON.stringify({ ts: Date.now(), p: p }));
+      sendTimer = setTimeout(function () {
+        if (sending) paintDone();
+      }, WAIT_BEFORE_DONE);
+      postPayload(p).then(function () {
         sending = false;
+        clearTimeout(sendTimer);
+        del(KEY_PENDING);
+        del(KEY_DRAFT);
         sendBtn.disabled = false;
         sendLbl.textContent = 'ابعتي الفيدباك';
-        if (error && error.code === 'ACTIVATION') {
-          showError('الفورم محتاج يتفعّل من إيميل Yomna الأول — جرّبي تاني بعد التفعيل، أو ابعتي على الإيميل مباشرةً:', mailtoLink());
-        } else {
-          showError('الإرسال مظبطش دلوقتي — اطمني على النت وجرّبي تاني، أو ابعتي على الإيميل مباشرةً:', mailtoLink());
-        }
-      });
+        if (state !== 'done') paintDone();
+      }).catch(failSend);
     });
 
     // Stars: mouse + keyboard.
@@ -529,7 +574,7 @@ html.osfb-lock{overflow:hidden!important}
       return Math.round(DELAY_MIN + Math.random() * (DELAY_MAX - DELAY_MIN));
     }
     function maybeShow() {
-      if (get(KEY_DONE) || open || dismissed || attempted) return;
+      if (get(KEY_DONE) || get(KEY_PENDING) || open || dismissed || attempted) return;
       if (document.hidden) { pendingShow = true; return; } // wait until the tab is visible again
       pendingShow = false;
       attempted = true;
@@ -538,16 +583,42 @@ html.osfb-lock{overflow:hidden!important}
     // Schedule the one random appearance for this page load.
     function scheduleShow() {
       clearShowTimer();
-      if (get(KEY_DONE) || open || dismissed || attempted) return;
+      if (get(KEY_DONE) || get(KEY_PENDING) || open || dismissed || attempted) return;
       showTimer = setTimeout(function () {
         showTimer = null;
         maybeShow();
       }, randomDelay());
     }
+    // A previous visit pressed send but the tab closed before FormSubmit answered:
+    // finish (or retry) that delivery quietly in the background.
+    function flushPending() {
+      var raw = get(KEY_PENDING);
+      if (!raw) return;
+      var rec = null;
+      try { rec = JSON.parse(raw); } catch (e) {}
+      if (!rec || !rec.p) { del(KEY_PENDING); return; }
+      var age = Date.now() - (typeof rec.ts === 'number' ? rec.ts : 0);
+      if (age < PENDING_RETRY_AFTER) {
+        // FormSubmit can take ~1 minute; give the original request time before resending.
+        if (pendingTimer) clearTimeout(pendingTimer);
+        pendingTimer = setTimeout(flushPending, PENDING_RETRY_AFTER - age + 500);
+        return;
+      }
+      set(KEY_DONE, '1');
+      postPayload(rec.p).then(function () {
+        del(KEY_PENDING);
+        del(KEY_DRAFT);
+      }, function () {
+        del(KEY_PENDING);
+        del(KEY_DONE); // let the prompt come back later; the draft is still saved
+      });
+    }
 
     // Do not stay locked/inert in browsers that restore pages from the bfcache.
+    addEventListener('pagehide', function () { unloading = true; });
     addEventListener('pageshow', function (e) {
-      if (e.persisted) scheduleShow();
+      unloading = false;
+      if (e.persisted) { flushPending(); scheduleShow(); }
     });
     document.addEventListener('visibilitychange', function () {
       if (!document.hidden && pendingShow) maybeShow();
@@ -571,6 +642,7 @@ html.osfb-lock{overflow:hidden!important}
       }
     } catch (e) {}
     scheduleShow();
+    flushPending();
 
     window.__omSamihaFeedback = { open: show, close: close, schedule: scheduleShow };
   }
